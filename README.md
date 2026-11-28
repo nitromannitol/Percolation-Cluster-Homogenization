@@ -10,11 +10,13 @@ A Lean 4 formalization of results of the paper
 > Communications on Pure and Applied Mathematics 71(9) (2018), 1717–1849,
 > [doi:10.1002/cpa.21726](https://doi.org/10.1002/cpa.21726).
 
-The formalization is not complete. Theorem 1 of the paper, the quantitative homogenization of the
-Dirichlet problem, is proved in every dimension `d ≥ 2`. Theorem 2, the large-scale regularity
-theory, is proved for `k = 0` and in part for `k = 1`; it is not proved for `k ≥ 2`. The main
-theorems take no hypothesis beyond the setting of the paper. The library has no `sorry` and uses
-only the standard axioms.
+The paper proves that, on large scales, harmonic functions on the infinite cluster of supercritical
+bond percolation on `ℤᵈ` are close to harmonic functions of a homogenized equation, at an algebraic
+rate, and that they satisfy a regularity theory like that of harmonic functions on `ℝᵈ`. The
+formalization is not complete. Theorem 1, the quantitative homogenization of the Dirichlet problem,
+is proved in every dimension `d ≥ 2`; Theorem 2, the regularity theory, is proved for `k = 0` and in
+part for `k = 1`, but not for `k ≥ 2`. The proved theorems take no hypothesis beyond the setting of
+the paper and use only the standard axioms.
 
 The numbering is that of arXiv v2. The library is used by
 [Percolation-Rigidity](https://github.com/nitromannitol/Percolation-Rigidity), the formalization of
@@ -82,21 +84,11 @@ with `p : unitInterval`, and `𝔭_c(d)` is `LatticeProb.Percolation.criticalPro
 Percolation-Rigidity uses them. Some results of the planar case `d = 2` are also proved separately,
 under names containing `planar` or `Two`.
 
-## What is not proved
-
-- **Theorem 2 for `k ≥ 2`**, in all three parts.
-- **Lemma 7.3** for `k = 1` and `k ≥ 3`. It is proved for `k = 2`; for `k = 0` its consequence,
-  Theorem 2 (iii) at `k = 0`, is proved.
-- **Theorem 2 (i) at `k = 1` in the quantitative form (1.17).** It is proved as the bound
-  `dim 𝒜₁ ≤ d + 1` together with (1.18) and the description of `𝒜₁` by corrected planes.
-- **Lemma 4.11 and the estimate (4.44)** of Proposition 4.10, which the Lean proofs do not use.
-- **Proposition 3.4 with the boundary condition `w = 0` on `∂_𝐚U`**; the other three cases are proved.
-- **Lemma 6.4 (i), (ii) and (iv) and Proposition 6.5**, which concern the continuum homogenized
-  problem; the Lean proof of Theorem 1 uses the discrete one (see [Scope](#scope)).
-
 ## Other numbered results
 
-Each row names one declaration that proves the result in every dimension.
+Each row names one declaration that proves the result in every dimension; several hold for one
+configuration, on the event that the partition into good cubes behaves well (see [Scope](#scope)).
+The results that are not proved are listed in [What is not proved](#what-is-not-proved).
 [`CORRESPONDENCE.md`](CORRESPONDENCE.md) maps every numbered result of the paper, with the planar
 forms and the departures from the paper.
 
@@ -148,6 +140,26 @@ The percolation results that the proofs use are proved as well:
 | Well-connected cubes, `d ≥ 3` | `Rigidity.Percolation.wellConnected_of_three_le` |
 | Crossings of long rectangles, `d = 2` (Kesten, Theorem 11.1) | `Rigidity.Percolation.kesten_rectangle_crossing` |
 
+## What is not proved
+
+- **Theorem 2 for `k ≥ 2`**, in all three parts.
+- **Lemma 7.3** for `k = 1` and `k ≥ 3`. It is proved for `k = 2`; for `k = 0` its consequence,
+  Theorem 2 (iii) at `k = 0`, is proved.
+- **Theorem 2 (i) at `k = 1` in the quantitative form (1.17).** It is proved as the bound
+  `dim 𝒜₁ ≤ d + 1` together with (1.18) and the description of `𝒜₁` by corrected planes.
+- **Lemma 4.11 and the estimate (4.44)** of Proposition 4.10, which the Lean proofs do not use.
+- **Proposition 3.4 with the boundary condition `w = 0` on `∂_𝐚U`**; the other three cases are proved.
+- **Lemma 6.4 (i), (ii) and (iv) and Proposition 6.5**, which concern the continuum homogenized
+  problem; the Lean proof of Theorem 1 uses the discrete one (see [Scope](#scope)).
+
+## Corrections
+
+The Lean statements follow arXiv v2 of the paper. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) records
+every place where the Lean proofs depart from it. Among these are a few misprints whose meaning is
+clear, for example in the display (1.14), and one inequality in Step 3 of the proof of Lemma 5.5
+that is false as written; the Lean proof repairs that step with Hölder's inequality inside each
+cell.
+
 ## Scope
 
 - **Conductances.** Only bond percolation, with conductances `0` and `1`.
@@ -179,7 +191,7 @@ The percolation results that the proofs use are proved as well:
   The **Comparator audit** workflow runs the comparator after each successful CI run on `main`, on
   the commit that CI built, and on manual dispatch.
 
-`PercolationClusterHomogenization/` contains 1059 Lean files with about 218,000 lines.
+`PercolationClusterHomogenization/` contains 1059 Lean files with 217,052 lines.
 
 ## Building
 
@@ -240,8 +252,8 @@ rejected; its logs are kept under `.lake/comparator-logs/`.
 
 ## How this was built
 
-The Lean code was written with AI coding agents under the direction of Ahmed Bou-Rabee. Every proof
-is checked by the Lean kernel.
+The Lean code was written with AI assistance, using models from Anthropic (Claude) and OpenAI
+(GPT), under the direction of Ahmed Bou-Rabee. Every proof is checked by the Lean kernel.
 
 ## Copied code
 
