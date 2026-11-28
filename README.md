@@ -1,90 +1,185 @@
 # Elliptic regularity and quantitative homogenization on percolation clusters
 
-A machine-checked **Lean 4** formalization of results of the paper
-
-> Scott Armstrong and Paul Dario,
-> [*Elliptic regularity and quantitative homogenization on percolation clusters*](https://arxiv.org/abs/1609.09431),
-> Communications on Pure and Applied Mathematics 71(9) (2018), 1717–1849; arXiv:1609.09431.
-
-The numbering is that of the arXiv v2 source. The development is built on
-[mathlib](https://github.com/leanprover-community/mathlib4) and on the public library
-[Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability). It is used by
-[Percolation-Rigidity](https://github.com/nitromannitol/Percolation-Rigidity), the formalization of
-Bou-Rabee, Cooperman and Dario, *Rigidity of harmonic functions on the supercritical percolation
-cluster*, whose Theorems 2.4 and 2.5 quote Theorem 2 of Armstrong and Dario.
-
 [![CI](https://github.com/nitromannitol/Percolation-Cluster-Homogenization/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Cluster-Homogenization/actions/workflows/build.yml)
 [![Comparator audit](https://github.com/nitromannitol/Percolation-Cluster-Homogenization/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Percolation-Cluster-Homogenization/actions/workflows/comparator.yml)
 
-## What is proved
+A Lean 4 formalization of results of the paper
 
-Each edge of `ℤᵈ`, `d ≥ 2`, is open independently with probability `p ∈ (𝔭_c(d), 1)`, where
-`𝔭_c(d)` is the bond percolation threshold; the law is `LatticeProb.Percolation.latticeBondLaw d p`
-and the threshold `LatticeProb.Percolation.criticalProbability d`. The conductance of an edge is `1`
-if it is open and `0` otherwise. Armstrong and Dario prove that the solutions of the Dirichlet
-problem on the infinite cluster homogenize, with an algebraic rate (Theorem 1), and that harmonic
-functions on the cluster have a large-scale regularity theory above a random minimal scale with
-stretched exponential moments (Theorem 2). The Lean statements carry the regime `2 ≤ d`,
-`criticalProbability d < p`, `p < 1` as hypotheses; a hypothesis beyond the regime is named in the
-table.
+> Scott Armstrong and Paul Dario,
+> [*Elliptic regularity and quantitative homogenization on percolation clusters*](https://arxiv.org/abs/1609.09431),
+> Communications on Pure and Applied Mathematics 71(9) (2018), 1717–1849,
+> [doi:10.1002/cpa.21726](https://doi.org/10.1002/cpa.21726).
 
-| Armstrong and Dario | Lean declaration | Form |
+The formalization is not complete. Theorem 1 of the paper, the quantitative homogenization of the
+Dirichlet problem, is proved in every dimension `d ≥ 2`. Theorem 2, the large-scale regularity
+theory, is proved for `k = 0` and in part for `k = 1`; it is not proved for `k ≥ 2`. The main
+theorems take no hypothesis beyond the setting of the paper. The library has no `sorry` and uses
+only the standard axioms.
+
+The numbering is that of arXiv v2. The library is used by
+[Percolation-Rigidity](https://github.com/nitromannitol/Percolation-Rigidity), the formalization of
+Bou-Rabee, Cooperman and Dario, *Rigidity of harmonic functions on the supercritical percolation
+cluster*, which quotes Theorem 2 of Armstrong and Dario.
+
+## The paper
+
+Open each edge of the lattice `ℤᵈ`, `d ≥ 2`, independently with probability `p`. Above the critical
+value `𝔭_c(d)` there is exactly one infinite cluster `𝒞_∞` of open edges. A function on the cluster
+is *harmonic* if its value at each vertex is the average of its values at the neighbours joined to it
+by open edges. The paper allows general conductances in `{0} ∪ [λ, 1]`; this formalization treats
+the case of conductances `0` and `1`, simple random walk on the cluster.
+
+On large scales the cluster behaves like `ℝᵈ`. The paper makes this quantitative:
+
+- **Theorem 1 (quantitative homogenization).** Above a random scale `𝒳` with a stretched exponential
+  moment, a harmonic function on the cluster of a cube of side `3ᵐ` is within `C 3^{−αm}` (relative to
+  its gradient) of a harmonic function on the cube with the same boundary values.
+- **Theorem 2 (regularity theory).** Let `𝒜_k` be the harmonic functions on `𝒞_∞` that grow more
+  slowly than `|x|^{k+1}`. They behave like the harmonic polynomials of degree at most `k`, and every
+  harmonic function on a large ball of the cluster is close to an element of `𝒜_k` on smaller balls,
+  like a Taylor expansion.
+
+Precisely, write `X ≤ O_s(θ)` if `E[exp((X/θ)ˢ)] ≤ 2`, and `‖·‖_{L̲²(𝒞_∞ ∩ B_r)}` for the averaged `L²`
+norm over the cluster points of the ball `B_r` centred at the origin.
+
+**Theorem 1.** Fix `p' > 2`. There are `s, α, C > 0`, a matrix `ā` with `C⁻¹ I ≤ ā ≤ C I`, and
+`𝒳 ≤ O_s(C)` with the following property. Let `□_m` be the triadic cube of side `3ᵐ ≥ 𝒳` centred at
+the origin, `C_*(□_m)` its crossing cluster (roughly, the largest cluster of `𝒞_∞ ∩ □_m`), and `u`
+harmonic on `C_*(□_m)` away from the boundary of the cube. Then some `ā`-harmonic
+function `u_hom` on the cube equals `u` on the cluster points of its boundary, its gradient is
+bounded by that of `u` (1.14), and
+`3^{−m} ‖u − u_hom‖_{L̲²(C_*(□_m))} ≤ C 3^{−mα} ‖∇u‖_{L̲^{p'}(C_*(□_m))}` (1.15).
+
+**Theorem 2.** There are `s, δ > 0` and `𝒳 ≤ O_s(C)` such that, for each `k`:
+(i) every `u ∈ 𝒜_k` is close to a harmonic polynomial `P` of degree at most `k`, with
+`‖u − P‖_{L̲²(𝒞_∞ ∩ B_r)} ≤ C r^{−δ} ‖P‖_{L̲²(B_r)}` for `r ≥ 𝒳` (1.17); (ii) every such `P` has such a `u`;
+(iii) for `R ≥ 2𝒳` and `u` harmonic in `𝒞_∞ ∩ B_R`, some `φ ∈ 𝒜_k` has
+`‖u − φ‖_{L̲²(𝒞_∞ ∩ B_r)} ≤ C (r/R)^{k+1} ‖u‖_{L̲²(𝒞_∞ ∩ B_R)}` for `r ∈ [𝒳, R/2]`.
+
+For `k = 1`, (i) and (ii) say that `𝒜₁` consists of the *corrected planes* `c + q·x + χ_q(x)`, whose
+correctors satisfy `‖χ_q‖_{L̲²(𝒞_∞ ∩ B_r)} ≤ C |q| r^{1−δ}` (1.18), and in the uniform norm (1.22).
+
+## The main theorems in Lean
+
+| Paper | Lean declaration |
+| --- | --- |
+| Theorem 1, every `d ≥ 2`, every `p' > 2` | `Rigidity.Dirichlet.cubeHomogenizationError_holds` |
+| Theorem 2 (iii), `k = 0`, and `dim 𝒜₀ = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` |
+| Theorem 2 (iii), `k = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_holds` |
+| Theorem 2 (ii), `k = 1`, in the form (1.18) | `Rigidity.Proofs.Regularity.correctorSublinearL2At_holds` |
+| Theorem 2 (i), `k = 1`: `dim 𝒜₁ ≤ d + 1` | `Rigidity.Proofs.Regularity.GeneralDim.orderOneDimension_le` |
+| Theorem 2 (i), `k = 1`: each element of `𝒜₁` is a corrected plane with one slope | `Rigidity.Proofs.Regularity.GeneralDim.supercriticalBondCorrectorInput_holds` |
+| (1.22): the correctors oscillate on `𝒞_∞ ∩ B_R` by at most `\|q\|₁ O_s(C R^{1−δ})` | `Rigidity.Proofs.Regularity.GeneralDim.correctorOscSublinear_holds` |
+
+Each takes only the setting as hypotheses: `2 ≤ d` and `𝔭_c(d) < p`, and also `p < 1` for
+Theorem 2. Theorem 1 is in [`Proofs/Dirichlet/GeneralScaleForms.lean`](PercolationClusterHomogenization/Proofs/Dirichlet/GeneralScaleForms.lean),
+and the parts of Theorem 2 are in [`Proofs/Regularity/`](PercolationClusterHomogenization/Proofs/Regularity/).
+
+How to read the statements: the law of the edges is `LatticeProb.Percolation.latticeBondLaw d p`,
+with `p : unitInterval`, and `𝔭_c(d)` is `LatticeProb.Percolation.criticalProbability d`. `𝒜_k` is
+`harmonicGrowthSpace _ k`, the norm `L̲²(𝒞_∞ ∩ B_r)` is `componentBallL2`, and `X ≤ O_s(θ)` is
+`IsOsBond d p X s θ`. The declarations keep the namespaces `Rigidity.*` under which
+Percolation-Rigidity uses them. Some results of the planar case `d = 2` are also proved separately,
+under names containing `planar` or `Two`.
+
+## What is not proved
+
+- **Theorem 2 for `k ≥ 2`**, in all three parts.
+- **Lemma 7.3** for `k = 1` and `k ≥ 3`. It is proved for `k = 2`; for `k = 0` its consequence,
+  Theorem 2 (iii) at `k = 0`, is proved.
+- **Theorem 2 (i) at `k = 1` in the quantitative form (1.17).** It is proved as the bound
+  `dim 𝒜₁ ≤ d + 1` together with (1.18) and the description of `𝒜₁` by corrected planes.
+- **Lemma 4.11 and the estimate (4.44)** of Proposition 4.10, which the Lean proofs do not use.
+- **Proposition 3.4 with the boundary condition `w = 0` on `∂_𝐚U`**; the other three cases are proved.
+- **Lemma 6.4 (i), (ii) and (iv) and Proposition 6.5**, which concern the continuum homogenized
+  problem; the Lean proof of Theorem 1 uses the discrete one (see [Scope](#scope)).
+
+## Other numbered results
+
+Each row names one declaration that proves the result in every dimension.
+[`CORRESPONDENCE.md`](CORRESPONDENCE.md) maps every numbered result of the paper, with the planar
+forms and the departures from the paper.
+
+| Paper | Lean declaration | Content |
 | --- | --- | --- |
-| Theorem 1 | `Rigidity.Dirichlet.planarHomogenizationError_holds`, `Rigidity.Dirichlet.cubeHomogenizationError_holds` | `d = 2` for the planar partition, and every `d ≥ 2` for the partition into good cubes; every exponent `p' > 2`; the homogenized matrix is `σ I`, `σ > 0` |
-| Theorem 2 (iii), `k = 0` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZeroTwo_holds`, `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` | `d = 2`, and every `d ≥ 2` (the input `LatticeProb.External.ArmstrongDarioOrderZero`) |
-| Theorem 2 (iii), `k = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_holds`; `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_of_supercriticalBondCorrectorInput`, `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_of_correctorSublinear` | at the origin, every `d ≥ 2`, with no hypothesis (the input `Rigidity.External.ArmstrongDarioOrderOneOrigin`); from the existence of the corrected planes, or from the sublinearity (1.18) |
-| Theorem 2 (ii), `k = 1` | `Rigidity.Proofs.Regularity.GeneralDim.correctedPlaneExistence_holds`, `Rigidity.Proofs.Regularity.correctorSublinearL2At_holds`, `Rigidity.Proofs.Regularity.GeneralDim.correctorSublinearL2Ae_holds` | every `d ≥ 2`, with no hypothesis: every slope has a corrected plane (sublinear in the uniform norm), and (1.18) with a minimal scale of class `O_s` |
-| (1.22) | `Rigidity.Proofs.Regularity.GeneralDim.correctorOscSublinear_holds` | every `d ≥ 2`, with no hypothesis: the oscillation of the correctors on `𝒞_∞ ∩ B_R` is at most `|q|₁ Z_R` with `Z_R ≤ O_s(C R^{1−δ})` |
-| Theorem 2 (i), `k = 1` | `Rigidity.Proofs.Regularity.GeneralDim.orderOneDimension_le`, `Rigidity.Proofs.Regularity.GeneralDim.supercriticalBondCorrectorInput_holds` | every `d ≥ 2`, with no hypothesis: `dim 𝒜₁ ≤ d + 1`, and the qualitative corrector input `LatticeProb.External.SupercriticalBondCorrectorInput` (unique normalized corrected planes, every element of `𝒜₁` with a unique slope) |
-| Lemma 7.1 | `Rigidity.Proofs.Regularity.planarHarmonicApproximationTwo_holds`, `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | `d = 2` for the planar partition, and every `d ≥ 2` for the partition into good cubes |
-| Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2` | every `d` and `k`, from its excess-decay and approximation hypotheses |
-| Lemma 7.3 | `Rigidity.Proofs.Regularity.armstrongDarioMesoscopicDegreeTwo_holds`, `Rigidity.Proofs.Regularity.armstrongDarioMesoscopicDegreeTwoPlanar_of_squareEstimates` | `k = 2`, every `d ≥ 2` for the partition into good cubes, with no hypothesis (`ArmstrongDarioMesoscopicDegreeTwo`); `d = 2` for the planar partition |
-| Proposition 2.1 | `Rigidity.Percolation.partition_estimates` | every `d`: the partition into good cubes and its moments |
-| Proposition 2.4 | `Rigidity.Percolation.exists_minimalScale` | every `d` |
-| Propositions 3.4, 3.8 | `Rigidity.Percolation.exists_partition_sum_rpow_le_of_sum_eq_zero`, `Rigidity.Proofs.Cluster.GeneralDim.meyersPartition_holds` | every `d`: the Sobolev inequality and the Meyers estimate on the cluster |
-| Propositions 4.9, 4.10 | `Rigidity.Percolation.exists_measure_cubeCappedDiscrepancy_le`, `Rigidity.Percolation.exists_cubeMuLoc_localization` | every `d` |
-| Proposition 5.2 | `Rigidity.Proofs.Cluster.planarMuLimit_eq`, `Rigidity.Proofs.Regularity.planarNuSubaddOsTwo_holds`; `Rigidity.Percolation.cubeMuLimit_eq`, `Rigidity.Percolation.exists_cubeSubaddErr_isOsBond` | `d = 2`; every `d`, (5.2) and (5.3) in the `O_s` form with `s = 1/(2d − 1)` |
-| Lemma 5.7 | `Rigidity.Percolation.exists_lintegral_cubeMuGradAvg_sub_le` | every `d`, every triadic cube |
-| Lemma 5.9 | `Rigidity.Percolation.exists_cubeOmegaD_le_decay` | every `d`, with the exponent `1/4` |
-| Lemmas 5.10, 5.11, Proposition 5.13 | `Rigidity.Percolation.exists_abs_cubeAhomInvLimit_sub_le_pow`, `Rigidity.Percolation.cubeAhomInvLimit_eq`, `Rigidity.Percolation.exists_cubeOmega_isOsBond`, `Rigidity.Percolation.exists_cubeBoundN` | every `d` |
-| Proposition 6.1, Lemmas 6.2 and 6.3 | `Rigidity.Dirichlet.cube_sum_sq_sub_uhom_le`, `Rigidity.Dirichlet.cube_lemmaSixTwo`, `Rigidity.Dirichlet.cube_lemmaSixThree`, `Rigidity.Dirichlet.cube_error_chain` | every `d ≥ 2`, on the cluster of the partition into good cubes |
-| Proposition A.2 | `Rigidity.Proofs.Multiscale.multiscalePoincare_holds` | every `d` |
+| Proposition 2.1 | `Rigidity.Percolation.partition_estimates` | Almost surely `ℤᵈ` is partitioned into good triadic cubes, and the size of the cube of each point has an exponential moment. |
+| Proposition 2.4 | `Rigidity.Percolation.exists_minimalScale` | Above a minimal scale with a stretched exponential moment, the partition cubes in `□_m` are small and their moments are bounded. |
+| Lemma 2.7 | `Rigidity.Percolation.exists_measure_not_mem_goodCubes_le` | A triadic cube of side `3ⁿ` is not good with probability at most `C exp(−c 3ⁿ)`. |
+| Lemma 2.8 | `Rigidity.Percolation.TriadicCube.reachable_of_mem_goodCubes` | The crossing clusters of two neighbouring good cubes of comparable sizes are joined inside their union. |
+| Corollary 2.10 | `Rigidity.Percolation.reachable_partitionAnchor_of_walk` | Along a lattice path, the anchors of the partition cubes are joined by an open path through those cubes. |
+| Lemma 3.2 | `Rigidity.Percolation.partition_sum_abs_sub_coarseAnchor_rpow_le` | `w − [w]_𝒫` is bounded in `Lˢ` by the gradient of `w`, weighted by the local scale of the partition. |
+| Lemma 3.3 | `Rigidity.Percolation.partition_sum_gradNormIn_coarseAnchor_rpow_le` | The gradient of the coarsening `[w]_𝒫` is bounded in `Lˢ` by the weighted gradient of `w`. |
+| Proposition 3.4 | `Rigidity.Percolation.exists_partition_sum_rpow_le_of_sum_eq_zero` | The Sobolev inequality on the cluster of a cube, here for functions of mean zero. |
+| Lemma 3.5 | `Rigidity.Proofs.Cluster.caccioppoli_cluster` | The Caccioppoli inequality on a cluster, with the constant `8d`. |
+| Lemma 3.6 | `Rigidity.Proofs.Cluster.reverse_holder_partition_cube` | The reverse Hölder inequality for the gradient of a harmonic function, for one configuration. |
+| Proposition 3.8 | `Rigidity.Proofs.Cluster.meyers_cluster` | The Meyers estimate, for one configuration. |
+| Definition 3.9 | `Rigidity.Proofs.Cluster.GeneralDim.meyersPartition_holds` | The partition of the Meyers estimate exists, with stretched exponential tails of its minimal scales. |
+| Lemma 4.2 | `Rigidity.Percolation.exists_cubeMu_minimizer` | The subadditive quantity `μ(U, q)` is attained at a solution of its first variation equation. |
+| Corollary 4.6 | `Rigidity.Percolation.sum_mul_le_neg_cubeMu_add_cubeNu` | `q · ξ ≤ −μ(U, q) + ν(U, ξ)`, up to boundary errors. |
+| Lemma 4.7 | `Rigidity.Percolation.exists_cubeMu_le_neg_sum_sq` | The upper bound (4.30) of `μ(U, q)` by `−c\|q\|²` plus boundary errors. |
+| Lemma 4.8 | `Rigidity.Percolation.sum_cubeMu_subcubes_le` | Subadditivity of `μ` over subcubes, up to the exceptional edges. |
+| Proposition 4.9 | `Rigidity.Percolation.exists_measure_cubeCappedDiscrepancy_le` | The partition and the partition capped at the scale of a cube differ there with probability at most `C exp(−c 3ⁿ)`. |
+| Proposition 4.10 | `Rigidity.Percolation.exists_cubeMuLoc_localization` | A local version of `μ` has the same expectation up to `C \|q\|₁² exp(−c 3ⁿ)`. |
+| (5.1) | `Rigidity.Percolation.exists_cubeMuLimit_two_sided` | The limit of `E[−μ(□_m, q)]` lies between `c\|q\|²` and `C\|q\|₁²`. |
+| Proposition 5.2 | `Rigidity.Percolation.exists_cubeSubaddErr_isOsBond` | On a cube of side `3ⁿ`, `μ` and `ν` are within `O_s(C 3^{−nα})` of their limits, with `s = 1/(2d − 1)`. |
+| Lemma 5.4 | `Rigidity.Percolation.exists_lintegral_cubeMuDefect_le` | The energy defect of the minimizers of `μ` over subcubes, in expectation. |
+| Lemma 5.5 | `Rigidity.Percolation.exists_lintegral_cubeMuRestrictError_le` | The restriction error of `μ` for `2d ≤ n < m ≤ 2n`, in expectation. |
+| Lemma 5.7 | `Rigidity.Percolation.exists_lintegral_cubeMuGradAvg_sub_le` | The average gradient of the minimizer of `μ` is close to `ā_{□_n}⁻¹ q`, in expectation. |
+| Lemma 5.8 | `Rigidity.Percolation.exists_lintegral_cubeMuFlatness_le` | The flatness of the coarsened minimizer of `μ`, in expectation. |
+| Lemma 5.9 | `Rigidity.Percolation.exists_cubeOmegaD_le_decay` | `D_n ≤ C 3^{−n/4} + C Σ_{l ≤ n} 3^{l−n} τ_l` for large `n`. |
+| Lemma 5.10 | `Rigidity.Percolation.exists_abs_cubeAhomInvLimit_sub_le_pow` | `ā_{□_n}⁻¹` converges to `ā⁻¹` at a geometric rate. |
+| Lemma 5.11 | `Rigidity.Percolation.exists_cubeOmega_isOsBond` | The stochastic bound `O_s(C 3^{−nα})` of the error `ω_n`, with `s = 1/(2d − 1)`. |
+| Proposition 5.13 | `Rigidity.Percolation.exists_cubeBoundN` | Above a scale `𝒩 ≤ O_s(C)`, `μ` and `ν` are close to their limits on every subcube of `□_m` of scale `⌈m/4⌉`. |
+| Proposition 6.1 | `Rigidity.Dirichlet.cube_sum_sq_sub_uhom_le` | The `L²` error between `u` and `u_hom`, for one configuration, from the energy comparisons. |
+| Lemma 6.2 | `Rigidity.Dirichlet.cube_lemmaSixTwo` | The homogenized energy of `u_hom` is at most the energy of `u` plus errors, for one configuration. |
+| Lemma 6.3 | `Rigidity.Dirichlet.cube_lemmaSixThree` | The energy of the patched maximizers of `ν` is at most the homogenized energy plus errors, for one configuration. |
+| Lemma 6.4 (iii) | `Rigidity.Dirichlet.cube_sum_abs_grad_boundaryInterpolation_rpow_div_le` | The `Lˢ` bound of the gradient of the boundary interpolation. |
+| Lemma 7.1 | `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The coarsening `[u]_𝒫` is close to a lattice harmonic function on balls above a minimal scale. |
+| Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2` | The excess-decay iteration, for every `k`, for abstract seminorms. |
+| Lemma 7.3, `k = 2` | `Rigidity.Proofs.Regularity.armstrongDarioMesoscopicDegreeTwo_holds` | The estimate (7.18) with the harmonic quadratic polynomials. |
+| Proposition A.2 | `Rigidity.Proofs.Multiscale.multiscalePoincare_holds` | The multiscale Poincaré inequality on triadic cubes. |
 
-[`CORRESPONDENCE.md`](CORRESPONDENCE.md) maps every numbered result of the paper to its Lean
-declarations and lists, part by part, where the Lean proofs depart from the paper. The percolation
-results that the proofs use are proved too: the concentration of the density of the infinite
-cluster in triadic cubes (Dario and Gu, Proposition A.1), slab connectivity above the critical point
-for `d ≥ 3`, well-connected cubes for `d ≥ 3`, and planar crossing estimates. The declarations keep the
-names (in the namespaces `Rigidity.*`) under which Percolation-Rigidity uses them.
+The percolation results that the proofs use are proved as well:
 
-## Literature statements
+| Result | Lean declaration |
+| --- | --- |
+| Concentration of the density of `𝒞_∞` in cubes (Dario and Gu, Proposition A.1) | `Rigidity.Proofs.S2.cluster_density_concentration` |
+| Slab connectivity above `𝔭_c(d)`, `d ≥ 3` (Grimmett and Marstrand) | `Rigidity.Percolation.uniformCubeSlabConnectivity_of_criticalProbability_lt` |
+| Well-connected cubes, `d ≥ 3` | `Rigidity.Percolation.wellConnected_of_three_le` |
+| Crossings of long rectangles, `d = 2` (Kesten, Theorem 11.1) | `Rigidity.Percolation.kesten_rectangle_crossing` |
 
-The statements quoted from the literature are in
-[`PercolationClusterHomogenization/External/`](PercolationClusterHomogenization/External/), as
-propositions that a theorem takes as an explicit hypothesis when its proof uses them: the
-well-connectedness of cubes, the rectangle crossings of Kesten (*Percolation Theory for
-Mathematicians*, Theorem 11.1), the concentration of the density of the infinite cluster (Dario and
-Gu, Proposition A.1, which is also proved, as `Rigidity.Proofs.S2.cluster_density_concentration`),
-the corrector estimate of Dario and Gu (Proposition 2.12) and Theorem 2 (iii) of Armstrong and
-Dario in the forms in which Percolation-Rigidity quotes them. The form of Theorem 2 (iii) at `k = 0` in every
-dimension, `LatticeProb.External.ArmstrongDarioOrderZero`, is also proved, as
-`Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds`. The theorems of the table above take
-none of them unless the table says so.
+## Scope
 
-## Guarantees
+- **Conductances.** Only bond percolation, with conductances `0` and `1`.
+- **The homogenized problem is discrete.** In Theorem 1, `u_hom` solves the Dirichlet problem for the
+  lattice Laplacian on the cube, and the homogenized matrix is proved to be `σ I` with `σ > 0`. The
+  paper uses the continuum problem with a mollified boundary datum.
+- **Lemma 7.1** is proved in the form that the proof of Lemma 7.3 uses, on balls of `ℤᵈ`, with the
+  lattice harmonic functions.
+- **Lemma 7.2** takes the excess decay of the approximating harmonic functions as a hypothesis. It is
+  proved for the harmonic functions of `ℤᵈ` up to order three and of the plane up to order two.
+- **Forms of the intermediate results.** Several results of Sections 3 to 6 are proved for one
+  configuration, with their probabilistic inputs as hypotheses, and several of Sections 4 and 5 in
+  expectation. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) records each form and each departure.
 
-- No `sorry`, no `axiom` declarations, no `native_decide`; every listed result depends only on
-  `propext`, `Classical.choice` and `Quot.sound`, checked by [`Audit/Axioms.lean`](Audit/Axioms.lean)
-  and [`scripts/check_axioms.py`](scripts/check_axioms.py) in CI.
-- The library is compiled with `warningAsError`.
-- **Independent check of a statement.** Theorem 2 (iii) at `k = 0` is restated using mathlib alone in
-  [`HomogenizationAudit/OrderZero/`](HomogenizationAudit/OrderZero/). `Challenge.lean` restates every
-  definition that the statement unfolds to, `Solution.lean` proves the restatement from
-  `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds`, and
+## Checking the proofs
+
+- **No `sorry`, no `axiom`, no `native_decide`.** The library is compiled with `warningAsError`.
+- **Standard axioms only.** [`Audit/Axioms.lean`](Audit/Axioms.lean) prints the axioms of 839
+  declarations, and [`scripts/check_axioms.py`](scripts/check_axioms.py) fails on any axiom other
+  than `propext`, `Classical.choice` and `Quot.sound`.
+- **Independent check of a statement.** Theorem 2 (iii) at `k = 0` has a comparator pair in
+  [`HomogenizationAudit/OrderZero/`](HomogenizationAudit/OrderZero/). `Challenge.lean` restates it
+  and every definition it uses with mathlib alone, and `Solution.lean` proves the restatement from
+  `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds`.
   [leanprover/comparator](https://github.com/leanprover/comparator) checks that the two statements
-  agree, that only `propext`, `Classical.choice` and `Quot.sound` are used, and replays the proof
-  through the Lean kernel and the independent kernel nanoda. The other results have no comparator
-  pair.
+  agree, that only the standard axioms are used, and replays the proof through the Lean kernel and
+  the independent kernel nanoda. The other results have no comparator pair.
+- **Continuous integration.** The **CI** workflow builds the library and checks the axiom reports.
+  The **Comparator audit** workflow runs the comparator after each successful CI run on `main`, on
+  the commit that CI built, and on manual dispatch.
+
+`PercolationClusterHomogenization/` contains 1059 Lean files with about 218,000 lines.
 
 ## Building
 
@@ -97,6 +192,13 @@ lake exe cache get        # mathlib oleans
 lake build                # the library, with zero warnings
 lake env lean Audit/Axioms.lean 2>&1 | tee axioms-audit.log
 python3 scripts/check_axioms.py axioms-audit.log
+```
+
+To use the library from another Lake project:
+
+```lean
+require «percolation-cluster-homogenization» from git
+  "https://github.com/nitromannitol/Percolation-Cluster-Homogenization.git" @ "<commit>"
 ```
 
 ## Running the comparator
@@ -113,35 +215,28 @@ COMPARATOR_LEAN4EXPORT=<lean4export> COMPARATOR_NANODA=<nanoda_bin> \
   ./scripts/run_comparators.sh
 ```
 
-The script builds the library and, in a fresh copy of the source tree, the audit modules, runs the
-comparator on every pair under `HomogenizationAudit/` and fails if a pair is missing or rejected;
-its logs are kept under `.lake/comparator-logs/`. The **Comparator audit** workflow runs it
-after each successful CI run on `main` (on the commit that CI built) and on manual dispatch (from the [Actions page](https://github.com/nitromannitol/Percolation-Cluster-Homogenization/actions)).
-
-To use the library from another Lake project:
-
-```lean
-require «percolation-cluster-homogenization» from git
-  "https://github.com/nitromannitol/Percolation-Cluster-Homogenization.git" @ "<commit>"
-```
+The script builds the library and, in a fresh copy of the source tree, the audit modules. It runs
+the comparator on every pair under `HomogenizationAudit/` and fails if a pair is missing or
+rejected; its logs are kept under `.lake/comparator-logs/`.
 
 ## Repository layout
 
 | Path | Content |
 | --- | --- |
 | `PercolationClusterHomogenization/Proofs/Partition/` | Section 2: good cubes, the partition, minimal scales |
-| `PercolationClusterHomogenization/Proofs/Cluster/` | Sections 3 to 5: coarsening, Sobolev, Caccioppoli, reverse Hölder, Gehring and Meyers on the cluster; the subadditive quantities in every dimension and the planar convergence |
-| `PercolationClusterHomogenization/Proofs/Percolation/` | Sections 4 and 5 for `d = 2` (`Planar*`) and in every dimension (`GeneralDim/`); planar percolation geometry |
+| `PercolationClusterHomogenization/Proofs/Cluster/` | Sections 3 to 5: functional inequalities on the cluster and the subadditive quantities |
+| `PercolationClusterHomogenization/Proofs/Percolation/` | Sections 4 and 5 for `d = 2` and in every dimension (`GeneralDim/`); planar percolation geometry |
 | `PercolationClusterHomogenization/Proofs/Dirichlet/` | Section 6 and Theorem 1 |
 | `PercolationClusterHomogenization/Proofs/Regularity/` | Section 7 and Theorem 2 |
 | `PercolationClusterHomogenization/Proofs/Multiscale/` | Appendix A, Proposition A.2 |
 | `PercolationClusterHomogenization/Proofs/Density/` | the concentration of the density of the infinite cluster |
 | `PercolationClusterHomogenization/Proofs/Lattice/`, `Proofs/Planar/` | symmetries and cubes of the lattice, planar crossings and winding numbers |
 | `PercolationClusterHomogenization/Percolation/` | well-connected cubes, slab connectivity and triadic localization |
-| `PercolationClusterHomogenization/External/` | the literature statements |
+| `PercolationClusterHomogenization/External/` | statements of results of other works, as Lean propositions, in the forms that Percolation-Rigidity quotes |
 | `PercolationClusterHomogenization/Vendor/` | copied modules (below) |
 | `Audit/Axioms.lean`, `scripts/` | the axiom report and its check, and the comparator runner |
 | `HomogenizationAudit/` | the mathlib-only comparator pair of Theorem 2 (iii) at `k = 0` |
+| `CORRESPONDENCE.md` | every numbered result of the paper, its Lean declarations and the departures |
 
 ## How this was built
 
