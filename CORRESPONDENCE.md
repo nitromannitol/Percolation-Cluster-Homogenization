@@ -186,8 +186,8 @@ The four theorems depend on exactly `propext`, `Classical.choice` and `Quot.soun
 
 ## Proposition 2.3 and the density concentration for d = 2
 
-For `d = 2` and `𝔭_c(2) < p < 1`, Kesten's rectangle-crossing estimate, which is proved (see
-[Assumed literature inputs](https://github.com/nitromannitol/Percolation-Rigidity#assumed-literature-inputs)), gives Proposition 2.3 of the paper and
+For `d = 2` and `𝔭_c(2) < p < 1`, Kesten's rectangle-crossing estimate, which is proved (`Rigidity.Percolation.kesten_rectangle_crossing`,
+[`KestenCrossing.lean`](PercolationClusterHomogenization/Proofs/Percolation/KestenCrossing.lean)), gives Proposition 2.3 of the paper and
 the density concentration of Dario and Gu, Proposition A.1, in the plane. With the theorems of the
 previous section, Proposition 2.3 holds in every dimension, and so does Theorem 6.5, with no
 literature hypothesis.
@@ -442,9 +442,10 @@ Departures from Armstrong and Dario:
 
 ## Localization of the subadditive quantities and the homogenized matrix for d = 2
 
-Continuing the planar steps of
-[Green columns and the coarse-grained cluster for d = 2](https://github.com/nitromannitol/Percolation-Rigidity#green-columns-and-the-coarse-grained-cluster-for-d--2),
-the localization and approximate stationarity of `μ` and `ν` (AD, §4.3) and the first step of AD,
+Continuing the planar steps of the coarse-grained cluster in
+[`PercolationClusterHomogenization/Proofs/Percolation/`](PercolationClusterHomogenization/Proofs/Percolation/)
+(the partition into good triadic squares, the coarsening and the subadditive quantities, from
+`PlanarTriadicMesh.lean` to `PlanarNuLowerBound.lean`), the localization and approximate stationarity of `μ` and `ν` (AD, §4.3) and the first step of AD,
 §5, the limits of their expectations and the homogenized matrix `ā`, are proved for `d = 2` and
 `𝔭_c(2) < p < 1`. Here `ν(□_m, ξ)` and `μ(□_m, q)` are the planar subadditive quantities on the
 cluster of the triadic square `□_m` of scale `m` centred at the origin, and the expectations are
@@ -1618,7 +1619,8 @@ Departures from Armstrong and Dario:
 
 For `𝔭_c(2) < 𝔭 < 1` the bound (1.18) of Armstrong and Dario (`PlanarCorrectorSublinearL2Two`) and the quantitative
 sublinearity (1.22) in the oscillation form (`PlanarCorrectorOscSublinearTwo`, which is the statement
-`CorrectorOscSublinearTwo` of [Theorem 1 of Dario in dimension two](https://github.com/nitromannitol/Percolation-Rigidity#theorem-1-of-dario-in-dimension-two) by `Iff.rfl`,
+`CorrectorOscSublinearTwo` of Percolation-Rigidity, for Theorem 1 of Dario in dimension two (see its
+[correspondence with Dario](https://github.com/nitromannitol/Percolation-Rigidity/blob/main/CORRESPONDENCE.md#dario)), by `Iff.rfl`,
 `planarCorrectorOscSublinearTwo_iff`) are proved with minimal scales of class `O_s` and no further hypothesis, in
 [`PercolationClusterHomogenization/Proofs/Regularity/`](PercolationClusterHomogenization/Proofs/Regularity/).
 
