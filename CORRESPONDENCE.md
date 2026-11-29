@@ -38,7 +38,9 @@ is [`Audit/Axioms.lean`](Audit/Axioms.lean).
 | (1.22) | `Rigidity.Proofs.Regularity.GeneralDim.correctorOscSublinear_holds` | every `d ≥ 2` with no hypothesis, in the oscillation form |
 | Theorem 2 (i), `k = 1` | `Rigidity.Proofs.Regularity.GeneralDim.orderOneDimension_le`, `Rigidity.Proofs.Regularity.GeneralDim.supercriticalBondCorrectorInput_holds` | every `d ≥ 2` with no hypothesis: `dim 𝒜₁ ≤ d + 1` and the qualitative corrector input |
 | Proposition 2.1 | `Rigidity.Percolation.partition_estimates`, `Rigidity.Percolation.partition_estimates_general` | every `d`; the partition into good cubes, and for any family of good cubes with stretched exponential failure bounds |
-| Proposition 2.4 | `Rigidity.Percolation.exists_minimalScale`, `Rigidity.Percolation.exists_minimalScale_general`, `Rigidity.Proofs.Cluster.exists_planar_minimalScale`, `Rigidity.Proofs.Cluster.planarMinimalScales_holds` | every `d`, and for the planar partition |
+| Lemma 2.2 | — | the stated comparison of local partition averages is not identified here |
+| Lemma 2.3 | `Rigidity.Percolation.exceptionalScale_exp_moment` | a related event-tail formulation of the exceptional-scale moment bound |
+| Proposition 2.4 | `Rigidity.Percolation.exists_minimalScale`, `Rigidity.Percolation.exists_minimalScale_general`, `Rigidity.Proofs.Cluster.exists_planar_minimalScale`, `Rigidity.Proofs.Cluster.planarMinimalScales_holds` | natural moment exponents and a positive stretched-exponential exponent; the bounds hold above a strict threshold; also for the planar partition |
 | Lemma 2.7 | `Rigidity.Percolation.exists_measure_not_mem_goodCubes_le` | every `d` |
 | Lemma 2.8 | `Rigidity.Percolation.TriadicCube.reachable_of_mem_goodCubes` | every `d` |
 | Corollary 2.10 | `Rigidity.Percolation.reachable_partitionAnchor_of_walk` | every `d` |
@@ -57,24 +59,34 @@ is [`Audit/Axioms.lean`](Audit/Axioms.lean).
 | Corollary 4.6 | `Rigidity.Percolation.sum_mul_le_neg_cubeMu_add_cubeNu` | every `d`, with its face errors |
 | Lemma 4.7 | `Rigidity.Percolation.exists_cubeMu_le_neg_sum_sq`, `Rigidity.Percolation.le_cubeNu_add_of_resolved`, `Rigidity.Percolation.exists_le_integral_cubeNu` | every `d`, deterministic bounds with boundary errors and a lower bound for `ν` in expectation |
 | Lemma 4.8 | `Rigidity.Percolation.sum_cubeMu_subcubes_le`, `Rigidity.Percolation.cubeNu_mul_latticeVolume_le_sum_add` | every `d`, on resolved cubes, with exceptional-edge errors |
-| Proposition 4.9 | `Rigidity.Percolation.exists_measure_planarCappedDiscrepancy_le`, `Rigidity.Percolation.exists_measure_cubeCappedDiscrepancy_le` | `d = 2` and every `d` |
-| Proposition 4.10 | `Rigidity.Percolation.exists_planarNuLoc_localization`, `Rigidity.Percolation.exists_planarMuLoc_localization`, `Rigidity.Percolation.exists_cubeMuLoc_localization` | `d = 2`; every `d` for `μ` (for `ν`, locality holds by definition) |
+| Proposition 4.9 | `Rigidity.Percolation.exists_measure_planarCappedDiscrepancy_le`, `Rigidity.Percolation.exists_measure_cubeCappedDiscrepancy_le`, `Rigidity.Percolation.exists_measure_ne_cappedCube_goodCubes_le` | `d = 2` and every `d`, including comparison with a partition capped at an independently chosen scale |
+| Proposition 4.10 | `Rigidity.Percolation.exists_planarNuLoc_localization`, `Rigidity.Percolation.exists_planarMuLoc_localization`, `Rigidity.Percolation.exists_cubeMuLoc_localization` | comparison in expectation: `d = 2`, and every `d` for `μ` (for `ν`, locality holds by definition); the optimizer-gradient estimate (4.44) is not proved |
+| Lemma 4.11 | — | the stated coarsened-gradient localization estimate is not proved |
 | Definition 5.1, (5.1) | `Rigidity.Percolation.planarNuLimit_eq_planarAhom`, `Rigidity.Percolation.exists_planarAhom_bounds`, `Rigidity.Percolation.cubeAhom` | `d = 2` and every `d` |
 | Proposition 5.2 | `Rigidity.Proofs.Cluster.planarMuLimit_eq`, `Rigidity.Proofs.Regularity.planarNuSubaddOsTwo_holds`; `Rigidity.Percolation.cubeMuLimit_eq`, `Rigidity.Percolation.exists_cubeSubaddErr_isOsBond` | `d = 2`: the qualitative part, the rate, and the `O_s` form; every `d`: the qualitative part, and (5.2) and (5.3) in the `O_s` form with `s = 1/(2d − 1)` |
 | Lemma 5.3 | `Rigidity.Percolation.cube_minimalset` | every `d`, a deterministic pointwise estimate on resolved cubes with an explicit bound for the inverse homogenized matrix |
 | Lemma 5.4 | `Rigidity.Percolation.exists_lintegral_planarMuDefect_le` | `d = 2`; every `d` in `GeneralMuEnergyDefect.lean` |
 | Lemma 5.5 | `Rigidity.Proofs.Cluster.planarRestrictQuadCoarsenMu_holds`, `Rigidity.Proofs.Cluster.planarRestrictQuadCoarsenNu_holds`; `Rigidity.Percolation.exists_lintegral_cubeMuRestrictError_le`, `Rigidity.Percolation.exists_lintegral_cubeNuRestrictError_le` | `d = 2`; every `d`, for `□_m` and `2d ≤ n < m ≤ 2n`, `ν` at the slopes `ā⁻¹ q` |
+| Definition 5.6 | `Rigidity.Percolation.cubeAhomInvFinite`, `Rigidity.Percolation.half_sum_mul_cubeAhomInvFinite_eq` | symmetric polarization of the finite-volume mean of `−μ`, with its quadratic identity |
 | Lemma 5.7 | `Rigidity.Proofs.Cluster.planarWeakConvergence_holds`; `Rigidity.Percolation.exists_lintegral_cubeMuGradAvg_sub_le` | `d = 2`; every `d`, for every triadic cube |
 | Lemma 5.8 | `Rigidity.Percolation.exists_lintegral_cubeMuFlatness_le`, `Rigidity.Percolation.exists_lintegral_cubeNuFlatness_le` | every `d`, in expectation, with the rate `3^{−n/4}` |
 | Lemma 5.9 | `Rigidity.Proofs.Cluster.exists_planarOmegaD_decay_holds`; `Rigidity.Percolation.exists_cubeOmegaD_le_decay` | `d = 2`; every `d`, with the exponent `1/4` |
 | Lemma 5.10 | `Rigidity.Percolation.exists_le_mul_pow_of_omega_iteration`, `Rigidity.Percolation.exists_planarOmegaD_le_pow_of_decay`, `Rigidity.Percolation.exists_cubeOmegaD_le_pow`, `Rigidity.Percolation.exists_abs_cubeAhomInvLimit_sub_le_pow`, `Rigidity.Percolation.cubeAhomInvLimit_eq` | for real sequences, for `D_n` in `d = 2`, and in every `d` |
 | Lemma 5.11 | `Rigidity.Percolation.exists_cubeOmega_isOsBond`, `Rigidity.Percolation.exists_cubeRho_tail` | every `d`, in the `O_s` form with `s = 1/(2d − 1)` and in tail form |
-| Definition 5.12, Proposition 5.13 | `Rigidity.Percolation.exists_cubeBoundN` | every `d` |
+| Definition 5.12, Proposition 5.13 | `Rigidity.Percolation.exists_cubeBoundN` | every `d`: a stretched-exponentially integrable scale controlling the subcube errors; the theorem constructs a suitable scale rather than identifying it with the displayed supremum |
 | Proposition 6.1, Lemmas 6.2 to 6.4 | `Rigidity.Dirichlet.sum_sq_sub_le_of_inner_energy_chain`, `Rigidity.Dirichlet.innerEdgeEnergy_dirichletSolution_div_le_of_coarse`; `Rigidity.Dirichlet.cube_sum_sq_sub_uhom_le`, `Rigidity.Dirichlet.cube_lemmaSixTwo`, `Rigidity.Dirichlet.cube_lemmaSixThree`, `Rigidity.Dirichlet.cube_sum_abs_grad_boundaryInterpolation_rpow_div_le` | every `d`, deterministic steps on the lattice; every `d ≥ 2` on the cluster of the partition into good cubes |
-| Lemma 7.1 | `Rigidity.Proofs.Regularity.planarHarmonicApproximationTwo_holds`; `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | `d = 2` for the planar partition; every `d ≥ 2` for the partition into good cubes; no hypothesis |
+| Proposition 6.5 | — | the continuum estimates are replaced by lattice interior estimates in the proof |
+| Lemma 7.1 | `Rigidity.Proofs.Regularity.planarHarmonicApproximationTwo_holds`; `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | `d = 2` for the planar partition; every `d ≥ 2` for the partition into good cubes; discrete harmonic approximation |
 | Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2` | every `k`, with its excess-decay and approximation hypotheses |
-| Lemma 7.3 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_3_zero_planar`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_3_one_planar`, `Rigidity.Proofs.Regularity.armstrongDarioMesoscopicDegreeTwoPlanar_of_squareEstimates`; `Rigidity.Proofs.Regularity.exists_cubeOrderZeroDecay`, `Rigidity.Proofs.Regularity.armstrongDarioMesoscopicDegreeTwo_holds` | `d = 2`, `k = 0, 1, 2`; every `d ≥ 2`, `k = 0` and `k = 2` |
+| Lemma 7.3 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_3_zero_planar`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_3_one_planar`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_3_one_infiniteCluster`, `Rigidity.Proofs.Regularity.exists_cubeOrderZeroDecay`, `Rigidity.Proofs.Regularity.armstrongDarioMesoscopicDegreeTwo_holds` | conditional continuum planar iterations for `k = 0, 1`; a conditional infinite-cluster iteration for `k = 1`; an order-zero consequence and the unconditional `k = 2` estimate on origin balls in every `d ≥ 2` |
+| Proposition A.1 | — | the cited continuum inequality is replaced by a discrete argument |
 | Proposition A.2 | `Rigidity.Proofs.Multiscale.multiscalePoincare_holds`, `Rigidity.Proofs.Multiscale.exists_multiscalePoincare_affine` | every `d` |
+
+In the displayed definition of `𝒩` in AD Definition 5.12, the `μ` term has a minus sign
+before `(1/2) q · ā⁻¹ q`. Since `μ ≤ 0` and `ā` is positive definite, that expression does not
+converge to zero for nonzero `q`; the corresponding supremum is infinite. Replacing that minus by
+a plus gives the error in (5.2). The scale constructed by `exists_cubeBoundN` controls the latter
+error.
 
 The percolation results that these proofs use are proved as well: the concentration of the density
 of the infinite cluster in triadic cubes (Dario and Gu, Proposition A.1;
