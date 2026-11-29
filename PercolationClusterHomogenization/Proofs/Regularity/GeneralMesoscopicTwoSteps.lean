@@ -147,18 +147,19 @@ theorem coarseTopConstD_nonneg (d : ℕ) : 0 ≤ coarseTopConstD d := by
   have := meanValueConst_nonneg d
   unfold coarseTopConstD; positivity
 
-/-- **Step 2 at the top scale.** For `v` lattice harmonic on `B_{4T}` and `W = a + ⟪p, ·⟫ + q_M`
-with `tr M = 0`, `‖U - W‖_{L̲²(B_T)} ≤ C ‖U - v‖_{L̲²(B_{4T})} + C_MV T^{-d} ∑_{B_{4T}} |U - W|`. -/
-theorem componentBallL2_coarse_sub_quad_leD [NeZero d] (U : Vertex d → ℝ) {T : ℝ}
+/-- Convert the coarsened `ℓ¹` norm to an interior `ℓ²` norm when the comparison function is
+lattice harmonic. -/
+theorem componentBallL2_sub_le_of_latticeHarmonic [NeZero d] (U : Vertex d → ℝ) {T : ℝ}
     (hTm : meanValueScale d ≤ T) (hT6 : 6 * Real.sqrt d ≤ T) (hT3 : 3 ≤ T)
-    {v : latticeComponent d → ℝ} (hv : v ∈ latticeHarmonicClass 0 (4 * T)) (a : ℝ)
-    (p : EuclideanSpace ℝ (Fin d)) {M : Matrix (Fin d) (Fin d) ℝ} (hM : M.trace = 0) :
+    {v : latticeComponent d → ℝ} (hv : v ∈ latticeHarmonicClass 0 (4 * T)) (W : Vertex d → ℝ)
+    (hW : ∀ y, dist (latticeEuclideanEmbedding y) (latticeEuclideanEmbedding 0) < 4 * T →
+      latticeLaplacian W y = 0) :
     componentBallL2 (latticeComponent d) 0 T
-        (fun x => U x.val - latticeQuadFunD a p M x.val) ≤
+        (fun x => U x.val - W x.val) ≤
       coarseTopConstD d * componentBallL2 (latticeComponent d) 0 (4 * T)
           ((fun x : latticeComponent d => U x.val) - v) +
         meanValueConst d * (2 * Real.sqrt d) ^ d / T ^ d *
-          ∑ y ∈ latticeBallPointsD 0 (4 * T), |U y - latticeQuadFunD a p M y| := by
+          ∑ y ∈ latticeBallPointsD 0 (4 * T), |U y - W y| := by
   classical
   obtain ⟨F, hvF, hF⟩ := hv
   have hT0 : 0 < T := by linarith
@@ -166,15 +167,15 @@ theorem componentBallL2_coarse_sub_quad_leD [NeZero d] (U : Vertex d → ℝ) {T
     ((fun x : latticeComponent d => U x.val) - v) with hN₄
   have hN₄0 : 0 ≤ N₄ := componentBallL2_nonneg _ _ _ _
   -- the triangle inequality
-  have e : (fun x : latticeComponent d => U x.val - latticeQuadFunD a p M x.val) =
+  have e : (fun x : latticeComponent d => U x.val - W x.val) =
       ((fun x : latticeComponent d => U x.val) - v) +
-        fun x => F x.val - latticeQuadFunD a p M x.val := by
+        fun x => F x.val - W x.val := by
     funext x
-    show U x.val - latticeQuadFunD a p M x.val =
-      (U x.val - v x) + (F x.val - latticeQuadFunD a p M x.val)
+    show U x.val - W x.val =
+      (U x.val - v x) + (F x.val - W x.val)
     rw [hvF x]; ring
   have htri := map_add_le_add (componentBallSeminorm (latticeComponent d) 0 T)
-    ((fun x : latticeComponent d => U x.val) - v) (fun x => F x.val - latticeQuadFunD a p M x.val)
+    ((fun x : latticeComponent d => U x.val) - v) (fun x => F x.val - W x.val)
   rw [← e, componentBallSeminorm_apply, componentBallSeminorm_apply,
     componentBallSeminorm_apply] at htri
   -- the first term
@@ -184,28 +185,28 @@ theorem componentBallL2_coarse_sub_quad_leD [NeZero d] (U : Vertex d → ℝ) {T
   rw [e4] at h1
   -- the second term
   have hg : ∀ y : Fin d → ℤ, dist (latticeEuclideanEmbedding y) (latticeEuclideanEmbedding 0) <
-      4 * T → latticeLaplacian (fun y => F y - latticeQuadFunD a p M y) y = 0 := by
+      4 * T → latticeLaplacian (fun y => F y - W y) y = 0 := by
     intro y hy
-    rw [latticeLaplacian_sub, hF y hy, latticeLaplacian_latticeQuadFunD, hM, mul_zero, sub_zero]
+    rw [latticeLaplacian_sub, hF y hy, hW y hy, sub_zero]
   have h2 := componentBallL2_le_sum_abs_of_latticeHarmonicD
-    (fun y => F y - latticeQuadFunD a p M y) 0 hTm hg
-  have hpt : ∀ x : latticeComponent d, |F x.val - latticeQuadFunD a p M x.val| ≤
+    (fun y => F y - W y) 0 hTm hg
+  have hpt : ∀ x : latticeComponent d, |F x.val - W x.val| ≤
       |((fun x : latticeComponent d => U x.val) - v) x| +
-        |U x.val - latticeQuadFunD a p M x.val| := fun x => by
-    have : F x.val - latticeQuadFunD a p M x.val =
+        |U x.val - W x.val| := fun x => by
+    have : F x.val - W x.val =
         -((fun x : latticeComponent d => U x.val) - v) x +
-          (U x.val - latticeQuadFunD a p M x.val) := by
-      show F x.val - latticeQuadFunD a p M x.val = -(U x.val - v x) +
-        (U x.val - latticeQuadFunD a p M x.val)
+          (U x.val - W x.val) := by
+      show F x.val - W x.val = -(U x.val - v x) +
+        (U x.val - W x.val)
       rw [hvF x]; ring
     rw [this]
     exact (abs_add_le _ _).trans (by rw [abs_neg])
   have hs1 : ∑ x ∈ componentEuclideanBall (latticeComponent d) 0 (4 * T),
-      |F x.val - latticeQuadFunD a p M x.val| ≤
+      |F x.val - W x.val| ≤
       ∑ x ∈ componentEuclideanBall (latticeComponent d) 0 (4 * T),
           |((fun x : latticeComponent d => U x.val) - v) x| +
-        ∑ y ∈ latticeBallPointsD 0 (4 * T), |U y - latticeQuadFunD a p M y| := by
-    rw [← sum_latticeBallPointsD 0 (4 * T) (fun y => |U y - latticeQuadFunD a p M y|),
+        ∑ y ∈ latticeBallPointsD 0 (4 * T), |U y - W y| := by
+    rw [← sum_latticeBallPointsD 0 (4 * T) (fun y => |U y - W y|),
       ← sum_add_distrib]
     exact sum_le_sum fun x _ => hpt x
   have hS1 := sum_abs_le_card_mul_componentBallL2D (latticeComponent d) 0 (4 * T)
@@ -216,9 +217,9 @@ theorem componentBallL2_coarse_sub_quad_leD [NeZero d] (U : Vertex d → ℝ) {T
     calc _ ≤ (2 * (4 * T) + 3) ^ d := this
       _ ≤ (9 * T) ^ d := pow_le_pow_left₀ (by linarith) (by linarith) d
       _ = 9 ^ d * T ^ d := mul_pow _ _ _
-  set S₂ := ∑ y ∈ latticeBallPointsD 0 (4 * T), |U y - latticeQuadFunD a p M y|
+  set S₂ := ∑ y ∈ latticeBallPointsD 0 (4 * T), |U y - W y|
   have hsum : ∑ x ∈ componentEuclideanBall (latticeComponent d) 0 (4 * T),
-      |F x.val - latticeQuadFunD a p M x.val| ≤ 9 ^ d * T ^ d * N₄ + S₂ := by
+      |F x.val - W x.val| ≤ 9 ^ d * T ^ d * N₄ + S₂ := by
     have := mul_le_mul_of_nonneg_right hncard hN₄0
     linarith
   have hCMV : 0 ≤ meanValueConst d * (2 * Real.sqrt d) ^ d / T ^ d := by
@@ -232,5 +233,21 @@ theorem componentBallL2_coarse_sub_quad_leD [NeZero d] (U : Vertex d → ℝ) {T
   have hK : 0 ≤ Real.sqrt ((5 * (6 * Real.sqrt d)) ^ d / 1) := Real.sqrt_nonneg _
   rw [coarseTopConstD]
   nlinarith
+
+/-- **Step 2 at the top scale.** For `v` lattice harmonic on `B_{4T}` and `W = a + ⟪p, ·⟫ + q_M`
+with `tr M = 0`, `‖U - W‖_{L̲²(B_T)} ≤ C ‖U - v‖_{L̲²(B_{4T})} + C_MV T^{-d} ∑_{B_{4T}} |U - W|`. -/
+theorem componentBallL2_coarse_sub_quad_leD [NeZero d] (U : Vertex d → ℝ) {T : ℝ}
+    (hTm : meanValueScale d ≤ T) (hT6 : 6 * Real.sqrt d ≤ T) (hT3 : 3 ≤ T)
+    {v : latticeComponent d → ℝ} (hv : v ∈ latticeHarmonicClass 0 (4 * T)) (a : ℝ)
+    (p : EuclideanSpace ℝ (Fin d)) {M : Matrix (Fin d) (Fin d) ℝ} (hM : M.trace = 0) :
+    componentBallL2 (latticeComponent d) 0 T
+        (fun x => U x.val - latticeQuadFunD a p M x.val) ≤
+      coarseTopConstD d * componentBallL2 (latticeComponent d) 0 (4 * T)
+          ((fun x : latticeComponent d => U x.val) - v) +
+        meanValueConst d * (2 * Real.sqrt d) ^ d / T ^ d *
+          ∑ y ∈ latticeBallPointsD 0 (4 * T), |U y - latticeQuadFunD a p M y| := by
+  apply componentBallL2_sub_le_of_latticeHarmonic U hTm hT6 hT3 hv
+  intro y _
+  rw [latticeLaplacian_latticeQuadFunD, hM, mul_zero]
 
 end Rigidity.Proofs.Regularity

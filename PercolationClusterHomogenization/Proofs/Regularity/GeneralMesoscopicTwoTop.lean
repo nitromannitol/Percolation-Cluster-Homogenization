@@ -58,8 +58,8 @@ theorem anchor_boundsD (hP : PartitionEvent ω) {ρ R S' : ℝ} (hS0 : 0 ≤ S')
     simp only [Pi.zero_apply, Int.cast_zero, sub_zero] at this
     linarith
 
-/-- **The sum of the coarse error at the top scale.** -/
-theorem sum_abs_coarse_sub_quad_top_leD [NeZero d] (hP : PartitionEvent ω)
+/-- Control the coarsened `ℓ¹` error from the cluster norm and the partition moments. -/
+theorem sum_abs_coarse_sub_le_of_partitionMoments [NeZero d] (hP : PartitionEvent ω)
     (h : HasUniqueInfiniteOpenComponent ω) (u : uniqueInfiniteComponent h → ℝ)
     {ρ R S' K₁ K₂ : ℝ} (hR : 0 < R) (hS0 : 0 ≤ S') (hS' : Real.sqrt d * S' ≤ R / 4)
     (hρR : ρ ≤ R / 2)
@@ -68,14 +68,15 @@ theorem sum_abs_coarse_sub_quad_top_leD [NeZero d] (hP : PartitionEvent ω)
         (3 : ℝ) ^ (partitionCube ω y).scale ≤ S')
     (hm₁ : ∑ y ∈ latticeBallPointsD 0 R, (3 : ℝ) ^ (partitionCube ω y).scale ≤ K₁ * R ^ d)
     (hm₂ : ∑ y ∈ latticeBallPointsD 0 R, ((3 : ℝ) ^ (partitionCube ω y).scale) ^ d ≤ K₂ * R ^ d)
-    (hK₂ : 0 ≤ K₂) (a : ℝ) (p : EuclideanSpace ℝ (Fin d)) (M : Matrix (Fin d) (Fin d) ℝ) :
+    (hK₂ : 0 ≤ K₂) (W : Vertex d → ℝ) {Λ : ℝ} (hΛ : 0 ≤ Λ)
+    (hLip : ∀ y z : Vertex d, (∀ i, |(y i : ℝ)| ≤ R) → (∀ i, |(z i : ℝ)| ≤ R) →
+      |W y - W z| ≤ Λ * ∑ i, |(y i : ℝ) - (z i : ℝ)|) :
     ∑ y ∈ latticeBallPointsD 0 ρ,
-        |partitionCoarse (uniqueInfiniteComponent h) u y - latticeQuadFunD a p M y| ≤
+        |partitionCoarse (uniqueInfiniteComponent h) u y - W y| ≤
       Real.sqrt K₂ * R ^ d * clusterBallVolumeL2 (uniqueInfiniteComponent h) R
-          (u - fun x => latticeQuadFunD a p M x.val) +
-        d * quadSlopeD p M R * (K₁ * R ^ d) := by
+          (u - fun x => W x.val) +
+        d * Λ * (K₁ * R ^ d) := by
   classical
-  have hΛ0 : 0 ≤ quadSlopeD p M R := quadSlopeD_nonneg p M hR.le
   have hball : ∀ y ∈ latticeBallPointsD 0 ρ,
       dist (latticeEuclideanEmbedding y) (latticeEuclideanEmbedding (0 : Vertex d)) < ρ :=
     fun y hy => mem_latticeBallPointsD.1 hy
@@ -84,28 +85,25 @@ theorem sum_abs_coarse_sub_quad_top_leD [NeZero d] (hP : PartitionEvent ω)
     mem_latticeBallPointsD.2 ((hball y hy).trans_le hρR')
   have hb := fun y hy => anchor_boundsD hP hS0 hS' hρR (hball y hy)
     (hsize y ((hball y hy).trans_le hρR'))
-  have h1 := sum_abs_coarse_sub_leD hP h u (latticeQuadFunD a p M) hΛ0
+  have h1 := sum_abs_coarse_sub_leD hP h u W hΛ
     (fun y hy => (hb y hy).1)
-    (fun y hy => by
-      have := abs_latticeQuadFunD_sub_le a p M (hb y hy).2.2 (hb y hy).2.1
-      simp only [Int.cast_sub] at this
-      exact this)
+    (fun y hy => hLip (partitionAnchor ω y) y (hb y hy).2.1 (hb y hy).2.2)
   have hm₂' : ∑ y ∈ latticeBallPointsD 0 ρ, ((3 : ℝ) ^ (partitionCube ω y).scale) ^ d ≤
       K₂ * R ^ d :=
     (sum_le_sum_of_subset_of_nonneg hsub fun _ _ _ => by positivity).trans hm₂
   have hm₁' : ∑ y ∈ latticeBallPointsD 0 ρ, (3 : ℝ) ^ (partitionCube ω y).scale ≤ K₁ * R ^ d :=
     (sum_le_sum_of_subset_of_nonneg hsub fun _ _ _ => by positivity).trans hm₁
   have hcl : Real.sqrt (∑ x ∈ componentEuclideanBall (uniqueInfiniteComponent h) 0 R,
-      (u x - latticeQuadFunD a p M x.val) ^ 2) =
+      (u x - W x.val) ^ 2) =
       Real.sqrt (R ^ d) * clusterBallVolumeL2 (uniqueInfiniteComponent h) R
-        (u - fun x => latticeQuadFunD a p M x.val) := by
+        (u - fun x => W x.val) := by
     rw [clusterBallVolumeL2, ← Real.sqrt_mul (by positivity)]
     congr 1
     field_simp
     rfl
   rw [hcl] at h1
   obtain ⟨E, hEdef⟩ : ∃ x, x = clusterBallVolumeL2 (uniqueInfiniteComponent h) R
-      (u - fun x => latticeQuadFunD a p M x.val) := ⟨_, rfl⟩
+      (u - fun x => W x.val) := ⟨_, rfl⟩
   obtain ⟨Q, hQdef⟩ : ∃ x, x =
       ∑ y ∈ latticeBallPointsD 0 ρ, ((3 : ℝ) ^ (partitionCube ω y).scale) ^ d := ⟨_, rfl⟩
   obtain ⟨P, hPdef⟩ : ∃ x, x =
@@ -129,9 +127,30 @@ theorem sum_abs_coarse_sub_quad_top_leD [NeZero d] (hP : PartitionEvent ω)
       ring
     rw [e]
     exact this
-  have h4 : d * quadSlopeD p M R * P ≤ d * quadSlopeD p M R * (K₁ * R ^ d) :=
+  have h4 : d * Λ * P ≤ d * Λ * (K₁ * R ^ d) :=
     mul_le_mul_of_nonneg_left hm₁' (by positivity)
   linarith
+
+/-- **The sum of the coarse error at the top scale.** -/
+theorem sum_abs_coarse_sub_quad_top_leD [NeZero d] (hP : PartitionEvent ω)
+    (h : HasUniqueInfiniteOpenComponent ω) (u : uniqueInfiniteComponent h → ℝ)
+    {ρ R S' K₁ K₂ : ℝ} (hR : 0 < R) (hS0 : 0 ≤ S') (hS' : Real.sqrt d * S' ≤ R / 4)
+    (hρR : ρ ≤ R / 2)
+    (hsize : ∀ y : Vertex d,
+      dist (latticeEuclideanEmbedding y) (latticeEuclideanEmbedding (0 : Vertex d)) < R →
+        (3 : ℝ) ^ (partitionCube ω y).scale ≤ S')
+    (hm₁ : ∑ y ∈ latticeBallPointsD 0 R, (3 : ℝ) ^ (partitionCube ω y).scale ≤ K₁ * R ^ d)
+    (hm₂ : ∑ y ∈ latticeBallPointsD 0 R, ((3 : ℝ) ^ (partitionCube ω y).scale) ^ d ≤ K₂ * R ^ d)
+    (hK₂ : 0 ≤ K₂) (a : ℝ) (p : EuclideanSpace ℝ (Fin d)) (M : Matrix (Fin d) (Fin d) ℝ) :
+    ∑ y ∈ latticeBallPointsD 0 ρ,
+        |partitionCoarse (uniqueInfiniteComponent h) u y - latticeQuadFunD a p M y| ≤
+      Real.sqrt K₂ * R ^ d * clusterBallVolumeL2 (uniqueInfiniteComponent h) R
+          (u - fun x => latticeQuadFunD a p M x.val) +
+        d * quadSlopeD p M R * (K₁ * R ^ d) := by
+  apply sum_abs_coarse_sub_le_of_partitionMoments hP h u hR hS0 hS' hρR hsize hm₁ hm₂
+    hK₂ (latticeQuadFunD a p M) (quadSlopeD_nonneg p M hR.le)
+  intro y z hy hz
+  simpa only [Int.cast_sub] using abs_latticeQuadFunD_sub_le a p M hz hy
 
 /-- **The harmonic approximation error at `4T`.** -/
 theorem harmonicApproximation_error_leD [NeZero d] (hP : PartitionEvent ω)
