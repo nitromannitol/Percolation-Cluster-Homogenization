@@ -128,6 +128,7 @@ declarations, including planar forms and departures from the paper.
 | Lemma 6.4 (iii) | `Rigidity.Dirichlet.cube_sum_abs_grad_boundaryInterpolation_rpow_div_le` | The `Lˢ` bound of the gradient of the boundary interpolation. |
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The coarsening `[u]_𝒫` is close to a lattice harmonic function on balls above a minimal scale. |
 | Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2` | The excess-decay iteration, for every `k`, for abstract seminorms. |
+| Lemma 7.3, `k = 0` | `Rigidity.Proofs.Regularity.mesoscopicDegreeZeroAt_holds` | Linear decay of the constant excess on origin balls above a random scale. |
 | Lemma 7.3, `k = 2` | `Rigidity.Proofs.Regularity.armstrongDarioMesoscopicDegreeTwo_holds` | The estimate (7.18) on origin balls with harmonic quadratic polynomials. The tail exponent may depend on `p`. |
 | Proposition A.2 | `Rigidity.Proofs.Multiscale.multiscalePoincare_holds` | The multiscale Poincaré inequality on triadic cubes. |
 
@@ -145,7 +146,8 @@ The percolation results that the proofs use are proved as well:
 - **Theorem 2 for `k ≥ 2`**, in all three parts.
 - **Lemma 7.3** for `k = 1` and `k ≥ 3`. At `k = 2` the estimate holds for
   `𝔭_c(d) < p < 1` with a tail exponent that may depend on `p`. The paper specifies an
-  exponent depending only on dimension. At `k = 0`, Theorem 2 (iii) gives the order-zero decay.
+  exponent depending only on dimension. At `k = 0`, the constant excess also decays linearly
+  for `𝔭_c(d) < p < 1`, with a tail exponent that may depend on `p`.
 - **Theorem 2 (i) at `k = 1` in the quantitative form (1.17).** It is proved as the bound
   `dim 𝒜₁ ≤ d + 1` together with (1.18) and the description of `𝒜₁` by corrected planes.
 - **Lemma 4.11 and the estimate (4.44)** of Proposition 4.10, which the Lean proofs do not use.
@@ -178,7 +180,7 @@ cell.
 ## Checking the proofs
 
 - **No `sorry`, no `axiom`, no `native_decide`.** The library is compiled with `warningAsError`.
-- **Standard axioms only.** [`Audit/Axioms.lean`](Audit/Axioms.lean) prints the axioms of 845
+- **Standard axioms only.** [`Audit/Axioms.lean`](Audit/Axioms.lean) prints the axioms of 846
   declarations, and [`scripts/check_axioms.py`](scripts/check_axioms.py) fails on any axiom other
   than `propext`, `Classical.choice` and `Quot.sound`.
 - **Independent check of a statement.** Theorem 2 (iii) at `k = 0` has a comparator pair in

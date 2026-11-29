@@ -836,6 +836,8 @@ groups = {
          'Rigidity.Proofs.Regularity.latticeLaplacian_iteratedFwd_eq_zero',
          'Rigidity.Proofs.Regularity.sum_sq_iteratedFwd_le',
          'Rigidity.Proofs.Regularity.sq_iteratedFwd_le'],
+    'The order-zero excess of Armstrong and Dario (Lemma 7.3)':
+        ['Rigidity.Proofs.Regularity.mesoscopicDegreeZeroAt_holds'],
     'Lemma 7.3 at k = 2 in every dimension, and Theorem 2 (iii) at k = 1 from the sublinearity (1.18)':
         ['Rigidity.Proofs.Regularity.fwd_fwd_fwd_tensorCubicPart',
          'Rigidity.Proofs.Regularity.latticeLaplacian_tensorCubicPart',
