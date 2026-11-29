@@ -865,6 +865,35 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Proofs.Regularity.sum_sq_iteratedFwd_le
 #print axioms Rigidity.Proofs.Regularity.sq_iteratedFwd_le
 
+-- Centered binomial polynomials and lattice difference identities
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_zero
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_one
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_natDegree
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_leadingCoeff
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_degree
+#print axioms Rigidity.Proofs.Regularity.normalizedDescPochhammer
+#print axioms Rigidity.Proofs.Regularity.normalizedDescPochhammer_fwd
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_eval_eq_normalizedDescPochhammer
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_second_difference
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_second_difference_polynomial
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_eval_int_eq_zero
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_eval_even
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_eval_odd
+#print axioms Rigidity.Proofs.Regularity.intFwd
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_eval_fwd
+#print axioms Rigidity.Proofs.Regularity.centeredBinomial_eval_zero_fwd
+#print axioms Rigidity.Proofs.Regularity.centeredIntDifference
+#print axioms Rigidity.Proofs.Regularity.iter_intFwd_centeredBinomial
+#print axioms Rigidity.Proofs.Regularity.centeredIntDifference_centeredBinomial
+#print axioms Rigidity.Proofs.Regularity.centeredIntDifference_fwd
+#print axioms Rigidity.Proofs.Regularity.centeredIntDifference_bwd
+#print axioms Rigidity.Proofs.Regularity.centeredIntDifference_fwd_even
+#print axioms Rigidity.Proofs.Regularity.centeredIntDifference_fwd_odd
+#print axioms Rigidity.Proofs.Regularity.centeredIntDifference_bwd_even
+#print axioms Rigidity.Proofs.Regularity.centeredIntDifference_bwd_odd
+#print axioms Rigidity.Proofs.Regularity.centeredIntDifference_second
+
 -- The order-zero excess of Armstrong and Dario (Lemma 7.3)
 #print axioms Rigidity.Proofs.Regularity.mesoscopicDegreeZeroAt_holds
 

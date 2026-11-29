@@ -180,7 +180,7 @@ cell.
 ## Checking the proofs
 
 - **No `sorry`, no `axiom`, no `native_decide`.** The library is compiled with `warningAsError`.
-- **Standard axioms only.** [`Audit/Axioms.lean`](Audit/Axioms.lean) prints the axioms of 846
+- **Standard axioms only.** [`Audit/Axioms.lean`](Audit/Axioms.lean) prints the axioms of 873
   declarations, and [`scripts/check_axioms.py`](scripts/check_axioms.py) fails on any axiom other
   than `propext`, `Classical.choice` and `Quot.sound`.
 - **Independent check of a statement.** Theorem 2 (iii) at `k = 0` has a comparator pair in
