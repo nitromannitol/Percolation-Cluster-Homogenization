@@ -89,8 +89,8 @@ under names containing `planar` or `Two`.
 Each row names one declaration that proves the result in every dimension; several hold for one
 configuration, on the event that the partition into good cubes behaves well (see [Scope](#scope)).
 The results that are not proved are listed in [What is not proved](#what-is-not-proved).
-[`CORRESPONDENCE.md`](CORRESPONDENCE.md) maps every numbered result of the paper, with the planar
-forms and the departures from the paper.
+[`CORRESPONDENCE.md`](CORRESPONDENCE.md) maps numbered results of the paper to the available
+declarations, including planar forms and departures from the paper.
 
 | Paper | Lean declaration | Content |
 | --- | --- | --- |
