@@ -894,6 +894,10 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Proofs.Regularity.centeredIntDifference_bwd_odd
 #print axioms Rigidity.Proofs.Regularity.centeredIntDifference_second
 
+-- Transfer estimates for coarsened functions
+#print axioms Rigidity.Proofs.Regularity.componentBallL2_sub_le_of_latticeHarmonic
+#print axioms Rigidity.Proofs.Regularity.sum_abs_coarse_sub_le_of_partitionMoments
+
 -- The order-zero excess of Armstrong and Dario (Lemma 7.3)
 #print axioms Rigidity.Proofs.Regularity.mesoscopicDegreeZeroAt_holds
 

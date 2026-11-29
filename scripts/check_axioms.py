@@ -864,6 +864,9 @@ groups = {
          'Rigidity.Proofs.Regularity.centeredIntDifference_bwd_even',
          'Rigidity.Proofs.Regularity.centeredIntDifference_bwd_odd',
          'Rigidity.Proofs.Regularity.centeredIntDifference_second'],
+    'Transfer estimates for coarsened functions':
+        ['Rigidity.Proofs.Regularity.componentBallL2_sub_le_of_latticeHarmonic',
+         'Rigidity.Proofs.Regularity.sum_abs_coarse_sub_le_of_partitionMoments'],
     'The order-zero excess of Armstrong and Dario (Lemma 7.3)':
         ['Rigidity.Proofs.Regularity.mesoscopicDegreeZeroAt_holds'],
     'Lemma 7.3 at k = 2 in every dimension, and Theorem 2 (iii) at k = 1 from the sublinearity (1.18)':
