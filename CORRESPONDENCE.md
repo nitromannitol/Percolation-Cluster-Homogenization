@@ -87,6 +87,14 @@ converge to zero for nonzero `q`; the corresponding supremum is infinite. Replac
 a plus gives the error in (5.2). The scale constructed by `exists_cubeBoundN` controls the latter
 error.
 
+In AD (1.8), a bound independent of the mass of the integrating measure applies to an average
+under a probability measure. For a finite measure, rescaling that average introduces a factor
+equal to the total mass.
+
+In AD (4.8), the coarse pairing lacks the factor `|cl_𝒫(U)|⁻¹` required by the definitions of
+`μ` and `ν` and the second variation (4.4). The Lean identity `cubeNu_sub_cubeMu_eq` multiplies
+the energy quantities by the lattice volume and leaves the pairing unnormalized.
+
 The percolation results that these proofs use are proved as well: the concentration of the density
 of the infinite cluster in triadic cubes (Dario and Gu, Proposition A.1;
 `Rigidity.Proofs.S2.cluster_density_concentration` in every dimension and
