@@ -41,33 +41,33 @@ theorem centeredBinomial_degree (n : ℕ) : (centeredBinomial n).degree = n := b
     positivity
   rw [degree_eq_natDegree hp, centeredBinomial_natDegree]
 
-private theorem descPochhammer_eval_sub (n : ℕ) (x : ℝ) :
-    (descPochhammer ℝ (n + 1)).eval x -
-        (descPochhammer ℝ (n + 1)).eval (x - 1) =
-      (n + 1 : ℝ) * (descPochhammer ℝ n).eval (x - 1) := by
-  have h := congrArg (fun p : Polynomial ℝ => p.eval x)
-    (descPochhammer_succ_comp_X_sub_one ℝ n)
-  simp only [eval_comp, eval_sub, eval_X, eval_one, smul_eq_mul, eval_mul,
-    eval_add, eval_natCast] at h
-  linarith
-
-private noncomputable def normalizedFalling (n : ℕ) (x : ℝ) : ℝ :=
+/-- The normalized falling factorial evaluated at a real point. -/
+noncomputable def normalizedDescPochhammer (n : ℕ) (x : ℝ) : ℝ :=
   (n.factorial : ℝ)⁻¹ * (descPochhammer ℝ n).eval x
 
-private theorem normalizedFalling_sub (n : ℕ) (x : ℝ) :
-    normalizedFalling (n + 1) x - normalizedFalling (n + 1) (x - 1) =
-      normalizedFalling n (x - 1) := by
-  have h := descPochhammer_eval_sub n x
+/-- The forward difference of a normalized falling factorial lowers its order by one. -/
+theorem normalizedDescPochhammer_fwd (n : ℕ) (x : ℝ) :
+    normalizedDescPochhammer (n + 1) (x + 1) - normalizedDescPochhammer (n + 1) x =
+      normalizedDescPochhammer n x := by
+  have h := congrArg (fun p : Polynomial ℝ => p.eval (x + 1))
+    (descPochhammer_succ_comp_X_sub_one ℝ n)
+  simp only [eval_comp, eval_sub, eval_X, eval_one, smul_eq_mul, eval_mul,
+    eval_add, eval_natCast, add_sub_cancel_right] at h
   have hn : (n.factorial : ℝ) ≠ 0 := by positivity
   have hn1 : (n + 1 : ℝ) ≠ 0 := by positivity
-  simp only [normalizedFalling, Nat.factorial_succ, Nat.cast_mul, Nat.cast_add,
-    Nat.cast_one] at ⊢
+  simp only [normalizedDescPochhammer, Nat.factorial_succ, Nat.cast_mul,
+    Nat.cast_add, Nat.cast_one]
   field_simp
   nlinarith
 
-private theorem centeredBinomial_eval (n : ℕ) (x : ℝ) :
-    (centeredBinomial n).eval x = normalizedFalling n (x + (n / 2 : ℕ)) := by
-  simp [centeredBinomial, normalizedFalling]
+theorem centeredBinomial_eval_eq_normalizedDescPochhammer (n : ℕ) (x : ℝ) :
+    (centeredBinomial n).eval x = normalizedDescPochhammer n (x + (n / 2 : ℕ)) := by
+  simp [centeredBinomial, normalizedDescPochhammer]
+
+private theorem normalizedDescPochhammer_bwd (n : ℕ) (x : ℝ) :
+    normalizedDescPochhammer (n + 1) x - normalizedDescPochhammer (n + 1) (x - 1) =
+      normalizedDescPochhammer n (x - 1) := by
+  simpa using normalizedDescPochhammer_fwd n (x - 1)
 
 /-- The symmetric second difference lowers the degree by two. -/
 theorem centeredBinomial_second_difference (n : ℕ) (x : ℝ) :
@@ -75,10 +75,10 @@ theorem centeredBinomial_second_difference (n : ℕ) (x : ℝ) :
       2 * (centeredBinomial (n + 2)).eval x +
       (centeredBinomial (n + 2)).eval (x - 1) = (centeredBinomial n).eval x := by
   have hdiv : (n + 2) / 2 = n / 2 + 1 := by omega
-  simp only [centeredBinomial_eval, hdiv, Nat.cast_add, Nat.cast_one]
-  have h1 := normalizedFalling_sub (n + 1) (x + (n / 2 : ℕ) + 2)
-  have h2 := normalizedFalling_sub (n + 1) (x + (n / 2 : ℕ) + 1)
-  have h3 := normalizedFalling_sub n (x + (n / 2 : ℕ) + 1)
+  simp only [centeredBinomial_eval_eq_normalizedDescPochhammer, hdiv, Nat.cast_add, Nat.cast_one]
+  have h1 := normalizedDescPochhammer_bwd (n + 1) (x + (n / 2 : ℕ) + 2)
+  have h2 := normalizedDescPochhammer_bwd (n + 1) (x + (n / 2 : ℕ) + 1)
+  have h3 := normalizedDescPochhammer_bwd n (x + (n / 2 : ℕ) + 1)
   simp only [show n + 1 + 1 = n + 2 by omega] at h1 h2
   ring_nf at h1 h2 h3 ⊢
   linarith [h1, h2, h3]
@@ -100,7 +100,7 @@ theorem centeredBinomial_eval_int_eq_zero (n : ℕ) (j : ℤ)
   let k := (j + ((n / 2 : ℕ) : ℤ)).toNat
   have hk : (k : ℤ) = j + ((n / 2 : ℕ) : ℤ) := Int.toNat_of_nonneg h0
   have hkn : k < n := by omega
-  rw [centeredBinomial_eval, normalizedFalling]
+  rw [centeredBinomial_eval_eq_normalizedDescPochhammer, normalizedDescPochhammer]
   have heq : (j : ℝ) + ((n / 2 : ℕ) : ℝ) = k := by
     have hk' := congrArg (fun z : ℤ => (z : ℝ)) hk.symm
     simpa only [Int.cast_add, Int.cast_natCast] using hk'
@@ -108,7 +108,7 @@ theorem centeredBinomial_eval_int_eq_zero (n : ℕ) (j : ℤ)
 
 theorem centeredBinomial_eval_even (m : ℕ) :
     (centeredBinomial (2 * m)).eval (m : ℝ) = 1 := by
-  rw [centeredBinomial_eval, normalizedFalling]
+  rw [centeredBinomial_eval_eq_normalizedDescPochhammer, normalizedDescPochhammer]
   have hdiv : 2 * m / 2 = m := by omega
   rw [hdiv]
   have heq : (m : ℝ) + m = (2 * m : ℕ) := by push_cast; ring
@@ -117,7 +117,7 @@ theorem centeredBinomial_eval_even (m : ℕ) :
 
 theorem centeredBinomial_eval_odd (m : ℕ) :
     (centeredBinomial (2 * m + 1)).eval (-((m + 1 : ℕ) : ℝ)) = -1 := by
-  rw [centeredBinomial_eval, normalizedFalling]
+  rw [centeredBinomial_eval_eq_normalizedDescPochhammer, normalizedDescPochhammer]
   have hdiv : (2 * m + 1) / 2 = m := by omega
   rw [hdiv]
   have heq : -((m + 1 : ℕ) : ℝ) + (m : ℝ) = -1 := by push_cast; ring

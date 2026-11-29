@@ -15,29 +15,6 @@ open Polynomial
 /-- The forward difference with unit step on the integers. -/
 def intFwd (f : ℤ → ℝ) : ℤ → ℝ := fwdDiff (1 : ℤ) f
 
-/-- The normalized falling factorial evaluated at a real point. -/
-noncomputable def normalizedDescPochhammer (n : ℕ) (x : ℝ) : ℝ :=
-  (n.factorial : ℝ)⁻¹ * (descPochhammer ℝ n).eval x
-
-/-- The forward difference of a normalized falling factorial lowers its order by one. -/
-theorem normalizedDescPochhammer_fwd (n : ℕ) (x : ℝ) :
-    normalizedDescPochhammer (n + 1) (x + 1) - normalizedDescPochhammer (n + 1) x =
-      normalizedDescPochhammer n x := by
-  have h := congrArg (fun p : Polynomial ℝ => p.eval (x + 1))
-    (descPochhammer_succ_comp_X_sub_one ℝ n)
-  simp only [eval_comp, eval_sub, eval_X, eval_one, smul_eq_mul, eval_mul,
-    eval_add, eval_natCast, add_sub_cancel_right] at h
-  have hn : (n.factorial : ℝ) ≠ 0 := by positivity
-  have hn1 : (n + 1 : ℝ) ≠ 0 := by positivity
-  simp only [normalizedDescPochhammer, Nat.factorial_succ, Nat.cast_mul,
-    Nat.cast_add, Nat.cast_one]
-  field_simp
-  nlinarith
-
-theorem centeredBinomial_eval_eq_normalizedDescPochhammer (n : ℕ) (x : ℝ) :
-    (centeredBinomial n).eval x = normalizedDescPochhammer n (x + (n / 2 : ℕ)) := by
-  simp [centeredBinomial, normalizedDescPochhammer]
-
 /-- One forward difference of a centered binomial polynomial. -/
 theorem centeredBinomial_eval_fwd (m : ℕ) (x : ℝ) :
     (centeredBinomial (m + 1)).eval (x + 1) - (centeredBinomial (m + 1)).eval x =
