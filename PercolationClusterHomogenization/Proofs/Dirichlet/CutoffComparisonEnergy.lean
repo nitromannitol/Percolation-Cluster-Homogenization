@@ -48,13 +48,13 @@ theorem patch_eq_on_cluster_boundary (Q : IntegerCube d) (C : Finset (Vertex d))
 
 /-- The patched inner energy has a leading coefficient `1 + ξ`, with the remaining terms
 localized to the starts of inner edges meeting the cutoff collar. -/
-theorem innerEdgeEnergy_patch_le_young (c : Edge d → ℝ) (Q : IntegerCube d)
+theorem innerEdgeEnergy_patch_le_young_of_support (c : Edge d → ℝ) (Q : IntegerCube d)
     (hc0 : ∀ e, 0 ≤ c e) {Λ : ℝ} (hΛ : 0 ≤ Λ) (hcΛ : ∀ e, c e ≤ Λ)
     {η : Vertex d → ℝ} (v u : Vertex d → ℝ)
     (hη0 : ∀ x, 0 ≤ η x) (hη1 : ∀ x, η x ≤ 1)
     (S : Finset (Vertex d)) (hS : S ⊆ Q.vertices)
     (hcover : ∀ x ∈ Q.vertices, ∀ j : Fin d, x + unit j ∈ Q.vertices →
-      (η x < 1 ∨ η (x + unit j) < 1) → x ∈ S)
+      c (x, j) ≠ 0 → (η x < 1 ∨ η (x + unit j) < 1) → x ∈ S)
     {κ ξ : ℝ} (hξ : 0 < ξ)
     (hκ : ∀ x ∈ S, ∀ j : Fin d, x + unit j ∈ Q.vertices →
       |η (x + unit j) - η x| ≤ κ) :
@@ -133,13 +133,15 @@ theorem innerEdgeEnergy_patch_le_young (c : Edge d → ℝ) (Q : IntegerCube d)
     unfold edgeEnergy
     refine Finset.sum_congr rfl fun x hx => Finset.sum_congr rfl fun j _ => ?_
     obtain ⟨hxQ, hxS⟩ := Finset.mem_sdiff.1 hx
-    by_cases hyQ : x + unit j ∈ Q.vertices
-    · have hx1 : η x = 1 := le_antisymm (hη1 x) (le_of_not_gt fun h =>
-        hxS (hcover x hxQ j hyQ (Or.inl h)))
-      have hy1 : η (x + unit j) = 1 := le_antisymm (hη1 _) (le_of_not_gt fun h =>
-        hxS (hcover x hxQ j hyQ (Or.inr h)))
-      rw [patch_of_eq_one v u hy1, patch_of_eq_one v u hx1]
-    · simp only [a, innerCond, hyQ, if_false, zero_mul]
+    by_cases hc : c (x, j) = 0
+    · simp only [a, innerCond, hc, ite_self, zero_mul]
+    · by_cases hyQ : x + unit j ∈ Q.vertices
+      · have hx1 : η x = 1 := le_antisymm (hη1 x) (le_of_not_gt fun h =>
+          hxS (hcover x hxQ j hyQ hc (Or.inl h)))
+        have hy1 : η (x + unit j) = 1 := le_antisymm (hη1 _) (le_of_not_gt fun h =>
+          hxS (hcover x hxQ j hyQ hc (Or.inr h)))
+        rw [patch_of_eq_one v u hy1, patch_of_eq_one v u hx1]
+      · simp only [a, innerCond, hyQ, if_false, zero_mul]
   have hsplit (w : Vertex d → ℝ) : edgeEnergy a Q.vertices w =
       edgeEnergy a S w + edgeEnergy a (Q.vertices \ S) w := by
     unfold edgeEnergy
@@ -153,6 +155,24 @@ theorem innerEdgeEnergy_patch_le_young (c : Edge d → ℝ) (Q : IntegerCube d)
     (1 + ξ) * edgeEnergy a Q.vertices v + (1 + ξ) * edgeEnergy a S u + _
   rw [hsplit (patch η v u), hsplit v, hout]
   nlinarith [mul_nonneg hξ.le hout0]
+
+
+/-- The patched inner energy bound when the collar covers all inner edges. -/
+theorem innerEdgeEnergy_patch_le_young (c : Edge d → ℝ) (Q : IntegerCube d)
+    (hc0 : ∀ e, 0 ≤ c e) {Λ : ℝ} (hΛ : 0 ≤ Λ) (hcΛ : ∀ e, c e ≤ Λ)
+    {η : Vertex d → ℝ} (v u : Vertex d → ℝ)
+    (hη0 : ∀ x, 0 ≤ η x) (hη1 : ∀ x, η x ≤ 1)
+    (S : Finset (Vertex d)) (hS : S ⊆ Q.vertices)
+    (hcover : ∀ x ∈ Q.vertices, ∀ j : Fin d, x + unit j ∈ Q.vertices →
+      (η x < 1 ∨ η (x + unit j) < 1) → x ∈ S)
+    {κ ξ : ℝ} (hξ : 0 < ξ)
+    (hκ : ∀ x ∈ S, ∀ j : Fin d, x + unit j ∈ Q.vertices →
+      |η (x + unit j) - η x| ≤ κ) :
+    innerEdgeEnergy c Q (patch η v u) ≤
+      (1 + ξ) * innerEdgeEnergy c Q v + (1 + ξ) * edgeEnergy (innerCond c Q) S u +
+      (1 + 1 / ξ) * Λ * d * κ ^ 2 * ∑ x ∈ S, (v x - u x) ^ 2 := by
+  exact innerEdgeEnergy_patch_le_young_of_support c Q hc0 hΛ hcΛ v u hη0 hη1 S hS
+    (fun x hx j hy _ h => hcover x hx j hy h) hξ hκ
 
 
 end Rigidity.Dirichlet
