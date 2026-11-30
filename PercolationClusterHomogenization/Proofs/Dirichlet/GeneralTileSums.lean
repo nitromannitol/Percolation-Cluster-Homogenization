@@ -82,6 +82,61 @@ theorem cube_sum_tileError_le (hd : 0 < d) (hP : PartitionEvent ω) {m k k₀ : 
         · positivity
 
 /-- **The `L²` distances of the patch to the affine approximations on the tiles.** -/
+theorem sum_sq_cubeTilePatch_tiles_le_of_poincare (hd : 0 < d) {P : ℝ} (hP0 : 0 ≤ P)
+    (hP : PartitionEvent ω) {m k k₀ : ℕ} (hk₀k : k₀ ≤ k)
+    (hk₀ : ∀ x ∈ (⟨m, 0⟩ : TriadicCube d).vertices, (partitionCube ω x).scale ≤ k₀)
+    (hpoincare : ∀ T : TriadicCube d, T.scale = k →
+      T.vertices ⊆ (⟨m, 0⟩ : TriadicCube d).vertices →
+      ∀ f : Vertex d → ℝ,
+      (∀ x, ¬(x ∈ crossingClusterVertices ω T ∧ T.IsLatticeInterior x) → f x = 0) →
+      ∑ x ∈ crossingClusterVertices ω T, f x ^ 2 ≤
+        P * ∑ z ∈ crossingClusterVertices ω T, ∑ j : Fin d,
+          (if z + unit j ∈ crossingClusterVertices ω T ∧ (openGraph ω).Adj z (z + unit j) then
+            (f (z + unit j) - f z) ^ 2 else 0))
+    {z₀ : Vertex d} (hz₀ : ∀ t, (3 : ℤ) ^ k ∣ z₀ t + (3 : ℤ) ^ k / 2) (uh : Vertex d → ℝ)
+    {M r : ℕ}
+    (hsub : (cornerCube z₀ ((M + 1) * 3 ^ k)).vertices ⊆
+      (shrinkCube (⟨m, 0⟩ : TriadicCube d).toIntegerCube (r + 3)).vertices) :
+    ∑ i ∈ (cornerCube 0 M).vertices,
+        ∑ x ∈ (cornerCube (z₀ + ((3 ^ k : ℕ) : ℤ) • i) (3 ^ k)).vertices,
+          (cubeTilePatch ω k z₀ uh x -
+            cubeAffine (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) x) ^ 2 ≤
+      P *
+        (4 * ∑ y ∈ (⟨m, 0⟩ : TriadicCube d).toIntegerCube.vertices, ∑ j : Fin d,
+          (if y + unit j ∈ (⟨m, 0⟩ : TriadicCube d).toIntegerCube.vertices then
+            (uh (y + unit j) - uh y) ^ 2 else 0)) := by
+  set Q := (⟨m, 0⟩ : TriadicCube d).toIntegerCube
+  have hpt : ∀ i ∈ (cornerCube 0 M).vertices,
+      ∑ x ∈ (cornerCube (z₀ + ((3 ^ k : ℕ) : ℤ) • i) (3 ^ k)).vertices,
+        (cubeTilePatch ω k z₀ uh x - cubeAffine (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) x) ^ 2 ≤
+      P * (4 * ((3 : ℝ) ^ k) ^ d *
+        ∑ j, cubeSlope (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) j ^ 2) := by
+    intro i hi
+    have hTU := gridTile_vertices_subset_of_block hz₀ hsub (mem_cornerCube_succ hi)
+    exact sum_sq_cubeTilePatch_sub_le_of_poincare hd hP0 hP hz₀ uh
+      (fun x hx => (hk₀ x (hTU hx)).trans hk₀k)
+      (hpoincare _ rfl hTU)
+  have hslope := sum_sq_cubeSlope_tiles_le Q uh (z := z₀) (M := M) (N := 3 ^ k) (by positivity)
+    (fun x hx => shrinkCube_vertices_mono Q (show 1 ≤ r + 3 by omega)
+      (hsub (cornerCube_mul_subset_succ z₀ M (3 ^ k) hx)))
+  have hKd : ((3 ^ k : ℕ) : ℝ) ^ d = ((3 : ℝ) ^ k) ^ d := by push_cast; rfl
+  rw [hKd] at hslope
+  calc _ ≤ ∑ i ∈ (cornerCube 0 M).vertices,
+        P * (4 * ((3 : ℝ) ^ k) ^ d *
+          ∑ j, cubeSlope (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) j ^ 2) :=
+        Finset.sum_le_sum hpt
+    _ = P * (4 * ((3 : ℝ) ^ k) ^ d * ∑ i ∈ (cornerCube 0 M).vertices,
+          ∑ j, cubeSlope (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) j ^ 2) := by
+        rw [← Finset.mul_sum, ← Finset.mul_sum]
+    _ ≤ P * (4 * ((3 : ℝ) ^ k) ^ d * ((∑ y ∈ Q.vertices, ∑ j : Fin d,
+          (if y + unit j ∈ Q.vertices then (uh (y + unit j) - uh y) ^ 2 else 0)) /
+            ((3 : ℝ) ^ k) ^ d)) := by
+        refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ (by positivity)) hP0
+        exact_mod_cast hslope
+    _ = _ := by
+        congr 1
+        field_simp
+/-- The sum of tile errors with the Poincaré constant from the partition-cell sizes. -/
 theorem sum_sq_cubeTilePatch_tiles_le (hd : 0 < d) {K₀ : ℝ} (hK₀0 : 0 ≤ K₀)
     (hK₀ : ∀ (ω : Configuration d), PartitionEvent ω → ∀ (U : TriadicCube d)
       (k : ℕ), k ≤ U.scale →
@@ -109,41 +164,16 @@ theorem sum_sq_cubeTilePatch_tiles_le (hd : 0 < d) {K₀ : ℝ} (hK₀0 : 0 ≤ 
         (4 * ∑ y ∈ (⟨m, 0⟩ : TriadicCube d).toIntegerCube.vertices, ∑ j : Fin d,
           (if y + unit j ∈ (⟨m, 0⟩ : TriadicCube d).toIntegerCube.vertices then
             (uh (y + unit j) - uh y) ^ 2 else 0)) := by
-  set Q := (⟨m, 0⟩ : TriadicCube d).toIntegerCube
   set PT := (1 + 3 ^ d / (3 ^ d - 1) * 3 ^ (d * k₀)) * K₀ * ((3 : ℝ) ^ k₀) ^ (2 * d) *
     ((3 : ℝ) ^ (k + 1)) ^ 2
   have h3d : (1 : ℝ) < 3 ^ d := one_lt_pow₀ (by norm_num) (by omega)
   have hPT : 0 ≤ PT := by
     have : (0 : ℝ) ≤ 3 ^ d / (3 ^ d - 1) := div_nonneg (by positivity) (by linarith)
     positivity
-  have hpt : ∀ i ∈ (cornerCube 0 M).vertices,
-      ∑ x ∈ (cornerCube (z₀ + ((3 ^ k : ℕ) : ℤ) • i) (3 ^ k)).vertices,
-        (cubeTilePatch ω k z₀ uh x - cubeAffine (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) x) ^ 2 ≤
-      PT * (4 * ((3 : ℝ) ^ k) ^ d *
-        ∑ j, cubeSlope (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) j ^ 2) := by
-    intro i hi
-    have hTU := gridTile_vertices_subset_of_block hz₀ hsub (mem_cornerCube_succ hi)
-    have hpar := TriadicCube.parent_vertices_subset hTU (by change k + 1 ≤ m; exact hkm)
-    exact sum_sq_cubeTilePatch_sub_le hd hK₀0 hK₀ hP hz₀ uh hk₀k fun x hx => hk₀ x (hpar hx)
-  have hslope := sum_sq_cubeSlope_tiles_le Q uh (z := z₀) (M := M) (N := 3 ^ k) (by positivity)
-    (fun x hx => shrinkCube_vertices_mono Q (show 1 ≤ r + 3 by omega)
-      (hsub (cornerCube_mul_subset_succ z₀ M (3 ^ k) hx)))
-  have hKd : ((3 ^ k : ℕ) : ℝ) ^ d = ((3 : ℝ) ^ k) ^ d := by push_cast; rfl
-  rw [hKd] at hslope
-  calc _ ≤ ∑ i ∈ (cornerCube 0 M).vertices,
-        PT * (4 * ((3 : ℝ) ^ k) ^ d *
-          ∑ j, cubeSlope (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) j ^ 2) :=
-        Finset.sum_le_sum hpt
-    _ = PT * (4 * ((3 : ℝ) ^ k) ^ d * ∑ i ∈ (cornerCube 0 M).vertices,
-          ∑ j, cubeSlope (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) j ^ 2) := by
-        rw [← Finset.mul_sum, ← Finset.mul_sum]
-    _ ≤ PT * (4 * ((3 : ℝ) ^ k) ^ d * ((∑ y ∈ Q.vertices, ∑ j : Fin d,
-          (if y + unit j ∈ Q.vertices then (uh (y + unit j) - uh y) ^ 2 else 0)) /
-            ((3 : ℝ) ^ k) ^ d)) := by
-        refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ (by positivity)) hPT
-        exact_mod_cast hslope
-    _ = _ := by
-        congr 1
-        field_simp
+  refine sum_sq_cubeTilePatch_tiles_le_of_poincare hd hPT hP hk₀k hk₀
+    (fun T hT hTU => ?_) hz₀ uh hsub
+  have hpar := TriadicCube.parent_vertices_subset hTU (by change T.scale + 1 ≤ m; rwa [hT])
+  have hk : k₀ ≤ T.scale := by rwa [hT]
+  simpa only [hT] using hK₀ ω hP T k₀ hk (fun x hx => hk₀ x (hpar hx))
 
 end Rigidity.Dirichlet

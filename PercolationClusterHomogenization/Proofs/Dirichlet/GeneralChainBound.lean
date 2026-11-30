@@ -193,7 +193,7 @@ theorem cubeChainDeltaThree_le {d : ℕ} (hd : 1 ≤ d) {σ K₀ C₃ S2 : ℝ} 
       (180 * K₀ * ((3 : ℝ) ^ k) ^ 2 * ((3 : ℝ) ^ k₀) ^ (3 * d) + 2 * C₃) * S2 := by
   have hPT := cubeChainPT_le hd hK₀ k k₀
   have hK1 : (1 : ℝ) ≤ (3 : ℝ) ^ k := one_le_pow₀ (by norm_num)
-  unfold cubeChainDeltaThree
+  unfold cubeChainDeltaThree cubeChainDeltaThreeWithPoincare
   push_cast
   simp only [three_pow_mul_eq]
   rw [div_self hσ.ne', one_mul]
@@ -238,7 +238,7 @@ theorem cubeChainDeltaTwo_le {d : ℕ} (hd : 1 ≤ d)
   have hL0 : (0 : ℝ) < (3 : ℝ) ^ m := by positivity
   have hPT := cubeChainPT_le hd hK₀ k k₀
   have h3Λ : (3 : ℝ) ^ (k₀ + 1) = 3 * (3 : ℝ) ^ k₀ := by rw [pow_succ]; ring
-  unfold cubeChainDeltaTwo
+  unfold cubeChainDeltaTwo cubeChainDeltaTwoWithPoincare
   push_cast
   simp only [three_pow_mul_eq]
   rw [h3Λ]
