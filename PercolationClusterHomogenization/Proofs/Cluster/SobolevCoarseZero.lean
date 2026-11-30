@@ -133,6 +133,83 @@ theorem sum_rpow_le_of_latticeSobolevZeroOn {s t A B S : ℝ} (hs : 1 ≤ s) (ht
         mul_le_mul_of_nonneg_left (add_le_add hUW hVW) hc0
     _ = 2 ^ (s - 1) * (A + S * B ^ (s / t)) * W ^ (s / t) := by ring
 
+
+/-- The zero-boundary Sobolev estimate with the common reach weight on the cluster. -/
+theorem sum_rpow_le_of_latticeSobolevZeroOn_reach {s t A B S : ℝ}
+    (hs : 1 ≤ s) (ht : 1 ≤ t) (hts : t ≤ s) (hA : 0 ≤ A) (hB : 0 ≤ B) (hS : 0 ≤ S)
+    (hLS : LatticeSobolevZeroOn P.domain s t S) (w : Vertex d → ℝ)
+    (h32 : ∑ x ∈ P.cluster, |w x - P.coarsen w x| ^ s ≤
+      A * ∑ z ∈ P.cluster, ((3 : ℝ) ^ P.reachScale z) ^ (s * d) *
+        gradNormIn (openGraph ω) P.cluster w z ^ s)
+    (h33 : ∑ x ∈ P.domain, gradNormIn (nearestNeighborGraph d) P.domain (P.coarsen w) x ^ t ≤
+      B * ∑ z ∈ P.cluster, ((3 : ℝ) ^ (P.part z).scale) ^ (t * d - 1) *
+        gradNormIn (openGraph ω) P.cluster w z ^ t)
+    (hw : ∀ x ∈ P.domain, ∀ y, (nearestNeighborGraph d).Adj x y → y ∉ P.domain →
+      P.coarsen w x = 0) :
+    ∑ x ∈ P.cluster, |w x| ^ s ≤
+      2 ^ (s - 1) * (A + S * B ^ (s / t)) * 2 ^ (s / t) *
+        (∑ z ∈ P.cluster, ((3 : ℝ) ^ P.reachScale z) ^ (t * d) *
+          gradNormIn (openGraph ω) P.cluster w z ^ t) ^ (s / t) := by
+  have hs0 : 0 < s := one_pos.trans_le hs
+  have hst : 0 ≤ s / t := by positivity
+  have hg0 : ∀ z, 0 ≤ gradNormIn (openGraph ω) P.cluster w z := fun z =>
+    gradNormIn_nonneg _ _ _ _
+  have hmain := P.sum_rpow_le_of_latticeSobolevZeroOn hs ht hts hA hB hS
+    (a := fun z => ((3 : ℝ) ^ P.reachScale z) ^ (s * d))
+    (b := fun z => ((3 : ℝ) ^ (P.part z).scale) ^ (t * d - 1))
+    (fun z => Real.rpow_nonneg (by positivity) _)
+    (fun z => Real.rpow_nonneg (by positivity) _) hLS w h32 h33 hw
+  refine hmain.trans ?_
+  have hweight : ∀ z ∈ P.cluster,
+      (((3 : ℝ) ^ P.reachScale z) ^ (s * d)) ^ (t / s) +
+        ((3 : ℝ) ^ (P.part z).scale) ^ (t * d - 1) ≤
+      2 * ((3 : ℝ) ^ P.reachScale z) ^ (t * d) := by
+    intro z hz
+    have h1 : (((3 : ℝ) ^ P.reachScale z) ^ (s * d)) ^ (t / s) =
+        ((3 : ℝ) ^ P.reachScale z) ^ (t * d) := by
+      rw [← Real.rpow_mul (x := (3 : ℝ) ^ P.reachScale z) (by positivity)]
+      congr 1
+      field_simp
+    have hn : (P.part z).scale ≤ P.reachScale z := P.scale_le_reachScale_self hz
+    have h2 : ((3 : ℝ) ^ (P.part z).scale) ^ (t * d - 1) ≤
+        ((3 : ℝ) ^ P.reachScale z) ^ (t * d) := by
+      have htd : 0 ≤ t * d := by positivity
+      calc ((3 : ℝ) ^ (P.part z).scale) ^ (t * d - 1)
+          ≤ ((3 : ℝ) ^ (P.part z).scale) ^ (t * d) :=
+            Real.rpow_le_rpow_of_exponent_le (one_le_pow₀ (by norm_num)) (by linarith)
+        _ ≤ ((3 : ℝ) ^ P.reachScale z) ^ (t * d) :=
+            Real.rpow_le_rpow (by positivity) (pow_le_pow_right₀ (by norm_num) hn) htd
+    rw [h1]
+    linarith
+  have hsum : ∑ z ∈ P.cluster,
+      ((((3 : ℝ) ^ P.reachScale z) ^ (s * d)) ^ (t / s) +
+        ((3 : ℝ) ^ (P.part z).scale) ^ (t * d - 1)) *
+        gradNormIn (openGraph ω) P.cluster w z ^ t ≤
+      2 * ∑ z ∈ P.cluster, ((3 : ℝ) ^ P.reachScale z) ^ (t * d) *
+        gradNormIn (openGraph ω) P.cluster w z ^ t := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun z hz => ?_
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (hweight z hz) (Real.rpow_nonneg (hg0 z) _)
+  have hX0 : 0 ≤ ∑ z ∈ P.cluster, ((3 : ℝ) ^ P.reachScale z) ^ (t * d) *
+      gradNormIn (openGraph ω) P.cluster w z ^ t :=
+    Finset.sum_nonneg fun z _ => mul_nonneg (Real.rpow_nonneg (by positivity) _)
+      (Real.rpow_nonneg (hg0 z) _)
+  have hW0 : 0 ≤ ∑ z ∈ P.cluster,
+      ((((3 : ℝ) ^ P.reachScale z) ^ (s * d)) ^ (t / s) +
+        ((3 : ℝ) ^ (P.part z).scale) ^ (t * d - 1)) *
+        gradNormIn (openGraph ω) P.cluster w z ^ t :=
+    Finset.sum_nonneg fun z _ => mul_nonneg (add_nonneg (Real.rpow_nonneg (by positivity) _)
+      (Real.rpow_nonneg (by positivity) _)) (Real.rpow_nonneg (hg0 z) _)
+  have hpow := Real.rpow_le_rpow hW0 hsum hst
+  rw [Real.mul_rpow (x := (2 : ℝ)) (by norm_num) hX0] at hpow
+  have hK0 : 0 ≤ 2 ^ (s - 1) * (A + S * B ^ (s / t)) := by positivity
+  calc _ ≤ 2 ^ (s - 1) * (A + S * B ^ (s / t)) *
+        (2 ^ (s / t) * (∑ z ∈ P.cluster, ((3 : ℝ) ^ P.reachScale z) ^ (t * d) *
+          gradNormIn (openGraph ω) P.cluster w z ^ t) ^ (s / t)) :=
+        mul_le_mul_of_nonneg_left hpow hK0
+    _ = _ := by ring
+
 end CoarseData
 
 /-- **Armstrong and Dario, Proposition 3.4, for the partition into good cubes** (case
@@ -171,68 +248,12 @@ theorem exists_partition_sum_rpow_le_of_coarsen_eq_zero (hd : 2 ≤ d) {s t : �
     (2 * √(d : ℝ)) with hC₃
   have hC₂0 : 0 ≤ C₂ := by rw [hC₂]; positivity
   have hC₃0 : 0 ≤ C₃ := by rw [hC₃]; positivity
-  have hst : 0 ≤ s / t := by positivity
   refine ⟨2 ^ (s - 1) * (C₂ ^ s + S * (C₃ ^ t) ^ (s / t)) * 2 ^ (s / t), by positivity, ?_⟩
   intro ω hP U hU w hw
-  set P := partitionCoarseData hd0 hP U hU with hPdef
-  have hg0 : ∀ z, 0 ≤ gradNormIn (openGraph ω) (crossingClusterVertices ω U) w z := fun z =>
-    gradNormIn_nonneg _ _ _ _
-  have h32 := partition_sum_abs_sub_coarseAnchor_rpow_le hd0 hP hU w hs1
-  have h33 := partition_sum_gradNormIn_coarseAnchor_rpow_le hd0 hP hU w ht1
-  have hmain := P.sum_rpow_le_of_latticeSobolevZeroOn hs1 ht1 hts (Real.rpow_nonneg hC₂0 s)
-    (Real.rpow_nonneg hC₃0 t) hS (a := fun z => ((3 : ℝ) ^ P.reachScale z) ^ (s * d))
-    (b := fun z => ((3 : ℝ) ^ (partitionCube ω z).scale) ^ (t * d - 1))
-    (fun z => Real.rpow_nonneg (by positivity) _) (fun z => Real.rpow_nonneg (by positivity) _)
-    (hLS _) w h32 h33 hw
-  refine hmain.trans ?_
-  have hweight : ∀ z ∈ crossingClusterVertices ω U,
-      (((3 : ℝ) ^ P.reachScale z) ^ (s * d)) ^ (t / s) +
-        ((3 : ℝ) ^ (partitionCube ω z).scale) ^ (t * d - 1) ≤
-      2 * ((3 : ℝ) ^ P.reachScale z) ^ (t * d) := by
-    intro z hz
-    have h1 : (((3 : ℝ) ^ P.reachScale z) ^ (s * d)) ^ (t / s) =
-        ((3 : ℝ) ^ P.reachScale z) ^ (t * d) := by
-      rw [← Real.rpow_mul (x := (3 : ℝ) ^ P.reachScale z) (by positivity)]
-      congr 1
-      field_simp
-    have hn : (partitionCube ω z).scale ≤ P.reachScale z := P.scale_le_reachScale_self hz
-    have h2 : ((3 : ℝ) ^ (partitionCube ω z).scale) ^ (t * d - 1) ≤
-        ((3 : ℝ) ^ P.reachScale z) ^ (t * d) := by
-      have htd : 0 ≤ t * d := by positivity
-      calc ((3 : ℝ) ^ (partitionCube ω z).scale) ^ (t * d - 1)
-          ≤ ((3 : ℝ) ^ (partitionCube ω z).scale) ^ (t * d) :=
-            Real.rpow_le_rpow_of_exponent_le (one_le_pow₀ (by norm_num)) (by linarith)
-        _ ≤ ((3 : ℝ) ^ P.reachScale z) ^ (t * d) :=
-            Real.rpow_le_rpow (by positivity) (pow_le_pow_right₀ (by norm_num) hn) htd
-    rw [h1]
-    linarith
-  have hsum : ∑ z ∈ crossingClusterVertices ω U,
-      ((((3 : ℝ) ^ P.reachScale z) ^ (s * d)) ^ (t / s) +
-        ((3 : ℝ) ^ (partitionCube ω z).scale) ^ (t * d - 1)) *
-        gradNormIn (openGraph ω) (crossingClusterVertices ω U) w z ^ t ≤
-      2 * ∑ z ∈ crossingClusterVertices ω U, ((3 : ℝ) ^ P.reachScale z) ^ (t * d) *
-        gradNormIn (openGraph ω) (crossingClusterVertices ω U) w z ^ t := by
-    rw [Finset.mul_sum]
-    refine Finset.sum_le_sum fun z hz => ?_
-    rw [← mul_assoc]
-    exact mul_le_mul_of_nonneg_right (hweight z hz) (Real.rpow_nonneg (hg0 z) _)
-  have hX0 : 0 ≤ ∑ z ∈ crossingClusterVertices ω U, ((3 : ℝ) ^ P.reachScale z) ^ (t * d) *
-      gradNormIn (openGraph ω) (crossingClusterVertices ω U) w z ^ t :=
-    Finset.sum_nonneg fun z _ => mul_nonneg (Real.rpow_nonneg (by positivity) _)
-      (Real.rpow_nonneg (hg0 z) _)
-  have hW0 : 0 ≤ ∑ z ∈ crossingClusterVertices ω U,
-      ((((3 : ℝ) ^ P.reachScale z) ^ (s * d)) ^ (t / s) +
-        ((3 : ℝ) ^ (partitionCube ω z).scale) ^ (t * d - 1)) *
-        gradNormIn (openGraph ω) (crossingClusterVertices ω U) w z ^ t :=
-    Finset.sum_nonneg fun z _ => mul_nonneg (add_nonneg (Real.rpow_nonneg (by positivity) _)
-      (Real.rpow_nonneg (by positivity) _)) (Real.rpow_nonneg (hg0 z) _)
-  have hpow := Real.rpow_le_rpow hW0 hsum hst
-  rw [Real.mul_rpow (x := (2 : ℝ)) (by norm_num) hX0] at hpow
-  have hK0 : 0 ≤ 2 ^ (s - 1) * (C₂ ^ s + S * (C₃ ^ t) ^ (s / t)) := by positivity
-  calc _ ≤ 2 ^ (s - 1) * (C₂ ^ s + S * (C₃ ^ t) ^ (s / t)) *
-        (2 ^ (s / t) * (∑ z ∈ crossingClusterVertices ω U, ((3 : ℝ) ^ P.reachScale z) ^ (t * d) *
-          gradNormIn (openGraph ω) (crossingClusterVertices ω U) w z ^ t) ^ (s / t)) :=
-        mul_le_mul_of_nonneg_left hpow hK0
-    _ = _ := by ring
+  let P := partitionCoarseData hd0 hP U hU
+  exact P.sum_rpow_le_of_latticeSobolevZeroOn_reach hs1 ht1 hts
+    (Real.rpow_nonneg hC₂0 s) (Real.rpow_nonneg hC₃0 t) hS (hLS _) w
+    (partition_sum_abs_sub_coarseAnchor_rpow_le hd0 hP hU w hs1)
+    (partition_sum_gradNormIn_coarseAnchor_rpow_le hd0 hP hU w ht1) hw
 
 end Rigidity.Percolation
