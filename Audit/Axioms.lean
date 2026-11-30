@@ -901,6 +901,29 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 -- The order-zero excess of Armstrong and Dario (Lemma 7.3)
 #print axioms Rigidity.Proofs.Regularity.mesoscopicDegreeZeroAt_holds
 
+-- The degree-one excess of Armstrong and Dario (Lemma 7.3)
+#print axioms Rigidity.Proofs.Regularity.clusterAffine_le_clusterHarmonicQuadratic
+#print axioms Rigidity.Proofs.Regularity.clusterHarmonicQuadratic_le_clusterQuadratic
+#print axioms Rigidity.Proofs.Regularity.polynomialComparison_clusterHarmonicQuadratic
+#print axioms Rigidity.Proofs.Regularity.iInf_clusterBallVolumeL2_eq
+#print axioms Rigidity.Proofs.Regularity.clusterBall_card_lower_of_cubeDensity
+#print axioms Rigidity.Proofs.Regularity.clusterBall_volumeFraction_le_of_cubeDensity
+#print axioms Rigidity.Proofs.Regularity.clusterBallVolumeL2_excess_le_of_ballExcess
+#print axioms Rigidity.Proofs.Regularity.sum_geometric_radii_le
+#print axioms Rigidity.Proofs.Regularity.sum_geometric_radii_neg_rpow_le
+#print axioms Rigidity.Proofs.Regularity.sum_geometric_excess_le
+#print axioms Rigidity.Proofs.Regularity.sq_mul_rpow_neg_add_one
+#print axioms Rigidity.Proofs.Regularity.div_sq_le_of_cubic_excess
+#print axioms Rigidity.Proofs.Regularity.exists_dyadic_top
+#print axioms Rigidity.Proofs.Regularity.div_sq_le_of_top_radius
+#print axioms Rigidity.Proofs.Regularity.ballExcess_top_div_sq_le
+#print axioms Rigidity.Proofs.Regularity.ballExcess_le_of_geometric_quadratic
+#print axioms Rigidity.Proofs.Regularity.ballExcess_le_of_geometric_cubic
+#print axioms Rigidity.Proofs.Regularity.geometric_cubic_descent_algebra
+#print axioms Rigidity.Proofs.Regularity.ballExcess_le_of_cubic_decay
+#print axioms Rigidity.Proofs.Regularity.MesoscopicDegreeOneAt
+#print axioms Rigidity.Proofs.Regularity.mesoscopicDegreeOneAt_holds
+
 -- Lemma 7.3 at k = 2 in every dimension, and Theorem 2 (iii) at k = 1 from the sublinearity (1.18)
 #print axioms Rigidity.Proofs.Regularity.fwd_fwd_fwd_tensorCubicPart
 #print axioms Rigidity.Proofs.Regularity.latticeLaplacian_tensorCubicPart
