@@ -13,10 +13,10 @@ A Lean 4 formalization of results of the paper
 The paper proves that, on large scales, harmonic functions on the infinite cluster of supercritical
 bond percolation on `ℤᵈ` are close to harmonic functions of a homogenized equation, at an algebraic
 rate, and that they satisfy a regularity theory like that of harmonic functions on `ℝᵈ`. The
-formalization is not complete. Theorem 1, the quantitative homogenization of the Dirichlet problem,
-is proved in every dimension `d ≥ 2`; Theorem 2, the regularity theory, is proved for `k = 0` and in
-part for `k = 1`, but not for `k ≥ 2`. The proved theorems take no hypothesis beyond the setting of
-the paper and use only the standard axioms.
+formalization proves Theorem 1, quantitative homogenization of the discrete Dirichlet problem,
+in every dimension `d ≥ 2`. It proves all three parts of Theorem 2 in every degree for a fixed
+unit-conductance Bernoulli law with `𝔭_c(d) < p < 1`, with one random scale for every degree.
+The proofs use only the standard axioms.
 
 The numbering is that of arXiv v2. The library is used by
 [Percolation-Rigidity](https://github.com/nitromannitol/Percolation-Rigidity), the formalization of
@@ -66,6 +66,7 @@ correctors satisfy `‖χ_q‖_{L̲²(𝒞_∞ ∩ B_r)} ≤ C |q| r^{1−δ}` (
 | Paper | Lean declaration |
 | --- | --- |
 | Theorem 1, every `d ≥ 2`, every `p' > 2` | `Rigidity.Dirichlet.cubeHomogenizationError_holds` |
+| Theorem 2 (i), (ii), and (iii), every degree for a fixed law with `𝔭_c(d) < p < 1` | `Rigidity.Proofs.Regularity.higherOrderRegularity_holds` |
 | Theorem 2 (iii), `k = 0`, and `dim 𝒜₀ = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` |
 | Theorem 2 (iii), `k = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_holds` |
 | Theorem 2 (ii), `k = 1`, in the form (1.18) | `Rigidity.Proofs.Regularity.correctorSublinearL2At_holds` |
@@ -143,7 +144,7 @@ The percolation results that the proofs use are proved as well:
 
 ## What is not proved
 
-- **Theorem 2 for `k ≥ 2`**, in all three parts.
+- **The fully open endpoint `p = 1`** of the all-degree Theorem 2 and Lemma 7.3.
 - **The dimension-only tail exponent in Lemma 7.3.** The proved estimate uses an exponent
   that may depend on the bond law and covers `𝔭_c(d) < p < 1`.
 - **Lemma 4.11 and the estimate (4.44)** of Proposition 4.10, which the Lean proofs do not use.
