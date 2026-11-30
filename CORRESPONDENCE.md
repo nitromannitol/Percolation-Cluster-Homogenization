@@ -21,8 +21,9 @@ concentration of the density of the infinite cluster (Dario and Gu, Proposition 
 in Percolation-Rigidity, and Theorem 2 (iii) at `k = 1` in dimension two from Theorem 1 of Dario
 (`armstrongDarioOrderOneOriginTwo_of_dario`) is proved there.
 
-Throughout, `d ≥ 2`, each edge of `ℤᵈ` is open independently with probability `p ∈ (𝔭_c(d), 1)`,
-the law is `LatticeProb.Percolation.latticeBondLaw d p`, and the literature inputs enter as
+In dimension `d ≥ 2`, each edge of `ℤᵈ` is open independently with probability `p` under
+`LatticeProb.Percolation.latticeBondLaw d p`. The default range is `𝔭_c(d) < p < 1`.
+The results that include the fully open law explicitly specify `p ≤ 1`. The literature inputs enter as
 explicit hypotheses (see [`PercolationClusterHomogenization/External/`](PercolationClusterHomogenization/External/)).
 The axiom report for the main results and their ingredients is [`Audit/Axioms.lean`](Audit/Axioms.lean).
 

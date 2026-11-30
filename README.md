@@ -75,8 +75,9 @@ correctors satisfy `‖χ_q‖_{L̲²(𝒞_∞ ∩ B_r)} ≤ C |q| r^{1−δ}` (
 | Theorem 2 (i), `k = 1`: each element of `𝒜₁` is a corrected plane with one slope | `Rigidity.Proofs.Regularity.GeneralDim.supercriticalBondCorrectorInput_holds` |
 | (1.22): the correctors oscillate on `𝒞_∞ ∩ B_R` by at most `\|q\|₁ O_s(C R^{1−δ})` | `Rigidity.Proofs.Regularity.GeneralDim.correctorOscSublinear_holds` |
 
-Each takes only the setting as hypotheses: `2 ≤ d` and `𝔭_c(d) < p`, and also `p < 1` for
-Theorem 2. Theorem 1 is in [`Proofs/Dirichlet/GeneralScaleForms.lean`](PercolationClusterHomogenization/Proofs/Dirichlet/GeneralScaleForms.lean),
+The main declarations for Theorems 1 and 2 assume `2 ≤ d` and `𝔭_c(d) < p ≤ 1`.
+The separate degree-specific declarations for Theorem 2 can require `p < 1`.
+Theorem 1 is in [`Proofs/Dirichlet/GeneralScaleForms.lean`](PercolationClusterHomogenization/Proofs/Dirichlet/GeneralScaleForms.lean),
 and the parts of Theorem 2 are in [`Proofs/Regularity/`](PercolationClusterHomogenization/Proofs/Regularity/).
 
 How to read the statements: the law of the edges is `LatticeProb.Percolation.latticeBondLaw d p`,
