@@ -222,7 +222,7 @@ private theorem isLatticeInterior_of_near_cube {U : TriadicCube d} {k : ℕ} {y 
   have hhalf : halfSide (k + 1) = 3 * halfSide k + 1 := rfl
   exact (abs_sub_le _ _ _).trans (by linarith only [hzx, hx i, hhalf, halfSide_nonneg k])
 
-set_option maxHeartbeats 900000 in
+set_option maxHeartbeats 400000 in
 /-- Unit-conductance Dirichlet solutions with Lipschitz data satisfy a local reverse Hölder
 inequality for the cluster energy plus the square of the Lipschitz constant. -/
 theorem exists_dirichlet_box_reverse_holder (hd : 2 ≤ d) {CG : ℝ} (hCG : 0 ≤ CG) :
