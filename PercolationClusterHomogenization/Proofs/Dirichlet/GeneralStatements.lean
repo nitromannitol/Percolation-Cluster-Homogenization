@@ -67,6 +67,18 @@ def CubeMesoscopicConvergence (d : ℕ) (p : unitInterval) : Prop :=
               |cubeNu ω T ξ - 1 / 2 * ∑ i, ξ i * (cubeAhom p *ᵥ ξ) i| ≤
                 C * (∑ i, ξ i ^ 2) * (3 : ℝ) ^ (-(α * m))
 
+/-- Mesoscopic convergence with a prescribed stretched-exponential exponent `s`. -/
+def CubeMesoscopicConvergenceWithExponent (d : ℕ) (p : unitInterval) (s : ℝ) : Prop :=
+  ∃ α C : ℝ, 0 < s ∧ 0 < α ∧ 0 < C ∧
+    ∃ N : Configuration d → ℝ, Measurable N ∧ (∀ ω, 0 ≤ N ω) ∧ IsOsBond d p N s C ∧
+      ∀ᵐ ω ∂latticeBondLaw d p, ∀ m : ℕ, N ω ≤ 3 ^ m →
+        ∀ T : TriadicCube d, T.scale = (m + 7) / 8 →
+          T.vertices ⊆ (⟨m, 0⟩ : TriadicCube d).vertices → ∀ q ξ : Fin d → ℝ,
+            |cubeMu ω T q + 1 / 2 * ∑ i, q i * ((cubeAhom p)⁻¹ *ᵥ q) i| ≤
+                C * (∑ i, q i ^ 2) * (3 : ℝ) ^ (-(α * m)) ∧
+              |cubeNu ω T ξ - 1 / 2 * ∑ i, ξ i * (cubeAhom p *ᵥ ξ) i| ≤
+                C * (∑ i, ξ i ^ 2) * (3 : ℝ) ^ (-(α * m))
+
 /-- **Armstrong and Dario, Theorem 1, in every dimension, with the discrete homogenized
 solution**, for the exponent `p' > 2`: `ā = σ I` with `σ > 0`, and there are `s, α, C > 0` and a
 random scale `𝒳 ≤ O_s(C)` such that for `3^m ≥ 𝒳` the partition event holds, `□_m` is resolved

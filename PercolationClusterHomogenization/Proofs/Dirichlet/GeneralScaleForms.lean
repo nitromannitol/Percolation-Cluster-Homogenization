@@ -125,14 +125,19 @@ theorem cubeMinimalScales_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
     cubeMinimalScales_with_exponent hd hpc t ht
   exact ⟨s, C, hs, hC, M, hMm, hM0, hMos, hM⟩
 
-/-- **Proposition 5.13 on the triadic cubes of scale `⌈m/8⌉`** (Armstrong and Dario,
-Definition 5.12, Proposition 5.13 and (6.10)-(6.11), every dimension `d ≥ 2`, `p > p_c(d)`). -/
-theorem cubeMesoscopicConvergence_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
-    (hpc : criticalProbability d < (p : ℝ)) : CubeMesoscopicConvergence d p := by
-  obtain ⟨C₉, σ₉, ρ₉, N₉, hC, hσ₉, hσ1, hρ, hρ1, h59⟩ := exists_h59 hd hpc
-  obtain ⟨K, lam, r, θ, hK, hlam0, hlam1, hr, hθ, N, hNm, hN0, hNos, hN⟩ :=
-    exists_cubeBoundN_general_of_decay hd hpc hC hσ₉ hσ1 hρ hρ1 h59 (L := 8) (by norm_num)
-      (fun m => (m + 7) / 8) (fun m => ⟨by omega, by omega⟩)
+/-- The mesoscopic good-event bounds imply convergence with the same tail exponent. -/
+theorem cubeMesoscopicConvergence_with_exponent_of_boundN [NeZero d] (hd : 2 ≤ d)
+    {p : unitInterval} (hpc : criticalProbability d < (p : ℝ)) {s K lam : ℝ}
+    (hs : 0 < s) (hK : 0 ≤ K) (hlam0 : 0 < lam) (hlam1 : lam < 1)
+    (hbound : ∃ θ : ℝ, 0 < θ ∧ ∃ N : Configuration d → ℝ,
+      Measurable N ∧ (∀ ω, 0 ≤ N ω) ∧ IsOsBond d p N s θ ∧
+        ∀ᵐ ω ∂(latticeBondLaw d p), ∀ m : ℕ, N ω ≤ 3 ^ m →
+          (∀ V : TriadicCube d, V.scale = (m + 7) / 8 →
+            V.vertices ⊆ (⟨m, 0⟩ : TriadicCube d).vertices → CubeSubaddGood p ω V K lam) ∧
+          ∀ z ∈ (⟨m, 0⟩ : TriadicCube d).vertices,
+            CubeSubaddGood p (configurationTranslation (-z) ω) ⟨(m + 7) / 8, 0⟩ K lam) :
+    CubeMesoscopicConvergenceWithExponent d p s := by
+  obtain ⟨θ, hθ, N, hNm, hN0, hNos, hN⟩ := hbound
   obtain ⟨σ, hσ, hA⟩ := exists_cubeAhom_eq_smul_one hd hpc
   set β := -Real.logb 3 lam with hβ
   have hβ0 : 0 < β := by
@@ -140,8 +145,8 @@ theorem cubeMesoscopicConvergence_holds [NeZero d] (hd : 2 ≤ d) {p : unitInter
     exact Real.logb_neg (by norm_num) hlam0 hlam1
   set Cm := max (max K (K * σ ^ 2)) θ with hCm
   have hCm0 : 0 < Cm := lt_of_lt_of_le hθ (le_max_right _ _)
-  refine ⟨r, β / 8, Cm, hr, by positivity, hCm0, N, hNm, hN0,
-    Rigidity.Proofs.S2.IsOsBond.mono_scale hr hθ (le_max_right _ _) hNm hNos, ?_⟩
+  refine ⟨β / 8, Cm, hs, by positivity, hCm0, N, hNm, hN0,
+    Rigidity.Proofs.S2.IsOsBond.mono_scale hs hθ (le_max_right _ _) hNm hNos, ?_⟩
   filter_upwards [hN] with ω hω m hm T hT hTU q ξ
   obtain ⟨-, -, hμb, hνb⟩ := (hω m hm).1 T hT hTU
   have hrate : lam ^ T.scale ≤ (3 : ℝ) ^ (-(β / 8 * m)) := by
@@ -190,6 +195,31 @@ theorem cubeMesoscopicConvergence_holds [NeZero d] (hd : 2 ≤ d) {p : unitInter
       _ ≤ Cm * (∑ i, ξ i ^ 2) * (3 : ℝ) ^ (-(β / 8 * m)) := by
           gcongr
           exact (le_max_right _ _).trans (le_max_left _ _)
+
+/-- An origin-cube tail with exponent `s` yields mesoscopic convergence with exponent `s / 8`. -/
+theorem cubeMesoscopicConvergence_with_exponent_of_origin_tail [NeZero d] (hd : 2 ≤ d)
+    {p : unitInterval} (hpc : criticalProbability d < (p : ℝ)) {K lam s c K' : ℝ}
+    (hK : 0 ≤ K) (hlam0 : 0 < lam) (hlam1 : lam < 1)
+    (hs0 : 0 < s) (hs1 : s ≤ 1) (hc : 0 < c) (hK' : 0 ≤ K')
+    (htail : ∀ m : ℕ, latticeBondLaw d p {ω | ¬ CubeSubaddGood p ω ⟨m, 0⟩ K lam} ≤
+      ENNReal.ofReal (K' * Real.exp (-c * ((3 : ℝ) ^ m) ^ s))) :
+    CubeMesoscopicConvergenceWithExponent d p (s / 8) := by
+  have hbound := exists_cubeBoundN_general_of_tail hd hpc hs0 hs1 hc hK' htail
+    (L := 8) (by norm_num) (fun m => (m + 7) / 8) (fun m => ⟨by omega, by omega⟩)
+  exact cubeMesoscopicConvergence_with_exponent_of_boundN hd hpc (by positivity)
+    hK hlam0 hlam1 hbound
+
+/-- **Proposition 5.13 on the triadic cubes of scale `⌈m/8⌉`** (Armstrong and Dario,
+Definition 5.12, Proposition 5.13 and (6.10)-(6.11), every dimension `d ≥ 2`, `p > p_c(d)`). -/
+theorem cubeMesoscopicConvergence_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) : CubeMesoscopicConvergence d p := by
+  obtain ⟨C₉, σ₉, ρ₉, N₉, hC, hσ₉, hσ1, hρ, hρ1, h59⟩ := exists_h59 hd hpc
+  obtain ⟨K, lam, r, θ, hK, hlam0, hlam1, hr, hθ, N, hNm, hN0, hNos, hN⟩ :=
+    exists_cubeBoundN_general_of_decay hd hpc hC hσ₉ hσ1 hρ hρ1 h59 (L := 8) (by norm_num)
+      (fun m => (m + 7) / 8) (fun m => ⟨by omega, by omega⟩)
+  have h := cubeMesoscopicConvergence_with_exponent_of_boundN hd hpc hr hK hlam0 hlam1
+    ⟨θ, hθ, N, hNm, hN0, hNos, hN⟩
+  exact ⟨r, h⟩
 
 /-- **Armstrong and Dario, Theorem 1, in every dimension `d ≥ 2`, with the discrete homogenized
 solution**, for every `𝔭_c(d) < p` and every exponent `p' > 2`, with no further hypothesis. -/
