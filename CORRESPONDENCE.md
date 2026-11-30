@@ -34,15 +34,19 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Theorem 2 (iii), `k = 0` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZeroTwo_holds`; `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` | `d = 2`; every `d ≥ 2` (the input `LatticeProb.External.ArmstrongDarioOrderZero`); no hypothesis |
 | Theorem 2 (iii), `k = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_holds`, `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_of_supercriticalBondCorrectorInput`, `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_of_correctorSublinear`, `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_of_mesoscopicDegreeTwo` | at the origin, every `d ≥ 2`, with no hypothesis; from the existence of the corrected planes alone; or from (1.18) |
 | Theorem 2 (ii), `k = 1` | `Rigidity.Proofs.Regularity.planarCorrectedPlaneExistenceTwo_of_sublinearL2Ae`, `Rigidity.Proofs.Regularity.GeneralDim.correctedPlaneExistence_holds`, `Rigidity.Proofs.Regularity.correctorSublinearL2At_holds`, `Rigidity.Proofs.Regularity.GeneralDim.correctorSublinearL2Ae_holds` | `d = 2`, the corrected planes from the sublinearity (1.18); every `d ≥ 2` with no hypothesis, the corrected planes and (1.18) with a minimal scale of class `O_s` |
-| (1.22) | `Rigidity.Proofs.Regularity.GeneralDim.correctorOscSublinear_holds` | every `d ≥ 2` with no hypothesis, in the oscillation form |
+| Remark 1.1, (1.22) | `Rigidity.Proofs.Regularity.GeneralDim.correctorOscSublinear_holds` | every `d ≥ 2` with no hypothesis, in the oscillation form |
 | Theorem 2 (i), `k = 1` | `Rigidity.Proofs.Regularity.GeneralDim.orderOneDimension_le`, `Rigidity.Proofs.Regularity.GeneralDim.supercriticalBondCorrectorInput_holds` | every `d ≥ 2` with no hypothesis: `dim 𝒜₁ ≤ d + 1` and the qualitative corrector input |
 | Proposition 2.1 | `Rigidity.Percolation.partition_estimates`, `Rigidity.Percolation.partition_estimates_general` | every `d`; the partition into good cubes, and for any family of good cubes with stretched exponential failure bounds |
-| Lemma 2.2 | — | the stated comparison of local partition averages is not identified here |
+| Lemma 2.2 | `Rigidity.Percolation.partition_estimates_general` | Discrepancy probability for the local partition. The stated moment exponent in (2.8) fails for `1<t′<d` in the general scheme. |
 | Lemma 2.3 | `Rigidity.Percolation.exceptionalScale_exp_moment` | a related event-tail formulation of the exceptional-scale moment bound |
 | Proposition 2.4 | `Rigidity.Percolation.exists_minimalScale`, `Rigidity.Percolation.exists_minimalScale_general`, `Rigidity.Proofs.Cluster.exists_planar_minimalScale`, `Rigidity.Dirichlet.cubeMinimalScales_holds`, `Rigidity.Proofs.Cluster.planarMinimalScales_holds` | The first two declarations use natural moment exponents and a strict threshold. The planar local-family variant has a non-strict threshold. The last two use real moment exponents and a non-strict threshold for the good-cube and planar partitions. They sum over the cube and give some positive stretched-exponential exponent. AD sum over the partition closure and specify a range of exponents. |
+| Definition 2.5 | `Rigidity.Percolation.CrossableRegion`, `Rigidity.Percolation.HasCrossingComponent`, `Rigidity.Percolation.TriadicCube.crossingCluster` | Reachability across prescribed discrete faces and the union of all crossing components. |
+| Definition 2.6 | `Rigidity.Percolation.TriadicCube.wellConnectedCubes`, `Rigidity.Percolation.TriadicCube.goodCubes` | Rounded discrete test regions and coordinate diameters. The Lean good cubes have side at least 27. AD require side at least 3. |
 | Lemma 2.7 | `Rigidity.Percolation.exists_measure_not_mem_goodCubes_le` | every `d` |
 | Lemma 2.8 | `Rigidity.Percolation.TriadicCube.reachable_of_mem_goodCubes` | every `d` |
+| Definition 2.9 | `Rigidity.Percolation.PartitionEvent`, `Rigidity.Percolation.partitionCube` | The maximal stopping partition almost surely. The cube function uses the singleton cube when no maximal stopping cube contains the vertex. |
 | Corollary 2.10 | `Rigidity.Percolation.reachable_partitionAnchor_of_walk` | every `d` |
+| Definition 3.1 | `Rigidity.Percolation.CoarseData.coarsen`, `Rigidity.Percolation.partitionAnchor` | Evaluation of a vertex function at the anchor. AD use a function on the crossing cluster and define its coarsening on the partition closure. |
 | Lemma 3.2 | `Rigidity.Percolation.partition_sum_abs_sub_coarseAnchor_rpow_le` | every `d`, on cubes resolved by the partition, with the reach weight |
 | Lemma 3.3 | `Rigidity.Percolation.partition_sum_gradNormIn_coarseAnchor_rpow_le` | every `d`, on resolved cubes |
 | Proposition 3.4 | `Rigidity.Percolation.exists_partition_sum_rpow_le_of_sum_eq_zero` and the two variants of the same file and of `SobolevCoarseZero.lean`, `Rigidity.Percolation.exists_clusterSobolevTwo` | every `d`, `s ≥ d/(d − 1)`, three of the four boundary conditions |
@@ -64,7 +68,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Definition 5.1, (5.1) | `Rigidity.Percolation.planarNuLimit_eq_planarAhom`, `Rigidity.Percolation.exists_planarAhom_bounds`, `Rigidity.Percolation.cubeAhom` | `d = 2` and every `d` |
 | Proposition 5.2 | `Rigidity.Proofs.Cluster.planarMuLimit_eq`, `Rigidity.Proofs.Regularity.planarNuSubaddOsTwo_holds`; `Rigidity.Percolation.cubeMuLimit_eq`, `Rigidity.Percolation.exists_cubeSubaddErr_isOsBond` | `d = 2`: the qualitative part, the rate, and the `O_s` form; every `d`: the qualitative part, and (5.2) and (5.3) in the `O_s` form with `s = 1/(2d − 1)` |
 | Lemma 5.3 | `Rigidity.Percolation.cube_minimalset` | Deterministic pointwise bounds on resolved cubes in every `d`, assuming an ℓ¹ operator bound for `ā⁻¹`. The estimate for `ν` is at slopes `ā⁻¹q`. AD state a stochastic bound for the supremum over slopes. |
-| Lemma 5.4 | `Rigidity.Percolation.exists_lintegral_planarMuDefect_le` | `d = 2`; every `d` in `GeneralMuEnergyDefect.lean` |
+| Lemma 5.4 | `Rigidity.Percolation.exists_lintegral_planarMuDefect_le`, `Rigidity.Percolation.exists_lintegral_cubeMuDefect_le_tau`, `Rigidity.Percolation.exists_lintegral_cubeNuDefect_le_tau` | Lower-integral bounds on the energy defects in terms of the finite-volume increments, for the planar partition and for the good-cube partition in every `d ≥ 2`; the latter `ν` bound uses slope `ā⁻¹q`. |
 | Lemma 5.5 | `Rigidity.Proofs.Cluster.planarRestrictQuadCoarsenMu_holds`, `Rigidity.Proofs.Cluster.planarRestrictQuadCoarsenNu_holds`; `Rigidity.Percolation.exists_lintegral_cubeMuRestrictError_le`, `Rigidity.Percolation.exists_lintegral_cubeNuRestrictError_le` | `d = 2`; every `d`, for `□_m` and `2d ≤ n < m ≤ 2n`, `ν` at the slopes `ā⁻¹ q` |
 | Definition 5.6 | `Rigidity.Percolation.cubeAhomInvFinite`, `Rigidity.Percolation.half_sum_mul_cubeAhomInvFinite_eq` | symmetric polarization of the finite-volume mean of `−μ`, with its quadratic identity |
 | Lemma 5.7 | `Rigidity.Proofs.Cluster.planarWeakConvergence_holds`; `Rigidity.Percolation.exists_lintegral_cubeMuGradAvg_sub_le` | `d = 2`; every `d`, for every triadic cube |
@@ -94,6 +98,21 @@ equal to the total mass.
 In AD (4.8), the coarse pairing lacks the factor `|cl_𝒫(U)|⁻¹` required by the definitions of
 `μ` and `ν` and the second variation (4.4). The Lean identity `cubeNu_sub_cubeMu_eq` multiplies
 the energy quantities by the lattice volume and leaves the pairing unnormalized.
+
+In AD (2.7), the closure in the definition of `Λ_t` gives an exponent
+`s/(d+t)`. For a singleton, `Λ_t` is the `(d+t)`-th power of the
+side of its partition cube. With `s=1`, one can mark a cube of side
+`L` bad when a fixed segment of `L−1` bonds is closed. On that event,
+of probability `(1−p)^(L−1)`, the partition cube at its center is
+larger than `L`. This rules out `1/t` in (2.7). In (2.8), the local
+average for a fixed cube is bounded, so the same events rule out
+`1/(t+t′)` when `t′<d`. Using `s/(d+t)` for `Λ_t` in the product
+estimate gives `s/(d+t+t′)` for the local comparison.
+
+Proposition 6.5 requires an interior qualification for the assertion `v ∈ H²(□_m)`.
+For example, on a square in the first quadrant with a corner at zero,
+`v(x, y) = Re((x + iy)^α)` and `f = v` satisfy the hypotheses for
+`1 − 2/t < α < 1`. The Hessian fails to be square integrable near the corner.
 
 The percolation results that these proofs use are proved as well: the concentration of the density
 of the infinite cluster in triadic cubes (Dario and Gu, Proposition A.1;
