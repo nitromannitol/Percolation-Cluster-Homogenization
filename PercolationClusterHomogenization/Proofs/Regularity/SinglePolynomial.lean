@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Algebra.Field.GeomSum
 import PercolationClusterHomogenization.Proofs.Regularity.BallExcess
 
 /-!
@@ -34,15 +35,24 @@ def PolynomialGrowth (P : AddSubgroup F) (k : ℕ) (X R CG : ℝ) : Prop :=
 noncomputable def singlePolynomialConst (CV CG γ : ℝ) (k : ℕ) : ℝ :=
   CV * 2 ^ γ * (2 + 2 ^ (k + 2) * CG * (CV * 2 ^ γ + 1)) * 2 ^ (k + 1)
 
-/-- **One polynomial at the origin.** Excess decay at the rate `(ρ / R) ^ (k + 1)` at every radius
-`ρ ∈ [X, R₁]` gives one `φ ∈ P` with `N_r(u - φ) ≤ C B (r / R) ^ (k + 1)` on `[X, R₁]`. -/
-theorem exists_mem_forall_le_of_ballExcess_le (P : AddSubgroup F) {k : ℕ}
-    {X R₁ R B CV CG γ : ℝ} (hX0 : 0 < X) (hXR₁ : X ≤ R₁) (hR : 0 < R) (hB : 0 < B)
+/-- The constant of `exists_mem_forall_le_of_ballExcess_rpow_le`. -/
+noncomputable def singlePolynomialRpowConst (CV CG γ : ℝ) (k : ℕ) (ν : ℝ) : ℝ :=
+  CV * 2 ^ γ * (2 + 2 ^ (k + 1) * CG * (CV * 2 ^ γ + 1) / (1 - (2 : ℝ) ^ ((k : ℝ) - ν))) * 2 ^ ν
+
+/-- **One polynomial at the origin.** Excess decay at the rate `(ρ / R) ^ ν` at every radius
+`ρ ∈ [X, R₁]` gives one `φ ∈ P` with `N_r(u - φ) ≤ C B (r / R) ^ ν` on `[X, R₁]`. -/
+theorem exists_mem_forall_le_of_ballExcess_rpow_le (P : AddSubgroup F) {k : ℕ}
+    {X R₁ R B CV CG γ ν : ℝ} (hν : (k : ℝ) < ν) (hX0 : 0 < X) (hXR₁ : X ≤ R₁) (hR : 0 < R) (hB : 0 < B)
     (hCV : 0 ≤ CV) (hCG : 0 ≤ CG) (hγ : 0 ≤ γ) (hmono : RadiusMonotone N X R₁ CV γ)
     (hgrowth : PolynomialGrowth N P k X R₁ CG) (u : F)
-    (hD : ∀ ρ : ℝ, X ≤ ρ → ρ ≤ R₁ → ballExcess N P ρ u ≤ B * (ρ / R) ^ (k + 1)) :
+    (hD : ∀ ρ : ℝ, X ≤ ρ → ρ ≤ R₁ → ballExcess N P ρ u ≤ B * (ρ / R) ^ ν) :
     ∃ φ ∈ P, ∀ r : ℝ, X ≤ r → r ≤ R₁ →
-      N r (u - φ) ≤ singlePolynomialConst CV CG γ k * B * (r / R) ^ (k + 1) := by
+      N r (u - φ) ≤ singlePolynomialRpowConst CV CG γ k ν * B * (r / R) ^ ν := by
+  have hν₀ : 0 ≤ ν := (Nat.cast_nonneg k).trans hν.le
+  let q : ℝ := (2 : ℝ) ^ ((k : ℝ) - ν)
+  have hq₀ : 0 < q := by dsimp only [q]; positivity
+  have hq₁ : q < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (sub_neg.mpr hν)
+  have hqpos : 0 < 1 - q := sub_pos.mpr hq₁
   have hR₁ : 0 < R₁ := hX0.trans_le hXR₁
   obtain ⟨ρ, hρ⟩ : ∃ ρ : ℕ → ℝ, ρ = fun i => R₁ / 2 ^ i := ⟨_, rfl⟩
   have hρi : ∀ i, ρ i = R₁ * (1 / 2) ^ i := fun i => by
@@ -69,7 +79,7 @@ theorem exists_mem_forall_le_of_ballExcess_le (P : AddSubgroup F) {k : ℕ}
       linarith
   obtain ⟨n, hn1, hn2⟩ := hbracket X hX0 hXR₁
   have hρX : ∀ i ≤ n, X ≤ ρ i := fun i hi => hn2.trans (hρanti i n hi)
-  set η := B * (X / R) ^ (k + 1) with hηdef
+  set η := B * (X / R) ^ ν with hηdef
   have hη : 0 < η := by positivity
   choose w hwP hw using fun i => exists_lt_ballExcess_add N P hη (ρ i) u
   refine ⟨w n, hwP n, ?_⟩
@@ -84,13 +94,13 @@ theorem exists_mem_forall_le_of_ballExcess_le (P : AddSubgroup F) {k : ℕ}
   have h2γ : (0 : ℝ) ≤ 2 ^ γ := Real.rpow_nonneg (by norm_num) γ
   have hc0 : 0 ≤ c := by positivity
   -- the near-best approximations
-  have hDi : ∀ i ≤ n, N (ρ i) (u - w i) ≤ 2 * B * (ρ i / R) ^ (k + 1) := by
+  have hDi : ∀ i ≤ n, N (ρ i) (u - w i) ≤ 2 * B * (ρ i / R) ^ ν := by
     intro i hi
     have h1 := (hw i).le
     have h2 := hD (ρ i) (hρX i hi) (hρR₁ i)
-    have h3 : η ≤ B * (ρ i / R) ^ (k + 1) :=
-      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (div_nonneg hX0.le hR.le)
-        (div_le_div_of_nonneg_right (hρX i hi) hR.le) _) hB.le
+    have h3 : η ≤ B * (ρ i / R) ^ ν :=
+      mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (div_nonneg hX0.le hR.le)
+        (div_le_div_of_nonneg_right (hρX i hi) hR.le) hν₀) hB.le
     linarith
   -- one dyadic step
   have hmono2 : ∀ i, i + 1 ≤ n → ∀ f : F, N (ρ (i + 1)) f ≤ CV * 2 ^ γ * N (ρ i) f := by
@@ -99,7 +109,7 @@ theorem exists_mem_forall_le_of_ballExcess_le (P : AddSubgroup F) {k : ℕ}
     have e : ρ i / ρ (i + 1) = 2 := by rw [hρadd i 1]; field_simp [(hρpos i).ne']
     rwa [e] at this
   have hstep : ∀ j < n - m, N (ρ m) (w (m + j) - w (m + j + 1)) ≤
-      2 ^ (k + 1) * CG * c * B * (ρ m / R) ^ (k + 1) * (1 / 2) ^ j := by
+      2 ^ (k + 1) * CG * c * B * (ρ m / R) ^ ν * q ^ j := by
     intro j hj
     have hi : m + j + 1 ≤ n := by omega
     have hmem : w (m + j) - w (m + j + 1) ∈ P := P.sub_mem (hwP _) (hwP _)
@@ -114,25 +124,31 @@ theorem exists_mem_forall_le_of_ballExcess_le (P : AddSubgroup F) {k : ℕ}
     have h3 := hmono2 (m + j) hi (u - w (m + j))
     have h4 := hDi (m + j) (by omega)
     have h5 := hDi (m + j + 1) hi
-    have e2 : ρ (m + j + 1) = ρ (m + j) / 2 := by rw [hρadd (m + j) 1, pow_one]
     have e3 : ρ (m + j) = ρ m / 2 ^ j := hρadd m j
-    have hpowle : (ρ (m + j + 1) / R) ^ (k + 1) ≤ (ρ (m + j) / R) ^ (k + 1) :=
-      pow_le_pow_left₀ (div_nonneg (hρpos _).le hR.le)
-        (div_le_div_of_nonneg_right (hρanti _ _ (Nat.le_succ _)) hR.le) _
+    have hpowle : (ρ (m + j + 1) / R) ^ ν ≤ (ρ (m + j) / R) ^ ν :=
+      Real.rpow_le_rpow (div_nonneg (hρpos _).le hR.le)
+        (div_le_div_of_nonneg_right (hρanti _ _ (Nat.le_succ _)) hR.le) hν₀
     have hsum : N (ρ (m + j + 1)) (w (m + j) - w (m + j + 1)) ≤
-        2 * c * B * (ρ (m + j) / R) ^ (k + 1) := by
+        2 * c * B * (ρ (m + j) / R) ^ ν := by
       have h6 := mul_le_mul_of_nonneg_left h4 (mul_nonneg hCV h2γ)
       have h7 := mul_le_mul_of_nonneg_left hpowle (by positivity : (0 : ℝ) ≤ 2 * B)
       rw [hc]
       nlinarith
-    have hfinal : CG * (2 ^ (j + 1)) ^ k * (2 * c * B * (ρ (m + j) / R) ^ (k + 1)) =
-        2 ^ (k + 1) * CG * c * B * (ρ m / R) ^ (k + 1) * (1 / 2) ^ j := by
-      rw [e3, div_div, mul_comm (2 ^ j) R, ← div_div, div_pow, one_div_pow]
-      field_simp
+    have hfinal : CG * (2 ^ (j + 1)) ^ k * (2 * c * B * (ρ (m + j) / R) ^ ν) =
+        2 ^ (k + 1) * CG * c * B * (ρ m / R) ^ ν * q ^ j := by
+      have hq_eq : q = (2 : ℝ) ^ k / (2 : ℝ) ^ ν := by
+        rw [show q = (2 : ℝ) ^ ((k : ℝ) - ν) from rfl, Real.rpow_sub (by norm_num), Real.rpow_natCast]
+      have hpowk : ((2 : ℝ) ^ (j + 1)) ^ k = (2 : ℝ) ^ k * ((2 : ℝ) ^ k) ^ j := by
+        rw [pow_succ', mul_pow, ← pow_mul (2 : ℝ) j k, Nat.mul_comm j k, pow_mul]
+      have hpowν : ((2 : ℝ) ^ j) ^ ν = ((2 : ℝ) ^ ν) ^ j :=
+        (Real.rpow_pow_comm (by norm_num) ν j).symm
+      have harg : ρ (m + j) / R = (ρ m / R) / ((2 : ℝ) ^ j) := by rw [e3, div_right_comm]
+      rw [harg, Real.div_rpow (div_nonneg (hρpos m).le hR.le) (pow_nonneg (by norm_num) _),
+        hpowk, hpowν, hq_eq, div_pow, pow_succ (2 : ℝ) k]
       ring
     calc N (ρ m) (w (m + j) - w (m + j + 1))
         ≤ CG * (2 ^ (j + 1)) ^ k * N (ρ (m + j + 1)) (w (m + j) - w (m + j + 1)) := h1
-      _ ≤ CG * (2 ^ (j + 1)) ^ k * (2 * c * B * (ρ (m + j) / R) ^ (k + 1)) :=
+      _ ≤ CG * (2 ^ (j + 1)) ^ k * (2 * c * B * (ρ (m + j) / R) ^ ν) :=
           mul_le_mul_of_nonneg_left hsum (by positivity)
       _ = _ := hfinal
   -- summation over the dyadic radii between `ρ n` and `ρ m`
@@ -140,19 +156,20 @@ theorem exists_mem_forall_le_of_ballExcess_le (P : AddSubgroup F) {k : ℕ}
     have := sum_range_sub' (fun j => w (m + j)) (n - m)
     simp only [add_zero, Nat.add_sub_cancel' hmn, ← add_assoc] at this
     exact this.symm
-  have hsumle : N (ρ m) (w m - w n) ≤ 2 ^ (k + 2) * CG * c * B * (ρ m / R) ^ (k + 1) := by
+  have hsumle : N (ρ m) (w m - w n) ≤
+      (2 ^ (k + 1) * CG * c / (1 - q)) * B * (ρ m / R) ^ ν := by
     rw [htel]
     refine (le_sum_of_subadditive (N (ρ m)) (map_zero _).le (map_add_le_add _) _ _).trans ?_
     refine (sum_le_sum fun j hj => hstep j (mem_range.1 hj)).trans ?_
     rw [← mul_sum]
-    have hK : 0 ≤ 2 ^ (k + 1) * CG * c * B * (ρ m / R) ^ (k + 1) := by
+    have hsum : ∑ j ∈ range (n - m), q ^ j ≤ 1 / (1 - q) := by
+      rw [geom_sum_eq hq₁.ne, show q - 1 = -(1 - q) by ring, div_neg, ← neg_div, neg_sub]
+      exact div_le_div_of_nonneg_right (sub_le_self _ (pow_nonneg hq₀.le _)) hqpos.le
+    have hK : 0 ≤ 2 ^ (k + 1) * CG * c * B * (ρ m / R) ^ ν := by
       have := (hρpos m).le
       positivity
-    calc 2 ^ (k + 1) * CG * c * B * (ρ m / R) ^ (k + 1) * ∑ j ∈ range (n - m), (1 / 2 : ℝ) ^ j
-        ≤ 2 ^ (k + 1) * CG * c * B * (ρ m / R) ^ (k + 1) * 2 :=
-          mul_le_mul_of_nonneg_left (sum_geometric_two_le _) hK
-      _ = 2 ^ (k + 2) * CG * c * B * (ρ m / R) ^ (k + 1) := by ring
-  have hm : N (ρ m) (u - w n) ≤ (2 + 2 ^ (k + 2) * CG * c) * B * (ρ m / R) ^ (k + 1) := by
+    exact (mul_le_mul_of_nonneg_left hsum hK).trans_eq (by ring)
+  have hm : N (ρ m) (u - w n) ≤ (2 + 2 ^ (k + 1) * CG * c / (1 - q)) * B * (ρ m / R) ^ ν := by
     have h1 : N (ρ m) (u - w n) ≤ N (ρ m) (u - w m) + N (ρ m) (w m - w n) := by
       have := map_add_le_add (N (ρ m)) (u - w m) (w m - w n)
       rwa [sub_add_sub_cancel] at this
@@ -166,18 +183,42 @@ theorem exists_mem_forall_le_of_ballExcess_le (P : AddSubgroup F) {k : ℕ}
   have hr1 := hmono (u - w n) r (ρ m) hXr hm2 (hρR₁ m)
   have hr2 : (ρ m / r) ^ γ ≤ 2 ^ γ :=
     Real.rpow_le_rpow (div_nonneg (hρpos m).le hr0.le) hρmr hγ
-  have hr3 : (ρ m / R) ^ (k + 1) ≤ 2 ^ (k + 1) * (r / R) ^ (k + 1) := by
-    rw [← mul_pow]
-    apply pow_le_pow_left₀ (div_nonneg (hρpos m).le hR.le)
+  have hr3 : (ρ m / R) ^ ν ≤ 2 ^ ν * (r / R) ^ ν := by
+    rw [← Real.mul_rpow (by norm_num) (by positivity)]
+    apply Real.rpow_le_rpow (div_nonneg (hρpos m).le hR.le) _ hν₀
     rw [mul_div_assoc', div_le_div_iff_of_pos_right hR]
-    linarith [(div_le_iff₀ hr0).1 hρmr]
-  have hK0 : 0 ≤ (2 + 2 ^ (k + 2) * CG * c) * B := by positivity
+    exact (div_le_iff₀ hr0).1 hρmr
+  have hK0 : 0 ≤ (2 + 2 ^ (k + 1) * CG * c / (1 - q)) * B := by positivity
   calc N r (u - w n) ≤ CV * (ρ m / r) ^ γ * N (ρ m) (u - w n) := hr1
-    _ ≤ CV * 2 ^ γ * ((2 + 2 ^ (k + 2) * CG * c) * B * (2 ^ (k + 1) * (r / R) ^ (k + 1))) := by
+    _ ≤ CV * 2 ^ γ * ((2 + 2 ^ (k + 1) * CG * c / (1 - q)) * B * (2 ^ ν * (r / R) ^ ν)) := by
         apply mul_le_mul (mul_le_mul_of_nonneg_left hr2 hCV) _ (apply_nonneg _ _)
           (mul_nonneg hCV h2γ)
         exact hm.trans (mul_le_mul_of_nonneg_left hr3 hK0)
-    _ = singlePolynomialConst CV CG γ k * B * (r / R) ^ (k + 1) := by
-        rw [singlePolynomialConst, hc]; ring
+    _ = singlePolynomialRpowConst CV CG γ k ν * B * (r / R) ^ ν := by
+        rw [singlePolynomialRpowConst, hc]; dsimp only [q]; ring
+
+private theorem singlePolynomialRpowConst_nat_succ (CV CG γ : ℝ) (k : ℕ) :
+    singlePolynomialRpowConst CV CG γ k ((k + 1 : ℕ) : ℝ) = singlePolynomialConst CV CG γ k := by
+  unfold singlePolynomialRpowConst singlePolynomialConst
+  have he : (k : ℝ) - ((k + 1 : ℕ) : ℝ) = -1 := by push_cast; ring
+  rw [he, Real.rpow_neg_one, Real.rpow_natCast, pow_succ (2 : ℝ) (k + 1),
+    show (1 : ℝ) - 2⁻¹ = 2⁻¹ by norm_num, div_eq_mul_inv, inv_inv]
+  ring
+
+/-- **One polynomial at the origin.** Excess decay at the rate `(ρ / R) ^ (k + 1)` at every radius
+`ρ ∈ [X, R₁]` gives one `φ ∈ P` with `N_r(u - φ) ≤ C B (r / R) ^ (k + 1)` on `[X, R₁]`. -/
+theorem exists_mem_forall_le_of_ballExcess_le (P : AddSubgroup F) {k : ℕ}
+    {X R₁ R B CV CG γ : ℝ} (hX0 : 0 < X) (hXR₁ : X ≤ R₁) (hR : 0 < R) (hB : 0 < B)
+    (hCV : 0 ≤ CV) (hCG : 0 ≤ CG) (hγ : 0 ≤ γ) (hmono : RadiusMonotone N X R₁ CV γ)
+    (hgrowth : PolynomialGrowth N P k X R₁ CG) (u : F)
+    (hD : ∀ ρ : ℝ, X ≤ ρ → ρ ≤ R₁ → ballExcess N P ρ u ≤ B * (ρ / R) ^ (k + 1)) :
+    ∃ φ ∈ P, ∀ r : ℝ, X ≤ r → r ≤ R₁ →
+      N r (u - φ) ≤ singlePolynomialConst CV CG γ k * B * (r / R) ^ (k + 1) := by
+  have hν : (k : ℝ) < ((k + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.lt_succ_self k
+  have hD' (ρ : ℝ) (hXρ : X ≤ ρ) (hρR : ρ ≤ R₁) :
+      ballExcess N P ρ u ≤ B * (ρ / R) ^ ((k + 1 : ℕ) : ℝ) := by
+    simpa only [Real.rpow_natCast] using hD ρ hXρ hρR
+  simpa only [Real.rpow_natCast, singlePolynomialRpowConst_nat_succ] using
+    exists_mem_forall_le_of_ballExcess_rpow_le N P hν hX0 hXR₁ hR hB hCV hCG hγ hmono hgrowth u hD'
 
 end Rigidity.Proofs.Regularity
