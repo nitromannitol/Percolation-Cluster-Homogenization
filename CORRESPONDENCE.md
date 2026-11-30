@@ -22,8 +22,8 @@ in Percolation-Rigidity, and Theorem 2 (iii) at `k = 1` in dimension two from Th
 (`armstrongDarioOrderOneOriginTwo_of_dario`) is proved there.
 
 In dimension `d ≥ 2`, each edge of `ℤᵈ` is open independently with probability `p` under
-`LatticeProb.Percolation.latticeBondLaw d p`. The default range is `𝔭_c(d) < p < 1`.
-The results that include the fully open law explicitly specify `p ≤ 1`. The literature inputs enter as
+`LatticeProb.Percolation.latticeBondLaw d p`. The range of the bond parameter is specified by
+each Lean declaration. The literature inputs enter as
 explicit hypotheses (see [`PercolationClusterHomogenization/External/`](PercolationClusterHomogenization/External/)).
 The axiom report for the main results and their ingredients is [`Audit/Axioms.lean`](Audit/Axioms.lean).
 
@@ -31,7 +31,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 
 | AD | Lean declaration | Form |
 | --- | --- | --- |
-| Theorem 1 | `Rigidity.Dirichlet.planarHomogenizationError_holds`; `Rigidity.Dirichlet.cubeHomogenizationError_holds` | `d = 2` for the planar partition; every `d ≥ 2` for the partition into good cubes; every exponent `p' > 2`, no hypothesis; the homogenized matrix is `σ I`. The homogenized solution is discrete, whereas AD use a continuum solution. |
+| Theorem 1 | `Rigidity.Dirichlet.planarHomogenizationError_holds`; `Rigidity.Dirichlet.cubeHomogenizationError_holds` | `d = 2` for the planar partition; every `d ≥ 2` for the partition into good cubes. Both cover `𝔭_c(d) < p ≤ 1` and every exponent `p' > 2`. The homogenized matrix is `σ I`, and the homogenized solution is discrete. |
 | Theorem 2 (i), (ii), and (iii), every degree including the fully open law | `Rigidity.Proofs.Regularity.higherOrderRegularity_unitBond_holds` | For a fixed unit-conductance Bernoulli law with `𝔭_c(d) < p ≤ 1`, all three conclusions use one common scale as in the declaration below. |
 | Theorem 2 (i), (ii), and (iii), every degree | `Rigidity.Proofs.Regularity.higherOrderRegularity_holds`, `Rigidity.Proofs.Regularity.ComponentPolynomialRegularityAt` | For `d ≥ 2` and one fixed unit-conductance Bernoulli law with `𝔭_c(d) < p < 1`, the same stretched-exponential random scale and positive approximation exponent work in all degrees. The global comparisons use (1.17) on nonempty origin balls. The local estimate uses one element of the order-`k` growth space on the entire radius interval and has exponent `k+1`. The continuum harmonic polynomials use the coordinate Laplacian. |
 | Theorem 2 (iii), `k = 0` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZeroTwo_holds`; `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` | `d = 2`; every `d ≥ 2` (the input `LatticeProb.External.ArmstrongDarioOrderZero`); no hypothesis |
@@ -1186,7 +1186,7 @@ side the mean of `|∇u 1_{𝐚≠0}|^p`, which is not homogeneous in `u` while 
 
 ## Theorem 1 of Armstrong and Dario in every dimension
 
-Theorem 1 of Armstrong and Dario is proved in every dimension `d ≥ 2`, for every `𝔭_c(d) < p < 1` and
+Theorem 1 of Armstrong and Dario is proved in every dimension `d ≥ 2`, for every `𝔭_c(d) < p ≤ 1` and
 every exponent `p' > 2`, for the partition into good cubes, with no further hypothesis
 ([`Rigidity.Dirichlet.cubeHomogenizationError_holds`](PercolationClusterHomogenization/Proofs/Dirichlet/GeneralScaleForms.lean)),
 in the form `CubeHomogenizationError d p p'`
