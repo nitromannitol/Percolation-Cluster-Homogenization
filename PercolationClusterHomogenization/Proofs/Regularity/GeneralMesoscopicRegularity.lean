@@ -13,27 +13,49 @@ every degree for a fixed strictly supercritical Bernoulli law with `p < 1`.
 
 namespace Rigidity.Proofs.Regularity
 
-open MeasureTheory LatticeProb LatticeProb.Percolation Rigidity.External Rigidity.Proofs.S2
+open MeasureTheory LatticeProb LatticeProb.Percolation Rigidity.Percolation Rigidity.External Rigidity.Proofs.S2
 
 variable {d : ℕ}
 
-/-- Armstrong–Dario, Lemma 7.3, for all degrees under one fixed strictly supercritical bond law,
-with the rate and minimal-scale integrability allowed to depend on the law. The cluster norm
-uses the ambient ball volume. -/
-theorem mesoscopicContinuumPolynomialDecay_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
-    (hpc : criticalProbability d < (p : ℝ)) (hp1 : (p : ℝ) < 1) :
-    ∃ s α Θ : ℝ, 0 < s ∧ 0 < α ∧ 0 < Θ ∧
-      ∃ X : Configuration d → ℝ, Measurable X ∧ (∀ ω, 1 ≤ X ω) ∧ IsOsBond d p X s Θ ∧
+/-- A common approximation and density scale yields mesoscopic excess decay
+with the same scale exponent. -/
+theorem mesoscopicContinuumPolynomialDecay_of_power_inputs [NeZero d] {p : unitInterval}
+    {s Θ A α K K₀ K₁ K₂ κ β : ℝ} (hΘ : 0 < Θ) (hA : 2 ≤ A)
+    (hα : 0 < α) (hα₁ : α ≤ 1) (hαβ : α ≤ β)
+    (hK : 0 ≤ K) (hK₀ : 0 ≤ K₀) (hK₁ : 0 ≤ K₁) (hK₂ : 0 ≤ K₂) (hκ : 0 < κ)
+    (X : Configuration d → ℝ) (hXm : Measurable X) (hX₁ : ∀ ω, 1 ≤ X ω)
+    (hXos : IsOsBond d p X s Θ)
+    (hInputs : ∀ᵐ ω ∂latticeBondLaw d p, PartitionEvent ω ∧
+          ∀ h : HasUniqueInfiniteOpenComponent ω,
+            CubeHarmonicApproximationAtPower (uniqueInfiniteComponent h) A α K (X ω) β ∧
+            (∀ R : ℝ, 2 * X ω ≤ R → ∀ u : uniqueInfiniteComponent h → ℝ,
+              IsHarmonicInBall (uniqueInfiniteComponent h) R u →
+              ∀ r : ℝ, X ω ≤ r → r ≤ R / 2 →
+                (⨅ a : ℝ, clusterBallVolumeL2 (uniqueInfiniteComponent h) r (u - fun _ => a)) ≤
+                  K₀ * (r / R) *
+                    (⨅ a : ℝ, clusterBallVolumeL2 (uniqueInfiniteComponent h) R (u - fun _ => a))) ∧
+            (∀ R : ℝ, X ω ≤ R →
+              (∀ y : Vertex d,
+                dist (latticeEuclideanEmbedding y) (latticeEuclideanEmbedding (0 : Vertex d)) < R →
+                  (3 : ℝ) ^ (partitionCube ω y).scale ≤ 9 * Real.sqrt R) ∧
+              Real.sqrt d * (9 * Real.sqrt R) ≤ R / 4 ∧
+              (∑ y ∈ latticeBallPointsD 0 R, (3 : ℝ) ^ (partitionCube ω y).scale ≤ K₁ * R ^ d) ∧
+              ∑ y ∈ latticeBallPointsD 0 R, ((3 : ℝ) ^ (partitionCube ω y).scale) ^ d ≤ K₂ * R ^ d) ∧
+            (∀ (m : ℕ) (j : Vertex d), X ω ≤ 3 ^ m →
+              (∀ y ∈ triadicCube d m j, dist (latticeEuclideanEmbedding y)
+                (latticeEuclideanEmbedding (0 : Vertex d)) < ((3 : ℝ) ^ m) ^ 2) →
+              κ * (3 : ℝ) ^ (d * m) ≤
+                (clusterCubePoints (uniqueInfiniteComponent h) 0 (((3 : ℝ) ^ m) ^ 2) m j).card)) :
+    ∃ Θ : ℝ, 0 < Θ ∧
+      ∃ Y : Configuration d → ℝ, Measurable Y ∧ (∀ ω, 1 ≤ Y ω) ∧ IsOsBond d p Y s Θ ∧
         ∃ K : ℕ → ℝ, (∀ k, 0 < K k) ∧
           ∀ᵐ ω ∂latticeBondLaw d p, ∀ h : HasUniqueInfiniteOpenComponent ω,
             let C := uniqueInfiniteComponent h
-            ∀ (k : ℕ) (R : ℝ), 2 * X ω ≤ R → ∀ u : C → ℝ, IsHarmonicInBall C R u →
+            ∀ (k : ℕ) (R : ℝ), 2 * Y ω ≤ R → ∀ u : C → ℝ, IsHarmonicInBall C R u →
               let D (r : ℝ) := ⨅ w : clusterContinuumHarmonicPoly C k, clusterBallVolumeL2 C r (u - w)
-              ∀ r : ℝ, X ω ≤ r → r ≤ R / 2 →
+              ∀ r : ℝ, Y ω ≤ r → r ≤ R / 2 →
                 D r ≤ K k * (r / R) ^ (k + 1) * D R +
                   K k * r ^ (-α) * (r / R) * clusterBallVolumeL2 C R u := by
-  obtain ⟨s, Θ, A, α, K, K₀, K₁, K₂, κ, hs, hΘ, hA, hα, hα₁, hK, hK₀, hK₁, hK₂,
-    hκ, -, X, hXm, hX₁, hXos, hInputs⟩ := exists_generalMesoscopicInputs hd hpc hp1
   let a : ℝ := 6 * Real.sqrt d + 6
   let L : ℝ := 3 * Real.sqrt d + 3
   have ha : 1 ≤ a := by dsimp [a]; linarith [Real.sqrt_nonneg (d : ℝ)]
@@ -47,8 +69,8 @@ theorem mesoscopicContinuumPolynomialDecay_holds [NeZero d] (hd : 2 ≤ d) {p : 
   have hY₁ (ω : Configuration d) : 1 ≤ Y ω := (hX₁ ω).trans (hXY ω)
   let κ₀ := κ * (2 / a) ^ d
   have hκ₀ : 0 < κ₀ := by dsimp [κ₀]; positivity
-  choose B D hB hD hdecay using fun k => exists_mesoscopicContinuumPolynomialDecay (d := d) k
-    hA hα hα₁ hK hK₀ hK₁ hK₂ hκ hκ₀
+  choose B D hB hD hdecay using fun k => exists_mesoscopicContinuumPolynomialDecay_of_power (d := d) k
+    hA hα hα₁ hαβ hK hK₀ hK₁ hK₂ hκ hκ₀
   let γ : ℝ := (d : ℝ) / 2
   have hγ : 0 ≤ γ := by dsimp [γ]; positivity
   let D' (k : ℕ) := (2 * B k) ^ γ * (2 * B k) ^ (k + 1) * max (D k) 1
@@ -56,7 +78,7 @@ theorem mesoscopicContinuumPolynomialDecay_holds [NeZero d] (hd : 2 ≤ d) {p : 
     have hB₀ := zero_lt_one.trans_le (hB k)
     dsimp [D']
     positivity
-  refine ⟨s, α, c * Θ, hs, hα, mul_pos hc₀ hΘ, Y, hXm.const_mul c, hY₁,
+  refine ⟨c * Θ, mul_pos hc₀ hΘ, Y, hXm.const_mul c, hY₁,
     IsOsBond.const_mul hc₀ hXos, D', hD', ?_⟩
   filter_upwards [hInputs] with ω hI
   intro h
@@ -76,7 +98,7 @@ theorem mesoscopicContinuumPolynomialDecay_holds [NeZero d] (hd : 2 ≤ d) {p : 
         (le_mul_of_one_le_right (zero_le_one.trans hL) (hX₁ ω))
     exact card_ball_ge_of_clusterCubeDensity_pow C hκ.le
       (clusterCubeDensity_of_quadratic_locality C 0 hCube) (hLimit.trans ht)
-  have hApp' : CubeHarmonicApproximationAt C A α K (Y ω) := by
+  have hApp' : CubeHarmonicApproximationAtPower C A α K (Y ω) β := by
     intro T hT v hv
     have hTX : A * X ω ≤ T :=
       (mul_le_mul_of_nonneg_left (hXY ω) (by linarith : 0 ≤ A)).trans hT
@@ -99,5 +121,30 @@ theorem mesoscopicContinuumPolynomialDecay_holds [NeZero d] (hd : 2 ≤ d) {p : 
   exact excessDecay_of_enlarged_scale E (Nat.succ_pos k) hγ hα.le
     (zero_lt_one.trans_le (hY₁ ω)) (hB k) (hD k).le (Real.sqrt_nonneg _) hE
     (fun hv hvt => hEmono hv hvt) (fun _ _ ht htR => hmain _ ht htR) hr hrR
+
+/-- Armstrong–Dario, Lemma 7.3, for all degrees under one fixed strictly supercritical bond law,
+with the rate and minimal-scale integrability allowed to depend on the law. The cluster norm
+uses the ambient ball volume. -/
+theorem mesoscopicContinuumPolynomialDecay_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) (hp1 : (p : ℝ) < 1) :
+    ∃ s α Θ : ℝ, 0 < s ∧ 0 < α ∧ 0 < Θ ∧
+      ∃ X : Configuration d → ℝ, Measurable X ∧ (∀ ω, 1 ≤ X ω) ∧ IsOsBond d p X s Θ ∧
+        ∃ K : ℕ → ℝ, (∀ k, 0 < K k) ∧
+          ∀ᵐ ω ∂latticeBondLaw d p, ∀ h : HasUniqueInfiniteOpenComponent ω,
+            let C := uniqueInfiniteComponent h
+            ∀ (k : ℕ) (R : ℝ), 2 * X ω ≤ R → ∀ u : C → ℝ, IsHarmonicInBall C R u →
+              let D (r : ℝ) := ⨅ w : clusterContinuumHarmonicPoly C k, clusterBallVolumeL2 C r (u - w)
+              ∀ r : ℝ, X ω ≤ r → r ≤ R / 2 →
+                D r ≤ K k * (r / R) ^ (k + 1) * D R +
+                  K k * r ^ (-α) * (r / R) * clusterBallVolumeL2 C R u := by
+  obtain ⟨s, Θ, A, α, K, K₀, K₁, K₂, κ, hs, hΘ, hA, hα, hα₁, hK, hK₀, hK₁, hK₂,
+    hκ, -, X, hXm, hX₁, hXos, hInputs⟩ := exists_generalMesoscopicInputs hd hpc hp1
+  obtain ⟨Θ', hΘ', h⟩ := mesoscopicContinuumPolynomialDecay_of_power_inputs
+    (β := 1) hΘ hA hα hα₁ hα₁ hK hK₀ hK₁ hK₂ hκ X hXm hX₁ hXos (by
+      filter_upwards [hInputs] with ω hI
+      refine ⟨hI.1, fun h => ?_⟩
+      obtain ⟨hApprox, hZero, hpart, hcube⟩ := hI.2 h
+      exact ⟨hApprox.power_one, hZero, hpart, hcube⟩)
+  exact ⟨s, α, Θ', hs, hα, hΘ', h⟩
 
 end Rigidity.Proofs.Regularity
