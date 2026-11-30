@@ -18,8 +18,8 @@ open Finset LatticeProb LatticeProb.Percolation Rigidity.Percolation Rigidity.Ex
 variable {d : ℕ}
 
 /-- The deterministic transfer underlying the higher-order mesoscopic estimate. -/
-theorem exists_mesoscopicLatticeNewtonDecay [NeZero d] (k : ℕ) {A α K K₀ K₁ K₂ L : ℝ}
-    (hA : 2 ≤ A) (hα : 0 < α) (hα₁ : α ≤ 1) (hK : 0 ≤ K) (hK₀ : 0 ≤ K₀)
+theorem exists_mesoscopicLatticeNewtonDecay_of_power [NeZero d] (k : ℕ) {A α K K₀ K₁ K₂ L β : ℝ}
+    (hA : 2 ≤ A) (hα : 0 < α) (hα₁ : α ≤ 1) (hαβ : α ≤ β) (hK : 0 ≤ K) (hK₀ : 0 ≤ K₀)
     (hK₁ : 0 ≤ K₁) (hK₂ : 0 ≤ K₂) (hL : 0 ≤ L) :
     ∃ Z C' : ℝ, 1 ≤ Z ∧ 0 < C' ∧ ∀ {ω : Configuration d}
       (hP : PartitionEvent ω) (h : HasUniqueInfiniteOpenComponent ω)
@@ -27,7 +27,7 @@ theorem exists_mesoscopicLatticeNewtonDecay [NeZero d] (k : ℕ) {A α K K₀ K�
       let C := uniqueInfiniteComponent h
       let D₀ (r : ℝ) := ⨅ a : ℝ, clusterBallVolumeL2 C r (u - fun _ => a)
       let Dk (r : ℝ) := ⨅ w : clusterLatticeNewtonHarmonicPoly C k, clusterBallVolumeL2 C r (u - w)
-      1 ≤ X → IsHarmonicInBall C R u → CubeHarmonicApproximationAt C A α K X →
+      1 ≤ X → IsHarmonicInBall C R u → CubeHarmonicApproximationAtPower C A α K X β →
       (∀ r : ℝ, X ≤ r → r ≤ R / 2 → D₀ r ≤ K₀ * (r / R) * D₀ R) →
       0 ≤ S → Real.sqrt d * S ≤ R / 4 →
       (∀ y : Vertex d, dist (latticeEuclideanEmbedding y) (latticeEuclideanEmbedding 0) < R →
@@ -119,7 +119,7 @@ theorem exists_mesoscopicLatticeNewtonDecay [NeZero d] (k : ℕ) {A α K K₀ K�
     linarith only [this]
   have hG : 0 ≤ G := div_nonneg (clusterBallVolumeL2_iInf_nonneg C R u) hR₀.le
   have hDk : 0 ≤ Dk R := le_ciInf fun _ => Real.sqrt_nonneg _
-  obtain ⟨hosc, hclose, hdist⟩ := coarsening_le_of_orderZeroDecay C hA hK hX hRbig happ u hu hzero
+  obtain ⟨hosc, hclose, hdist⟩ := coarsening_le_of_orderZeroDecay_of_power C hA hK hX hRbig happ u hu hzero
   have htopOsc : ballExcess F (clusterConstants (latticeComponent d)) T U / T ≤ N * G := by
     apply (div_le_iff₀ hT₀).2
     exact (hosc T hX_T hTbig).trans_eq (by dsimp only [N]; ring)
@@ -167,13 +167,20 @@ theorem exists_mesoscopicLatticeNewtonDecay [NeZero d] (k : ℕ) {A α K K₀ K�
       r (max_le hX'r hJr) hrT
     have hrX : X ≤ r := hX'.trans hX'r
     have hclose' := hclose r hrX (le_trans (by linarith : r ≤ T) hTbig)
+    have hcloseRate : clusterBallVolumeL2 C r (u - fun x => partitionCoarse C u x.val) ≤
+        N * (r ^ (1 - α) * G) := by
+      refine hclose'.trans ?_
+      have hrate := Real.rpow_le_rpow_of_exponent_le hr₁ (show 1 - β ≤ 1 - α by linarith)
+      have h := mul_le_mul_of_nonneg_left hrate (mul_nonneg hN hG)
+      change N * G * r ^ (1 - β) ≤ N * (r ^ (1 - α) * G)
+      exact h.trans_eq (by ring)
     have hstep := clusterExcess_latticeNewton_le C k u (partitionCoarse C u) hr₁
     have hU : ballExcess F (clusterConstants (latticeComponent d)) T U / T + E / r ≤ Z' * G := by
       have h := (div_le_self hE hr₁).trans hEG
       dsimp only [Z']
       linarith only [htopOsc, h]
-    have hbound := clusterExcess_le_of_coarsened_decay k hα.le hα₁ hr₁ hrR' hT₀ hRT hG
-      hJ.le hN hB htop' hl hU hclose' (show 0 ≤ M by positivity) hstep
+    have hbound := clusterExcess_le_of_coarsened_decay_of_rate k hα.le hr₁ hrR' hT₀ hRT hG
+      hJ.le hB htop' hl hU hcloseRate (show 0 ≤ M by positivity) hstep
     calc
       _ ≤ _ := hbound
       _ ≤ _ := by
@@ -214,5 +221,38 @@ theorem exists_mesoscopicLatticeNewtonDecay [NeZero d] (k : ℕ) {A α K K₀ K�
         exact (mul_le_mul_of_nonneg_right hac (by positivity)).trans
           (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right
             (show 0 ≤ r ^ (1 - α) * G by positivity)) hC'.le)
+
+/-- The deterministic transfer underlying the higher-order mesoscopic estimate. -/
+theorem exists_mesoscopicLatticeNewtonDecay [NeZero d] (k : ℕ) {A α K K₀ K₁ K₂ L : ℝ}
+    (hA : 2 ≤ A) (hα : 0 < α) (hα₁ : α ≤ 1) (hK : 0 ≤ K) (hK₀ : 0 ≤ K₀)
+    (hK₁ : 0 ≤ K₁) (hK₂ : 0 ≤ K₂) (hL : 0 ≤ L) :
+    ∃ Z C' : ℝ, 1 ≤ Z ∧ 0 < C' ∧ ∀ {ω : Configuration d}
+      (hP : PartitionEvent ω) (h : HasUniqueInfiniteOpenComponent ω)
+      {X R S : ℝ} (u : uniqueInfiniteComponent h → ℝ),
+      let C := uniqueInfiniteComponent h
+      let D₀ (r : ℝ) := ⨅ a : ℝ, clusterBallVolumeL2 C r (u - fun _ => a)
+      let Dk (r : ℝ) := ⨅ w : clusterLatticeNewtonHarmonicPoly C k, clusterBallVolumeL2 C r (u - w)
+      1 ≤ X → IsHarmonicInBall C R u → CubeHarmonicApproximationAt C A α K X →
+      (∀ r : ℝ, X ≤ r → r ≤ R / 2 → D₀ r ≤ K₀ * (r / R) * D₀ R) →
+      0 ≤ S → Real.sqrt d * S ≤ R / 4 →
+      (∀ y : Vertex d, dist (latticeEuclideanEmbedding y) (latticeEuclideanEmbedding 0) < R →
+        (3 : ℝ) ^ (partitionCube ω y).scale ≤ S) →
+      (∑ y ∈ latticeBallPointsD 0 R, (3 : ℝ) ^ (partitionCube ω y).scale ≤ K₁ * R ^ d) →
+      (∑ y ∈ latticeBallPointsD 0 R, ((3 : ℝ) ^ (partitionCube ω y).scale) ^ d ≤ K₂ * R ^ d) →
+      (∀ (c : (Fin d →₀ ℕ) → ℝ) (a : ℝ),
+        (∀ x, latticeLaplacian (latticeNewtonSum k c) x = 0) →
+        ∀ y z : Vertex d, (∀ i, |(y i : ℝ)| ≤ R) → (∀ i, |(z i : ℝ)| ≤ R) →
+          |latticeNewtonSum k c y - latticeNewtonSum k c z| ≤
+            (L / R * clusterBallVolumeL2 C R (fun x => latticeNewtonSum k c x.val - a)) *
+              ∑ i, |(y i : ℝ) - (z i : ℝ)|) →
+      ∀ r : ℝ, Z * X ≤ r → r ≤ R / 2 →
+        Dk r ≤ C' * ((r / R) ^ (k + 1) * Dk R + r ^ (1 - α) * (D₀ R / R)) := by
+  obtain ⟨Z, C, hZ, hC, h⟩ :=
+    exists_mesoscopicLatticeNewtonDecay_of_power (d := d) k hA hα hα₁ hα₁ hK hK₀ hK₁ hK₂ hL
+  refine ⟨Z, C, hZ, hC, ?_⟩
+  intro ω hP hinf X R S u
+  dsimp only
+  intro hX hu happ
+  exact h hP hinf u hX hu happ.power_one
 
 end Rigidity.Proofs.Regularity

@@ -20,12 +20,12 @@ theorem scale_mul_top_coarsening_error (k : ℕ) {α r R : ℝ}
     _ = _ := by rw [sub_eq_add_neg, Real.rpow_add hr, Real.rpow_one]
 
 /-- Insert the top-scale and coarsening bounds into the lattice excess inequality. -/
-theorem clusterExcess_le_of_coarsened_decay (k : ℕ) {α q r R T G D D' e U L H B Z J N M : ℝ}
-    (hα : 0 ≤ α) (hα₁ : α ≤ 1) (hr : 1 ≤ r) (hrR : r ≤ R) (hT : 0 < T) (hRT : R / T = q)
-    (hG : 0 ≤ G) (hJ : 0 ≤ J) (hN : 0 ≤ N) (hB : 0 ≤ B)
+theorem clusterExcess_le_of_coarsened_decay_of_rate (k : ℕ) {α q r R T G D D' e U L H B Z J N M : ℝ}
+    (hα : 0 ≤ α) (hr : 1 ≤ r) (hrR : r ≤ R) (hT : 0 < T) (hRT : R / T = q)
+    (hG : 0 ≤ G) (hJ : 0 ≤ J) (hB : 0 ≤ B)
     (hD : D' ≤ H * D + B * R ^ (1 - α) * G)
     (hL : L ≤ J * (r / T) ^ (k + 1) * D' + J * r ^ (1 - α) * U)
-    (hU : U ≤ Z * G) (he : e ≤ N * G) (hM : 0 ≤ M)
+    (hU : U ≤ Z * G) (he : e ≤ N * (r ^ (1 - α) * G)) (hM : 0 ≤ M)
     {f : ℝ} (hf : f ≤ e + M * L) :
     f ≤ M * J * q ^ (k + 1) * H * ((r / R) ^ (k + 1) * D) +
       (N + M * J * q ^ (k + 1) * B + M * J * Z) * (r ^ (1 - α) * G) := by
@@ -37,17 +37,32 @@ theorem clusterExcess_le_of_coarsened_decay (k : ℕ) {α q r R T G D D' e U L H
     congr 1
     field_simp
   have hrate := scale_mul_top_coarsening_error k hα hr₀ hrR
-  have hrpow : 1 ≤ r ^ (1 - α) := Real.one_le_rpow hr (by linarith)
   have h₁ := mul_le_mul_of_nonneg_left hD
     (show 0 ≤ J * (r / T) ^ (k + 1) by positivity)
   rw [hqeq] at h₁ hL
   have h₂ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hrate
     (show 0 ≤ J * q ^ (k + 1) * B by positivity)) hG
   have h₃ := mul_le_mul_of_nonneg_left hU (show 0 ≤ J * r ^ (1 - α) by positivity)
-  have h₄ := he.trans (le_mul_of_one_le_left (show 0 ≤ N * G by positivity) hrpow)
   have h₅ := mul_le_mul_of_nonneg_left (hL.trans (add_le_add h₁ h₃)) hM
   have h₆ := mul_le_mul_of_nonneg_left h₂ hM
-  linarith only [h₄, h₅, h₆, hf]
+  linarith only [he, h₅, h₆, hf]
+
+/-- Insert the top-scale and coarsening bounds into the lattice excess inequality. -/
+theorem clusterExcess_le_of_coarsened_decay (k : ℕ) {α q r R T G D D' e U L H B Z J N M : ℝ}
+    (hα : 0 ≤ α) (hα₁ : α ≤ 1) (hr : 1 ≤ r) (hrR : r ≤ R) (hT : 0 < T) (hRT : R / T = q)
+    (hG : 0 ≤ G) (hJ : 0 ≤ J) (hN : 0 ≤ N) (hB : 0 ≤ B)
+    (hD : D' ≤ H * D + B * R ^ (1 - α) * G)
+    (hL : L ≤ J * (r / T) ^ (k + 1) * D' + J * r ^ (1 - α) * U)
+    (hU : U ≤ Z * G) (he : e ≤ N * G) (hM : 0 ≤ M)
+    {f : ℝ} (hf : f ≤ e + M * L) :
+    f ≤ M * J * q ^ (k + 1) * H * ((r / R) ^ (k + 1) * D) +
+      (N + M * J * q ^ (k + 1) * B + M * J * Z) * (r ^ (1 - α) * G) := by
+  have hrpow : 1 ≤ r ^ (1 - α) := Real.one_le_rpow hr (by linarith)
+  have he' : e ≤ N * (r ^ (1 - α) * G) := by
+    refine he.trans ?_
+    simpa only [mul_left_comm N] using
+      (le_mul_of_one_le_left (mul_nonneg hN hG) hrpow)
+  exact clusterExcess_le_of_coarsened_decay_of_rate k hα hr hrR hT hRT hG hJ hB hD hL hU he' hM hf
 
 end Rigidity.Proofs.Regularity
 
