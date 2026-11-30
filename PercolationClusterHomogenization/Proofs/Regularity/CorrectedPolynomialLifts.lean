@@ -123,20 +123,22 @@ private theorem correctedLiftRadius_div_third {X : ℝ} (hX : 0 < X) {i j : ℕ}
   ring
 
 /-- Local approximations to a target with subleading growth admit a global harmonic lift. -/
-theorem exists_correctedPolynomialLift (C : OpenComponent ω) (P : AddSubgroup (C → ℝ))
-    (k : ℕ) {X δ β V γ H G : ℝ}
-    (hX : 1 ≤ X) (_hδ : 0 < δ) (hδ₁ : δ < 1) (hβ : 1 - δ < β) (hβ₁ : β < 1)
-    (hV : 0 ≤ V) (_hγ : 0 ≤ γ) (hH : 0 ≤ H) (hG : 0 ≤ G)
-    (hglobal : ∀ g ∈ P, ∀ x, componentLaplacian C g x = 0)
-    (hvolume : ∀ (s R : ℝ), X ≤ s → s ≤ R → ∀ g : C → ℝ,
-      componentBallL2 C 0 s g ≤ V * (R / s) ^ γ * componentBallL2 C 0 R g)
-    (happrox : ∀ (R : ℝ), 2 * X ≤ R → ∀ g : C → ℝ, HarmonicOnBall C g R →
-      ∃ w ∈ P, ∀ r : ℝ, X ≤ r → r ≤ R / 2 →
-        componentBallL2 C 0 r (g - w) ≤
-          H * (r / R) ^ ((k : ℝ) + β) * componentBallL2 C 0 R g)
-    (hgrowth : ∀ w ∈ P, ∀ (r R : ℝ), X ≤ r → r ≤ R →
-      componentBallL2 C 0 R w ≤ G * (R / r) ^ k * componentBallL2 C 0 r w) :
-    ∃ Q : ℝ, 0 < Q ∧ ∀ (A : ℝ), 0 ≤ A → ∀ (f : C → ℝ) (v : ℕ → C → ℝ),
+theorem exists_correctedPolynomialLift
+    (k : ℕ) {δ β V γ H G : ℝ}
+    (_hδ : 0 < δ) (hδ₁ : δ < 1) (hβ : 1 - δ < β) (hβ₁ : β < 1)
+    (hV : 0 ≤ V) (_hγ : 0 ≤ γ) (hH : 0 ≤ H) (hG : 0 ≤ G) :
+    ∃ Q : ℝ, 0 < Q ∧ ∀ {d : ℕ} (ω : Configuration d) (C : OpenComponent ω)
+      (P : AddSubgroup (C → ℝ)) (X : ℝ), 1 ≤ X →
+      (∀ g ∈ P, ∀ x, componentLaplacian C g x = 0) →
+      (∀ (s R : ℝ), X ≤ s → s ≤ R → ∀ g : C → ℝ,
+        componentBallL2 C 0 s g ≤ V * (R / s) ^ γ * componentBallL2 C 0 R g) →
+      (∀ (R : ℝ), 2 * X ≤ R → ∀ g : C → ℝ, HarmonicOnBall C g R →
+        ∃ w ∈ P, ∀ r : ℝ, X ≤ r → r ≤ R / 2 →
+          componentBallL2 C 0 r (g - w) ≤
+            H * (r / R) ^ ((k : ℝ) + β) * componentBallL2 C 0 R g) →
+      (∀ w ∈ P, ∀ (r R : ℝ), X ≤ r → r ≤ R →
+        componentBallL2 C 0 R w ≤ G * (R / r) ^ k * componentBallL2 C 0 r w) →
+      ∀ (A : ℝ), 0 ≤ A → ∀ (f : C → ℝ) (v : ℕ → C → ℝ),
       (∀ j, HarmonicOnBall C (v j) (correctedLiftRadius X j)) →
       (∀ j, componentBallL2 C 0 (correctedLiftRadius X j) (v j - f) ≤
         A * ((3 : ℝ) ^ ((k : ℝ) + 1 - δ)) ^ j) →
@@ -144,8 +146,6 @@ theorem exists_correctedPolynomialLift (C : OpenComponent ω) (P : AddSubgroup (
         ∀ j, componentBallL2 C 0 (correctedLiftRadius X j) (u - f) ≤
           Q * A * ((3 : ℝ) ^ ((k : ℝ) + 1 - δ)) ^ j := by
   classical
-  let N : ℝ → AddGroupSeminorm (C → ℝ) := componentBallSeminorm C 0
-  let R : ℕ → ℝ := correctedLiftRadius X
   let b : ℝ := (3 : ℝ) ^ ((k : ℝ) + 1 - δ)
   let t : ℝ := (3 : ℝ) ^ ((k : ℝ) + β)
   let a : ℝ := (3 : ℝ) ^ k / b
@@ -154,7 +154,6 @@ theorem exists_correctedPolynomialLift (C : OpenComponent ω) (P : AddSubgroup (
   let F : ℝ := V * (3 : ℝ) ^ γ + H
   let P₀ : ℝ := G * (9 : ℝ) ^ k * F * E / b
   let T₀ : ℝ := E * (H + 1 + G * (3 : ℝ) ^ k * F)
-  have hX₀ : 0 < X := zero_lt_one.trans_le hX
   have hb₀ : 0 < b := by dsimp [b]; positivity
   have ht₀ : 0 < t := by dsimp [t]; positivity
   have hq : (3 : ℝ) ^ k < b := by
@@ -175,7 +174,10 @@ theorem exists_correctedPolynomialLift (C : OpenComponent ω) (P : AddSubgroup (
   let Q := 1 + P₀ / (1 - a) + T₀ / (1 - z)
   have hQ : 0 < Q := by dsimp [Q]; positivity
   refine ⟨Q, hQ, ?_⟩
-  intro A hA f v hv hV
+  intro d ω C P X hX hglobal hvolume happrox hgrowth A hA f v hv hV
+  let N : ℝ → AddGroupSeminorm (C → ℝ) := componentBallSeminorm C 0
+  let R : ℕ → ℝ := correctedLiftRadius X
+  have hX₀ : 0 < X := zero_lt_one.trans_le hX
   have hR₀ (j : ℕ) : 0 < R j := correctedLiftRadius_pos hX₀ j
   have hRthird (j : ℕ) : X ≤ R j / 3 := by
     have hp : (1 : ℝ) ≤ 3 ^ j := one_le_pow₀ (by norm_num)
@@ -367,5 +369,79 @@ theorem componentBallL2_le_of_correctedLiftRadius (C : OpenComponent ω)
     _ ≤ V * (3 : ℝ) ^ γ * (K * A * (r / X) ^ η) := by
       gcongr
     _ = (V * (3 : ℝ) ^ γ * K) * A * (r / X) ^ η := by ring
+
+/-- Uniform local approximations at every radius have a globally harmonic lift with the
+same power-law growth. -/
+theorem exists_correctedPolynomialLift_all_radii
+    (k : ℕ) {δ β V γ H G : ℝ}
+    (hδ : 0 < δ) (hδ₁ : δ < 1) (hβ : 1 - δ < β) (hβ₁ : β < 1)
+    (hV : 0 ≤ V) (hγ : 0 ≤ γ) (hH : 0 ≤ H) (hG : 0 ≤ G) :
+    ∃ Q' : ℝ, 0 < Q' ∧ ∀ {d : ℕ} (ω : Configuration d) (C : OpenComponent ω)
+      (P : AddSubgroup (C → ℝ)) (X : ℝ), 1 ≤ X →
+      (∀ g ∈ P, ∀ x, componentLaplacian C g x = 0) →
+      (∀ (s R : ℝ), X ≤ s → s ≤ R → ∀ g : C → ℝ,
+        componentBallL2 C 0 s g ≤ V * (R / s) ^ γ * componentBallL2 C 0 R g) →
+      (∀ (R : ℝ), 2 * X ≤ R → ∀ g : C → ℝ, HarmonicOnBall C g R →
+        ∃ w ∈ P, ∀ r : ℝ, X ≤ r → r ≤ R / 2 →
+          componentBallL2 C 0 r (g - w) ≤
+            H * (r / R) ^ ((k : ℝ) + β) * componentBallL2 C 0 R g) →
+      (∀ w ∈ P, ∀ (r R : ℝ), X ≤ r → r ≤ R →
+        componentBallL2 C 0 R w ≤ G * (R / r) ^ k * componentBallL2 C 0 r w) →
+      ∀ (A : ℝ), 0 ≤ A → ∀ f : C → ℝ,
+        (∀ r : ℝ, X ≤ r → ∃ v : C → ℝ, HarmonicOnBall C v r ∧
+          componentBallL2 C 0 r (v - f) ≤ A * r ^ ((k : ℝ) + 1 - δ)) →
+        ∃ u : C → ℝ, (∀ x, componentLaplacian C u x = 0) ∧
+          ∀ r : ℝ, X ≤ r → componentBallL2 C 0 r (u - f) ≤
+            Q' * A * r ^ ((k : ℝ) + 1 - δ) := by
+  classical
+  obtain ⟨Q, hQ, hmain⟩ := exists_correctedPolynomialLift k hδ hδ₁ hβ hβ₁ hV hγ hH hG
+  let η : ℝ := (k : ℝ) + 1 - δ
+  let Q' : ℝ := 1 + V * (3 : ℝ) ^ γ * Q * (3 : ℝ) ^ η
+  have hQ' : 0 < Q' := by dsimp [Q']; positivity
+  refine ⟨Q', hQ', ?_⟩
+  intro d ω C P X hX hglobal hvolume happrox hgrowth A hA f hlocal
+  have hX₀ : 0 < X := zero_lt_one.trans_le hX
+  have hη : 0 ≤ η := by dsimp [η]; have : (0 : ℝ) ≤ k := Nat.cast_nonneg _; linarith
+  have hR (j : ℕ) : X ≤ correctedLiftRadius X j := by
+    have hp : (1 : ℝ) ≤ (3 : ℝ) ^ j := one_le_pow₀ (by norm_num)
+    dsimp [correctedLiftRadius]
+    nlinarith [mul_nonneg hX₀.le (sub_nonneg.mpr hp)]
+  choose v hvh hvb using (fun j : ℕ => hlocal (correctedLiftRadius X j) (hR j))
+  let A' : ℝ := A * (3 * X) ^ η
+  have hA' : 0 ≤ A' := by dsimp [A']; positivity
+  have hscale (j : ℕ) : componentBallL2 C 0 (correctedLiftRadius X j) (v j - f) ≤
+      A' * ((3 : ℝ) ^ η) ^ j := by
+    have hp : (correctedLiftRadius X j) ^ η = (3 * X) ^ η * ((3 : ℝ) ^ η) ^ j := by
+      dsimp only [correctedLiftRadius]
+      rw [Real.mul_rpow (by positivity) (by positivity)]
+      congr 1
+      rw [← Real.rpow_natCast_mul (by norm_num), mul_comm,
+        Real.rpow_mul_natCast (by norm_num)]
+    calc
+      componentBallL2 C 0 (correctedLiftRadius X j) (v j - f) ≤
+          A * (correctedLiftRadius X j) ^ η := hvb j
+      _ = A' * ((3 : ℝ) ^ η) ^ j := by rw [hp]; dsimp [A']; ring
+  obtain ⟨u, hu, hubound⟩ := hmain ω C P X hX hglobal hvolume happrox hgrowth
+    A' hA' f v hvh hscale
+  refine ⟨u, hu, ?_⟩
+  intro r hr
+  have hr₀ : 0 < r := hX₀.trans_le hr
+  have hbound := componentBallL2_le_of_correctedLiftRadius C hX₀ hγ hV hη hQ.le hA'
+    hvolume (u - f) hubound r hr
+  have hp : (3 * X) ^ η * (r / X) ^ η = (3 : ℝ) ^ η * r ^ η := by
+    rw [← Real.mul_rpow (by positivity) (by positivity)]
+    have he : 3 * X * (r / X) = 3 * r := by field_simp
+    rw [he, Real.mul_rpow (by norm_num) hr₀.le]
+  calc
+    componentBallL2 C 0 r (u - f) ≤ (V * (3 : ℝ) ^ γ * Q) * A' * (r / X) ^ η := hbound
+    _ = (V * (3 : ℝ) ^ γ * Q * (3 : ℝ) ^ η) * A * r ^ η := by
+      dsimp only [A']
+      calc
+        (V * (3 : ℝ) ^ γ * Q) * (A * (3 * X) ^ η) * (r / X) ^ η =
+            (V * (3 : ℝ) ^ γ * Q) * A * ((3 * X) ^ η * (r / X) ^ η) := by ring
+        _ = _ := by rw [hp]; ring
+    _ ≤ Q' * A * r ^ η := by
+      have hQle : V * (3 : ℝ) ^ γ * Q * (3 : ℝ) ^ η ≤ Q' := by dsimp [Q']; linarith
+      gcongr
 
 end Rigidity.Proofs.Regularity
