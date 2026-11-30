@@ -1,5 +1,6 @@
 import PercolationClusterHomogenization.Proofs.Regularity.GeneralOrderOneHolds
 import PercolationClusterHomogenization.Proofs.Regularity.ContinuumBallExcess
+import PercolationClusterHomogenization.Proofs.Regularity.InfiniteClusterBalls
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
@@ -21,6 +22,7 @@ theorem orderOneGlobalApproximation_holds [NeZero d] (hd : 2 ≤ d) {p : unitInt
       ∃ X : Configuration d → ℝ, Measurable X ∧ (∀ ω, 1 ≤ X ω) ∧ IsOsBond d p X s θ ∧
         ∀ᵐ ω ∂latticeBondLaw d p, ∀ h : HasUniqueInfiniteOpenComponent ω,
           let C := uniqueInfiniteComponent h
+          (∀ r : ℝ, X ω ≤ r → (componentEuclideanBall C 0 r).Nonempty) ∧
           ∀ u : C → ℝ, u ∈ harmonicGrowthSpace C 1 →
             ∃ a : ℝ, ∃ q : EuclideanSpace ℝ (Fin d), ∀ r : ℝ, X ω ≤ r →
               componentBallL2 C 0 r
@@ -36,14 +38,26 @@ theorem orderOneGlobalApproximation_holds [NeZero d] (hd : 2 ≤ d) {p : unitInt
   obtain ⟨θ', hθ', hXos⟩ := Rigidity.Dirichlet.IsOsBond.exists_max hs hs hθ
     (by positivity : 0 < (1 : ℝ) * 3 ^ (1 / s)) hYm measurable_const hYos
     (isOsBond_const (d := d) (p := p) one_pos hs)
-  let X (ω : Configuration d) := max (Y ω) 1
+  let X₀ (ω : Configuration d) := max (Y ω) 1
+  have hX₀os : IsOsBond d p X₀ s θ' := by
+    simpa only [min_self] using hXos
+  obtain ⟨sD, θD, _, _, hsD, hθD, _, _, hDensity⟩ :=
+    infiniteCluster_ballVolume_capDensity hd p hpc hp1
+  obtain ⟨Z, hZm, _, hZos, hZ⟩ := hDensity 0
+  obtain ⟨Θ, hΘ, hScale⟩ := Rigidity.Dirichlet.IsOsBond.exists_max hs hsD hθ' hθD
+    (hYm.max measurable_const) hZm hX₀os hZos
+  let X (ω : Configuration d) := max (X₀ ω) (Z ω)
+  have hX₀ (ω : Configuration d) : X₀ ω ≤ X ω := le_max_left _ _
   let K' := 4 * (2 : ℝ) ^ d * (d : ℝ) * K + 1
-  refine ⟨s, δ, θ', K', hs, hδ, hθ', by dsimp [K']; positivity, X, hYm.max measurable_const,
-    fun _ => le_max_right _ _, ?_, ?_⟩
-  · simpa only [min_self] using hXos
-  filter_upwards [hQuant, hQual, hConst] with ω hQ hE hL
+  refine ⟨min s sD, δ, Θ, K', lt_min hs hsD, hδ, hΘ, by dsimp [K']; positivity,
+    X, (hYm.max measurable_const).max hZm, fun ω => (le_max_right (Y ω) 1).trans (hX₀ ω),
+    hScale, ?_⟩
+  filter_upwards [hQuant, hQual, hConst, hZ] with ω hQ hE hL hD
   intro h
   dsimp only
+  refine ⟨fun r hr => ?_, ?_⟩
+  · have hrZ : Z ω ≤ r := (le_max_right (X₀ ω) (Z ω)).trans hr
+    exact Finset.card_pos.1 ((hD h r).2 r hrZ le_rfl).1
   intro u hu
   let C := uniqueInfiniteComponent h
   obtain ⟨q, hqu, -⟩ := (hE h).2 u hu
@@ -84,9 +98,9 @@ theorem orderOneGlobalApproximation_holds [NeZero d] (hd : 2 ≤ d) {p : unitInt
   obtain ⟨a, ha⟩ := harmonicGrowthSpace_zero_eq_const C hfin₀ hrank₀ (u - v) hmem
   let q' : EuclideanSpace ℝ (Fin d) := WithLp.toLp 2 q
   refine ⟨a, q', fun r hr => ?_⟩
-  have hr₁ : 1 ≤ r := (le_max_right (Y ω) 1).trans hr
+  have hr₁ : 1 ≤ r := (le_max_right (Y ω) 1).trans ((hX₀ ω).trans hr)
   have hr₀ := zero_lt_one.trans_le hr₁
-  have hrY : Y ω ≤ r := (le_max_left (Y ω) 1).trans hr
+  have hrY : Y ω ≤ r := (le_max_left (Y ω) 1).trans ((hX₀ ω).trans hr)
   have hcoef : (∑ i, |q i|) ≤ (d : ℝ) * ‖q'‖ := by
     calc
       _ ≤ ∑ _i : Fin d, ‖q'‖ := sum_le_sum fun i _ => PiLp.norm_apply_le q' i
