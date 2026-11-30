@@ -84,7 +84,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Proposition 6.5 | — | the continuum estimates are replaced by lattice interior estimates in the proof |
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.planarHarmonicApproximationTwo_holds`; `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The lattice-ball form used in the proof of Lemma 7.3, for the planar partition in `d = 2` and the good-cube partition in every `d ≥ 2`. The statement in (7.2) concerns continuum harmonic approximation on triadic cubes. |
 | Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic` | The abstract iteration assumes harmonic excess decay. The lattice result supplies that decay in every degree and retains the harmonic-approximation hypothesis. |
-| Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_holds` | (7.18) in every degree on origin balls above a common scale in the unit-conductance Bernoulli model, for `𝔭_c(d) < p ≤ 1`. At `p = 1`, the proof uses the lattice harmonic polynomial comparison with decay exponent one and deterministic scale. The general tail exponent may depend on the law. |
+| Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_with_dimension_exponent` | (7.18) in every degree on origin balls above a common scale in the unit-conductance Bernoulli model, for `𝔭_c(d) < p ≤ 1`. The scale has a dimension-only stretched-exponential exponent. At `p = 1`, the proof uses the lattice harmonic polynomial comparison with decay exponent one and deterministic scale. |
 | Proposition A.1 | — | the cited continuum inequality is replaced by a discrete argument |
 | Proposition A.2 | `Rigidity.Proofs.Multiscale.multiscalePoincare_holds`, `Rigidity.Proofs.Multiscale.exists_multiscalePoincare_affine` | every `d` |
 
@@ -1316,19 +1316,27 @@ The twenty-three reports for the declarations of this section are in
 
 ## Lemma 7.3 in every degree
 
-[`mesoscopicContinuumPolynomialDecay_unitBond_holds`](PercolationClusterHomogenization/Proofs/Regularity/UnitBondMesoscopicRegularity.lean)
-covers every strictly supercritical unit-bond law, including `p = 1`. At `p = 1`, the law is
-concentrated on the full lattice. The deterministic lattice excess estimate uses the inverse-radius
-error and one deterministic scale for all degrees. The fully open inputs also give all three parts
-of Theorem 2 through
-[`higherOrderRegularity_unitBond_holds`](PercolationClusterHomogenization/Proofs/Regularity/HigherOrderRegularityUnitBond.lean).
+[`mesoscopicContinuumPolynomialDecay_unitBond_with_dimension_exponent`](PercolationClusterHomogenization/Proofs/Regularity/UnitBondMesoscopicFixedTail.lean)
+proves (7.18) on balls about the origin. For each dimension `d ≥ 2`, it chooses a
+positive exponent `s` before quantifying over the strictly supercritical
+unit-bond parameters `𝔭_c(d) < p ≤ 1`. For each law the same measurable scale and
+almost-sure event serve all degrees. On that event the infinite cluster is unique.
+The scale satisfies `𝒳 ≤ O_s(Θ)`. The radius-decay exponent and constants can
+depend on the law. The norm divides
+the square sum by `R^d`, which differs from the Euclidean volume normalization
+`|B_R|` by a dimensional factor that cancels in (7.18).
 
-[`mesoscopicContinuumPolynomialDecay_holds`](PercolationClusterHomogenization/Proofs/Regularity/GeneralMesoscopicRegularity.lean)
-proves (7.18) on balls about the origin for a fixed Bernoulli bond law with
-`d ≥ 2` and `𝔭_c(d) < p < 1`. The same measurable random scale and almost-sure event
-serve all polynomial degrees. The norm divides the square sum by `R^d`, which
-differs from the volume normalization `|B_R|` by a dimensional factor that cancels
-in (7.18). The stretched-exponential exponent may depend on the bond parameter.
+The dimension-only tail uses fixed orders for the partition and reach moments.
+The harmonic comparison is the discrete Dirichlet solution of a cube average
+of the coarsening. Its energy comparisons use the variational estimates for
+`μ` and `ν` and a cutoff at the boundary of the comparison cube.
+The transfer to polynomial excess decay preserves the scale exponent through
+the density and partition moment bounds.
+
+At `p = 1`, the law is concentrated on the full lattice. The deterministic
+lattice estimate uses the inverse-radius error and one scale for all degrees.
+The same fully open inputs give all three parts of Theorem 2 through
+[`higherOrderRegularity_unitBond_holds`](PercolationClusterHomogenization/Proofs/Regularity/HigherOrderRegularityUnitBond.lean).
 
 The coarsened function is compared with lattice harmonic polynomials at an
 intermediate radius using the lattice form of Lemma 7.2. A partition-moment

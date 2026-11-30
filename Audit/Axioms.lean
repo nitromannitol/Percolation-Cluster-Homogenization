@@ -1356,3 +1356,16 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Percolation.CoarseData.sum_rpow_le_of_latticeSobolevZeroOn_reach
 #print axioms Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary
 #print axioms Rigidity.Percolation.exists_partition_sum_rpow_le_of_coarsen_eq_zero_on_open_boundary
+
+-- Dimension-dependent scale exponent in Armstrong and Dario, Lemma 7.3
+#print axioms Rigidity.Dirichlet.exists_smoothed_datum_mu_bounds
+#print axioms Rigidity.Dirichlet.exists_smoothed_dirichlet_approximation
+#print axioms Rigidity.Proofs.Regularity.fixedMismatch_interpolation_exponent
+#print axioms Rigidity.Proofs.Regularity.smoothing_mismatch_le_cutoff_rate
+#print axioms Rigidity.Proofs.Regularity.exists_smoothing_input_rates_of_parent_norms
+#print axioms Rigidity.Proofs.Regularity.smoothingInputExponent_pos
+#print axioms Rigidity.Proofs.Regularity.exists_smoothing_stochastic_inputs
+#print axioms Rigidity.Proofs.Regularity.exists_cubeHarmonicDist_le_of_smoothed_comparison
+#print axioms Rigidity.Proofs.Regularity.exists_cubeHarmonicApproximation_half_power_of_smoothed_comparison
+#print axioms Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_of_halfPower_fixedExponent
+#print axioms Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_with_dimension_exponent
