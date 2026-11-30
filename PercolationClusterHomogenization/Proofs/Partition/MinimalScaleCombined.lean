@@ -78,10 +78,10 @@ theorem exists_events_stoppingSize_le (μ : Measure (Configuration d)) [IsProbab
     fun ω m hω x hx => not_lt.1 fun hlt => hω ⟨x, hx, hlt⟩⟩
 
 /-- The exceptional events of the bound on `∑_{x ∈ Q_m} 3^{τ n(x)}`. -/
-theorem exists_events_sum_pow_partitionCube_le [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+theorem exists_events_sum_pow_partitionCube_le_with_exponent [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
     (hpc : criticalProbability d < (p : ℝ)) (τ : ℕ) :
     ∃ E : ℕ → Set (Configuration d), (∀ m, MeasurableSet (E m)) ∧
-      (∃ (C : ℝ≥0∞) (c s : ℝ), C ≠ ∞ ∧ 0 < c ∧ 0 < s ∧ ∀ m, latticeBondLaw d p (E m) ≤
+      (∃ (C : ℝ≥0∞) (c s : ℝ), C ≠ ∞ ∧ 0 < c ∧ 0 < s ∧ s = (1 : ℝ) / (2 * (d + τ + 1) : ℕ) ∧ ∀ m, latticeBondLaw d p (E m) ≤
         C * ENNReal.ofReal (Real.exp (-c * ((3 : ℝ) ^ m) ^ s))) ∧
       ∃ Cf : ℝ, ∀ ω : Configuration d, PartitionEvent ω → ∀ m : ℕ, ω ∉ E m →
         ∑ x ∈ (originCube d m).toIntegerCube.vertices,
@@ -279,21 +279,36 @@ theorem exists_events_sum_pow_partitionCube_le [NeZero d] (hd : 2 ≤ d) {p : un
       _ = Ctot * ENNReal.ofReal (Real.exp (-c' * x)) := by
           rw [hCtot]
           ring
-  refine ⟨E, hEm, ⟨Ctot, c', (1 : ℝ) / K, hCtot_ne, hc', by positivity, hE⟩, Cfin,
+  refine ⟨E, hEm, ⟨Ctot, c', (1 : ℝ) / K, hCtot_ne, hc', by positivity, rfl, hE⟩, Cfin,
     fun ω hP m hω => ?_⟩
   have h : ¬ (Cfin * 3 ^ (d * m) <
       ∑ x ∈ (originCube d m).toIntegerCube.vertices, f x ω ^ τ) := hω
   rw [hsize ω hP m] at h
   exact not_lt.1 h
 
+/-- The exceptional events for the partition moment, with the exponent left existential. -/
+theorem exists_events_sum_pow_partitionCube_le [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) (τ : ℕ) :
+    ∃ E : ℕ → Set (Configuration d), (∀ m, MeasurableSet (E m)) ∧
+      (∃ (C : ℝ≥0∞) (c s : ℝ), C ≠ ∞ ∧ 0 < c ∧ 0 < s ∧ ∀ m, latticeBondLaw d p (E m) ≤
+        C * ENNReal.ofReal (Real.exp (-c * ((3 : ℝ) ^ m) ^ s))) ∧
+      ∃ Cf : ℝ, ∀ ω : Configuration d, PartitionEvent ω → ∀ m : ℕ, ω ∉ E m →
+        ∑ x ∈ (originCube d m).toIntegerCube.vertices,
+          (3 : ℝ) ^ (τ * (partitionCube ω x).scale) ≤ Cf * 3 ^ (d * m) := by
+  obtain ⟨E, hEm, ⟨C, c, s, hC, hc, hs, _, hE⟩, Cf, hCf⟩ :=
+    exists_events_sum_pow_partitionCube_le_with_exponent hd hpc τ
+  exact ⟨E, hEm, ⟨C, c, s, hC, hc, hs, hE⟩, Cf, hCf⟩
+
 /-- **Armstrong and Dario, Proposition 2.4** (minimal scales for the partition `𝒫`). For
 supercritical bond percolation on `ℤᵈ`, `d ≥ 2`, and every `t ∈ ℕ`, there are `C`, `s > 0` and a
 measurable random scale `M`, finite almost surely, with a stretched-exponential moment of order `s`
 such that, almost surely, whenever `M < 3ᵐ`, `Λ_t(Q_m) = 3^{-d m} ∑_{x ∈ cl(Q_m)} 3^{t n(x)} ≤ C`
 and every vertex of `Q_m` lies in a partition cube of side at most `3^{d m / (d + t)}`. -/
-theorem exists_minimalScale [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+theorem exists_minimalScale_with_exponent [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
     (hpc : criticalProbability d < (p : ℝ)) (t : ℕ) :
-    ∃ C s : ℝ, 0 < s ∧ ∃ M : Configuration d → ℝ≥0∞, Measurable M ∧
+    ∃ C s : ℝ, 0 < s ∧
+      s = min ((1 : ℝ) / (2 * (2 * d + t + 1) : ℕ)) ((d : ℝ) / (d + t)) ∧
+      ∃ M : Configuration d → ℝ≥0∞, Measurable M ∧
       (∀ᵐ ω ∂(latticeBondLaw d p), M ω ≠ ∞) ∧
       (∃ θ : ℝ, 0 < θ ∧
         Integrable (fun ω => Real.exp (((M ω).toReal / θ) ^ s)) (latticeBondLaw d p) ∧
@@ -307,8 +322,8 @@ theorem exists_minimalScale [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
   have hd0 : (0 : ℝ) < d := by exact_mod_cast (show 0 < d by omega)
   have hα : (0 : ℝ) < (d : ℝ) / (d + t) := by positivity
   obtain ⟨hae, ⟨θ, hθ, hmom⟩, -⟩ := partition_estimates hd hpc
-  obtain ⟨E1, hE1m, ⟨C1, c1, s1, hC1, hc1, hs1, hE1⟩, Cf, hCf⟩ :=
-    exists_events_sum_pow_partitionCube_le hd hpc (t + d)
+  obtain ⟨E1, hE1m, ⟨C1, c1, s1, hC1, hc1, hs1, hs1eq, hE1⟩, Cf, hCf⟩ :=
+    exists_events_sum_pow_partitionCube_le_with_exponent hd hpc (t + d)
   obtain ⟨E2, hE2m, ⟨C2, c2, hC2, hc2, hE2⟩, hE2prop⟩ :=
     exists_events_stoppingSize_le μ hθ hmom (originCube d) (fun _ => rfl) hα
   set s : ℝ := min s1 ((d : ℝ) / (d + t)) with hsdef
@@ -346,7 +361,9 @@ theorem exists_minimalScale [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
       (Real.one_lt_rpow (by norm_num) hs) hc (fun n => by
         rw [Real.rpow_pow_comm (show (0 : ℝ) ≤ 3 by norm_num) s n]
         exact hE n)
-  refine ⟨Cf, s, hs, exceptionalScale E, measurable_exceptionalScale E hEm, hfin,
+  have hsExplicit : s = min ((1 : ℝ) / (2 * (2 * d + t + 1) : ℕ)) ((d : ℝ) / (d + t)) := by
+    rw [hsdef, hs1eq, show d + (t + d) + 1 = 2 * d + t + 1 by omega]
+  refine ⟨Cf, s, hs, hsExplicit, exceptionalScale E, measurable_exceptionalScale E hEm, hfin,
     ⟨θ', hθ', hint, hle⟩, ?_⟩
   filter_upwards [hae] with ω hP m hm
   have hnot : ω ∉ E m := by
@@ -363,5 +380,22 @@ theorem exists_minimalScale [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
   · rw [← TriadicCube.stoppingSize_eq_of_mem (mem_partitionCube hP x)
       (partitionCube_spec hP x).2]
     exact hE2prop ω m hn2 x hx
+
+/-- Minimal scales for partition moments and sizes, with the exponent left existential. -/
+theorem exists_minimalScale [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) (t : ℕ) :
+    ∃ C s : ℝ, 0 < s ∧ ∃ M : Configuration d → ℝ≥0∞, Measurable M ∧
+      (∀ᵐ ω ∂(latticeBondLaw d p), M ω ≠ ∞) ∧
+      (∃ θ : ℝ, 0 < θ ∧
+        Integrable (fun ω => Real.exp (((M ω).toReal / θ) ^ s)) (latticeBondLaw d p) ∧
+        (∫ ω, Real.exp (((M ω).toReal / θ) ^ s) ∂(latticeBondLaw d p)) ≤ 2) ∧
+      ∀ᵐ ω ∂(latticeBondLaw d p), ∀ m : ℕ, M ω < 3 ^ m →
+        (∑ x ∈ partitionClosure ω (originCube d m).toIntegerCube.vertices,
+          (3 : ℝ) ^ (t * (partitionCube ω x).scale)) / 3 ^ (d * m) ≤ C ∧
+        ∀ x ∈ (originCube d m).vertices,
+          (3 : ℝ) ^ (partitionCube ω x).scale ≤ ((3 : ℝ) ^ m) ^ ((d : ℝ) / (d + t)) := by
+  obtain ⟨C, s, hs, _, M, hMm, hMfin, hMmom, hM⟩ :=
+    exists_minimalScale_with_exponent hd hpc t
+  exact ⟨C, s, hs, M, hMm, hMfin, hMmom, hM⟩
 
 end Rigidity.Percolation

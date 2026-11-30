@@ -214,26 +214,20 @@ def CubeSubaddGood (p : unitInterval) (ω : Configuration d) (V : TriadicCube d)
       |cubeNu ω V ((cubeAhom p)⁻¹ *ᵥ q) - 1 / 2 * ∑ i, q i * ((cubeAhom p)⁻¹ *ᵥ q) i| ≤
         K * (∑ i, q i ^ 2) * lam ^ V.scale
 
-/-- **Lemma 5.3 on the event of small partition cubes**: if the partition cubes of `U` have scale
-at most `ℓ ≤ scale U` and `ρ(U) ≤ T`, then `U` is in the good event of Proposition 5.2 with the
-bound `B = ρ-part + Y-part` computed from `T`, `Yc(ℓ) 3^{-scale U/2}` and `d² K² 3^{2ℓ(d-1)}`. -/
-theorem cubeSubaddGood_of_sizeLe (hd : 0 < d) (p : unitInterval) {U : TriadicCube d} {ℓ : ℕ}
-    (hSL : PartitionSizeLe ω U ℓ) (hℓU : ℓ ≤ U.scale) {S : ℝ} (hS0 : 0 ≤ S)
-    (hSb : ∀ v : Fin d → ℝ, ∑ i, |((cubeAhom p)⁻¹ *ᵥ v) i| ≤ S * ∑ i, |v i|) {T B lam : ℝ}
-    (hρ : cubeRho p ω U ≤ T)
-    (hB : T + d * (comparisonCap d ℓ * (1 / √((3 : ℝ) ^ U.scale))) * S +
-      d / 2 * (2 * d * (comparisonCap d ℓ * (1 / √((3 : ℝ) ^ U.scale))) * S +
-        √(4 * d * (d * d * coarseGradConstant d ^ 2 * ((3 : ℝ) ^ ℓ) ^ (2 * (d - 1)) + 1) *
-          (T + comparisonCap d ℓ * (1 / √((3 : ℝ) ^ U.scale)) * S))) ≤ B * lam ^ U.scale) :
+/-- The energy-defect comparison with separate bounds on the boundary error and the moment
+of the partition sizes. -/
+theorem cubeSubaddGood_of_bounds (hd : 0 < d) (p : unitInterval) {U : TriadicCube d}
+    (hP : PartitionEvent ω) (hU : PartitionResolved ω U) {S : ℝ} (hS0 : 0 ≤ S)
+    (hSb : ∀ v : Fin d → ℝ, ∑ i, |((cubeAhom p)⁻¹ *ᵥ v) i| ≤ S * ∑ i, |v i|)
+    {T Yb Λb B lam : ℝ} (hρ : cubeRho p ω U ≤ T)
+    (hY : cubeComparisonError ω U ≤ Yb) (hΛ : cubeMuBound ω U ≤ Λb)
+    (hB : T + d * Yb * S + d / 2 * (2 * d * Yb * S +
+        √(4 * d * (Λb + 1) * (T + Yb * S))) ≤ B * lam ^ U.scale) :
     CubeSubaddGood p ω U B lam := by
-  have hU : PartitionResolved ω U := hSL.resolved subset_rfl hℓU
-  have hY := cubeComparisonError_le_of_sizeLe hd hSL
   have hY0 := cubeComparisonError_nonneg ω U
-  have hΛ := cubeMuBound_le_of_sizeLe hSL (subset_rfl : U.vertices ⊆ U.vertices)
   have hΛ0 := cubeMuBound_nonneg ω U
+  have hΛb0 := hΛ0.trans hΛ
   have hρ0 := cubeRho_nonneg hd p ω U
-  set Yb : ℝ := comparisonCap d ℓ * (1 / √((3 : ℝ) ^ U.scale)) with hYb
-  set Λb : ℝ := d * d * coarseGradConstant d ^ 2 * ((3 : ℝ) ^ ℓ) ^ (2 * (d - 1)) with hΛb
   have hsq : √(4 * d * (cubeMuBound ω U + 1) * (cubeRho p ω U + cubeComparisonError ω U * S)) ≤
       √(4 * d * (Λb + 1) * (T + Yb * S)) := by
     refine Real.sqrt_le_sqrt ?_
@@ -271,16 +265,32 @@ theorem cubeSubaddGood_of_sizeLe (hd : 0 < d) (p : unitInterval) {U : TriadicCub
       linarith
     have k3 := mul_le_mul_of_nonneg_left (add_le_add k2 hsq) (by positivity : (0 : ℝ) ≤ d / 2)
     linarith
-  refine ⟨hSL.1, hU, fun q => ?_, fun q => ?_⟩
-  · have h := (cube_minimalset hd p hSL.1 hU hS0 hSb q).1
+  refine ⟨hP, hU, fun q => ?_, fun q => ?_⟩
+  · have h := (cube_minimalset hd p hP hU hS0 hSb q).1
     have hq0 : 0 ≤ ∑ i, q i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg (q i)
     calc _ ≤ _ := h
       _ ≤ B * lam ^ U.scale * ∑ i, q i ^ 2 := mul_le_mul_of_nonneg_right hμb hq0
       _ = B * (∑ i, q i ^ 2) * lam ^ U.scale := by ring
-  · have h := (cube_minimalset hd p hSL.1 hU hS0 hSb q).2
+  · have h := (cube_minimalset hd p hP hU hS0 hSb q).2
     have hq0 : 0 ≤ ∑ i, q i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg (q i)
     calc _ ≤ _ := h
       _ ≤ B * lam ^ U.scale * ∑ i, q i ^ 2 := mul_le_mul_of_nonneg_right hνb hq0
       _ = B * (∑ i, q i ^ 2) * lam ^ U.scale := by ring
+
+/-- **Lemma 5.3 on the event of small partition cubes**: if the partition cubes of `U` have scale
+at most `ℓ ≤ scale U` and `ρ(U) ≤ T`, then `U` is in the good event of Proposition 5.2 with the
+bound `B = ρ-part + Y-part` computed from `T`, `Yc(ℓ) 3^{-scale U/2}` and `d² K² 3^{2ℓ(d-1)}`. -/
+theorem cubeSubaddGood_of_sizeLe (hd : 0 < d) (p : unitInterval) {U : TriadicCube d} {ℓ : ℕ}
+    (hSL : PartitionSizeLe ω U ℓ) (hℓU : ℓ ≤ U.scale) {S : ℝ} (hS0 : 0 ≤ S)
+    (hSb : ∀ v : Fin d → ℝ, ∑ i, |((cubeAhom p)⁻¹ *ᵥ v) i| ≤ S * ∑ i, |v i|) {T B lam : ℝ}
+    (hρ : cubeRho p ω U ≤ T)
+    (hB : T + d * (comparisonCap d ℓ * (1 / √((3 : ℝ) ^ U.scale))) * S +
+      d / 2 * (2 * d * (comparisonCap d ℓ * (1 / √((3 : ℝ) ^ U.scale))) * S +
+        √(4 * d * (d * d * coarseGradConstant d ^ 2 * ((3 : ℝ) ^ ℓ) ^ (2 * (d - 1)) + 1) *
+          (T + comparisonCap d ℓ * (1 / √((3 : ℝ) ^ U.scale)) * S))) ≤ B * lam ^ U.scale) :
+    CubeSubaddGood p ω U B lam := by
+  exact cubeSubaddGood_of_bounds hd p hSL.1 (hSL.resolved subset_rfl hℓU) hS0 hSb hρ
+    (cubeComparisonError_le_of_sizeLe hd hSL)
+    (cubeMuBound_le_of_sizeLe hSL (subset_rfl : U.vertices ⊆ U.vertices)) hB
 
 end Rigidity.Percolation

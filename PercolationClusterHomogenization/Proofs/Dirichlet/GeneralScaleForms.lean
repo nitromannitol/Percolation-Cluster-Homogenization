@@ -42,12 +42,20 @@ theorem isOsBond_toReal_of_exp_moment {p : unitInterval} {M : Configuration d �
 
 /-- **Both bounds of (2.13) for the partition into good cubes** (Armstrong and Dario,
 Proposition 2.4, every dimension `d ≥ 2`, `p > p_c(d)`), for real exponents `t ≥ 1`. -/
-theorem cubeMinimalScales_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
-    (hpc : criticalProbability d < (p : ℝ)) : CubeMinimalScales d p := by
-  intro t ht
+theorem cubeMinimalScales_with_exponent [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) (t : ℝ) (ht : 1 ≤ t) :
+    ∃ s C : ℝ, 0 < s ∧ 0 < C ∧
+      s = min ((1 : ℝ) / (2 * (2 * d + ⌈t⌉₊ + 1) : ℕ)) ((d : ℝ) / (d + ⌈t⌉₊)) ∧
+    ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧ IsOsBond d p M s C ∧
+      ∀ᵐ ω ∂latticeBondLaw d p, ∀ m : ℕ, M ω ≤ 3 ^ m →
+        (∑ x ∈ (⟨m, 0⟩ : TriadicCube d).toIntegerCube.vertices,
+            ((3 : ℝ) ^ (partitionCube ω x).scale) ^ t) / ((3 : ℝ) ^ m) ^ d ≤ C ∧
+          ∀ x ∈ (⟨m, 0⟩ : TriadicCube d).vertices,
+            (3 : ℝ) ^ (partitionCube ω x).scale ≤ (3 : ℝ) ^ ((d : ℝ) * m / (d + t)) := by
   set τ := ⌈t⌉₊ with hτ
   have htτ : t ≤ τ := Nat.le_ceil t
-  obtain ⟨C, s, hs, M, hMm, hMfin, ⟨θ, hθ, hint, hle⟩, hM⟩ := exists_minimalScale hd hpc τ
+  obtain ⟨C, s, hs, hsExplicit, M, hMm, hMfin, ⟨θ, hθ, hint, hle⟩, hM⟩ :=
+    exists_minimalScale_with_exponent hd hpc τ
   have hos0 := isOsBond_toReal_of_exp_moment (p := p) hθ hint hle
   have hmT : Measurable fun ω => (M ω).toReal := hMm.ennreal_toReal
   have hos1 := Rigidity.Proofs.S2.IsOsBond.max hs hθ (by positivity) hmT measurable_const hos0
@@ -59,7 +67,7 @@ theorem cubeMinimalScales_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
   have hCf0 : 0 < Cf := lt_of_lt_of_le one_pos ((le_max_right _ _).trans (le_max_left _ _))
   have hmeas : Measurable fun ω => 2 * max (M ω).toReal 1 :=
     (hmT.max measurable_const).const_mul 2
-  refine ⟨s, Cf, hs, hCf0, fun ω => 2 * max (M ω).toReal 1, hmeas,
+  refine ⟨s, Cf, hs, hCf0, hsExplicit, fun ω => 2 * max (M ω).toReal 1, hmeas,
     fun ω => by positivity,
     Rigidity.Proofs.S2.IsOsBond.mono_scale hs hθ'0 (le_max_right _ _) hmeas hos2, ?_⟩
   filter_upwards [hM, hMfin, (partition_estimates hd hpc).1] with ω hω hfin hP m hm
@@ -108,6 +116,14 @@ theorem cubeMinimalScales_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
     have ht0 : (0 : ℝ) < d + t := by linarith
     have hτ0 : (0 : ℝ) < d + τ := by linarith
     exact div_le_div_of_nonneg_left (by positivity) ht0 (by linarith)
+
+/-- The partition scales of (2.13), with their tail exponents left existential. -/
+theorem cubeMinimalScales_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) : CubeMinimalScales d p := by
+  intro t ht
+  obtain ⟨s, C, hs, hC, _, M, hMm, hM0, hMos, hM⟩ :=
+    cubeMinimalScales_with_exponent hd hpc t ht
+  exact ⟨s, C, hs, hC, M, hMm, hM0, hMos, hM⟩
 
 /-- **Proposition 5.13 on the triadic cubes of scale `⌈m/8⌉`** (Armstrong and Dario,
 Definition 5.12, Proposition 5.13 and (6.10)-(6.11), every dimension `d ≥ 2`, `p > p_c(d)`). -/
