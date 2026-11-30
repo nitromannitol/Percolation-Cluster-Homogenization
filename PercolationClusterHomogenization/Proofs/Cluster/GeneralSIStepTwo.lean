@@ -57,16 +57,17 @@ theorem exp_neg_mul_three_pow_le_inv_mul_pow {c r : ℝ} (hc : 0 < c) (hr : 1 / 
     _ = c⁻¹ * ((3 : ℝ) ^ n)⁻¹ := by rw [mul_inv]
     _ ≤ c⁻¹ * r ^ n := mul_le_mul_of_nonneg_left h2 (inv_nonneg.2 hc.le)
 
-/-- **The expectation of the truncated stationary version** (every dimension `d ≥ 2`, given the
-bound of Lemma 5.9): `E[ρ_stat(V) ∧ C₁] ≤ C (1 + C₁) r^n` for every triadic cube `V` of scale `n`,
-from display (5.42) and the localization of the partition. -/
-theorem exists_integral_min_cubeRhoStat_le_of_decay [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+/-- The mean of the truncated stationary energy defect is bounded by the geometric mean error
+in (5.42) plus the truncation level times the localization failure probability. -/
+theorem exists_integral_min_cubeRhoStat_le_mean_add_localization [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
     (hpc : criticalProbability d < (p : ℝ)) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
     (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
     (h59 : ∀ n, N₉ ≤ n → cubeOmegaD (d := d) p n ≤
       C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * cubeTau (d := d) p l) :
-    ∃ C r : ℝ, 0 ≤ C ∧ 1 / 3 ≤ r ∧ r < 1 ∧ ∀ (V : TriadicCube d) {C₁ : ℝ}, 0 ≤ C₁ →
-      ∫ ω, min (cubeRhoStat p V ω) C₁ ∂(latticeBondLaw d p) ≤ C * (1 + C₁) * r ^ V.scale := by
+    ∃ C r A a : ℝ, 0 ≤ C ∧ 1 / 3 ≤ r ∧ r < 1 ∧ 0 ≤ A ∧ 0 < a ∧
+      ∀ (V : TriadicCube d) {C₁ : ℝ}, 0 ≤ C₁ →
+        ∫ ω, min (cubeRhoStat p V ω) C₁ ∂(latticeBondLaw d p) ≤
+          C * r ^ V.scale + A * Real.exp (-a * (3 : ℝ) ^ V.scale) * C₁ := by
   have hd0 : 0 < d := by omega
   obtain ⟨C, r₀, hC, hr₀0, hr₀1, hM⟩ :=
     exists_cubeRho_majorant_of_decay hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
@@ -75,7 +76,7 @@ theorem exists_integral_min_cubeRhoStat_le_of_decay [NeZero d] (hd : 2 ≤ d) {p
   have hr0 : 0 < r := by rw [hr]; exact lt_max_of_lt_left hr₀0
   have hr13 : 1 / 3 ≤ r := by rw [hr]; exact le_max_right _ _
   have hr1 : r < 1 := by rw [hr]; exact max_lt hr₀1 (by norm_num)
-  refine ⟨C + Cg.toReal * c⁻¹, r, by positivity, hr13, hr1, fun V C₁ hC₁ => ?_⟩
+  refine ⟨C, r, Cg.toReal, c, hC, hr13, hr1, ENNReal.toReal_nonneg, hc, fun V C₁ hC₁ => ?_⟩
   set μ := latticeBondLaw d p with hμ
   set n := V.scale with hn
   have hg : Continuous fun y : ℝ => min y C₁ := continuous_id.min continuous_const
@@ -130,24 +131,26 @@ theorem exists_integral_min_cubeRhoStat_le_of_decay [NeZero d] (hd : 2 ≤ d) {p
       _ = Cg.toReal * Real.exp (-c * (3 : ℝ) ^ n) := by
           rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.exp_pos _).le]
           rfl
-  have hexp := exp_neg_mul_three_pow_le_inv_mul_pow (r := r) hc
-    (by rw [hr]; exact le_max_right _ _) n
   have hrr : r₀ ^ n ≤ r ^ n := pow_le_pow_left₀ hr₀0.le (by rw [hr]; exact le_max_left _ _) n
-  have hCg0 : 0 ≤ Cg.toReal := ENNReal.toReal_nonneg
-  have hrn : 0 ≤ r ^ n := by positivity
-  have k1 : ∫ ω, Φ ω ∂μ ≤ C * r ^ n := hΦint.trans (mul_le_mul_of_nonneg_left hrr hC)
-  have k2 : μ.real {ω | ¬ CubeLocalGood ω W} * C₁ ≤ Cg.toReal * c⁻¹ * r ^ n * C₁ := by
-    have := mul_le_mul_of_nonneg_left hexp hCg0
-    have h3 : μ.real {ω | ¬ CubeLocalGood ω W} ≤ Cg.toReal * c⁻¹ * r ^ n := by
-      calc μ.real {ω | ¬ CubeLocalGood ω W} ≤ Cg.toReal * Real.exp (-c * (3 : ℝ) ^ n) := hP
-        _ ≤ Cg.toReal * (c⁻¹ * r ^ n) := this
-        _ = Cg.toReal * c⁻¹ * r ^ n := by ring
-    exact mul_le_mul_of_nonneg_right h3 hC₁
-  have k3 : C * r ^ n + Cg.toReal * c⁻¹ * r ^ n * C₁ ≤
-      (C + Cg.toReal * c⁻¹) * (1 + C₁) * r ^ n := by
-    have hci : 0 ≤ c⁻¹ := inv_nonneg.2 hc.le
-    nlinarith [mul_nonneg (mul_nonneg hC hC₁) hrn, mul_nonneg (mul_nonneg hCg0 hci) hrn]
-  linarith
+  have hmean : ∫ ω, Φ ω ∂μ ≤ C * r ^ n := hΦint.trans (mul_le_mul_of_nonneg_left hrr hC)
+  exact h1.trans (add_le_add hmean (mul_le_mul_of_nonneg_right hP hC₁))
+
+/-- A geometric bound for the mean of the truncated stationary local energy defect. -/
+theorem exists_integral_min_cubeRhoStat_le_of_decay [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
+    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
+    (h59 : ∀ n, N₉ ≤ n → cubeOmegaD (d := d) p n ≤
+      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * cubeTau (d := d) p l) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 1 / 3 ≤ r ∧ r < 1 ∧ ∀ (V : TriadicCube d) {C₁ : ℝ}, 0 ≤ C₁ →
+      ∫ ω, min (cubeRhoStat p V ω) C₁ ∂(latticeBondLaw d p) ≤ C * (1 + C₁) * r ^ V.scale := by
+  obtain ⟨C, r, A, a, hC, hr13, hr1, hA, ha, hmean⟩ :=
+    exists_integral_min_cubeRhoStat_le_mean_add_localization hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
+  refine ⟨C + A * a⁻¹, r, by positivity, hr13, hr1, fun V C₁ hC₁ => (hmean V hC₁).trans ?_⟩
+  have he := exp_neg_mul_three_pow_le_inv_mul_pow (r := r) ha hr13 V.scale
+  have hA₁ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left he hA) hC₁
+  have hrn : 0 ≤ r ^ V.scale := pow_nonneg (by linarith) _
+  have hainv : 0 ≤ a⁻¹ := inv_nonneg.2 ha.le
+  nlinarith [mul_nonneg (mul_nonneg hC hC₁) hrn, mul_nonneg (mul_nonneg hA hainv) hrn]
 
 /-- The cubes `⟨n, a + 27 b⟩` for distinct `b` have disjoint local regions. -/
 theorem disjoint_localRegion_add_smul (n : ℕ) (a : Vertex d) {b b' : Vertex d}

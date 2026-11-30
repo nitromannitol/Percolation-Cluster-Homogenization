@@ -126,6 +126,61 @@ theorem cubeRhoCap_pos (d : ℕ) (S : ℝ) (ℓ : ℕ) : 0 < cubeRhoCap d S ℓ 
   unfold cubeRhoCap
   positivity
 
+/-- The deterministic assembly of the energy defect from the truncated local sums,
+on the partition-size and local-agreement events. -/
+theorem cubeRho_le_of_cappedClassSum [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) {ω : Configuration d}
+    {n j ℓ : ℕ} (hℓn : ℓ ≤ n) {S t : ℝ}
+    (hSb : ∀ v : Fin d → ℝ, ∑ i, |((cubeAhom p)⁻¹ *ᵥ v) i| ≤ S * ∑ i, |v i|)
+    (hSL : PartitionSizeLe ω ⟨n + 3 + j, 0⟩ ℓ)
+    (hSG : ∀ V ∈ (⟨n + 3 + j, 0⟩ : TriadicCube d).subcubesAt n, CubeStatGood ω V)
+    (hS : (∑ a ∈ (⟨3, 0⟩ : TriadicCube d).toIntegerCube.vertices,
+      ∑ b ∈ (⟨j, 0⟩ : TriadicCube d).toIntegerCube.vertices,
+        min (cubeRhoStat p ⟨n, a + (27 : ℤ) • b⟩ ω) (cubeRhoCap d S ℓ)) ≤
+      ((⟨3, 0⟩ : TriadicCube d).toIntegerCube.vertices.card : ℝ) *
+        ((⟨j, 0⟩ : TriadicCube d).toIntegerCube.vertices.card * t)) :
+    cubeRho p ω ⟨n + 3 + j, 0⟩ ≤
+      t + rhoSubaddConst d S ℓ * (1 / √((3 : ℝ) ^ n)) := by
+  let U : TriadicCube d := ⟨n + 3 + j, 0⟩
+  let A := (⟨3, 0⟩ : TriadicCube d).toIntegerCube.vertices
+  let B := (⟨j, 0⟩ : TriadicCube d).toIntegerCube.vertices
+  have hnU : n ≤ U.scale := show n ≤ n + 3 + j by omega
+  have havg := cubeRho_le_avg_add_of_sizeLe hd hSL hℓn hnU hSb
+  have hmin : ∀ V ∈ U.subcubesAt n, cubeRho p ω V = min (cubeRhoStat p V ω) (cubeRhoCap d S ℓ) := by
+    intro V hV
+    rw [cubeRhoStat_eq_of_good p (hSG V hV)]
+    have hle := cubeRho_le_of_sizeLe hd hpc hSL (TriadicCube.subset_of_mem_subcubesAt hnU hV)
+      (by rw [TriadicCube.scale_of_mem_subcubesAt hV]; exact hℓn) hSb
+    refine (min_eq_left (hle.trans ?_)).symm
+    unfold cubeRhoCap
+    linarith
+  have hsum : ∑ V ∈ U.subcubesAt n, cubeRho p ω V ≤ (A.card : ℝ) * ((B.card : ℝ) * t) := by
+    rw [Finset.sum_congr rfl hmin]
+    change (∑ V ∈ (⟨n + 3 + j, 0⟩ : TriadicCube d).subcubesAt n,
+      min (cubeRhoStat p V ω) (cubeRhoCap d S ℓ)) ≤ _
+    rw [sum_subcubesAt_eq_sum_sum_add_smul]
+    exact hS
+  have hcardA : (A.card : ℝ) = 27 ^ d := by
+    rw [TriadicCube.card_toIntegerCube_vertices]
+    change ((3 : ℝ) ^ 3) ^ d = _
+    norm_num
+  have hcardB : (B.card : ℝ) = ((3 : ℝ) ^ j) ^ d := by
+    rw [TriadicCube.card_toIntegerCube_vertices]
+    rfl
+  have hcardU : ((U.subcubesAt n).card : ℝ) = ((3 : ℝ) ^ (3 + j)) ^ d := by
+    rw [card_subcubesAt_eq_general hnU, Rigidity.Proofs.Multiscale.card_centers hnU,
+      show U.scale - n = 3 + j by dsimp [U]; omega]
+    push_cast
+    rfl
+  have hcnt : ((U.subcubesAt n).card : ℝ) = (A.card : ℝ) * (B.card : ℝ) := by
+    rw [hcardU, hcardA, hcardB, ← mul_pow, pow_add]
+    norm_num
+  have hpos : (0 : ℝ) < (U.subcubesAt n).card := by rw [hcardU]; positivity
+  have havg' : ((U.subcubesAt n).card : ℝ)⁻¹ * ∑ V ∈ U.subcubesAt n, cubeRho p ω V ≤ t := by
+    rw [inv_mul_le_iff₀ hpos, hcnt]
+    linarith
+  exact havg.trans (by linarith only [havg'])
+
 /-- **Lemma 5.11 of Armstrong and Dario** (every dimension `d ≥ 2`, given the bound of Lemma 5.9,
 in the form of a tail bound): for `ℓ ≤ n`, off an event of probability at most
 `|□_{n+3+j}| 2 exp(-a 3^{ℓ+3}) + 3^{d(3+j)} 2 C₂ exp(-c 3ⁿ) + 27ᵈ exp(-3^{dj} rⁿ)`, the partition
@@ -195,29 +250,7 @@ theorem exists_cubeRho_tail_of_decay [NeZero d] (hd : 2 ≤ d) {p : unitInterval
         (A.card : ℝ) * ((B.card : ℝ) * t) := not_lt.1 h3
     apply hω
     refine ⟨hSL, ?_⟩
-    have havg := cubeRho_le_avg_add_of_sizeLe hd hSL hℓn hnU hSb
-    have hmin : ∀ V ∈ U.subcubesAt n, cubeRho p ω V = min (cubeRhoStat p V ω) C₁ := by
-      intro V hV
-      rw [cubeRhoStat_eq_of_good p (hSG V hV)]
-      have hle := cubeRho_le_of_sizeLe hd hpc hSL (TriadicCube.subset_of_mem_subcubesAt hnU hV)
-        (by rw [TriadicCube.scale_of_mem_subcubesAt hV]; exact hℓn) hSb
-      refine (min_eq_left (hle.trans ?_)).symm
-      rw [hC₁, cubeRhoCap]
-      linarith
-    have hsum : ∑ V ∈ U.subcubesAt n, cubeRho p ω V ≤ (A.card : ℝ) * ((B.card : ℝ) * t) := by
-      rw [Finset.sum_congr rfl hmin, hU,
-        sum_subcubesAt_eq_sum_sum_add_smul n j (fun V => min (cubeRhoStat p V ω) C₁)]
-      exact hS3
-    have hcard : ((U.subcubesAt n).card : ℝ) = (A.card : ℝ) * (B.card : ℝ) := by
-      rw [hsubc, hAc, hBc, ← mul_pow, pow_add]
-      norm_num
-    have hcpos : (0 : ℝ) < (U.subcubesAt n).card := by
-      rw [hcard, hAc, hBc]
-      positivity
-    have havg' : ((U.subcubesAt n).card : ℝ)⁻¹ * ∑ V ∈ U.subcubesAt n, cubeRho p ω V ≤ t := by
-      rw [inv_mul_le_iff₀ hcpos, hcard]
-      linarith
-    linarith
+    exact cubeRho_le_of_cappedClassSum hd hpc hℓn hSb hSL hSG hS3
   have hP₁ : μ E₁ ≤ ENNReal.ofReal (((3 : ℝ) ^ (n + 3 + j)) ^ d *
       (2 * Real.exp (-a * (3 : ℝ) ^ (ℓ + 3)))) :=
     hreach U ℓ
