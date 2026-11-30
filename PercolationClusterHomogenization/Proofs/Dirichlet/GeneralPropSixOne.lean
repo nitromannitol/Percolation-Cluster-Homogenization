@@ -38,10 +38,9 @@ theorem TriadicCube.isLatticeInterior_of_mem_cubeInterior {U : TriadicCube d} {x
   · simp only [Pi.add_apply, Pi.sub_apply, unit, Pi.single_apply]
     split_ifs <;> constructor <;> omega
 
-/-- **Armstrong and Dario, Proposition 6.1**, in every dimension, from the energy comparisons of
-Lemmas 6.2 and 6.3 and the Poincaré inequality on the cluster. -/
-theorem cube_sum_sq_sub_uhom_le_of_poincare (hd : 0 < d) {P : ℝ} (hP0 : 0 ≤ P)
-    (hP : PartitionEvent ω) {m : ℕ}
+/-- The energy comparison for a lattice function and a cluster competitor with matching
+cluster boundary traces. -/
+theorem cube_sum_sq_sub_comparison_le_of_poincare {P : ℝ} (hP0 : 0 ≤ P) {m : ℕ}
     (hpoincare : ∀ f : Vertex d → ℝ,
       (∀ x, ¬(x ∈ crossingClusterVertices ω ⟨m, 0⟩ ∧
         (⟨m, 0⟩ : TriadicCube d).IsLatticeInterior x) → f x = 0) →
@@ -49,31 +48,22 @@ theorem cube_sum_sq_sub_uhom_le_of_poincare (hd : 0 < d) {P : ℝ} (hP0 : 0 ≤ 
         P * ∑ z ∈ crossingClusterVertices ω ⟨m, 0⟩, ∑ j : Fin d,
           (if z + unit j ∈ crossingClusterVertices ω ⟨m, 0⟩ ∧ (openGraph ω).Adj z (z + unit j) then
             (f (z + unit j) - f z) ^ 2 else 0))
-    (hU : PartitionResolved ω ⟨m, 0⟩) {σ : ℝ} {u : Vertex d → ℝ}
+    {σ : ℝ} {u v w : Vertex d → ℝ}
     (hu : (fun x : ↥(crossingClusterVertices ω ⟨m, 0⟩) => u x) ∈ cubeHarmonic ω ⟨m, 0⟩)
-    {v : Vertex d → ℝ}
-    (hv : ∀ x, x ∉ cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube →
-      v x = dirichletSolution (constCond fun _ => σ)
-        (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u) x)
+    (hv : ∀ x ∈ crossingClusterVertices ω ⟨m, 0⟩,
+      x ∉ cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube → v x = u x)
     {δ₁ δ₂ δ₃ : ℝ}
-    (h₁ : innerEdgeEnergy (constCond fun _ => σ) (⟨m, 0⟩ : TriadicCube d).toIntegerCube
-        (dirichletSolution (constCond fun _ => σ)
-          (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u)) ≤
+    (h₁ : innerEdgeEnergy (constCond fun _ => σ) (⟨m, 0⟩ : TriadicCube d).toIntegerCube w ≤
       innerEdgeEnergy (cubeCond ω ⟨m, 0⟩) (⟨m, 0⟩ : TriadicCube d).toIntegerCube u + δ₁)
     (h₂ : innerEdgeEnergy (cubeCond ω ⟨m, 0⟩) (⟨m, 0⟩ : TriadicCube d).toIntegerCube v ≤
-      innerEdgeEnergy (constCond fun _ => σ) (⟨m, 0⟩ : TriadicCube d).toIntegerCube
-        (dirichletSolution (constCond fun _ => σ)
-          (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u)) + δ₂)
-    (h₃ : ∑ x ∈ crossingClusterVertices ω ⟨m, 0⟩, (v x - dirichletSolution (constCond fun _ => σ)
-        (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u) x) ^ 2 ≤
-      δ₃) :
-    ∑ x ∈ crossingClusterVertices ω ⟨m, 0⟩, (u x - dirichletSolution (constCond fun _ => σ)
-        (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u) x) ^ 2 ≤
+      innerEdgeEnergy (constCond fun _ => σ) (⟨m, 0⟩ : TriadicCube d).toIntegerCube w + δ₂)
+    (h₃ : ∑ x ∈ crossingClusterVertices ω ⟨m, 0⟩, (v x - w x) ^ 2 ≤ δ₃) :
+    ∑ x ∈ crossingClusterVertices ω ⟨m, 0⟩, (u x - w x) ^ 2 ≤
       2 * (P * ((δ₁ + δ₂) / 1)) + 2 * δ₃ := by
   set U : TriadicCube d := ⟨m, 0⟩
   set Q := U.toIntegerCube
   set C := crossingClusterVertices ω U
-  set uh := dirichletSolution (constCond fun _ => σ) (cubeInterior Q) (cubeDatum hd hP m hU u)
+  set uh := w
   set c := cubeCond ω U
   set u' : Vertex d → ℝ := fun x => if x ∈ C then u x else v x with hu'
   have hu'C : ∀ x ∈ C, u' x = u x := fun x hx => by simp only [hu', if_pos hx]
@@ -98,11 +88,8 @@ theorem cube_sum_sq_sub_uhom_le_of_poincare (hd : 0 < d) {P : ℝ} (hP0 : 0 ≤ 
   have hvu : ∀ x, x ∉ cubeInterior Q → v x = u' x := by
     intro x hx
     by_cases hxC : x ∈ C
-    · rw [hu'C x hxC, hv x hx]
-      change dirichletSolution _ _ (cubeDatum hd hP m hU u) x = u x
-      rw [dirichletSolution_eq_of_not_mem _ _ _ hx]
-      unfold cubeDatum
-      exact boundaryInterpolation_of_mem _ _ (Finset.mem_filter.2 ⟨hxC, hx⟩)
+    · rw [hu'C x hxC]
+      exact hv x hxC hx
     · simp only [hu', if_neg hxC]
   set f : Vertex d → ℝ := fun x => v x - u' x with hf
   have hf0 : ∀ x, ¬(x ∈ C ∧ U.IsLatticeInterior x) → f x = 0 := by
@@ -151,6 +138,43 @@ theorem cube_sum_sq_sub_uhom_le_of_poincare (hd : 0 < d) {P : ℝ} (hP0 : 0 ≤ 
   calc ∑ x ∈ C, (u x - uh x) ^ 2 = ∑ x ∈ C, (u' x - uh x) ^ 2 :=
         Finset.sum_congr rfl fun x hx => by rw [hu'C x hx]
     _ ≤ _ := hfin
+/-- **Armstrong and Dario, Proposition 6.1**, in every dimension, from the energy comparisons of
+Lemmas 6.2 and 6.3 and the Poincaré inequality on the cluster. -/
+theorem cube_sum_sq_sub_uhom_le_of_poincare (hd : 0 < d) {P : ℝ} (hP0 : 0 ≤ P)
+    (hP : PartitionEvent ω) {m : ℕ}
+    (hpoincare : ∀ f : Vertex d → ℝ,
+      (∀ x, ¬(x ∈ crossingClusterVertices ω ⟨m, 0⟩ ∧
+        (⟨m, 0⟩ : TriadicCube d).IsLatticeInterior x) → f x = 0) →
+      ∑ x ∈ crossingClusterVertices ω ⟨m, 0⟩, f x ^ 2 ≤
+        P * ∑ z ∈ crossingClusterVertices ω ⟨m, 0⟩, ∑ j : Fin d,
+          (if z + unit j ∈ crossingClusterVertices ω ⟨m, 0⟩ ∧ (openGraph ω).Adj z (z + unit j) then
+            (f (z + unit j) - f z) ^ 2 else 0))
+    (hU : PartitionResolved ω ⟨m, 0⟩) {σ : ℝ} {u : Vertex d → ℝ}
+    (hu : (fun x : ↥(crossingClusterVertices ω ⟨m, 0⟩) => u x) ∈ cubeHarmonic ω ⟨m, 0⟩)
+    {v : Vertex d → ℝ}
+    (hv : ∀ x, x ∉ cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube →
+      v x = dirichletSolution (constCond fun _ => σ)
+        (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u) x)
+    {δ₁ δ₂ δ₃ : ℝ}
+    (h₁ : innerEdgeEnergy (constCond fun _ => σ) (⟨m, 0⟩ : TriadicCube d).toIntegerCube
+        (dirichletSolution (constCond fun _ => σ)
+          (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u)) ≤
+      innerEdgeEnergy (cubeCond ω ⟨m, 0⟩) (⟨m, 0⟩ : TriadicCube d).toIntegerCube u + δ₁)
+    (h₂ : innerEdgeEnergy (cubeCond ω ⟨m, 0⟩) (⟨m, 0⟩ : TriadicCube d).toIntegerCube v ≤
+      innerEdgeEnergy (constCond fun _ => σ) (⟨m, 0⟩ : TriadicCube d).toIntegerCube
+        (dirichletSolution (constCond fun _ => σ)
+          (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u)) + δ₂)
+    (h₃ : ∑ x ∈ crossingClusterVertices ω ⟨m, 0⟩, (v x - dirichletSolution (constCond fun _ => σ)
+        (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u) x) ^ 2 ≤
+      δ₃) :
+    ∑ x ∈ crossingClusterVertices ω ⟨m, 0⟩, (u x - dirichletSolution (constCond fun _ => σ)
+        (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u) x) ^ 2 ≤
+      2 * (P * ((δ₁ + δ₂) / 1)) + 2 * δ₃ := by
+  apply cube_sum_sq_sub_comparison_le_of_poincare hP0 hpoincare hu ?_ h₁ h₂ h₃
+  intro x hxC hx
+  rw [hv x hx, dirichletSolution_eq_of_not_mem _ _ _ hx]
+  unfold cubeDatum
+  exact boundaryInterpolation_of_mem _ _ (Finset.mem_filter.2 ⟨hxC, hx⟩)
 /-- Proposition 6.1 with the Poincaré constant from a bound on the partition-cell sizes. -/
 theorem cube_sum_sq_sub_uhom_le (hd : 0 < d) {K₀ : ℝ} (hK₀0 : 0 ≤ K₀)
     (hK₀ : ∀ (ω : Configuration d), PartitionEvent ω → ∀ (U : TriadicCube d)
