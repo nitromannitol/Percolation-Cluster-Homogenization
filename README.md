@@ -69,6 +69,7 @@ correctors satisfy `‖χ_q‖_{L̲²(𝒞_∞ ∩ B_r)} ≤ C |q| r^{1−δ}` (
 | Theorem 2 (iii), `k = 0`, and `dim 𝒜₀ = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` |
 | Theorem 2 (iii), `k = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_holds` |
 | Theorem 2 (ii), `k = 1`, in the form (1.18) | `Rigidity.Proofs.Regularity.correctorSublinearL2At_holds` |
+| Theorem 2 (i), `k = 1`: (1.17) for a fixed law with `𝔭_c(d) < p < 1` | `Rigidity.Proofs.Regularity.orderOneGlobalApproximation_holds` |
 | Theorem 2 (i), `k = 1`: `dim 𝒜₁ ≤ d + 1` | `Rigidity.Proofs.Regularity.GeneralDim.orderOneDimension_le` |
 | Theorem 2 (i), `k = 1`: each element of `𝒜₁` is a corrected plane with one slope | `Rigidity.Proofs.Regularity.GeneralDim.supercriticalBondCorrectorInput_holds` |
 | (1.22): the correctors oscillate on `𝒞_∞ ∩ B_R` by at most `\|q\|₁ O_s(C R^{1−δ})` | `Rigidity.Proofs.Regularity.GeneralDim.correctorOscSublinear_holds` |
@@ -145,8 +146,6 @@ The percolation results that the proofs use are proved as well:
 - **Theorem 2 for `k ≥ 2`**, in all three parts.
 - **The dimension-only tail exponent in Lemma 7.3.** The proved estimate uses an exponent
   that may depend on the bond law and covers `𝔭_c(d) < p < 1`.
-- **Theorem 2 (i) at `k = 1` in the quantitative form (1.17).** It is proved as the bound
-  `dim 𝒜₁ ≤ d + 1` together with (1.18) and the description of `𝒜₁` by corrected planes.
 - **Lemma 4.11 and the estimate (4.44)** of Proposition 4.10, which the Lean proofs do not use.
 - **Proposition 3.4 with the boundary condition `w = 0` on `∂_𝐚U`**; the other three cases are proved.
 - **Lemma 6.4 (i), (ii) and (iv) and Proposition 6.5**, which concern the continuum homogenized
@@ -178,7 +177,7 @@ cell.
 ## Checking the proofs
 
 - **No `sorry`, no `axiom`, no `native_decide`.** The library is compiled with `warningAsError`.
-- **Standard axioms only.** [`Audit/Axioms.lean`](Audit/Axioms.lean) prints the axioms of 1,047
+- **Standard axioms only.** [`Audit/Axioms.lean`](Audit/Axioms.lean) prints the axioms of 1,048
   declarations, and [`scripts/check_axioms.py`](scripts/check_axioms.py) fails on any axiom other
   than `propext`, `Classical.choice` and `Quot.sound`.
 - **Independent check of a statement.** Theorem 2 (iii) at `k = 0` has a comparator pair in

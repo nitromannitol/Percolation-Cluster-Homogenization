@@ -1107,6 +1107,8 @@ groups = {
          'Rigidity.Proofs.Regularity.fderiv_twice_polynomialEval_basis',
          'Rigidity.Proofs.Regularity.laplacian_polynomialEval',
          'Rigidity.Proofs.Regularity.polynomialLaplacian_eq_zero_iff'],
+    'Theorem 2 (i) at degree one: quantitative affine approximation':
+        ['Rigidity.Proofs.Regularity.orderOneGlobalApproximation_holds'],
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 

@@ -1147,3 +1147,6 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Proofs.Regularity.fderiv_twice_polynomialEval_basis
 #print axioms Rigidity.Proofs.Regularity.laplacian_polynomialEval
 #print axioms Rigidity.Proofs.Regularity.polynomialLaplacian_eq_zero_iff
+
+-- Theorem 2 (i) at degree one: quantitative affine approximation
+#print axioms Rigidity.Proofs.Regularity.orderOneGlobalApproximation_holds
