@@ -81,7 +81,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Proposition 6.5 | — | the continuum estimates are replaced by lattice interior estimates in the proof |
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.planarHarmonicApproximationTwo_holds`; `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The lattice-ball form used in the proof of Lemma 7.3, for the planar partition in `d = 2` and the good-cube partition in every `d ≥ 2`. The statement in (7.2) concerns continuum harmonic approximation on triadic cubes. |
 | Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic` | The abstract iteration assumes harmonic excess decay. The lattice result supplies that decay in every degree and retains the harmonic-approximation hypothesis. |
-| Lemma 7.3 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_3_zero_planar`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_3_one_planar`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_3_one_infiniteCluster`, `Rigidity.Proofs.Regularity.exists_cubeOrderZeroDecay`, `Rigidity.Proofs.Regularity.mesoscopicDegreeZeroAt_holds`, `Rigidity.Proofs.Regularity.mesoscopicDegreeOneAt_holds`, `Rigidity.Proofs.Regularity.armstrongDarioMesoscopicDegreeTwo_holds` | The planar continuum iterations at `k = 0, 1` assume harmonic approximation. The infinite-cluster iteration at `k = 1` also assumes excess decay for the approximants. The constant excess decays linearly, and the affine estimate follows from the order-two estimate by telescoping along dyadic radii. The estimates through order two are on origin balls for `d ≥ 2` and `𝔭_c(d) < p < 1`, with a stretched-exponential exponent that may depend on `p`. AD specify `s(d)`. |
+| Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_holds` | (7.18) for every degree on origin balls, on one almost-sure event and above one random scale, for `d ≥ 2` and `𝔭_c(d) < p < 1`. The stretched-exponential exponent may depend on `p`. AD specify `s(d)`. |
 | Proposition A.1 | — | the cited continuum inequality is replaced by a discrete argument |
 | Proposition A.2 | `Rigidity.Proofs.Multiscale.multiscalePoincare_holds`, `Rigidity.Proofs.Multiscale.exists_multiscalePoincare_affine` | every `d` |
 
@@ -1310,6 +1310,25 @@ following.
 
 The twenty-three reports for the declarations of this section are in
 [`Audit/Axioms.lean`](Audit/Axioms.lean).
+
+## Lemma 7.3 in every degree
+
+[`mesoscopicContinuumPolynomialDecay_holds`](PercolationClusterHomogenization/Proofs/Regularity/GeneralMesoscopicRegularity.lean)
+proves (7.18) on balls about the origin for a fixed Bernoulli bond law with
+`d ≥ 2` and `𝔭_c(d) < p < 1`. The same measurable random scale and almost-sure event
+serve all polynomial degrees. The norm divides the square sum by `R^d`, which
+differs from the volume normalization `|B_R|` by a dimensional factor that cancels
+in (7.18). The stretched-exponential exponent may depend on the bond parameter.
+
+The coarsened function is compared with lattice harmonic polynomials at an
+intermediate radius using the lattice form of Lemma 7.2. A partition-moment
+bound controls the top excess in the ambient-volume norm. Factorial-normalized
+coefficients pair the lattice Newton expansions with continuum polynomials and
+preserve the respective harmonicity equations. The scaled coefficients bound
+the difference of these evaluations by the order-zero error in the two excess
+comparisons. The analytic Laplacian agrees with the coordinate polynomial
+Laplacian, and the homogenized matrix of this model is a positive scalar multiple
+of the identity.
 
 ## Lemma 7.3 at k = 2 in every dimension
 
