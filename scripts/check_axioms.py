@@ -1285,6 +1285,21 @@ groups = {
          'Rigidity.Proofs.Regularity.LocalHomogeneousPolynomialLiftsAt',
          'Rigidity.Proofs.Regularity.exists_nextHomogeneousPolynomialLift',
          'Rigidity.Proofs.Regularity.exists_homogeneousPolynomialLiftErrors'],
+    'Fully open endpoint of unit-bond regularity':
+        ['Rigidity.Proofs.Regularity.exists_fullyOpenHigherRegularityInputs',
+         'Rigidity.Proofs.Regularity.uniqueInfiniteComponent_allOpen_eq_latticeComponent',
+         'Rigidity.Proofs.Regularity.componentLaplacian_latticeComponent_eq_latticeLaplacian',
+         'Rigidity.Proofs.Regularity.IsHarmonicInBall.mem_latticeHarmonicClass',
+         'Rigidity.Proofs.Regularity.latticeComponent_clusterCubePoints_card_ge',
+         'Rigidity.Proofs.Regularity.latticeComponent_ball_card_ge',
+         'Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_one_of_lattice',
+         'Rigidity.Proofs.Regularity.higherOrderRegularity_of_inputs',
+         'Rigidity.Proofs.Regularity.higherOrderRegularity_unitBond_holds',
+         'Rigidity.Proofs.Regularity.exists_mesoscopicLatticeContinuumPolynomialDecay',
+         'Rigidity.Proofs.Regularity.exists_fullyOpenMesoscopicInputs',
+         'Rigidity.Proofs.Regularity.clusterLatticeNewtonHarmonicPoly_latticeComponent',
+         'Rigidity.Proofs.Regularity.exists_latticeNewtonVolumeExcessDecay',
+         'Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_holds'],
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 

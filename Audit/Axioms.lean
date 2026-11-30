@@ -1329,3 +1329,19 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Proofs.Regularity.LocalHomogeneousPolynomialLiftsAt
 #print axioms Rigidity.Proofs.Regularity.exists_nextHomogeneousPolynomialLift
 #print axioms Rigidity.Proofs.Regularity.exists_homogeneousPolynomialLiftErrors
+
+-- Fully open endpoint of unit-bond regularity
+#print axioms Rigidity.Proofs.Regularity.exists_fullyOpenHigherRegularityInputs
+#print axioms Rigidity.Proofs.Regularity.uniqueInfiniteComponent_allOpen_eq_latticeComponent
+#print axioms Rigidity.Proofs.Regularity.componentLaplacian_latticeComponent_eq_latticeLaplacian
+#print axioms Rigidity.Proofs.Regularity.IsHarmonicInBall.mem_latticeHarmonicClass
+#print axioms Rigidity.Proofs.Regularity.latticeComponent_clusterCubePoints_card_ge
+#print axioms Rigidity.Proofs.Regularity.latticeComponent_ball_card_ge
+#print axioms Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_one_of_lattice
+#print axioms Rigidity.Proofs.Regularity.higherOrderRegularity_of_inputs
+#print axioms Rigidity.Proofs.Regularity.higherOrderRegularity_unitBond_holds
+#print axioms Rigidity.Proofs.Regularity.exists_mesoscopicLatticeContinuumPolynomialDecay
+#print axioms Rigidity.Proofs.Regularity.exists_fullyOpenMesoscopicInputs
+#print axioms Rigidity.Proofs.Regularity.clusterLatticeNewtonHarmonicPoly_latticeComponent
+#print axioms Rigidity.Proofs.Regularity.exists_latticeNewtonVolumeExcessDecay
+#print axioms Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_holds

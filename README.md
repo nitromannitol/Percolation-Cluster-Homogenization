@@ -15,7 +15,7 @@ bond percolation on `ℤᵈ` are close to harmonic functions of a homogenized eq
 rate, and that they satisfy a regularity theory like that of harmonic functions on `ℝᵈ`. The
 formalization proves Theorem 1, quantitative homogenization of the discrete Dirichlet problem,
 in every dimension `d ≥ 2`. It proves all three parts of Theorem 2 in every degree for a fixed
-unit-conductance Bernoulli law with `𝔭_c(d) < p < 1`, with one random scale for every degree.
+unit-conductance Bernoulli law with `𝔭_c(d) < p ≤ 1`, with one random scale for every degree.
 The proofs use only the standard axioms.
 
 The numbering is that of arXiv v2. The library is used by
@@ -66,7 +66,7 @@ correctors satisfy `‖χ_q‖_{L̲²(𝒞_∞ ∩ B_r)} ≤ C |q| r^{1−δ}` (
 | Paper | Lean declaration |
 | --- | --- |
 | Theorem 1, every `d ≥ 2`, every `p' > 2` | `Rigidity.Dirichlet.cubeHomogenizationError_holds` |
-| Theorem 2 (i), (ii), and (iii), every degree for a fixed law with `𝔭_c(d) < p < 1` | `Rigidity.Proofs.Regularity.higherOrderRegularity_holds` |
+| Theorem 2 (i), (ii), and (iii), every degree for a fixed law with `𝔭_c(d) < p ≤ 1` | `Rigidity.Proofs.Regularity.higherOrderRegularity_unitBond_holds` |
 | Theorem 2 (iii), `k = 0`, and `dim 𝒜₀ = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` |
 | Theorem 2 (iii), `k = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_holds` |
 | Theorem 2 (ii), `k = 1`, in the form (1.18) | `Rigidity.Proofs.Regularity.correctorSublinearL2At_holds` |
@@ -130,7 +130,7 @@ declarations, including planar forms and departures from the paper.
 | Lemma 6.4 (iii) | `Rigidity.Dirichlet.cube_sum_abs_grad_boundaryInterpolation_rpow_div_le` | The `Lˢ` bound of the gradient of the boundary interpolation. |
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The coarsening `[u]_𝒫` is close to a lattice harmonic function on balls above a minimal scale. |
 | Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic` | Excess decay on lattice balls in every polynomial degree, under the harmonic-approximation hypothesis. |
-| Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_holds` | (7.18) in every degree on origin balls above one random scale for `𝔭_c(d) < p < 1`. The tail exponent may depend on the bond law. |
+| Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_holds` | (7.18) in every degree on origin balls above one scale for `𝔭_c(d) < p ≤ 1`. The tail exponent may depend on the bond law. The scale at `p = 1` is deterministic. |
 | Proposition A.2 | `Rigidity.Proofs.Multiscale.multiscalePoincare_holds` | The multiscale Poincaré inequality on triadic cubes. |
 
 The percolation results that the proofs use are proved as well:
@@ -144,9 +144,8 @@ The percolation results that the proofs use are proved as well:
 
 ## What is not proved
 
-- **The fully open endpoint `p = 1`** of the all-degree Theorem 2 and Lemma 7.3.
 - **The dimension-only tail exponent in Lemma 7.3.** The proved estimate uses an exponent
-  that may depend on the bond law and covers `𝔭_c(d) < p < 1`.
+  that may depend on the bond law.
 - **Lemma 4.11 and the estimate (4.44)** of Proposition 4.10, which the Lean proofs do not use.
 - **Proposition 3.4 with the boundary condition `w = 0` on `∂_𝐚U`**; the other three cases are proved.
 - **Lemma 6.4 (i), (ii) and (iv) and Proposition 6.5**, which concern the continuum homogenized

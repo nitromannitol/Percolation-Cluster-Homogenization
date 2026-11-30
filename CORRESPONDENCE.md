@@ -31,6 +31,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | AD | Lean declaration | Form |
 | --- | --- | --- |
 | Theorem 1 | `Rigidity.Dirichlet.planarHomogenizationError_holds`; `Rigidity.Dirichlet.cubeHomogenizationError_holds` | `d = 2` for the planar partition; every `d ≥ 2` for the partition into good cubes; every exponent `p' > 2`, no hypothesis; the homogenized matrix is `σ I`. The homogenized solution is discrete, whereas AD use a continuum solution. |
+| Theorem 2 (i), (ii), and (iii), every degree including the fully open law | `Rigidity.Proofs.Regularity.higherOrderRegularity_unitBond_holds` | For a fixed unit-conductance Bernoulli law with `𝔭_c(d) < p ≤ 1`, all three conclusions use one common scale as in the declaration below. |
 | Theorem 2 (i), (ii), and (iii), every degree | `Rigidity.Proofs.Regularity.higherOrderRegularity_holds`, `Rigidity.Proofs.Regularity.ComponentPolynomialRegularityAt` | For `d ≥ 2` and one fixed unit-conductance Bernoulli law with `𝔭_c(d) < p < 1`, the same stretched-exponential random scale and positive approximation exponent work in all degrees. The global comparisons use (1.17) on nonempty origin balls. The local estimate uses one element of the order-`k` growth space on the entire radius interval and has exponent `k+1`. The continuum harmonic polynomials use the coordinate Laplacian. |
 | Theorem 2 (iii), `k = 0` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZeroTwo_holds`; `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` | `d = 2`; every `d ≥ 2` (the input `LatticeProb.External.ArmstrongDarioOrderZero`); no hypothesis |
 | Theorem 2 (iii), `k = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_holds`, `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_of_supercriticalBondCorrectorInput`, `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_of_correctorSublinear`, `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_of_mesoscopicDegreeTwo` | at the origin, every `d ≥ 2`, with no hypothesis; from the existence of the corrected planes alone; or from (1.18) |
@@ -82,7 +83,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Proposition 6.5 | — | the continuum estimates are replaced by lattice interior estimates in the proof |
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.planarHarmonicApproximationTwo_holds`; `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The lattice-ball form used in the proof of Lemma 7.3, for the planar partition in `d = 2` and the good-cube partition in every `d ≥ 2`. The statement in (7.2) concerns continuum harmonic approximation on triadic cubes. |
 | Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic` | The abstract iteration assumes harmonic excess decay. The lattice result supplies that decay in every degree and retains the harmonic-approximation hypothesis. |
-| Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_holds` | (7.18) for every degree on origin balls, on one almost-sure event and above one random scale, for `d ≥ 2` and `𝔭_c(d) < p < 1`. The stretched-exponential exponent may depend on `p`. AD specify `s(d)`. |
+| Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_holds` | (7.18) in every degree on origin balls above a common scale in the unit-conductance Bernoulli model, for `𝔭_c(d) < p ≤ 1`. At `p = 1`, the proof uses the lattice harmonic polynomial comparison with decay exponent one and deterministic scale. The general tail exponent may depend on the law. |
 | Proposition A.1 | — | the cited continuum inequality is replaced by a discrete argument |
 | Proposition A.2 | `Rigidity.Proofs.Multiscale.multiscalePoincare_holds`, `Rigidity.Proofs.Multiscale.exists_multiscalePoincare_affine` | every `d` |
 
@@ -1313,6 +1314,13 @@ The twenty-three reports for the declarations of this section are in
 [`Audit/Axioms.lean`](Audit/Axioms.lean).
 
 ## Lemma 7.3 in every degree
+
+[`mesoscopicContinuumPolynomialDecay_unitBond_holds`](PercolationClusterHomogenization/Proofs/Regularity/UnitBondMesoscopicRegularity.lean)
+covers every strictly supercritical unit-bond law, including `p = 1`. At `p = 1`, the law is
+concentrated on the full lattice. The deterministic lattice excess estimate uses the inverse-radius
+error and one deterministic scale for all degrees. The fully open inputs also give all three parts
+of Theorem 2 through
+[`higherOrderRegularity_unitBond_holds`](PercolationClusterHomogenization/Proofs/Regularity/HigherOrderRegularityUnitBond.lean).
 
 [`mesoscopicContinuumPolynomialDecay_holds`](PercolationClusterHomogenization/Proofs/Regularity/GeneralMesoscopicRegularity.lean)
 proves (7.18) on balls about the origin for a fixed Bernoulli bond law with
