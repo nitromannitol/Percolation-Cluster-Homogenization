@@ -80,7 +80,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Proposition 6.1, Lemmas 6.2 to 6.4 | `Rigidity.Dirichlet.sum_sq_sub_le_of_inner_energy_chain`, `Rigidity.Dirichlet.innerEdgeEnergy_dirichletSolution_div_le_of_coarse`; `Rigidity.Dirichlet.cube_sum_sq_sub_uhom_le`, `Rigidity.Dirichlet.cube_lemmaSixTwo`, `Rigidity.Dirichlet.cube_lemmaSixThree`, `Rigidity.Dirichlet.cube_sum_abs_grad_boundaryInterpolation_rpow_div_le` | every `d`, deterministic steps on the lattice; every `d ≥ 2` on the cluster of the partition into good cubes |
 | Proposition 6.5 | — | the continuum estimates are replaced by lattice interior estimates in the proof |
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.planarHarmonicApproximationTwo_holds`; `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The lattice-ball form used in the proof of Lemma 7.3, for the planar partition in `d = 2` and the good-cube partition in every `d ≥ 2`. The statement in (7.2) concerns continuum harmonic approximation on triadic cubes. |
-| Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2`, `Rigidity.Proofs.Regularity.latticeLaplacian_latticeNewtonInterpolant_eq_zero`, `Rigidity.Proofs.Regularity.exists_iteratedFwd_le_componentBallL2` | The iteration covers every degree under its excess-decay and approximation hypotheses. The centered Newton interpolant is lattice harmonic, and the normalized interior difference bounds hold at every order. |
+| Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic` | The abstract iteration assumes harmonic excess decay. The lattice result supplies that decay in every degree and retains the harmonic-approximation hypothesis. |
 | Lemma 7.3 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_3_zero_planar`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_3_one_planar`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_3_one_infiniteCluster`, `Rigidity.Proofs.Regularity.exists_cubeOrderZeroDecay`, `Rigidity.Proofs.Regularity.mesoscopicDegreeZeroAt_holds`, `Rigidity.Proofs.Regularity.mesoscopicDegreeOneAt_holds`, `Rigidity.Proofs.Regularity.armstrongDarioMesoscopicDegreeTwo_holds` | The planar continuum iterations at `k = 0, 1` assume harmonic approximation. The infinite-cluster iteration at `k = 1` also assumes excess decay for the approximants. The constant excess decays linearly, and the affine estimate follows from the order-two estimate by telescoping along dyadic radii. The estimates through order two are on origin balls for `d ≥ 2` and `𝔭_c(d) < p < 1`, with a stretched-exponential exponent that may depend on `p`. AD specify `s(d)`. |
 | Proposition A.1 | — | the cited continuum inequality is replaced by a discrete argument |
 | Proposition A.2 | `Rigidity.Proofs.Multiscale.multiscalePoincare_holds`, `Rigidity.Proofs.Multiscale.exists_multiscalePoincare_affine` | every `d` |
@@ -1066,6 +1066,7 @@ harmonic-approximation hypotheses, the excess decay being proved for the harmoni
 | [`Rigidity.Dirichlet.sum_sq_sub_le_of_inner_energy_chain`](PercolationClusterHomogenization/Proofs/Dirichlet/PropSixOne.lean) | AD Proposition 6.1 on the lattice, from the energy comparisons: if `u` is harmonic in `Q`, `ũ = u` off the interior of `Q`, `E_hom(u_hom) ≤ E(u) + δ₁` and `E(ũ) ≤ E_hom(u_hom) + δ₂`, then `Σ (u − u_hom)² ≤ 2P(δ₁ + δ₂)/λ + 2δ₃`, with `P` a Poincaré constant for `ũ − u` and `δ₃` a bound for `Σ (ũ − u_hom)²`. |
 | [`Rigidity.Dirichlet.sum_energy_cubeLayer_div_le`](PercolationClusterHomogenization/Proofs/Dirichlet/LayerEnergyBound.lean) | the energy of the discrete homogenized solution in the boundary layer of width `ℓ + 1` of a cube of side `N` is at most twice that of its datum plus `C((ℓ + 1)/N)^γ (N^{−d} Σ \|∇f\|^p)^{2/p}`, for `p > 2` and small `γ > 0`. |
 | [`Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2`](PercolationClusterHomogenization/Proofs/Regularity/KIterationGeneral.lean) | AD Lemma 7.2 for every `k`, for abstract seminorms with the excess-decay hypothesis: `D_k(r) ≤ C(r/R)^{k+1} D_k(R) + C r^{1−α}(D_0(R)/R + E/r)` for `r ∈ [X ∨ C, R/2]`. |
+| [`Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic`](PercolationClusterHomogenization/Proofs/Regularity/LatticeNewtonKIteration.lean) | AD Lemma 7.2 on balls of `ℤᵈ` for every degree, with lattice harmonic approximants and globally harmonic centered Newton polynomials. The normalized excess decay of the approximants is proved in `LatticeNewtonBallExcess.lean`. |
 | [`Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_zero`](PercolationClusterHomogenization/Proofs/Regularity/KIteration.lean) | AD Lemma 7.2 for `k = 0`: `D_0(r) ≤ C(r/R) D_0(R) + C r^{1−α}(D_0(R)/R + E/r)`. |
 | [`Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_one`](PercolationClusterHomogenization/Proofs/Regularity/KIteration.lean) | AD Lemma 7.2 for `k = 1`, with the quadratic polynomials: `D_1(r) ≤ C(r/R)² D_1(R) + C r^{1−α}(D_0(R)/R + E/r)`. |
 | [`Rigidity.Proofs.Regularity.harmonicRegularity_latticeHarmonicClass`](PercolationClusterHomogenization/Proofs/Regularity/LatticeHarmonicExcess.lean) | the excess decay of order one of the harmonic functions on the balls of `ℤᵈ`, above a fixed radius. |
@@ -1122,13 +1123,9 @@ Departures from Armstrong and Dario:
   `E(v_y) = ⟨p, 𝐚∇v_y⟩`, so that `ν = E(v_y)/(2\|cl\|)` (`energy_le_of_nu_maximizer`).
 - **Inputs on the cluster.** The `μ` test, the `ν`-maximizers and their Poincaré bounds, the
   convergence rates of AD, §5, and the Poincaré inequality for `ũ − u` enter as hypotheses.
-- **Lemma 7.2.** The excess decay of `ā`-harmonic functions is proved for `ā = ½σ²I` (AD note that `ā`
-  is a multiple of the identity, by the symmetries of the model): for the harmonic functions of
-  `ℤᵈ`, and in the plane for the continuum norms of AD; for `d ≥ 3` the continuum excess decay is not
-  proved. The harmonic approximation (AD, Lemma 7.1) and the transfer from the coarsened function to
-  `u` in AD, Lemma 7.3, remain hypotheses; the general `k` follows the case `k = 0` with the excess
-  over the polynomials of degree `k`, whose details AD omit, referring to Step 3 of the proof of
-  Lemma 2.4 of Armstrong, Kuusi and Mourrat.
+- **Lemma 7.2.** The lattice proof gives excess decay in every degree using the centered Newton
+  interpolant. The planar continuum estimates cover degrees through two. Both applications use
+  the harmonic-approximation hypothesis stated in the abstract iteration.
 
 ## Theorem 1 of Armstrong and Dario in dimension two
 

@@ -127,7 +127,7 @@ declarations, including planar forms and departures from the paper.
 | Lemma 6.3 | `Rigidity.Dirichlet.cube_lemmaSixThree` | The energy of the patched maximizers of `ν` is at most the homogenized energy plus errors, for one configuration. |
 | Lemma 6.4 (iii) | `Rigidity.Dirichlet.cube_sum_abs_grad_boundaryInterpolation_rpow_div_le` | The `Lˢ` bound of the gradient of the boundary interpolation. |
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The coarsening `[u]_𝒫` is close to a lattice harmonic function on balls above a minimal scale. |
-| Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2` | The excess-decay iteration, for every `k`, for abstract seminorms. |
+| Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic` | Excess decay on lattice balls in every polynomial degree, under the harmonic-approximation hypothesis. |
 | Lemma 7.3, `k = 0` | `Rigidity.Proofs.Regularity.mesoscopicDegreeZeroAt_holds` | Linear decay of the constant excess on origin balls above a random scale. |
 | Lemma 7.3, `k = 1` | `Rigidity.Proofs.Regularity.mesoscopicDegreeOneAt_holds` | The estimate (7.18) on origin balls with affine functions. |
 | Lemma 7.3, `k = 2` | `Rigidity.Proofs.Regularity.armstrongDarioMesoscopicDegreeTwo_holds` | The estimate (7.18) on origin balls with harmonic quadratic polynomials. The tail exponent may depend on `p`. |
@@ -171,8 +171,9 @@ cell.
   paper uses the continuum problem with a mollified boundary datum.
 - **Lemma 7.1** is proved in the form that the proof of Lemma 7.3 uses, on balls of `ℤᵈ`, with the
   lattice harmonic functions.
-- **Lemma 7.2** takes the excess decay of the approximating harmonic functions as a hypothesis. It is
-  proved for the harmonic functions of `ℤᵈ` up to order three and of the plane up to order two.
+- **Lemma 7.2.** The abstract iteration assumes excess decay for the approximating harmonic functions.
+  The lattice estimates supply this hypothesis in every degree, using centered Newton polynomials.
+  The planar continuum estimates supply it through order two.
 - **Forms of the intermediate results.** Several results of Sections 3 to 6 are proved for one
   configuration, with their probabilistic inputs as hypotheses, and several of Sections 4 and 5 in
   expectation. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) records each form and each departure.
@@ -180,7 +181,7 @@ cell.
 ## Checking the proofs
 
 - **No `sorry`, no `axiom`, no `native_decide`.** The library is compiled with `warningAsError`.
-- **Standard axioms only.** [`Audit/Axioms.lean`](Audit/Axioms.lean) prints the axioms of 974
+- **Standard axioms only.** [`Audit/Axioms.lean`](Audit/Axioms.lean) prints the axioms of 1,009
   declarations, and [`scripts/check_axioms.py`](scripts/check_axioms.py) fails on any axiom other
   than `propext`, `Classical.choice` and `Quot.sound`.
 - **Independent check of a statement.** Theorem 2 (iii) at `k = 0` has a comparator pair in
