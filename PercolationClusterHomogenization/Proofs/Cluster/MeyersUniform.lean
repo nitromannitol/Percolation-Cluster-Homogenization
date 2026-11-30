@@ -29,11 +29,11 @@ open scoped BigOperators Classical ENNReal
 
 variable {d : ℕ}
 
-/-- **The Meyers estimate, with `ε` and `t` chosen before the moment bound** (Armstrong–Dario,
-Proposition 3.8, deterministic part). As `meyers_triadic`, with the exponents `ε` and `t`
-independent of the constant `K` of the moment bound `∑_{x ∈ □} size(cell(x))^t ≤ K |□|`. -/
-theorem meyers_triadic_uniform (hd : 1 ≤ d) {A₀ : ℝ} (hA₀ : 1 ≤ A₀) :
-    ∃ ε : ℝ, 0 < ε ∧ ∃ t : ℝ, 0 < t ∧ ∀ K : ℝ, 0 ≤ K → ∃ C : ℝ, 0 ≤ C ∧
+/-- The dependence on the upper bound for the stopping-cube moment is a fixed power,
+with exponent determined by the reverse Hölder constant. -/
+theorem meyers_triadic_uniform_moment_rate (hd : 1 ≤ d) {A₀ : ℝ} (hA₀ : 1 ≤ A₀) :
+    ∃ ε : ℝ, 0 < ε ∧ ∃ t : ℝ, 0 < t ∧ ∃ η : ℝ, 0 < η ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ K : ℝ, 0 ≤ K →
       ∀ (n : ℕ) (x₀ : Vertex d) (G : Vertex d → ℝ) (s : Vertex d → ℕ), (∀ x, 0 ≤ G x) →
         (∀ x, ∀ z ∈ cube (s x) x, s z = s x) →
         (∀ x y, supDist x y ≤ 1 → s y ≤ s x + 1) →
@@ -42,7 +42,7 @@ theorem meyers_triadic_uniform (hd : 1 ≤ d) {A₀ : ℝ} (hA₀ : 1 ≤ A₀) 
           avg (cube k y) G ≤
             A₀ * avg (enl 1 k y) (fun x => G x ^ ((d : ℝ) / (d + 1))) ^ (((d : ℝ) + 1) / d)) →
         ∑ x ∈ cube n x₀, ((3 : ℝ) ^ s x) ^ t ≤ K * (cube n x₀).card →
-        avg (cube n x₀) (fun x => G x ^ (1 + ε / 2)) ≤ C * avg (enl 1 n x₀) G ^ (1 + ε / 2) := by
+        avg (cube n x₀) (fun x => G x ^ (1 + ε / 2)) ≤ C * K ^ η * avg (enl 1 n x₀) G ^ (1 + ε / 2) := by
   have hd' : (0 : ℝ) < d := by exact_mod_cast hd
   set θ : ℝ := (d : ℝ) / (d + 1) with hθdef
   have hθ0 : 0 < θ := div_pos hd' (by linarith)
@@ -77,11 +77,9 @@ theorem meyers_triadic_uniform (hd : 1 ≤ d) {A₀ : ℝ} (hA₀ : 1 ≤ A₀) 
   have hα0 : 0 < α := mul_pos h1θ (by linarith)
   set t : ℝ := d * α * q with ht
   have ht0 : 0 < t := mul_pos (mul_pos hd' hα0) hq0
-  refine ⟨ε, hε0, t, ht0, fun K hK => ?_⟩
-  have hC0 : 0 ≤ CG ^ (1 / p) * K ^ (1 / q) :=
-    mul_nonneg (Real.rpow_nonneg hCG0 _) (Real.rpow_nonneg hK _)
-  refine ⟨CG ^ (1 / p) * K ^ (1 / q), hC0, ?_⟩
-  intro n x₀ G s hG hcell hnb hΩcell hRH hmom
+  refine ⟨ε, hε0, t, ht0, 1 / q, one_div_pos.2 hq0, CG ^ (1 / p),
+    Real.rpow_nonneg hCG0 _, ?_⟩
+  intro K hK n x₀ G s hG hcell hnb hΩcell hRH hmom
   set f := cellAvg s G θ with hf
   set g : Vertex d → ℝ := fun x => f x ^ (1 / θ) with hg
   have hf0 : ∀ x, 0 ≤ f x := cellAvg_nonneg s hG θ
@@ -189,6 +187,24 @@ theorem meyers_triadic_uniform (hd : 1 ≤ d) {A₀ : ℝ} (hA₀ : 1 ≤ A₀) 
   rw [hfinal] at hsumG
   rw [avg, div_le_iff₀ hQpos]
   linarith
+
+/-- **The Meyers estimate, with `ε` and `t` chosen before the moment bound** (Armstrong–Dario,
+Proposition 3.8, deterministic part). As `meyers_triadic`, with the exponents `ε` and `t`
+independent of the constant `K` of the moment bound `∑_{x ∈ □} size(cell(x))^t ≤ K |□|`. -/
+theorem meyers_triadic_uniform (hd : 1 ≤ d) {A₀ : ℝ} (hA₀ : 1 ≤ A₀) :
+    ∃ ε : ℝ, 0 < ε ∧ ∃ t : ℝ, 0 < t ∧ ∀ K : ℝ, 0 ≤ K → ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (n : ℕ) (x₀ : Vertex d) (G : Vertex d → ℝ) (s : Vertex d → ℕ), (∀ x, 0 ≤ G x) →
+        (∀ x, ∀ z ∈ cube (s x) x, s z = s x) →
+        (∀ x y, supDist x y ≤ 1 → s y ≤ s x + 1) →
+        (∀ z ∈ enl 1 n x₀, cube (s z) z ⊆ enl 1 n x₀) →
+        (∀ k y, s y ≤ k → enl 1 k y ⊆ enl 1 n x₀ →
+          avg (cube k y) G ≤
+            A₀ * avg (enl 1 k y) (fun x => G x ^ ((d : ℝ) / (d + 1))) ^ (((d : ℝ) + 1) / d)) →
+        ∑ x ∈ cube n x₀, ((3 : ℝ) ^ s x) ^ t ≤ K * (cube n x₀).card →
+        avg (cube n x₀) (fun x => G x ^ (1 + ε / 2)) ≤ C * avg (enl 1 n x₀) G ^ (1 + ε / 2) := by
+  obtain ⟨ε, hε, t, ht, η, _, C, hC, h⟩ := meyers_triadic_uniform_moment_rate hd hA₀
+  exact ⟨ε, hε, t, ht, fun K hK => ⟨C * K ^ η,
+    mul_nonneg hC (Real.rpow_nonneg hK _), h K hK⟩⟩
 
 /-- **The Meyers estimate on a cluster with a weight for each cube, with `ε` and `t` chosen before
 the moment bound** (Armstrong–Dario, Proposition 3.8, deterministic part). As

@@ -137,12 +137,33 @@ theorem floor_le_div_eight {c₀ : ℝ} (hc₀ : 0 < c₀) (hc₀h : c₀ ≤ 1 
       exact_mod_cast (show 1 ≤ (m + 7) / 8 by omega)
     linarith
 
-/-- **Armstrong and Dario, Theorem 1, in every dimension `d ≥ 2`, with the discrete homogenized
-solution**, from the convergence of `μ` and `ν` on the mesoscopic cubes and the minimal scales of
-the partition into good cubes. -/
-theorem cubeHomogenizationError_of_inputs [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+/-- Homogenization error for the canonical solution with the full lattice boundary datum
+given by the cluster boundary values and coarsening. -/
+def CanonicalCubeHomogenizationError (d : ℕ) (p : unitInterval) (p' : ℝ) (hd : 0 < d) : Prop :=
+  ∃ s α C σ : ℝ, 0 < s ∧ 0 < α ∧ 0 < C ∧ 0 < σ ∧
+    cubeAhom (d := d) p = σ • (1 : Matrix (Fin d) (Fin d) ℝ) ∧
+    ∃ X : Configuration d → ℝ, Measurable X ∧ (∀ ω, 0 ≤ X ω) ∧ IsOsBond d p X s C ∧
+      ∀ᵐ ω ∂latticeBondLaw d p, ∀ m : ℕ, X ω ≤ 3 ^ m →
+        ∃ (hP : PartitionEvent ω) (hU : PartitionResolved ω ⟨m, 0⟩),
+          ∀ u : Vertex d → ℝ,
+            (fun x : ↥(crossingClusterVertices ω ⟨m, 0⟩) => u x) ∈ cubeHarmonic ω ⟨m, 0⟩ →
+            let uHom := dirichletSolution (constCond fun _ => σ)
+              (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u);
+              (∀ x ∈ cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube,
+                condLaplacian (constCond fun _ => (1 : ℝ)) uHom x = 0) ∧
+              (∀ x ∈ crossingClusterVertices ω ⟨m, 0⟩,
+                x ∉ cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube → uHom x = u x) ∧
+              innerEdgeEnergy (constCond fun _ => (1 : ℝ)) (⟨m, 0⟩ : TriadicCube d).toIntegerCube
+                  uHom / ((3 : ℝ) ^ m) ^ d ≤ C * cubeGradNorm ω m p' u ^ 2 ∧
+              (3 : ℝ) ^ (-(m : ℝ)) *
+                  √((∑ x ∈ crossingClusterVertices ω ⟨m, 0⟩, (u x - uHom x) ^ 2) /
+                    ((3 : ℝ) ^ m) ^ d) ≤
+                C * (3 : ℝ) ^ (-(α * m)) * cubeGradNorm ω m p' u
+
+/-- Theorem 1 with the canonical homogenized solution specified. -/
+theorem canonicalCubeHomogenizationError_of_inputs [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
     (hpc : criticalProbability d < (p : ℝ)) (hconv : CubeMesoscopicConvergence d p)
-    (hms : CubeMinimalScales d p) {p' : ℝ} (hp' : 2 < p') : CubeHomogenizationError d p p' := by
+    (hms : CubeMinimalScales d p) {p' : ℝ} (hp' : 2 < p') : CanonicalCubeHomogenizationError d p p' (by omega) := by
   have hd0 : 0 < d := by omega
   have hdR : (2 : ℝ) ≤ d := by exact_mod_cast hd
   have hdR0 : (0 : ℝ) < d := by linarith
@@ -333,9 +354,7 @@ theorem cubeHomogenizationError_of_inputs [NeZero d] (hd : 2 ≤ d) {p : unitInt
       _ ≤ B * (((3 : ℝ) ^ m) ^ d * ((3 : ℝ) ^ m) ^ 2 * M ^ 2) * (3 ^ (c₀ / 16) * R ^ 2) :=
           mul_le_mul_of_nonneg_left hrate (by positivity)
       _ = B * 3 ^ (c₀ / 16) * (((3 : ℝ) ^ m) ^ d * ((3 : ℝ) ^ m) ^ 2 * M ^ 2 * R ^ 2) := by ring
-  refine ⟨dirichletSolution (constCond fun _ => σ)
-    (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd0 hP m hU u),
-    fun x hx => condLaplacian_constCond_one_eq_zero hd0 hσ _ _ hx, fun x hx hxi => ?_, ?_, ?_⟩
+  refine ⟨fun x hx => condLaplacian_constCond_one_eq_zero hd0 hσ _ _ hx, fun x hx hxi => ?_, ?_, ?_⟩
   · rw [dirichletSolution_eq_of_not_mem _ _ _ hxi]
     exact boundaryInterpolation_of_mem _ u (Finset.mem_filter.2 ⟨hx, hxi⟩)
   · calc innerEdgeEnergy (constCond fun _ => (1 : ℝ)) (⟨m, 0⟩ : TriadicCube d).toIntegerCube
@@ -372,5 +391,24 @@ theorem cubeHomogenizationError_of_inputs [NeZero d] (hd : 2 ≤ d) {p : unitInt
             ((3 : ℝ) ^ (-(m : ℝ)) * (3 : ℝ) ^ m) * (Bs * R * M) by ring, h3m, one_mul]
       _ ≤ Cf * R * M := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
           ((le_max_right _ _).trans (le_max_left _ _)) hR0) hM0
+
+/-- The estimate from the canonical solution yields the existential formulation of Theorem 1. -/
+theorem CanonicalCubeHomogenizationError.toCubeHomogenizationError {p : unitInterval} {p' : ℝ}
+    {hd : 0 < d} (h : CanonicalCubeHomogenizationError d p p' hd) :
+    CubeHomogenizationError d p p' := by
+  obtain ⟨s, α, C, σ, hs, hα, hC, hσ, hA, X, hXm, hX₀, hXos, h⟩ := h
+  refine ⟨s, α, C, σ, hs, hα, hC, hσ, hA, X, hXm, hX₀, hXos, ?_⟩
+  filter_upwards [h] with ω hω m hm
+  obtain ⟨hP, hU, hM⟩ := hω m hm
+  refine ⟨hP, hU, fun u hu => ⟨dirichletSolution (constCond fun _ => σ)
+    (cubeInterior (⟨m, 0⟩ : TriadicCube d).toIntegerCube) (cubeDatum hd hP m hU u), hM u hu⟩⟩
+
+/-- **Armstrong and Dario, Theorem 1, in every dimension `d ≥ 2`, with the discrete homogenized
+solution**, from the convergence of `μ` and `ν` on the mesoscopic cubes and the minimal scales of
+the partition into good cubes. -/
+theorem cubeHomogenizationError_of_inputs [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) (hconv : CubeMesoscopicConvergence d p)
+    (hms : CubeMinimalScales d p) {p' : ℝ} (hp' : 2 < p') : CubeHomogenizationError d p p' :=
+  (canonicalCubeHomogenizationError_of_inputs hd hpc hconv hms hp').toCubeHomogenizationError
 
 end Rigidity.Dirichlet

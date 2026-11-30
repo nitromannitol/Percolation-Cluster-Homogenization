@@ -183,4 +183,11 @@ theorem cubeHomogenizationError_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterva
   cubeHomogenizationError_of_inputs hd hpc (cubeMesoscopicConvergence_holds hd hpc)
     (cubeMinimalScales_holds hd hpc) hp'
 
+/-- Theorem 1 on the canonical lattice Dirichlet solution. -/
+theorem canonicalCubeHomogenizationError_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) {p' : ℝ} (hp' : 2 < p') :
+    CanonicalCubeHomogenizationError d p p' (by omega) :=
+  canonicalCubeHomogenizationError_of_inputs hd hpc (cubeMesoscopicConvergence_holds hd hpc)
+    (cubeMinimalScales_holds hd hpc) hp'
+
 end Rigidity.Dirichlet
