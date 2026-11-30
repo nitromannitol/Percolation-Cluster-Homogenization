@@ -14,7 +14,8 @@ open MeasureTheory LatticeProb LatticeProb.Percolation Rigidity.External Rigidit
 
 variable {d : ℕ}
 
-private theorem clusterBallVolumeL2_iInf_le_of_orderZeroDecay {ω : Configuration d}
+/-- An order-zero estimate for functions gives a corresponding estimate for the constant excess. -/
+theorem clusterBallVolumeL2_iInf_le_of_orderZeroDecay {ω : Configuration d}
     (C : OpenComponent ω) {κ K₁ r R : ℝ} (hκ : 0 < κ) (hK₁ : 0 < K₁)
     (hr1 : 1 ≤ r) (hR0 : 0 < R)
     (hcard : κ * R ^ d ≤ (componentEuclideanBall C 0 R).card)
