@@ -100,7 +100,7 @@ private theorem summable_for_dirichlet_minimal_scale {K a τ : ℝ} (ha : 0 < a)
   rw [sub_eq_add_neg, Real.exp_add]
   ring_nf
 
-set_option maxHeartbeats 700000 in
+set_option maxHeartbeats 400000 in
 /-- All the mesoscopic triples needed between scales n and J n satisfy the partition bounds
 above one random scale for n. -/
 theorem exists_dirichletMeyersBoxes_minimalScale [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
