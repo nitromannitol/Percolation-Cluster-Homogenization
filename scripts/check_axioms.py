@@ -1300,6 +1300,16 @@ groups = {
          'Rigidity.Proofs.Regularity.clusterLatticeNewtonHarmonicPoly_latticeComponent',
          'Rigidity.Proofs.Regularity.exists_latticeNewtonVolumeExcessDecay',
          'Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_holds'],
+    'Sobolev inequality with zero open-boundary trace':
+        ['Rigidity.Percolation.exists_crossingCluster_anchor_adj_of_boundary',
+         'Rigidity.Percolation.openBoundaryPartitionAnchor',
+         'Rigidity.Percolation.openBoundaryPartitionCoarseData',
+         'Rigidity.Percolation.openBoundaryPartitionCoarseData_reachScale',
+         'Rigidity.Percolation.openBoundaryPartitionCoarseData_pairReachScale',
+         'Rigidity.Percolation.openBoundaryPartitionCoarseData_zero_trace',
+         'Rigidity.Percolation.CoarseData.sum_rpow_le_of_latticeSobolevZeroOn_reach',
+         'Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary',
+         'Rigidity.Percolation.exists_partition_sum_rpow_le_of_coarsen_eq_zero_on_open_boundary'],
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 

@@ -52,7 +52,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Definition 3.1 | `Rigidity.Percolation.CoarseData.coarsen`, `Rigidity.Percolation.partitionAnchor` | Evaluation of a vertex function at the anchor. AD use a function on the crossing cluster and define its coarsening on the partition closure. |
 | Lemma 3.2 | `Rigidity.Percolation.partition_sum_abs_sub_coarseAnchor_rpow_le` | every `d`, on cubes resolved by the partition, with the reach weight |
 | Lemma 3.3 | `Rigidity.Percolation.partition_sum_gradNormIn_coarseAnchor_rpow_le` | every `d`, on resolved cubes |
-| Proposition 3.4 | `Rigidity.Percolation.exists_partition_sum_rpow_le_of_sum_eq_zero` and the two variants of the same file and of `SobolevCoarseZero.lean`, `Rigidity.Percolation.exists_clusterSobolevTwo` | every `d`, `s ≥ d/(d − 1)`, three of the four boundary conditions |
+| Proposition 3.4 | `Rigidity.Percolation.exists_partition_sum_rpow_le_of_sum_eq_zero`, `Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary`, and the coarsening variants below | All four trace or mean conditions, with `d ≥ 2`, `s ≥ d/(d − 1)`, on resolved cubes and with reach weights. |
 | Lemma 3.5 | `Rigidity.Proofs.Cluster.caccioppoli_cluster` | every `d` |
 | Lemma 3.6 | `Rigidity.Proofs.Cluster.reverse_holder_partition_cube` | every `d`, deterministic part; the probability bound through the reverse Hölder cubes (Section 3 below) |
 | Definition 3.7, Proposition 3.8 | `Rigidity.Proofs.Cluster.meyers_cluster`, `Rigidity.Proofs.Cluster.planar_meyers_rh_uniform` | deterministic part in every `d`; above the partition `𝓡` in every `d` and in `d = 2` |
@@ -369,7 +369,7 @@ partition of `ℤᵈ` into good triadic cubes (AD, §2) and from functional and 
 the cluster above the scale of this partition (AD, §3). For every `d ≥ 2` and `𝔭_c(d) < p < 1`, the
 partition and its stochastic integrability are proved, and so are the deterministic parts of the
 inequalities of §3, with the Sobolev inequality on the cluster (AD, Proposition 3.4) for
-`s ≥ d/(d − 1)` in three of its four cases.
+`s ≥ d/(d − 1)` with reach weights and the trace conditions described below.
 
 | Lean declaration | Statement |
 | --- | --- |
@@ -389,13 +389,15 @@ inequalities of §3, with the Sobolev inequality on the cluster (AD, Proposition
 | [`Rigidity.Percolation.exists_partition_sum_rpow_le_of_sum_eq_zero`](PercolationClusterHomogenization/Proofs/Cluster/SobolevPartition.lean) | AD Proposition 3.4 on a resolved cube `U`, `d ≥ 2`, `s ≥ d/(d − 1)`, for `Σ_{C_*(U)} w = 0`: `Σ_{C_*(U)} \|w\|^s ≤ K (Σ_{z ∈ C_*(U)} 3^{tdρ(z)} \|∇w 1_{𝐚≠0}\|^t(z))^{s/t}`. |
 | [`Rigidity.Percolation.exists_partition_sum_rpow_le_of_sum_coarsen_eq_zero`](PercolationClusterHomogenization/Proofs/Cluster/SobolevPartition.lean) | the same for `Σ_U [w]_𝒫 = 0`. |
 | [`Rigidity.Percolation.exists_partition_sum_rpow_le_of_coarsen_eq_zero`](PercolationClusterHomogenization/Proofs/Cluster/SobolevCoarseZero.lean) | the same for `[w]_𝒫 = 0` at the points of `U` with a lattice neighbour outside `U`. |
+| [`Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary`](PercolationClusterHomogenization/Proofs/Cluster/OpenBoundarySobolev.lean) | the same when `w = 0` at each vertex of `C_*(U)` with an open edge leaving `U`. Boundary cells use an anchor at such a vertex. |
+| [`Rigidity.Percolation.exists_partition_sum_rpow_le_of_coarsen_eq_zero_on_open_boundary`](PercolationClusterHomogenization/Proofs/Cluster/OpenBoundarySobolev.lean) | the same when `[w]_𝒫 = 0` at each vertex of `C_*(U)` with an open edge leaving `U`. |
 | [`Rigidity.Percolation.exists_clusterSobolevTwo`](PercolationClusterHomogenization/Proofs/Cluster/SobolevReverseHolder.lean) | AD Proposition 3.4 with `s = 2` in the form of the Sobolev hypothesis `ClusterSobolevTwo` of the reverse Hölder inequality, on `C_*(U)` for every resolved cube `U`, `d ≥ 2`. |
 | [`Rigidity.Proofs.Cluster.caccioppoli_cluster`](PercolationClusterHomogenization/Proofs/Cluster/Caccioppoli.lean) | AD Lemma 3.5: if `V ⊆ U`, every point of `U` with an open edge leaving `U` is at `ℓ∞` distance at least `r > 0` from `V`, and `u` is harmonic at the points of `U` all of whose open edges stay in `U`, then `Σ_V \|∇u 1_{𝐚≠0}\|² ≤ (8d/r²) Σ_{U ∖ int V} u²`. |
 | [`Rigidity.Proofs.Cluster.reverse_holder_partition_cube`](PercolationClusterHomogenization/Proofs/Cluster/ReverseHolderPartition.lean) | AD Lemma 3.6, deterministic part: on the crossing cluster of a resolved triadic cube `□` of scale `m + 1`, given the Sobolev inequality of the lattice cube with exponents `2` and `2_* = 2d/(d+2)` and `Σ_{C_*(□)} 3^{2dsρ} ≤ C_G \|□\|`, every `u` harmonic on `C_*(□)` has `3^{−md} Σ_{C_*(□) ∩ □'} \|∇u\|² ≤ C (\|□\|⁻¹ Σ_{C_*(□)} \|∇u\|^{t2_*})^{2/(t2_*)}`, `□'` the central subcube and `1/s + 1/t = 1`. |
 | [`Rigidity.Proofs.Cluster.gehring_triadic`](PercolationClusterHomogenization/Proofs/Cluster/Gehring.lean) | Gehring's lemma on the triadic cubes of `ℤᵈ`: for `0 < θ < 1`, a reverse Hölder inequality `avg_Q g ≤ A (avg_{Q^j} g^θ)^{1/θ}` on every subcube `Q` of `□` whose enlargement `Q^j` lies in `3□` gives `ε > 0` with `avg_□ g^{1+ε} ≤ C (avg_{3□} g)^{1+ε}`. |
 | [`Rigidity.Proofs.Cluster.meyers_cluster`](PercolationClusterHomogenization/Proofs/Cluster/MeyersCluster.lean) | AD Proposition 3.8, deterministic part: for `u` harmonic on `U₀` and a partition of `3□` into triadic cells of comparable neighbouring sizes, if the triadic cubes `□'` above the cells carry sets `U' ⊆ U₀ ∩ 3□'` with the Sobolev inequality and a moment bound, and `Σ_{x ∈ □} size(x)^t ≤ K\|□\|`, then `E = \|∇u 1_{𝐚≠0}\|²` has `avg_□ E^{1+ε/2} ≤ C (avg_{3□} E)^{1+ε/2}`. |
 
-The twenty-one theorems depend on exactly `propext`, `Classical.choice` and `Quot.sound`. The modules
+The declarations depend on the standard axioms. The modules
 are in [`PercolationClusterHomogenization/Proofs/Partition/`](PercolationClusterHomogenization/Proofs/Partition/) and
 [`PercolationClusterHomogenization/Proofs/Cluster/`](PercolationClusterHomogenization/Proofs/Cluster/).
 
@@ -455,13 +457,11 @@ Departures from Armstrong and Dario:
   `ρ(z) ≥ scale(□_𝒫(z))` is the largest scale of a partition cube whose connecting paths may pass through `z`.
   Lemma 3.3 keeps the weights of AD. Lemmas 3.2 and 3.3 and Proposition 3.4 are proved on cubes
   resolved by the partition, with the weight `3^{tdρ(z)}` in Proposition 3.4.
-- **Proposition 3.4.** Three of the four cases of AD are proved: `Σ_{C_*(U)} w = 0`,
-  `Σ_U [w]_𝒫 = 0`, and `[w]_𝒫 = 0` on the lattice boundary of `U`, where AD ask for it on the
-  boundary `∂_𝐚U` of the cluster, which is smaller; the lattice Sobolev inequality applied to `[w]_𝒫`
-  uses the lattice boundary. The case `w = 0` on `∂_𝐚U` is not proved: AD apply Lemmas 3.2 and 3.3
-  to the function equal to `[w]_𝒫` off the partition cubes at the boundary and to `0` on them, which
-  needs an open path from each point of such a cube, inside cubes of comparable size, to a point of
-  `∂_𝐚U`, and AD do not give one.
+- **Proposition 3.4.** For zero open-boundary trace of `w`, each boundary cell has an anchor in the
+  crossing cluster with an open edge leaving `U`. The coarsening with these anchors vanishes at
+  every vertex of the lattice boundary, so the lattice Sobolev inequality applies. For zero
+  open-boundary trace of `[w]_𝒫`, the original coarsening is constant on each cell and therefore
+  also vanishes on the lattice boundary.
 - **The Sobolev inequality of `ℤᵈ`** is proved, where AD obtain it from that of `ℝᵈ` by affine
   interpolation: with zero boundary values from the `ℓ¹` inequality, and on cubes by reflection and
   the `Lᵖ` Poincaré inequality. It discharges the Sobolev hypothesis `ClusterSobolevTwo` of the

@@ -1345,3 +1345,14 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Proofs.Regularity.clusterLatticeNewtonHarmonicPoly_latticeComponent
 #print axioms Rigidity.Proofs.Regularity.exists_latticeNewtonVolumeExcessDecay
 #print axioms Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_holds
+
+-- Sobolev inequality with zero open-boundary trace
+#print axioms Rigidity.Percolation.exists_crossingCluster_anchor_adj_of_boundary
+#print axioms Rigidity.Percolation.openBoundaryPartitionAnchor
+#print axioms Rigidity.Percolation.openBoundaryPartitionCoarseData
+#print axioms Rigidity.Percolation.openBoundaryPartitionCoarseData_reachScale
+#print axioms Rigidity.Percolation.openBoundaryPartitionCoarseData_pairReachScale
+#print axioms Rigidity.Percolation.openBoundaryPartitionCoarseData_zero_trace
+#print axioms Rigidity.Percolation.CoarseData.sum_rpow_le_of_latticeSobolevZeroOn_reach
+#print axioms Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary
+#print axioms Rigidity.Percolation.exists_partition_sum_rpow_le_of_coarsen_eq_zero_on_open_boundary
