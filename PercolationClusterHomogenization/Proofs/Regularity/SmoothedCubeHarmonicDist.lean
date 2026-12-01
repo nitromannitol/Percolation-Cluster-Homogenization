@@ -52,8 +52,7 @@ theorem exists_cubeHarmonicDist_le_of_smoothed_comparison (hd : 2 ≤ d)
   refine ⟨α, X, C₀, hα, hX, by dsimp [C₀]; positivity, ?_⟩
   intro ω hPω C u j sc
   dsimp only
-  intro hU hT
-  intro hm hj hLX hcap hTU hUS hS' hin hharm hcell hnb hsc hrh hreg hden hR hRT hpart hμ hν hPoinc
+  intro hU hT hm hj hLX hcap hTU hUS hS' hin hharm hcell hnb hsc hrh hreg hden hR hRT hpart hμ hν hPoinc
   let m := j + 1
   let T : TriadicCube d := ⟨m, 0⟩
   let U : TriadicCube d := ⟨m + 1, 0⟩
