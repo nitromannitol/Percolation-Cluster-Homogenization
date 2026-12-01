@@ -10,18 +10,10 @@ A Lean 4 formalization of results of the paper
 > Communications on Pure and Applied Mathematics 71(9) (2018), 1717–1849,
 > [doi:10.1002/cpa.21726](https://doi.org/10.1002/cpa.21726).
 
-The paper proves that, on large scales, harmonic functions on the infinite cluster of supercritical
-bond percolation on `ℤᵈ` are close to harmonic functions of a homogenized equation, at an algebraic
-rate, and that they satisfy a regularity theory like that of harmonic functions on `ℝᵈ`. The
-formalization proves Theorem 1, quantitative homogenization of the discrete Dirichlet problem,
-in every dimension `d ≥ 2`. It proves all three parts of Theorem 2 in every degree for a fixed
-unit-conductance Bernoulli law with `𝔭_c(d) < p ≤ 1`, with one random scale for every degree.
-The proofs use only the standard axioms.
-
-The numbering is that of arXiv v2. The library is used by
-[Percolation-Rigidity](https://github.com/nitromannitol/Percolation-Rigidity), the formalization of
-Bou-Rabee, Cooperman and Dario, *Rigidity of harmonic functions on the supercritical percolation
-cluster*, which quotes Theorem 2 of Armstrong and Dario.
+On large scales, harmonic functions on the infinite percolation cluster are close to solutions of a constant-coefficient equation, with an algebraic rate.
+Lean proves a discrete version of the Dirichlet comparison in Theorem 1, with the homogenized problem posed on the lattice.
+It proves all three parts of Theorem 2 for unit-conductance Bernoulli percolation, with a single random scale that works in every degree.
+The numbering is that of arXiv v2.
 
 ## The paper
 
