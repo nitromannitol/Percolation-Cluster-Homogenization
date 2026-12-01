@@ -14,7 +14,7 @@ variable {d : ℕ} {ω : Configuration d}
 
 /-- The quadratic gradient at a vertex can be dominated by the energy on a
 larger cluster. -/
-theorem gradNormIn_sq_le_clusterEnergy {S S' : Finset (Vertex d)} (hSS' : S ⊆ S')
+theorem gradNormIn_sq_le_clusterEnergy_of_subset {S S' : Finset (Vertex d)} (hSS' : S ⊆ S')
     (u : Vertex d → ℝ) {x : Vertex d} (hx : x ∈ S) :
     gradNormIn (openGraph ω) S u x ^ 2 ≤ clusterEnergy ω S' u x := by
   rw [gradNormIn, Real.sq_sqrt (mul_nonneg (by norm_num)
@@ -31,7 +31,7 @@ any region containing that cluster using the larger cluster's energy. -/
 theorem sum_gradNormIn_sq_le_sum_clusterEnergy {S S' B : Finset (Vertex d)}
     (hSS' : S ⊆ S') (hSB : S ⊆ B) (u : Vertex d → ℝ) :
     ∑ x ∈ S, gradNormIn (openGraph ω) S u x ^ 2 ≤ ∑ x ∈ B, clusterEnergy ω S' u x :=
-  (Finset.sum_le_sum fun _ hx => gradNormIn_sq_le_clusterEnergy hSS' u hx).trans
+  (Finset.sum_le_sum fun _ hx => gradNormIn_sq_le_clusterEnergy_of_subset hSS' u hx).trans
     (Finset.sum_le_sum_of_subset_of_nonneg hSB fun x _ _ => clusterEnergy_nonneg ω S' u x)
 
 /-- The quadratic datum norm is the square root of its normalized cluster
