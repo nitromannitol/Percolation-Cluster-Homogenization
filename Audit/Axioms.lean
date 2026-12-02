@@ -1369,3 +1369,20 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Proofs.Regularity.exists_cubeHarmonicApproximation_half_power_of_smoothed_comparison
 #print axioms Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_of_halfPower_fixedExponent
 #print axioms Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_with_dimension_exponent
+
+-- Translated-cube localization in Armstrong and Dario, (4.44) and Lemma 4.11
+#print axioms Rigidity.Percolation.partitionClosureHarmonic
+#print axioms Rigidity.Percolation.partitionClosureMuMinimizer
+#print axioms Rigidity.Percolation.boxLocalHarmonic
+#print axioms Rigidity.Percolation.translatedCubeLocalMuMinimizer
+#print axioms Rigidity.Percolation.translatedCubeMuEnergyDiscrepancy
+#print axioms Rigidity.Percolation.translatedCubeMuGradientDiscrepancy
+#print axioms Rigidity.Percolation.exists_measure_translatedCubeLocalizationAgreement_compl_le
+#print axioms Rigidity.Percolation.translatedCubeMuEnergyDiscrepancy_le_of_agreement
+#print axioms Rigidity.Percolation.translatedCubeMuGradientDiscrepancy_le_of_agreement
+#print axioms Rigidity.Percolation.translatedCubeMuEnergyDiscrepancy_le_partitionSizeSum
+#print axioms Rigidity.Percolation.translatedCubeMuGradientDiscrepancy_le_partitionSizeSum
+#print axioms Rigidity.Percolation.exists_osBound_cubeMuLocalEnergyDiscrepancy
+#print axioms Rigidity.Percolation.exists_osBound_cubeMuLocalGradientDiscrepancy
+#print axioms Rigidity.Percolation.exists_osBound_translatedCubeMuEnergyDiscrepancy
+#print axioms Rigidity.Percolation.exists_osBound_translatedCubeMuGradientDiscrepancy

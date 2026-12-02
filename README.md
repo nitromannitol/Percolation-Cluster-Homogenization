@@ -107,6 +107,8 @@ declarations, including planar forms and departures from the paper.
 | Lemma 4.8 | `Rigidity.Percolation.sum_cubeMu_subcubes_le` | Subadditivity of `μ` over subcubes, up to the exceptional edges. |
 | Proposition 4.9 | `Rigidity.Percolation.exists_measure_cubeCappedDiscrepancy_le` | The partition and the partition capped at the scale of a cube differ there with probability at most `C exp(−c 3ⁿ)`. |
 | Proposition 4.10 | `Rigidity.Percolation.exists_cubeMuLoc_localization` | A local version of `μ` has the same expectation up to `C \|q\|₁² exp(−c 3ⁿ)`. |
+| (4.44) | `Rigidity.Percolation.exists_osBound_translatedCubeMuEnergyDiscrepancy` | The optimizer energy discrepancy has the source rates and tail exponent on all `3ⁿℤᵈ` translates, with the corrected local harmonic space. |
+| Lemma 4.11 | `Rigidity.Percolation.exists_osBound_translatedCubeMuGradientDiscrepancy` | The coarsened-gradient discrepancy has the source rates and a dimension-only tail exponent on the same translated cubes. |
 | (5.1) | `Rigidity.Percolation.exists_cubeMuLimit_two_sided` | The limit of `E[−μ(□_m, q)]` lies between `c\|q\|²` and `C\|q\|₁²`. |
 | Proposition 5.2 | `Rigidity.Percolation.exists_cubeSubaddErr_isOsBond` | On a cube of side `3ⁿ`, `μ` and `ν` are within `O_s(C 3^{−nα})` of their limits, with `s = 1/(2d − 1)`. |
 | Lemma 5.4 | `Rigidity.Percolation.exists_lintegral_cubeMuDefect_le` | The energy defect of the minimizers of `μ` over subcubes, in expectation. |
@@ -138,7 +140,6 @@ The percolation results that the proofs use are proved as well:
 ## What is not proved
 
 - **Proposition 3.4 with the boundary condition `w = 0` on `∂_𝐚U`**. The other three cases are proved.
-- **Lemma 4.11 and the estimate (4.44)** of Proposition 4.10, which the Lean proofs do not use.
 - **Lemma 6.4 (i), (ii) and (iv) and Proposition 6.5**, which concern the continuum homogenized
   problem; the Lean proof of Theorem 1 uses the discrete one (see [Scope](#scope)).
 
@@ -149,6 +150,11 @@ every place where the Lean proofs depart from it. Among these are a few misprint
 clear, for example in the display (1.14), and one inequality in Step 3 of the proof of Lemma 5.5
 that is false as written; the Lean proof repairs that step with Hölder's inequality inside each
 cell.
+
+In (4.44) and Lemma 4.11 the local optimizer tests harmonicity at cluster vertices in the
+lattice interior of the original box. This makes the test set depend on the bonds inside
+the box, as required by the locality argument. The coarsened-gradient mean uses a
+nonempty trim, so the statement assumes `n < m`.
 
 ## Scope
 

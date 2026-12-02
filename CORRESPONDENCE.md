@@ -66,8 +66,8 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Lemma 4.7 | `Rigidity.Percolation.exists_cubeMu_le_neg_sum_sq`, `Rigidity.Percolation.le_cubeNu_add_of_resolved`, `Rigidity.Percolation.exists_le_integral_cubeNu` | every `d`, deterministic bounds with boundary errors and a lower bound for `ν` in expectation |
 | Lemma 4.8 | `Rigidity.Percolation.sum_cubeMu_subcubes_le`, `Rigidity.Percolation.cubeNu_mul_latticeVolume_le_sum_add` | every `d`, on resolved cubes, with exceptional-edge errors |
 | Proposition 4.9 | `Rigidity.Percolation.exists_measure_planarCappedDiscrepancy_le`, `Rigidity.Percolation.exists_measure_cubeCappedDiscrepancy_le`, `Rigidity.Percolation.exists_measure_ne_cappedCube_goodCubes_le` | `d = 2` and every `d`, including comparison with a partition capped at an independently chosen scale |
-| Proposition 4.10 | `Rigidity.Percolation.exists_planarNuLoc_localization`, `Rigidity.Percolation.exists_planarMuLoc_localization`, `Rigidity.Percolation.exists_cubeMuLoc_localization` | comparison in expectation: `d = 2`, and every `d` for `μ` (for `ν`, locality holds by definition); the optimizer-gradient estimate (4.44) is not proved |
-| Lemma 4.11 | — | the stated coarsened-gradient localization estimate is not proved |
+| Proposition 4.10 | `Rigidity.Percolation.exists_planarNuLoc_localization`, `Rigidity.Percolation.exists_planarMuLoc_localization`, `Rigidity.Percolation.exists_cubeMuLoc_localization`, `Rigidity.Percolation.exists_osBound_translatedCubeMuEnergyDiscrepancy` | comparison in expectation for the energy quantities and the corrected stochastic optimizer-energy bound (4.44) on all `3ⁿℤᵈ` translates |
+| Lemma 4.11 | `Rigidity.Percolation.exists_osBound_translatedCubeMuGradientDiscrepancy` | corrected coarsened-gradient localization on all `3ⁿℤᵈ` translates with the source rates and an exponent depending only on dimension |
 | Definition 5.1, (5.1) | `Rigidity.Percolation.planarNuLimit_eq_planarAhom`, `Rigidity.Percolation.exists_planarAhom_bounds`, `Rigidity.Percolation.cubeAhom` | `d = 2` and every `d` |
 | Proposition 5.2 | `Rigidity.Proofs.Cluster.planarMuLimit_eq`, `Rigidity.Proofs.Regularity.planarNuSubaddOsTwo_holds`; `Rigidity.Percolation.cubeMuLimit_eq`, `Rigidity.Percolation.exists_cubeSubaddErr_isOsBond` | `d = 2`: the qualitative part, the rate, and the `O_s` form; every `d`: the qualitative part, and (5.2) and (5.3) in the `O_s` form with `s = 1/(2d − 1)` |
 | Lemma 5.3 | `Rigidity.Percolation.cube_minimalset` | Deterministic pointwise bounds on resolved cubes in every `d`, assuming an ℓ¹ operator bound for `ā⁻¹`. The estimate for `ν` is at slopes `ā⁻¹q`. AD state a stochastic bound for the supremum over slopes. |
@@ -1883,14 +1883,42 @@ and
 | [`Rigidity.Proofs.Cluster.GeneralDim.exists_meyersFailureBound`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMeyersPartition.lean), [`Rigidity.Proofs.Cluster.GeneralDim.exists_measure_stoppingScale_large_le`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMeyersPartition.lean) | AD (3.17) as the failure bound (2.2) for the good cubes of the Meyers estimate, `C₁ exp(−c 3^{ns})` for a cube of scale `n`, and the tail bound of the minimal scales of a local family (Propositions 2.1 and 2.4). |
 | [`Rigidity.Proofs.Cluster.GeneralDim.meyersPartition_holds`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMeyersPartition.lean) | AD Definition 3.9, every `d ≥ 2` and `p > 𝔭_c(d)`: the partition `𝓠_a` with minimal scales whose tails `P[cells near □_k too large, or Σ size^t > K \|□_k\|] ≤ C exp(−c 3^{kr})` are stretched exponential, for every `t > 0`. |
 
-The forty-three reports for the declarations of this section, which include the supporting declarations named in the
-source files, are in [`Audit/Axioms.lean`](Audit/Axioms.lean). Lemma 4.11 and the estimate (4.44) of Proposition 4.10 are not proved: Armstrong and
-Dario use them only for (5.31) in the proof of Lemma 5.7, and the planar proof of that lemma replaces them by the local
-version of the planar section [Lemmas 5.5 and 5.7 in dimension two](#lemmas-55-and-57-in-dimension-two).
+The axiom reports for this section are in [`Audit/Axioms.lean`](Audit/Axioms.lean).
+[`exists_osBound_translatedCubeMuEnergyDiscrepancy`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMuBoxEnergyTail.lean)
+proves the corrected (4.44) for the unit-bond law on every `U = z + □_m` with
+`z ∈ 3ⁿℤᵈ`. It uses the source exponent `1/(2d−1)` and rate
+`3^{−(m−n)/2} + 3^{−n}`, with the energy divided by the cardinality of `U`
+and set to zero when the clusters differ.
+[`exists_osBound_translatedCubeMuGradientDiscrepancy`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMuBoxGradientTail.lean)
+proves the corrected Lemma 4.11 on the same family. It uses the mean over the trim, the
+source rate `3^{−(m−n)/4} + 3^{−n/4}`, and exponent `1/(4d−3)`. Both use the tail
+form `OsBound` and include the fully open endpoint. The corresponding guarded
+triadic-cube estimates are `exists_osBound_cubeMuLocalEnergyDiscrepancy` and
+`exists_osBound_cubeMuLocalGradientDiscrepancy`.
 
-Departures from Armstrong and Dario:
+Departures from Armstrong and Dario
 
-- **Localization.** Proposition 4.10 is proved in expectation, and the local version agrees with `μ` exactly off a small
+- **Harmonic space for (4.44) and Lemma 4.11.** AD18 v2 line 2377 uses
+  `A(C_*^(n)(U))`. Lines 267 and 326 define the test vertices by the open-edge
+  interior. For example, in `U = {0,1,2}²` take the cluster consisting of
+  `x = (0,0)` and `y = (1,0)` joined by their open edge. Give `y` an open edge
+  leaving `U`. When all outward edges at `x` are closed, its harmonic equation
+  requires `w(x) = w(y)`. Opening one outward edge at `x` removes this equation
+  while preserving all bonds in `F(U)`. Line 2403 asserts `F(U)` locality, and
+  the proof subtracts first variations on a common space. The corrected results
+  use `boxLocalHarmonic` for the local optimizer, with tests at cluster vertices
+  in the lattice interior of `U`. The global optimizer uses
+  `partitionClosureHarmonic` on the lattice interior of the full partition
+  closure. These test sets agree on the common cluster when the local
+  and global cells agree on the trim and the global cells meeting the box have
+  scale below `n`.
+- **Other conventions for these estimates.** Lemma 4.11 uses `n < m` so that
+  the trim is nonempty, as in Proposition 4.10. The linear pairing counts each
+  edge once. Taking the Lean slope to be twice the paper's slope matches the
+  ordered-pair convention and changes only the uniform constants in the estimates.
+
+- **Localization of the energy quantities.** The comparison of `μ` and its local version
+  in Proposition 4.10 is proved in expectation. The local version agrees with `μ` exactly off a small
   event (`cubeMuLoc_eq_of_good`). `μ` is localized, as in dimension two, through the partition capped at the scale of `V` on the
   region of side `14·3ⁿ + 1` around `V`, in place of `𝒫_loc^{(n)}(□)` and `𝒞_*^{(n)}(□)`; the error is
   `exp(−c 3ⁿ)`. The exact stationarity (4.40) holds for the stationary local versions `cubeMuStat`; for `E[−μ]` it holds

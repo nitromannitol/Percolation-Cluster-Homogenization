@@ -1322,6 +1322,22 @@ groups = {
          'Rigidity.Proofs.Regularity.exists_cubeHarmonicApproximation_half_power_of_smoothed_comparison',
          'Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_of_halfPower_fixedExponent',
          'Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_with_dimension_exponent'],
+    'Translated-cube localization in Armstrong and Dario, (4.44) and Lemma 4.11':
+        ['Rigidity.Percolation.partitionClosureHarmonic',
+         'Rigidity.Percolation.partitionClosureMuMinimizer',
+         'Rigidity.Percolation.boxLocalHarmonic',
+         'Rigidity.Percolation.translatedCubeLocalMuMinimizer',
+         'Rigidity.Percolation.translatedCubeMuEnergyDiscrepancy',
+         'Rigidity.Percolation.translatedCubeMuGradientDiscrepancy',
+         'Rigidity.Percolation.exists_measure_translatedCubeLocalizationAgreement_compl_le',
+         'Rigidity.Percolation.translatedCubeMuEnergyDiscrepancy_le_of_agreement',
+         'Rigidity.Percolation.translatedCubeMuGradientDiscrepancy_le_of_agreement',
+         'Rigidity.Percolation.translatedCubeMuEnergyDiscrepancy_le_partitionSizeSum',
+         'Rigidity.Percolation.translatedCubeMuGradientDiscrepancy_le_partitionSizeSum',
+         'Rigidity.Percolation.exists_osBound_cubeMuLocalEnergyDiscrepancy',
+         'Rigidity.Percolation.exists_osBound_cubeMuLocalGradientDiscrepancy',
+         'Rigidity.Percolation.exists_osBound_translatedCubeMuEnergyDiscrepancy',
+         'Rigidity.Percolation.exists_osBound_translatedCubeMuGradientDiscrepancy'],
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 
