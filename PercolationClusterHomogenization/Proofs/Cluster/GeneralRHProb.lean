@@ -216,17 +216,19 @@ theorem rhConcExp_le_one (d : ℕ) : rhConcExp d ≤ 1 := by
 
 /-- **The bound (2.2) for the local reverse Hölder cubes** (Armstrong and Dario, Lemma 3.6 and
 (3.12), in every dimension `d ≥ 2`). -/
-theorem rhFailureBound_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+theorem rhFailureBound_holds_with_exponent [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
     (hpc : criticalProbability d < (p : ℝ)) :
-    ∃ A₀ : ℝ, RHFailureBound d p A₀ := by
+    ∃ A₀ C1 c : ℝ, 0 ≤ C1 ∧ 0 < c ∧ ∀ T : TriadicCube d,
+      latticeBondLaw d p {ω | T ∉ rhGood A₀ ω} ≤
+        ENNReal.ofReal (C1 * Real.exp (-c * ((3 : ℝ) ^ T.scale) ^ rhConcExp d)) := by
   obtain ⟨CS, hCS, hRH⟩ := rhCube_of_scales hd
   obtain ⟨a, ha, hcell⟩ := exists_measure_partitionCube_scale_ge_le hd hpc
   obtain ⟨CG, hCG, Cb, b, hCb, hb, hreach⟩ := exists_measure_sum_reach_enl_gt_le hd hpc
   set A₀ := rhConst d CS (3 ^ d * CG) with hA₀
   set Kd : ℝ := (Nat.factorial d : ℝ) / (a / 2) ^ d with hKd
   have hKd' : 0 ≤ Kd := by positivity
-  refine ⟨A₀, 2 * (3 ^ d * Kd) + Cb, min (a / 2) b, rhConcExp d, by positivity,
-    lt_min (by positivity) hb, rhConcExp_pos d, rhConcExp_le_one d, fun T => ?_⟩
+  refine ⟨A₀, 2 * (3 ^ d * Kd) + Cb, min (a / 2) b, by positivity,
+    lt_min (by positivity) hb, fun T => ?_⟩
   rcases Nat.eq_zero_or_pos T.scale with h0 | hpos
   · have hempty : {ω : Configuration d | T ∉ rhGood A₀ ω} = ∅ := by
       ext ω
@@ -323,5 +325,12 @@ theorem rhFailureBound_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
         have := mul_le_mul_of_nonneg_left he1 (by positivity : (0 : ℝ) ≤ 2 * (3 ^ d * Kd))
         have := mul_le_mul_of_nonneg_left he2 hCb
         nlinarith
+
+/-- The reverse Hölder cube failure bound in existential-exponent form. -/
+theorem rhFailureBound_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) :
+    ∃ A₀ : ℝ, RHFailureBound d p A₀ := by
+  obtain ⟨A₀, C1, c, hC1, hc, hfail⟩ := rhFailureBound_holds_with_exponent hd hpc
+  exact ⟨A₀, C1, c, rhConcExp d, hC1, hc, rhConcExp_pos d, rhConcExp_le_one d, hfail⟩
 
 end Rigidity.Proofs.Cluster.GeneralDim

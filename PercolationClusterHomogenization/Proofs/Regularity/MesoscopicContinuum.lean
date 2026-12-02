@@ -17,8 +17,8 @@ open Finset MvPolynomial LatticeProb LatticeProb.Percolation Rigidity.Percolatio
 variable {d : ℕ}
 
 /-- Mesoscopic excess decay over the continuum harmonic polynomials above an enlarged scale. -/
-theorem exists_mesoscopicContinuumPolynomialDecay [NeZero d] (k : ℕ)
-    {A α K K₀ K₁ K₂ κ κ₀ : ℝ} (hA : 2 ≤ A) (hα : 0 < α) (hα₁ : α ≤ 1)
+theorem exists_mesoscopicContinuumPolynomialDecay_of_power [NeZero d] (k : ℕ)
+    {A α K K₀ K₁ K₂ κ κ₀ β : ℝ} (hA : 2 ≤ A) (hα : 0 < α) (hα₁ : α ≤ 1) (hαβ : α ≤ β)
     (hK : 0 ≤ K) (hK₀ : 0 ≤ K₀) (hK₁ : 0 ≤ K₁) (hK₂ : 0 ≤ K₂) (hκ : 0 < κ) (hκ₀ : 0 < κ₀) :
     ∃ B D : ℝ, 1 ≤ B ∧ 0 < D ∧ ∀ {ω : Configuration d}
       (hP : PartitionEvent ω) (h : HasUniqueInfiniteOpenComponent ω)
@@ -26,7 +26,7 @@ theorem exists_mesoscopicContinuumPolynomialDecay [NeZero d] (k : ℕ)
       let C := uniqueInfiniteComponent h
       let D₀ (r : ℝ) := ⨅ a : ℝ, clusterBallVolumeL2 C r (u - fun _ => a)
       let Dk (r : ℝ) := ⨅ w : clusterContinuumHarmonicPoly C k, clusterBallVolumeL2 C r (u - w)
-      1 ≤ X → IsHarmonicInBall C R u → CubeHarmonicApproximationAt C A α K X →
+      1 ≤ X → IsHarmonicInBall C R u → CubeHarmonicApproximationAtPower C A α K X β →
       (∀ r : ℝ, X ≤ r → r ≤ R / 2 → D₀ r ≤ K₀ * (r / R) * D₀ R) →
       0 ≤ S → Real.sqrt d * S ≤ R / 4 →
       (∀ y : Vertex d, dist (latticeEuclideanEmbedding y) (latticeEuclideanEmbedding 0) < R →
@@ -42,7 +42,7 @@ theorem exists_mesoscopicContinuumPolynomialDecay [NeZero d] (k : ℕ)
         Dk r ≤ D * (r / R) ^ (k + 1) * Dk R +
           D * r ^ (-α) * (r / R) * clusterBallVolumeL2 C R u := by
   obtain ⟨B₀, L, hB₀, hL, hCompare⟩ := exists_clusterNewtonPolynomialComparison d k hκ hκ₀
-  obtain ⟨Z, K', hZ, hK', hCore⟩ := exists_mesoscopicLatticeNewtonDecay (d := d) k hA hα hα₁ hK hK₀ hK₁ hK₂ hL.le
+  obtain ⟨Z, K', hZ, hK', hCore⟩ := exists_mesoscopicLatticeNewtonDecay_of_power (d := d) k hA hα hα₁ hαβ hK hK₀ hK₁ hK₂ hL.le
   obtain ⟨D, hD, hTransfer⟩ := excessDecay_le_of_basis_change k hα₁ hK₀ hK'.le hL.le
   let B := max Z B₀
   have hB : 1 ≤ B := hZ.trans (le_max_left _ _)
@@ -133,5 +133,38 @@ theorem exists_mesoscopicContinuumPolynomialDecay [NeZero d] (k : ℕ)
     _ ≤ D * ((r / R) ^ (k + 1) * F R + r ^ (-α) * (r / R) * clusterBallVolumeL2 C R u) :=
       mul_le_mul_of_nonneg_left (add_le_add le_rfl herror) hD.le
     _ = _ := by ring
+
+/-- Mesoscopic excess decay over the continuum harmonic polynomials above an enlarged scale. -/
+theorem exists_mesoscopicContinuumPolynomialDecay [NeZero d] (k : ℕ)
+    {A α K K₀ K₁ K₂ κ κ₀ : ℝ} (hA : 2 ≤ A) (hα : 0 < α) (hα₁ : α ≤ 1)
+    (hK : 0 ≤ K) (hK₀ : 0 ≤ K₀) (hK₁ : 0 ≤ K₁) (hK₂ : 0 ≤ K₂) (hκ : 0 < κ) (hκ₀ : 0 < κ₀) :
+    ∃ B D : ℝ, 1 ≤ B ∧ 0 < D ∧ ∀ {ω : Configuration d}
+      (hP : PartitionEvent ω) (h : HasUniqueInfiniteOpenComponent ω)
+      {X R S : ℝ} (u : uniqueInfiniteComponent h → ℝ),
+      let C := uniqueInfiniteComponent h
+      let D₀ (r : ℝ) := ⨅ a : ℝ, clusterBallVolumeL2 C r (u - fun _ => a)
+      let Dk (r : ℝ) := ⨅ w : clusterContinuumHarmonicPoly C k, clusterBallVolumeL2 C r (u - w)
+      1 ≤ X → IsHarmonicInBall C R u → CubeHarmonicApproximationAt C A α K X →
+      (∀ r : ℝ, X ≤ r → r ≤ R / 2 → D₀ r ≤ K₀ * (r / R) * D₀ R) →
+      0 ≤ S → Real.sqrt d * S ≤ R / 4 →
+      (∀ y : Vertex d, dist (latticeEuclideanEmbedding y) (latticeEuclideanEmbedding 0) < R →
+        (3 : ℝ) ^ (partitionCube ω y).scale ≤ S) →
+      (∑ y ∈ latticeBallPointsD 0 R, (3 : ℝ) ^ (partitionCube ω y).scale ≤ K₁ * R ^ d) →
+      (∑ y ∈ latticeBallPointsD 0 R, ((3 : ℝ) ^ (partitionCube ω y).scale) ^ d ≤ K₂ * R ^ d) →
+      (∀ t : ℝ, X ≤ t → κ₀ * t ^ d ≤ (componentEuclideanBall C 0 t).card) →
+      (∀ (m : ℕ) (j : Vertex d), X ≤ (3 : ℝ) ^ m →
+        (∀ y ∈ triadicCube d m j, dist (latticeEuclideanEmbedding y)
+          (latticeEuclideanEmbedding 0) < ((3 : ℝ) ^ m) ^ 2) →
+        κ * (3 : ℝ) ^ (d * m) ≤ (clusterCubePoints C 0 (((3 : ℝ) ^ m) ^ 2) m j).card) →
+      ∀ r : ℝ, B * X ≤ r → r ≤ R / 2 →
+        Dk r ≤ D * (r / R) ^ (k + 1) * Dk R +
+          D * r ^ (-α) * (r / R) * clusterBallVolumeL2 C R u := by
+  obtain ⟨B, D, hB, hD, h⟩ :=
+    exists_mesoscopicContinuumPolynomialDecay_of_power (d := d) k hA hα hα₁ hα₁ hK hK₀ hK₁ hK₂ hκ hκ₀
+  refine ⟨B, D, hB, hD, ?_⟩
+  intro ω hP hinf X R S u
+  dsimp only
+  intro hX hu happ
+  exact h hP hinf u hX hu happ.power_one
 
 end Rigidity.Proofs.Regularity

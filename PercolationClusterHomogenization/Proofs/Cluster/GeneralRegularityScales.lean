@@ -32,7 +32,7 @@ variable {d : ℕ}
 (every dimension): for every `τ ∈ ℕ` and `α > 0` there are `K`, `r, θ > 0` and `M ≤ O_r(θ)` such
 that almost surely, whenever `M ≤ 3ᵐ`, `∑_{x ∈ □_m} size(x)^τ ≤ K |□_m|` and `size(x) ≤ 3^{α m}`
 on `□_m`. -/
-theorem exists_cube_minimalScaleLocal (hd : 0 < d) (p : unitInterval)
+theorem exists_cube_minimalScaleLocal_with_exponent (hd : 0 < d) (p : unitInterval)
     (G : Configuration d → Set (TriadicCube d))
     (hGm : ∀ T : TriadicCube d, MeasurableSet {ω | T ∈ G ω})
     (hloc : ∀ T : TriadicCube d,
@@ -41,16 +41,16 @@ theorem exists_cube_minimalScaleLocal (hd : 0 < d) (p : unitInterval)
     (hq : ∀ T : TriadicCube d, latticeBondLaw d p {ω | T ∉ G ω} ≤
       ENNReal.ofReal (C1 * Real.exp (-c * ((3 : ℝ) ^ T.scale) ^ s0)))
     (τ : ℕ) {α : ℝ} (hα : 0 < α) :
-    ∃ K r θ : ℝ, 0 ≤ K ∧ 0 < r ∧ 0 < θ ∧
-      ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧ IsOsBond d p M r θ ∧
+    ∃ K θ : ℝ, 0 ≤ K ∧ 0 < min (s0 / ((2 * (d + τ + 1) : ℕ) : ℝ)) (α * s0) ∧ 0 < θ ∧
+      ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧ IsOsBond d p M (min (s0 / ((2 * (d + τ + 1) : ℕ) : ℝ)) (α * s0)) θ ∧
         ∀ᵐ ω ∂(latticeBondLaw d p), ∀ m : ℕ, M ω ≤ 3 ^ m →
           ∑ x ∈ cube m (0 : Vertex d), TriadicCube.stoppingSize (G ω) x ^ τ ≤
               K * (cube m (0 : Vertex d)).card ∧
             ∀ x ∈ cube m (0 : Vertex d), TriadicCube.stoppingSize (G ω) x ≤ ((3 : ℝ) ^ m) ^ α := by
-  obtain ⟨C, r, hr, M₀, hM₀m, hfin, ⟨θ, hθ, hint, hle⟩, hprop⟩ :=
-    exists_minimalScale_general (d := d) hd p G hGm hloc hC1 hc hs0 hs1 hq τ hα
+  obtain ⟨C, hr, M₀, hM₀m, hfin, ⟨θ, hθ, hint, hle⟩, hprop⟩ :=
+    exists_minimalScale_general_with_exponent (d := d) hd p G hGm hloc hC1 hc hs0 hs1 hq τ hα
   have hos := Rigidity.Dirichlet.isOsBond_toReal_of_exp_moment (p := p) hθ hint hle
-  refine ⟨max C 0, r, 3 * θ, le_max_right _ _, hr, by positivity,
+  refine ⟨max C 0, 3 * θ, le_max_right _ _, hr, by positivity,
     fun ω => 3 * (M₀ ω).toReal, (hM₀m.ennreal_toReal).const_mul 3,
     fun ω => by positivity, Rigidity.Proofs.S2.IsOsBond.const_mul (by norm_num) hos, ?_⟩
   filter_upwards [hfin, hprop] with ω hω hpr m hm
@@ -70,6 +70,29 @@ theorem exists_cube_minimalScaleLocal (hd : 0 < d) (p : unitInterval)
     rw [← cube_zero_eq_vertices, card_cube, ← pow_mul, mul_comm]
   rw [hcard]
   exact mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
+
+/-- **Proposition 2.4 of Armstrong and Dario for a local family, with a real minimal scale**
+(every dimension): for every `τ ∈ ℕ` and `α > 0` there are `K`, `r, θ > 0` and `M ≤ O_r(θ)` such
+that almost surely, whenever `M ≤ 3ᵐ`, `∑_{x ∈ □_m} size(x)^τ ≤ K |□_m|` and `size(x) ≤ 3^{α m}`
+on `□_m`. -/
+theorem exists_cube_minimalScaleLocal (hd : 0 < d) (p : unitInterval)
+    (G : Configuration d → Set (TriadicCube d))
+    (hGm : ∀ T : TriadicCube d, MeasurableSet {ω | T ∈ G ω})
+    (hloc : ∀ T : TriadicCube d,
+      MeasurableSet[localEdgeSigma T.centeredTriple] {ω | T ∉ G ω})
+    {C1 c s0 : ℝ} (hC1 : 0 ≤ C1) (hc : 0 < c) (hs0 : 0 < s0) (hs1 : s0 ≤ 1)
+    (hq : ∀ T : TriadicCube d, latticeBondLaw d p {ω | T ∉ G ω} ≤
+      ENNReal.ofReal (C1 * Real.exp (-c * ((3 : ℝ) ^ T.scale) ^ s0)))
+    (τ : ℕ) {α : ℝ} (hα : 0 < α) :
+    ∃ K r θ : ℝ, 0 ≤ K ∧ 0 < r ∧ 0 < θ ∧
+      ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧ IsOsBond d p M r θ ∧
+        ∀ᵐ ω ∂(latticeBondLaw d p), ∀ m : ℕ, M ω ≤ 3 ^ m →
+          ∑ x ∈ cube m (0 : Vertex d), TriadicCube.stoppingSize (G ω) x ^ τ ≤
+              K * (cube m (0 : Vertex d)).card ∧
+            ∀ x ∈ cube m (0 : Vertex d), TriadicCube.stoppingSize (G ω) x ≤ ((3 : ℝ) ^ m) ^ α := by
+  obtain ⟨K, θ, hK, hr, hθ, M, hMm, hM0, hos, hprop⟩ :=
+    exists_cube_minimalScaleLocal_with_exponent hd p G hGm hloc hC1 hc hs0 hs1 hq τ hα
+  exact ⟨K, _, θ, hK, hr, hθ, M, hMm, hM0, hos, hprop⟩
 
 /-- **The minimal scales of the reverse Hölder cells and of the reach** (Armstrong and Dario,
 Definition 3.7 with Propositions 2.1 and 2.4, every dimension, form `O_s`): a constant `A₀` and a
@@ -93,12 +116,43 @@ def CubeRegularityScales (d : ℕ) (p : unitInterval) : Prop :=
             ENNReal.ofReal (K * (cube m (0 : Vertex d)).card) ∧
           ∀ x ∈ cube m (0 : Vertex d), partitionReach ω x ≤ ENNReal.ofReal (((3 : ℝ) ^ m) ^ α)
 
+/-- The common exponent for the reverse Hölder cells and the reach at moment order `τ`. -/
+noncomputable def cubeRegularityExponent (d τ : ℕ) (α : ℝ) : ℝ :=
+  min (min (rhConcExp d / ((2 * (d + τ + 1) : ℕ) : ℝ)) (α * rhConcExp d))
+    (min (1 / ((2 * (d + τ + 1) : ℕ) : ℝ)) (α * 1))
+
+/-- The common exponent is positive for every positive size-cap proportion. -/
+theorem cubeRegularityExponent_pos (d τ : ℕ) {α : ℝ} (hα : 0 < α) :
+    0 < cubeRegularityExponent d τ α := by
+  have hs := rhConcExp_pos d
+  unfold cubeRegularityExponent
+  exact lt_min (lt_min (by positivity) (by positivity)) (lt_min (by positivity) (by positivity))
+
+/-- Reverse Hölder cell and reach scales with their common exponent specified. -/
+def CubeRegularityScalesWithExponent (d : ℕ) (p : unitInterval) : Prop :=
+  ∃ A₀ : ℝ, ∃ s : Configuration d → Vertex d → ℕ,
+    (∀ᵐ ω ∂(latticeBondLaw d p),
+      (∀ x, ∀ z ∈ cube (s ω x) x, s ω z = s ω x) ∧
+      (∀ x y, supDist x y ≤ 1 → s ω y ≤ s ω x + 1) ∧
+      ∀ (k : ℕ) (y : Vertex d), s ω y ≤ k → (⟨k, idx k y⟩ : TriadicCube d) ∈ rhGood A₀ ω) ∧
+    ∀ t : ℝ, 0 < t → ∀ α : ℝ, 0 < α → ∃ K θ : ℝ, 0 ≤ K ∧ 0 < cubeRegularityExponent d ⌈t⌉₊ α ∧ 0 < θ ∧
+      ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧ IsOsBond d p M (cubeRegularityExponent d ⌈t⌉₊ α) θ ∧
+        ∀ᵐ ω ∂(latticeBondLaw d p), ∀ m : ℕ, M ω ≤ 3 ^ m →
+          ∑ x ∈ cube m (0 : Vertex d), ((3 : ℝ) ^ s ω x) ^ t ≤
+              K * (cube m (0 : Vertex d)).card ∧
+          (∀ x ∈ cube m (0 : Vertex d), (3 : ℝ) ^ s ω x ≤ ((3 : ℝ) ^ m) ^ α) ∧
+          ∑ x ∈ cube m (0 : Vertex d), partitionReach ω x ^ ⌈t⌉₊ ≤
+            ENNReal.ofReal (K * (cube m (0 : Vertex d)).card) ∧
+          ∀ x ∈ cube m (0 : Vertex d), partitionReach ω x ≤ ENNReal.ofReal (((3 : ℝ) ^ m) ^ α)
+
 /-- **The minimal scales of the reverse Hölder cells and of the reach**, for `p > p_c(d)`,
 `d ≥ 2`. -/
-theorem cubeRegularityScales_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
-    (hpc : criticalProbability d < (p : ℝ)) : CubeRegularityScales d p := by
+theorem cubeRegularityScales_holds_with_exponent [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) : CubeRegularityScalesWithExponent d p := by
   have hd0 : 0 < d := by omega
-  obtain ⟨A₀, C1, c, s0, hC1, hc, hs0, hs1, hfail⟩ := rhFailureBound_holds hd hpc
+  obtain ⟨A₀, C1, c, hC1, hc, hfail⟩ := rhFailureBound_holds_with_exponent hd hpc
+  have hs0 := rhConcExp_pos d
+  have hs1 := rhConcExp_le_one d
   set μ := latticeBondLaw d p with hμ
   set G : Configuration d → Set (TriadicCube d) := rhGood A₀ with hG
   have hGm : ∀ T : TriadicCube d, MeasurableSet {ω | T ∈ G ω} := measurableSet_mem_rhGood A₀
@@ -118,17 +172,22 @@ theorem cubeRegularityScales_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
       fun k y hk => mem_of_stoppingScale_le hu hk⟩
   set τ : ℕ := ⌈t⌉₊ with hτ
   have htτ : t ≤ τ := Nat.le_ceil t
-  obtain ⟨K₁, r₁, θ₁, hK₁, hr₁, hθ₁, M₁, hM₁m, hM₁0, hM₁os, hM₁⟩ :=
-    exists_cube_minimalScaleLocal hd0 p G hGm hloc hC1 hc hs0 hs1 hfail τ hα
-  obtain ⟨K₂, r₂, θ₂, hK₂, hr₂, hθ₂, M₂, hM₂m, hM₂0, hM₂os, hM₂⟩ :=
-    exists_cube_minimalScaleLocal hd0 p coarseGood measurableSet_mem_coarseGood
+  obtain ⟨K₁, θ₁, hK₁, hr₁, hθ₁, M₁, hM₁m, hM₁0, hM₁os, hM₁⟩ :=
+    exists_cube_minimalScaleLocal_with_exponent hd0 p G hGm hloc hC1 hc hs0 hs1 hfail τ hα
+  obtain ⟨K₂, θ₂, hK₂, hr₂, hθ₂, M₂, hM₂m, hM₂0, hM₂os, hM₂⟩ :=
+    exists_cube_minimalScaleLocal_with_exponent hd0 p coarseGood measurableSet_mem_coarseGood
       measurableSet_not_mem_coarseGood_localEdge hC₀ hc₀ one_pos le_rfl hq₀ τ hα
+  set r₁ : ℝ := min (rhConcExp d / ((2 * (d + τ + 1) : ℕ) : ℝ))
+    (α * rhConcExp d)
+  set r₂ : ℝ := min (1 / ((2 * (d + τ + 1) : ℕ) : ℝ)) (α * 1)
+  change IsOsBond d p M₁ r₁ θ₁ at hM₁os
+  change IsOsBond d p M₂ r₂ θ₂ at hM₂os
   set r : ℝ := min r₁ r₂ with hr
   have hr0 : 0 < r := lt_min hr₁ hr₂
   have h1 := Rigidity.Proofs.S2.IsOsBond.mono_exponent hr0 (min_le_left _ _) hM₁m hM₁os
   have h2 := Rigidity.Proofs.S2.IsOsBond.mono_exponent hr0 (min_le_right _ _) hM₂m hM₂os
   have h12 := Rigidity.Proofs.S2.IsOsBond.max hr0 (by positivity) (by positivity) hM₁m hM₂m h1 h2
-  refine ⟨max K₁ K₂, r, _, le_max_of_le_left hK₁, hr0, by positivity,
+  refine ⟨max K₁ K₂, _, le_max_of_le_left hK₁, hr0, by positivity,
     fun ω => max (M₁ ω) (M₂ ω), hM₁m.max hM₂m, fun ω => le_max_of_le_left (hM₁0 ω), h12, ?_⟩
   filter_upwards [hae, hH, hM₁, hM₂] with ω hu hH' hb₁ hb₂ m hm
   obtain ⟨hs₁, hz₁⟩ := hb₁ m ((le_max_left _ _).trans hm)
@@ -160,5 +219,41 @@ theorem cubeRegularityScales_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
     _ = ENNReal.ofReal (∑ x ∈ cube m (0 : Vertex d), S₂ x ^ τ) :=
         (ENNReal.ofReal_sum_of_nonneg fun x _ => pow_nonneg (hS₂0 x) τ).symm
     _ ≤ _ := ENNReal.ofReal_le_ofReal (hK _ (Or.inr hs₂))
+
+/-- The existential-exponent form of the reverse Hölder regularity scales. -/
+theorem cubeRegularityScales_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) : CubeRegularityScales d p := by
+  obtain ⟨A₀, s, hcell, hscale⟩ := cubeRegularityScales_holds_with_exponent hd hpc
+  refine ⟨A₀, s, hcell, fun t ht α hα => ?_⟩
+  obtain ⟨K, θ, hK, hr, hθ, M, hMm, hM0, hos, hprop⟩ := hscale t ht α hα
+  exact ⟨K, _, θ, hK, hr, hθ, M, hMm, hM0, hos, hprop⟩
+
+/-- At moment order `2d` and size cap `1/2`, the reverse Hölder cell and reach bounds
+hold above one scale with a dimension-only stretched exponent. -/
+theorem cubeRegularityScales_fixed_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) :
+    ∃ A₀ : ℝ, ∃ s : Configuration d → Vertex d → ℕ,
+      (∀ᵐ ω ∂(latticeBondLaw d p),
+        (∀ x, ∀ z ∈ cube (s ω x) x, s ω z = s ω x) ∧
+        (∀ x y, supDist x y ≤ 1 → s ω y ≤ s ω x + 1) ∧
+        ∀ (k : ℕ) (y : Vertex d), s ω y ≤ k →
+          (⟨k, idx k y⟩ : TriadicCube d) ∈ rhGood A₀ ω) ∧
+      ∃ K θ : ℝ, 0 ≤ K ∧ 0 < cubeRegularityExponent d (2 * d) (1 / 2) ∧ 0 < θ ∧
+        ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧
+          IsOsBond d p M (cubeRegularityExponent d (2 * d) (1 / 2)) θ ∧
+          ∀ᵐ ω ∂(latticeBondLaw d p), ∀ m : ℕ, M ω ≤ 3 ^ m →
+            ∑ x ∈ cube m (0 : Vertex d), ((3 : ℝ) ^ s ω x) ^ (2 * d) ≤
+              K * (cube m (0 : Vertex d)).card ∧
+            (∀ x ∈ cube m (0 : Vertex d), (3 : ℝ) ^ s ω x ≤
+              ((3 : ℝ) ^ m) ^ (1 / 2 : ℝ)) ∧
+            ∑ x ∈ cube m (0 : Vertex d), partitionReach ω x ^ (2 * d) ≤
+              ENNReal.ofReal (K * (cube m (0 : Vertex d)).card) ∧
+            ∀ x ∈ cube m (0 : Vertex d), partitionReach ω x ≤
+              ENNReal.ofReal (((3 : ℝ) ^ m) ^ (1 / 2 : ℝ)) := by
+  obtain ⟨A₀, s, hcell, hscale⟩ := cubeRegularityScales_holds_with_exponent hd hpc
+  have ht : 0 < (((2 * d : ℕ) : ℝ)) := by exact_mod_cast (show 0 < 2 * d by omega)
+  have h := hscale (((2 * d : ℕ) : ℝ)) ht (1 / 2) (by norm_num)
+  simp only [Nat.ceil_natCast, Real.rpow_natCast] at h
+  exact ⟨A₀, s, hcell, h⟩
 
 end Rigidity.Proofs.Cluster.GeneralDim

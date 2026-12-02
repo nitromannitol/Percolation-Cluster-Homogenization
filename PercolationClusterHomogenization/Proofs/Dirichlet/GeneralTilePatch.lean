@@ -259,32 +259,24 @@ theorem cubeForm_affine_le (T : TriadicCube d) (p : Fin d → ℝ) :
 
 /-- **The patch is close to the affine approximations in `L²` on a tile**, by the Poincaré
 inequality on the cluster of the tile (`exists_cube_sum_sq_le_of_eq_zero`). -/
-theorem sum_sq_cubeTilePatch_sub_le (hd : 0 < d) {K₀ : ℝ} (hK₀0 : 0 ≤ K₀)
-    (hK₀ : ∀ (ω : Configuration d), PartitionEvent ω → ∀ (U : TriadicCube d)
-      (k : ℕ), k ≤ U.scale →
-      (∀ x ∈ U.parent.vertices, (partitionCube ω x).scale ≤ k) →
-      ∀ f : Vertex d → ℝ,
-      (∀ x, ¬(x ∈ crossingClusterVertices ω U ∧ U.IsLatticeInterior x) → f x = 0) →
-      ∑ x ∈ crossingClusterVertices ω U, f x ^ 2 ≤
-        (1 + 3 ^ d / (3 ^ d - 1) * 3 ^ (d * k)) * K₀ * ((3 : ℝ) ^ k) ^ (2 * d) *
-          ((3 : ℝ) ^ (U.scale + 1)) ^ 2 *
-          ∑ z ∈ crossingClusterVertices ω U, ∑ j : Fin d,
-            (if z + unit j ∈ crossingClusterVertices ω U ∧ (openGraph ω).Adj z (z + unit j) then
-              (f (z + unit j) - f z) ^ 2 else 0))
-    (hP : PartitionEvent ω) {k k₀ : ℕ} {z₀ : Vertex d}
+theorem sum_sq_cubeTilePatch_sub_le_of_poincare (hd : 0 < d) {P : ℝ} (hP0 : 0 ≤ P)
+    (hP : PartitionEvent ω) {k : ℕ} {z₀ : Vertex d}
     (hz₀ : ∀ t, (3 : ℤ) ^ k ∣ z₀ t + (3 : ℤ) ^ k / 2) (uh : Vertex d → ℝ) {i : Vertex d}
-    (hk₀ : k₀ ≤ k)
-    (hscale : ∀ x ∈ (gridTile k z₀ i).parent.vertices, (partitionCube ω x).scale ≤ k₀) :
+    (hres : PartitionResolved ω (gridTile k z₀ i))
+    (hpoincare : ∀ f : Vertex d → ℝ,
+      (∀ x, ¬(x ∈ crossingClusterVertices ω (gridTile k z₀ i) ∧
+        (gridTile k z₀ i).IsLatticeInterior x) → f x = 0) →
+      ∑ x ∈ crossingClusterVertices ω (gridTile k z₀ i), f x ^ 2 ≤
+        P * ∑ z ∈ crossingClusterVertices ω (gridTile k z₀ i), ∑ j : Fin d,
+          (if z + unit j ∈ crossingClusterVertices ω (gridTile k z₀ i) ∧
+            (openGraph ω).Adj z (z + unit j) then (f (z + unit j) - f z) ^ 2 else 0)) :
     ∑ x ∈ (cornerCube (z₀ + ((3 ^ k : ℕ) : ℤ) • i) (3 ^ k)).vertices,
         (cubeTilePatch ω k z₀ uh x - cubeAffine (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) x) ^ 2 ≤
-      (1 + 3 ^ d / (3 ^ d - 1) * 3 ^ (d * k₀)) * K₀ * ((3 : ℝ) ^ k₀) ^ (2 * d) *
-          ((3 : ℝ) ^ (k + 1)) ^ 2 *
+      P *
         (4 * ((3 : ℝ) ^ k) ^ d * ∑ j, cubeSlope (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) j ^ 2) := by
   set T := gridTile k z₀ i
   set Tc := cornerCube (z₀ + ((3 ^ k : ℕ) : ℤ) • i) (3 ^ k)
   have hTc : T.toIntegerCube = Tc := gridTile_toIntegerCube hz₀ i
-  have hres : PartitionResolved ω T := fun y hy =>
-    (hscale y (T.vertices_subset_parent hy)).trans hk₀
   set p : Fin d → ℝ := fun j => cubeSlope (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) j
   set ℓ := cubeAffine (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i)
   set CT := crossingClusterVertices ω T
@@ -310,7 +302,7 @@ theorem sum_sq_cubeTilePatch_sub_le (hd : 0 < d) {K₀ : ℝ} (hK₀0 : 0 ≤ K�
     · have hint : ¬ T.IsLatticeInterior x := fun h => hx ⟨hxC, h⟩
       rw [cubeTilePatch_eq_of_not_isLatticeInterior hd hP uh (hCTc hxC) hres hint, sub_self]
     · rfl
-  have hP6 := hK₀ ω hP T k₀ (by change k₀ ≤ k; exact hk₀) hscale f hf0
+  have hP6 := hpoincare f hf0
   have hval : ∀ x ∈ CT, f x = ext x - (cubeNuMax ω T p).2 -
       ∑ j, p j * ((z₀ + ((3 ^ k : ℕ) : ℤ) • i) j : ℝ) + ℓ (z₀ + ((3 ^ k : ℕ) : ℤ) • i) -
         ℓ x := by
@@ -369,16 +361,38 @@ theorem sum_sq_cubeTilePatch_sub_le (hd : 0 < d) {K₀ : ℝ} (hK₀0 : 0 ≤ K�
     have : (CT.card : ℝ) ≤ ((T.toIntegerCube.size ^ d : ℕ) : ℝ) := by exact_mod_cast h1
     linarith
   have hp0 : 0 ≤ ∑ j, p j ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  rw [hsum]
+  refine hP6.trans (mul_le_mul_of_nonneg_left ?_ hP0)
+  nlinarith
+/-- The tile patch estimate with the Poincaré constant from the partition-cell sizes. -/
+theorem sum_sq_cubeTilePatch_sub_le (hd : 0 < d) {K₀ : ℝ} (hK₀0 : 0 ≤ K₀)
+    (hK₀ : ∀ (ω : Configuration d), PartitionEvent ω → ∀ (U : TriadicCube d)
+      (k : ℕ), k ≤ U.scale →
+      (∀ x ∈ U.parent.vertices, (partitionCube ω x).scale ≤ k) →
+      ∀ f : Vertex d → ℝ,
+      (∀ x, ¬(x ∈ crossingClusterVertices ω U ∧ U.IsLatticeInterior x) → f x = 0) →
+      ∑ x ∈ crossingClusterVertices ω U, f x ^ 2 ≤
+        (1 + 3 ^ d / (3 ^ d - 1) * 3 ^ (d * k)) * K₀ * ((3 : ℝ) ^ k) ^ (2 * d) *
+          ((3 : ℝ) ^ (U.scale + 1)) ^ 2 *
+          ∑ z ∈ crossingClusterVertices ω U, ∑ j : Fin d,
+            (if z + unit j ∈ crossingClusterVertices ω U ∧ (openGraph ω).Adj z (z + unit j) then
+              (f (z + unit j) - f z) ^ 2 else 0))
+    (hP : PartitionEvent ω) {k k₀ : ℕ} {z₀ : Vertex d}
+    (hz₀ : ∀ t, (3 : ℤ) ^ k ∣ z₀ t + (3 : ℤ) ^ k / 2) (uh : Vertex d → ℝ) {i : Vertex d}
+    (hk₀ : k₀ ≤ k)
+    (hscale : ∀ x ∈ (gridTile k z₀ i).parent.vertices, (partitionCube ω x).scale ≤ k₀) :
+    ∑ x ∈ (cornerCube (z₀ + ((3 ^ k : ℕ) : ℤ) • i) (3 ^ k)).vertices,
+        (cubeTilePatch ω k z₀ uh x - cubeAffine (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) x) ^ 2 ≤
+      (1 + 3 ^ d / (3 ^ d - 1) * 3 ^ (d * k₀)) * K₀ * ((3 : ℝ) ^ k₀) ^ (2 * d) *
+          ((3 : ℝ) ^ (k + 1)) ^ 2 *
+        (4 * ((3 : ℝ) ^ k) ^ d * ∑ j, cubeSlope (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) j ^ 2) := by
   have hconst : 0 ≤ (1 + 3 ^ d / (3 ^ d - 1) * 3 ^ (d * k₀)) * K₀ * ((3 : ℝ) ^ k₀) ^ (2 * d) *
-      ((3 : ℝ) ^ (T.scale + 1)) ^ 2 := by
+      ((3 : ℝ) ^ (k + 1)) ^ 2 := by
     have h3 : (1 : ℝ) ≤ 3 ^ d := one_le_pow₀ (by norm_num)
     have : (0 : ℝ) ≤ 3 ^ d / (3 ^ d - 1) := div_nonneg (by positivity) (by linarith)
     positivity
-  rw [hsum]
-  refine hP6.trans ?_
-  change (1 + 3 ^ d / (3 ^ d - 1) * 3 ^ (d * k₀)) * K₀ * ((3 : ℝ) ^ k₀) ^ (2 * d) *
-    ((3 : ℝ) ^ (k + 1)) ^ 2 * _ ≤ _
-  refine mul_le_mul_of_nonneg_left ?_ hconst
-  nlinarith
+  exact sum_sq_cubeTilePatch_sub_le_of_poincare hd hconst hP hz₀ uh
+    (fun x hx => (hscale x ((gridTile k z₀ i).vertices_subset_parent hx)).trans hk₀)
+    (hK₀ ω hP _ k₀ hk₀ hscale)
 
 end Rigidity.Dirichlet

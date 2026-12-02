@@ -27,6 +27,16 @@ open MeasureTheory LatticeProb LatticeProb.Percolation Rigidity.External Rigidit
 
 variable {d : ℕ}
 
+/-- The stretched-exponential exponent for the density scale, depending only on dimension. -/
+noncomputable def densityScaleExponent (d : ℕ) : ℝ :=
+  (2 * ((d : ℝ) - 1) / (3 * (d : ℝ) ^ 2 + 2 * (d : ℝ) - 1)) * d / 4
+
+theorem densityScaleExponent_pos (hd : 2 ≤ d) : 0 < densityScaleExponent d := by
+  have hd2 : (2 : ℝ) ≤ d := by exact_mod_cast hd
+  unfold densityScaleExponent
+  exact div_pos (mul_pos (div_pos (by linarith only [hd2])
+    (by nlinarith only [hd2])) (by linarith only [hd2])) (by norm_num)
+
 /-- The `(2 W + 1)^d` triadic cubes `□_m(3^m k)` with `|kᵢ - ⌊zᵢ / 3^m⌋| ≤ W`. -/
 noncomputable def localCubes (W : ℕ) (z : Vertex d) (m : ℕ) : Finset (Vertex d) :=
   Fintype.piFinset fun i => Finset.Icc (z i / 3 ^ m - W) (z i / 3 ^ m + W)
@@ -155,7 +165,7 @@ private theorem exists_infiniteClusterCount_lower_bound_of_card_le [NeZero d] (h
     (W : ℕ → ℕ) {K : ℝ} (hK : 0 ≤ K)
     (hcard : ∀ (z : Vertex d) (m : ℕ), ((localCubes (W m) z m).card : ℝ) ≤
       K * Real.exp ((d : ℝ) * Real.log 3 * m)) :
-    ∃ s C : ℝ, 0 < s ∧ 0 < C ∧ ∀ z : Vertex d,
+    ∃ s C : ℝ, s = densityScaleExponent d ∧ 0 < s ∧ 0 < C ∧ ∀ z : Vertex d,
       ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧ IsOsBond d p M s C ∧
         ∀ᵐ ω ∂latticeBondLaw d p, ∀ (m : ℕ) (k : Vertex d), M ω ≤ 3 ^ m →
           k ∈ localCubes (W m) z m →
@@ -211,7 +221,10 @@ private theorem exists_infiniteClusterCount_lower_bound_of_card_le [NeZero d] (h
     rw [hAdef]
     exact le_add_of_le_of_nonneg (Real.one_le_exp (Real.rpow_nonneg zero_le_one _))
       (tsum_nonneg fun m => mul_nonneg (hb0 m) (Real.exp_pos _).le)
-  refine ⟨s, 1 * A ^ (1 / s), hs, mul_pos one_pos (Real.rpow_pos_of_pos (by linarith) _),
+  have hseq : s = densityScaleExponent d := by
+    rw [hsdef, hs₀def]
+    rfl
+  refine ⟨s, 1 * A ^ (1 / s), hseq, hs, mul_pos one_pos (Real.rpow_pos_of_pos (by linarith) _),
     fun z => ?_⟩
   obtain ⟨M, hMm, hM0, hint, hle, hae⟩ := exists_minimalScale_of_summable (latticeBondLaw d p)
     (fun m => ⋃ k ∈ localCubes (W m) z m, badCubeEvent d m k (theta d p))
@@ -231,18 +244,21 @@ private theorem exists_infiniteClusterCount_lower_bound_of_card_le [NeZero d] (h
     hgood m hNm (Set.mem_iUnion₂.2 ⟨k, hk, hk'⟩)
   exact (lt_infiniteClusterCount_of_notMem_badCubeEvent hgk).le
 
-/-- A single density scale for triadic cubes of side `L` within distance `L²` of the center. -/
-theorem exists_infiniteClusterCount_lower_bound [NeZero d] (hd : 2 ≤ d) (p : unitInterval)
+/-- A single density scale for triadic cubes of side `L` within distance `L²` of the center,
+with a stretched-exponential exponent depending only on dimension. -/
+theorem exists_infiniteClusterCount_lower_bound_dimensionExponent [NeZero d] (hd : 2 ≤ d) (p : unitInterval)
     (hθ : 0 < theta d p) (hDG : ClusterDensityConcentrationAt d p) :
-    ∃ s C : ℝ, 0 < s ∧ 0 < C ∧ ∀ z : Vertex d,
-      ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧ IsOsBond d p M s C ∧
+    ∃ C : ℝ, 0 < C ∧ ∀ z : Vertex d,
+      ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧
+        IsOsBond d p M (densityScaleExponent d) C ∧
         ∀ᵐ ω ∂latticeBondLaw d p, ∀ (m : ℕ) (k : Vertex d), M ω ≤ 3 ^ m →
           (∀ y ∈ triadicCube d m k, dist (latticeEuclideanEmbedding y)
             (latticeEuclideanEmbedding z) < ((3 : ℝ) ^ m) ^ 2) →
           theta d p / 2 * (3 : ℝ) ^ (d * m) ≤ (infiniteClusterCount (triadicCube d m k) ω : ℝ) := by
-  obtain ⟨s, C, hs, hC, hz⟩ := exists_infiniteClusterCount_lower_bound_of_card_le hd p hθ hDG
+  obtain ⟨s, C, hseq, _, hC, hz⟩ := exists_infiniteClusterCount_lower_bound_of_card_le hd p hθ hDG
     (fun m => 3 ^ m + 1) (by positivity : 0 ≤ (5 : ℝ) ^ d) card_localCubes_le_exp
-  refine ⟨s, C, hs, hC, fun z => ?_⟩
+  subst s
+  refine ⟨C, hC, fun z => ?_⟩
   obtain ⟨M, hMm, hM0, hMos, hae⟩ := hz z
   refine ⟨M, hMm, hM0, hMos, ?_⟩
   filter_upwards [hae] with ω hω
@@ -253,18 +269,33 @@ theorem exists_infiniteClusterCount_lower_bound [NeZero d] (hd : 2 ≤ d) (p : u
   rw [hcast, Nat.ceil_natCast] at hkL
   exact hω m k hm hkL
 
-/-- **Density of the infinite cluster in cubes above a minimal scale**, from Dario–Gu,
-Proposition A.1: for every `Λ`, almost surely every triadic cube of size `3^m ≥ M(z)` inside
-`B_{Λ 3^m}(z)` carries at least `θ(p)/2 · 3^{d m}` vertices of the infinite cluster. -/
-theorem exists_clusterCubeDensity_of_concentration [NeZero d] (hd : 2 ≤ d) (p : unitInterval)
-    (hDG : ClusterDensityConcentrationAt d p) (Λ : ℝ) :
+/-- A single density scale for triadic cubes of side `L` within distance `L²` of the center. -/
+theorem exists_infiniteClusterCount_lower_bound [NeZero d] (hd : 2 ≤ d) (p : unitInterval)
+    (hθ : 0 < theta d p) (hDG : ClusterDensityConcentrationAt d p) :
     ∃ s C : ℝ, 0 < s ∧ 0 < C ∧ ∀ z : Vertex d,
       ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧ IsOsBond d p M s C ∧
+        ∀ᵐ ω ∂latticeBondLaw d p, ∀ (m : ℕ) (k : Vertex d), M ω ≤ 3 ^ m →
+          (∀ y ∈ triadicCube d m k, dist (latticeEuclideanEmbedding y)
+            (latticeEuclideanEmbedding z) < ((3 : ℝ) ^ m) ^ 2) →
+          theta d p / 2 * (3 : ℝ) ^ (d * m) ≤ (infiniteClusterCount (triadicCube d m k) ω : ℝ) := by
+  obtain ⟨C, hC, h⟩ := exists_infiniteClusterCount_lower_bound_dimensionExponent hd p hθ hDG
+  exact ⟨densityScaleExponent d, C, densityScaleExponent_pos hd, hC, h⟩
+
+/-- **Density of the infinite cluster in cubes above a minimal scale**, from Dario–Gu,
+Proposition A.1: for every `Λ`, almost surely every triadic cube of size `3^m ≥ M(z)` inside
+`B_{Λ 3^m}(z)` carries at least `θ(p)/2 · 3^{d m}` vertices of the infinite cluster. The
+stretched-exponential exponent of the scale is `densityScaleExponent d`. -/
+theorem exists_clusterCubeDensity_of_concentration_dimensionExponent [NeZero d] (hd : 2 ≤ d) (p : unitInterval)
+    (hDG : ClusterDensityConcentrationAt d p) (Λ : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ z : Vertex d,
+      ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧
+        IsOsBond d p M (densityScaleExponent d) C ∧
       ∀ᵐ ω ∂latticeBondLaw d p, ∀ h : HasUniqueInfiniteOpenComponent ω,
         ClusterCubeDensity (uniqueInfiniteComponent h) z Λ (M ω) (theta d p / 2) := by
   rcases (theta_nonneg d p).eq_or_lt with hθ0 | hθ
-  · refine ⟨1, 1 * 3 ^ ((1 : ℝ) / 1), one_pos, by positivity, fun z =>
-      ⟨fun _ => 1, measurable_const, fun _ => zero_le_one, isOsBond_const one_pos one_pos,
+  · refine ⟨1 * 3 ^ ((1 : ℝ) / densityScaleExponent d), by positivity, fun z =>
+      ⟨fun _ => 1, measurable_const, fun _ => zero_le_one,
+        isOsBond_const one_pos (densityScaleExponent_pos hd),
         Filter.Eventually.of_forall fun ω h m k _ _ => ?_⟩⟩
     rw [← hθ0, zero_div, zero_mul]
     exact Nat.cast_nonneg _
@@ -276,9 +307,10 @@ theorem exists_clusterCubeDensity_of_concentration [NeZero d] (hd : 2 ≤ d) (p 
     intro z m
     rw [card_localCubes]
     exact le_mul_of_one_le_right hK (Real.one_le_exp (by positivity))
-  obtain ⟨s, C, hs, hC, hz⟩ := exists_infiniteClusterCount_lower_bound_of_card_le hd p hθ hDG
+  obtain ⟨s, C, hseq, _, hC, hz⟩ := exists_infiniteClusterCount_lower_bound_of_card_le hd p hθ hDG
     (fun _ => W) hK hcard
-  refine ⟨s, C, hs, hC, fun z => ?_⟩
+  subst s
+  refine ⟨C, hC, fun z => ?_⟩
   obtain ⟨M, hMm, hM0, hMos, hae⟩ := hz z
   refine ⟨M, hMm, hM0, hMos, ?_⟩
   filter_upwards [hae] with ω hω
@@ -286,5 +318,17 @@ theorem exists_clusterCubeDensity_of_concentration [NeZero d] (hd : 2 ≤ d) (p 
   have hcount := hω m k hm (mem_localCubes_of_dist_lt hk)
   have hle := infiniteClusterCount_le_card_clusterCubePoints h z hk
   exact hcount.trans (by exact_mod_cast hle)
+
+/-- **Density of the infinite cluster in cubes above a minimal scale**, from Dario–Gu,
+Proposition A.1: for every `Λ`, almost surely every triadic cube of size `3^m ≥ M(z)` inside
+`B_{Λ 3^m}(z)` carries at least `θ(p)/2 · 3^{d m}` vertices of the infinite cluster. -/
+theorem exists_clusterCubeDensity_of_concentration [NeZero d] (hd : 2 ≤ d) (p : unitInterval)
+    (hDG : ClusterDensityConcentrationAt d p) (Λ : ℝ) :
+    ∃ s C : ℝ, 0 < s ∧ 0 < C ∧ ∀ z : Vertex d,
+      ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧ IsOsBond d p M s C ∧
+      ∀ᵐ ω ∂latticeBondLaw d p, ∀ h : HasUniqueInfiniteOpenComponent ω,
+        ClusterCubeDensity (uniqueInfiniteComponent h) z Λ (M ω) (theta d p / 2) := by
+  obtain ⟨C, hC, h⟩ := exists_clusterCubeDensity_of_concentration_dimensionExponent hd p hDG Λ
+  exact ⟨densityScaleExponent d, C, densityScaleExponent_pos hd, hC, h⟩
 
 end Rigidity.Proofs.Regularity

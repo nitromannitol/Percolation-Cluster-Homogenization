@@ -9,14 +9,36 @@ and cluster error of the coarsened function.
 
 namespace Rigidity.Proofs.Regularity
 
-open LatticeProb LatticeProb.Percolation
+open LatticeProb LatticeProb.Percolation Rigidity.External
 
 variable {d : ℕ} {ω : Configuration d}
 
+/-- Harmonic approximation with a prescribed power in the
+cluster-to-coarsening discrepancy. -/
+def CubeHarmonicApproximationAtPower [NeZero d] (C : OpenComponent ω)
+    (A α K X β : ℝ) : Prop :=
+  ∀ R : ℝ, A * X ≤ R → ∀ u : C → ℝ, IsHarmonicInBall C R u →
+    HarmonicApproximation (componentBallSeminorm (latticeComponent d) 0)
+        (latticeHarmonicClass 0) (clusterConstants (latticeComponent d)) A α X R
+        (K / R * ⨅ a : ℝ, clusterBallVolumeL2 C R (u - fun _ => a))
+        (fun x => partitionCoarse C u x.val) ∧
+      (∀ r : ℝ, X ≤ r → r ≤ R / A →
+        clusterBallVolumeL2 C r (u - fun x => partitionCoarse C u x.val) ≤
+          K / r ^ β * ⨅ a : ℝ, clusterBallVolumeL2 C (A * r) (u - fun _ => a)) ∧
+      ∀ r : ℝ, X ≤ r → r ≤ R / A → ∀ a : ℝ,
+        componentBallL2 (latticeComponent d) 0 r (fun x => partitionCoarse C u x.val - a) ≤
+          K * clusterBallVolumeL2 C (A * r) (u - fun _ => a)
+
+/-- The original coarsening estimate has power one. -/
+theorem CubeHarmonicApproximationAt.power_one [NeZero d] {C : OpenComponent ω}
+    {A α K X : ℝ} (h : CubeHarmonicApproximationAt C A α K X) :
+    CubeHarmonicApproximationAtPower C A α K X 1 := by
+  simpa only [CubeHarmonicApproximationAtPower, CubeHarmonicApproximationAt, Real.rpow_one] using h
+
 /-- Order-zero decay controls both errors in the comparison with the coarsened function. -/
-theorem coarsening_le_of_orderZeroDecay [NeZero d] (C : OpenComponent ω)
-    {A α K X K₀ R : ℝ} (hA : 2 ≤ A) (hK : 0 ≤ K) (hX : 1 ≤ X)
-    (hR : 2 * A ^ 2 * X ≤ R) (hap : CubeHarmonicApproximationAt C A α K X)
+theorem coarsening_le_of_orderZeroDecay_of_power [NeZero d] (C : OpenComponent ω)
+    {A α K X K₀ R β : ℝ} (hA : 2 ≤ A) (hK : 0 ≤ K) (hX : 1 ≤ X)
+    (hR : 2 * A ^ 2 * X ≤ R) (hap : CubeHarmonicApproximationAtPower C A α K X β)
     (u : C → ℝ) (hu : IsHarmonicInBall C R u)
     (hdecay : ∀ r : ℝ, X ≤ r → r ≤ R / 2 →
       (⨅ a : ℝ, clusterBallVolumeL2 C r (u - fun _ => a)) ≤
@@ -28,7 +50,7 @@ theorem coarsening_le_of_orderZeroDecay [NeZero d] (C : OpenComponent ω)
     let T := R / (2 * A)
     (∀ s : ℝ, X ≤ s → s ≤ T → ballExcess N P s U ≤ K * K₀ * A * s * G) ∧
       (∀ s : ℝ, X ≤ s → s ≤ T →
-        clusterBallVolumeL2 C s (u - fun x => partitionCoarse C u x.val) ≤ K * K₀ * A * G) ∧
+        clusterBallVolumeL2 C s (u - fun x => partitionCoarse C u x.val) ≤ K * K₀ * A * G * s ^ (1 - β)) ∧
       (∀ s : ℝ, X ≤ s → s ≤ T / A →
         ballDist N (latticeHarmonicClass 0 s) s U ≤ s ^ (1 - α) * (K * K₀ * (A + 1) * G)) := by
   dsimp only
@@ -81,10 +103,12 @@ theorem coarsening_le_of_orderZeroDecay [NeZero d] (C : OpenComponent ω)
   · intro s hs hsT
     have hs0 : 0 < s := by linarith
     calc
-      _ ≤ K / s * D (A * s) := hclose s hs (hsT.trans hT_A)
-      _ ≤ K / s * (K₀ * A * s * G) :=
+      _ ≤ K / s ^ β * D (A * s) := hclose s hs (hsT.trans hT_A)
+      _ ≤ K / s ^ β * (K₀ * A * s * G) :=
         mul_le_mul_of_nonneg_left (hDsmall s hs hsT) (by positivity)
-      _ = _ := by dsimp only [G]; field_simp; ring
+      _ = _ := by
+        rw [Real.rpow_sub hs0, Real.rpow_one]
+        ring
   · intro s hs hsT
     have hs1 : 1 ≤ s := hX.trans hs
     have hs0 : 0 < s := zero_lt_one.trans_le hs1
@@ -116,5 +140,26 @@ theorem coarsening_le_of_orderZeroDecay [NeZero d] (C : OpenComponent ω)
       _ ≤ s ^ (1 - α) * (K * K₀ * A * G + K * K₀ * G) :=
         mul_le_mul_of_nonneg_left (add_le_add hSup hEs) (by positivity)
       _ = _ := by ring
+
+/-- Order-zero decay controls both errors in the comparison with the coarsened function. -/
+theorem coarsening_le_of_orderZeroDecay [NeZero d] (C : OpenComponent ω)
+    {A α K X K₀ R : ℝ} (hA : 2 ≤ A) (hK : 0 ≤ K) (hX : 1 ≤ X)
+    (hR : 2 * A ^ 2 * X ≤ R) (hap : CubeHarmonicApproximationAt C A α K X)
+    (u : C → ℝ) (hu : IsHarmonicInBall C R u)
+    (hdecay : ∀ r : ℝ, X ≤ r → r ≤ R / 2 →
+      (⨅ a : ℝ, clusterBallVolumeL2 C r (u - fun _ => a)) ≤
+        K₀ * (r / R) * ⨅ a : ℝ, clusterBallVolumeL2 C R (u - fun _ => a)) :
+    let U : latticeComponent d → ℝ := fun x => partitionCoarse C u x.val
+    let N := componentBallSeminorm (latticeComponent d) 0
+    let P := clusterConstants (latticeComponent d)
+    let G := (⨅ a : ℝ, clusterBallVolumeL2 C R (u - fun _ => a)) / R
+    let T := R / (2 * A)
+    (∀ s : ℝ, X ≤ s → s ≤ T → ballExcess N P s U ≤ K * K₀ * A * s * G) ∧
+      (∀ s : ℝ, X ≤ s → s ≤ T →
+        clusterBallVolumeL2 C s (u - fun x => partitionCoarse C u x.val) ≤ K * K₀ * A * G) ∧
+      (∀ s : ℝ, X ≤ s → s ≤ T / A →
+        ballDist N (latticeHarmonicClass 0 s) s U ≤ s ^ (1 - α) * (K * K₀ * (A + 1) * G)) := by
+  simpa only [sub_self, Real.rpow_zero, mul_one] using
+    coarsening_le_of_orderZeroDecay_of_power C hA hK hX hR hap.power_one u hu hdecay
 
 end Rigidity.Proofs.Regularity

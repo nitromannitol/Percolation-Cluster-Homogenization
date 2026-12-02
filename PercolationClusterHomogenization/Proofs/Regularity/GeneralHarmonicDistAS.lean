@@ -1,4 +1,5 @@
 import PercolationClusterHomogenization.Proofs.Regularity.GeneralHarmonicDist
+import PercolationClusterHomogenization.Proofs.Regularity.FixedMeyersOnCubes
 
 /-!
 # The harmonic approximation (7.7) of the coarsened function on triadic cubes, almost surely
@@ -209,12 +210,12 @@ theorem cubeHarmonicDistAS_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
   have hdr : (0 : ℝ) < d := by exact_mod_cast hd0
   have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast hd0
   obtain ⟨s₃, θ₃, hs₃, hθ₃, M₃, hM₃m, hM₃0, hM₃os, hM₃ae⟩ := cubePartitionSizeScale_holds hd hpc
-  obtain ⟨A₀, sc, hcellae, hmoms⟩ := cubeRegularityScales_holds hd hpc
-  obtain ⟨ε, hε, t, ht, hMK⟩ := meyers_rh_uniform (d := d) (by omega) A₀
+  obtain ⟨A₀, ε, K₁, CM, θ₁, hε, hK₁, hCM, hθ₁, hscale₁⟩ :=
+    exists_fixed_meyers_cube_scale hd hpc
+  obtain ⟨s₁, M₁, hM₁m, hM₁0, hM₁os, hM₁ae⟩ := hscale₁
+  let r₁ := cubeRegularityExponent d (2 * d) (1 / 2)
+  have hr₁ : 0 < r₁ := cubeRegularityExponent_pos d _ (by norm_num)
   have hq : 1 < 1 + ε / 2 := by linarith
-  obtain ⟨K₁, r₁, θ₁, hK₁, hr₁, hθ₁, M₁, hM₁m, hM₁0, hM₁os, hM₁ae⟩ :=
-    hmoms t ht (1 / 2) (by norm_num)
-  obtain ⟨CM, hCM, hMey⟩ := hMK K₁ hK₁
   obtain ⟨sh, αh, Ch, σ, hsh, hαh, hCh, -, -, Xh, hXhm, hXh0, hXhos, hXhae⟩ :=
     cubeHomogenizationError_holds hd hpc (p' := 2 * (1 + ε / 2)) (by linarith)
   obtain ⟨α', hα'def⟩ : ∃ a : ℝ, a = min αh 1 := ⟨_, rfl⟩
@@ -260,10 +261,10 @@ theorem cubeHarmonicDistAS_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
       (hM₆m.max measurable_const),
     fun ω => (hXh0 ω).trans ((le_max_left _ _).trans ((le_max_left _ _).trans
       (le_max_left _ _))), hXos, ?_⟩
-  filter_upwards [hcellae, hM₁ae, hM₃ae, hM₄ae, hM₆ae, hXhae] with
-    ω hcells hω₁ hω₃' hω₄ hω₆ hωh h
+  filter_upwards [hM₁ae, hM₃ae, hM₄ae, hM₆ae, hXhae] with
+    ω hω₁' hω₃' hω₄ hω₆ hωh h
   obtain ⟨hP, hω₃⟩ := hω₃'
-  obtain ⟨hcell, hnb, hrh⟩ := hcells
+  obtain ⟨-, -, -, hω₁⟩ := hω₁'
   set C := uniqueInfiniteComponent h with hCdef
   intro R u hu j hj hjR
   have hinf := uniqueInfiniteComponent_infinite h
@@ -339,12 +340,8 @@ theorem cubeHarmonicDistAS_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
       x ∈ crossingClusterVertices ω ⟨i + 2 + 3, 0⟩ := fun x hxC hx =>
     mem_crossingClusterVertices_inner_cube hd0 hP C hinf hsc hxC hx
   -- the Meyers estimate
-  have hω₁' := hω₁ (i + 3 + 1) (hj1.trans (hle _ (by omega)))
-  have hsizeM : ∀ z ∈ cube (i + 3 + 1) (0 : Vertex d), sc ω z ≤ i + 3 + 1 := fun z hz => by
-    have := two_mul_le_of_three_pow_le_rpow_half' (hω₁'.2.1 z hz)
-    omega
-  have hMeyj := meyers_on_cube hMey C u (hsub (i + 3 + 2) (by omega)) hharm6 (sc ω) hcell hnb
-    hrh hsizeM (hω₁ (i + 3) (hj1.trans (hle _ (by omega)))).1
+  have hMeyj := (hω₁ (i + 3) (hj1.trans (hle _ (by omega)))).2.2 C u
+    (hsub (i + 3 + 2) (by omega)) hharm6
   -- Theorem 1 at the scale `i + 3`
   obtain ⟨-, -, hfun⟩ := hωh (i + 3) (hjh.trans (hle _ (by omega)))
   have hharm3 := extend_mem_cubeHarmonic (U := ⟨i + 3, 0⟩) C (u := u) (hsub (i + 3) (by omega))

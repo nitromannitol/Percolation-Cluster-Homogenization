@@ -123,7 +123,7 @@ declarations, including planar forms and departures from the paper.
 | Lemma 6.4 (iii) | `Rigidity.Dirichlet.cube_sum_abs_grad_boundaryInterpolation_rpow_div_le` | The `Lˢ` bound of the gradient of the boundary interpolation. |
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The coarsening `[u]_𝒫` is close to a lattice harmonic function on balls above a minimal scale. |
 | Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic` | Excess decay on lattice balls in every polynomial degree, under the harmonic-approximation hypothesis. |
-| Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_holds` | (7.18) in every degree on origin balls above one scale for `𝔭_c(d) < p ≤ 1`. The tail exponent may depend on the bond law. The scale at `p = 1` is deterministic. |
+| Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_with_dimension_exponent` | (7.18) in every degree on origin balls above one scale for `𝔭_c(d) < p ≤ 1`. The stretched-exponential exponent depends only on `d`. The scale at `p = 1` is deterministic. |
 | Proposition A.2 | `Rigidity.Proofs.Multiscale.multiscalePoincare_holds` | The multiscale Poincaré inequality on triadic cubes. |
 
 The percolation results that the proofs use are proved as well:
@@ -137,8 +137,7 @@ The percolation results that the proofs use are proved as well:
 
 ## What is not proved
 
-- **The dimension-only tail exponent in Lemma 7.3.** The proved estimate uses an exponent
-  that may depend on the bond law.
+- **Proposition 3.4 with the boundary condition `w = 0` on `∂_𝐚U`**. The other three cases are proved.
 - **Lemma 4.11 and the estimate (4.44)** of Proposition 4.10, which the Lean proofs do not use.
 - **Lemma 6.4 (i), (ii) and (iv) and Proposition 6.5**, which concern the continuum homogenized
   problem; the Lean proof of Theorem 1 uses the discrete one (see [Scope](#scope)).

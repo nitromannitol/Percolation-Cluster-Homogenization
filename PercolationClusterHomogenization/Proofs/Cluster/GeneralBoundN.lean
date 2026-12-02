@@ -68,21 +68,19 @@ theorem measure_preimage_configurationTranslation_general (p : unitInterval) (z 
   (measurePreserving_configurationTranslation p z).measure_preimage_emb
     (configurationTranslationMeasurableEquiv z).measurableEmbedding s
 
-/-- **Proposition 5.2 with stretched-exponential tails on every triadic cube** (given the bound
-of Lemma 5.9). -/
-theorem exists_cubeSubaddGood_tail_cube_of_decay [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
-    (hpc : criticalProbability d < (p : ℝ)) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
-    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
-    (h59 : ∀ n, N₉ ≤ n → cubeOmegaD (d := d) p n ≤
-      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * cubeTau (d := d) p l) :
-    ∃ K lam s c K' : ℝ, 0 ≤ K ∧ 0 < lam ∧ lam < 1 ∧ 0 < s ∧ s ≤ 1 ∧ 0 < c ∧ 0 ≤ K' ∧
+/-- A prescribed origin-cube tail transfers to translated configurations and all cubes,
+with the same exponent and the same subadditivity parameters. -/
+theorem exists_cubeSubaddGood_tail_cube_of_origin_tail [NeZero d] (hd : 2 ≤ d)
+    {p : unitInterval} (hpc : criticalProbability d < (p : ℝ))
+    {K lam s c K' : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1) (hc : 0 < c) (hK' : 0 ≤ K')
+    (htail : ∀ m : ℕ, latticeBondLaw d p {ω | ¬ CubeSubaddGood p ω ⟨m, 0⟩ K lam} ≤
+      ENNReal.ofReal (K' * Real.exp (-c * ((3 : ℝ) ^ m) ^ s))) :
+    ∃ c' K'' : ℝ, 0 < c' ∧ 0 ≤ K'' ∧
       (∀ (m : ℕ) (z : Vertex d), latticeBondLaw d p
         {ω | ¬ CubeSubaddGood p (configurationTranslation z ω) ⟨m, 0⟩ K lam} ≤
-          ENNReal.ofReal (K' * Real.exp (-c * ((3 : ℝ) ^ m) ^ s))) ∧
+          ENNReal.ofReal (K'' * Real.exp (-c' * ((3 : ℝ) ^ m) ^ s))) ∧
       ∀ V : TriadicCube d, latticeBondLaw d p {ω | ¬ CubeSubaddGood p ω V K lam} ≤
-        ENNReal.ofReal (2 * K' * Real.exp (-c * ((3 : ℝ) ^ V.scale) ^ s)) := by
-  obtain ⟨K, lam, s, c, K', hK, hlam0, hlam1, hs0, hs1, hc, hK', htail⟩ :=
-    exists_cubeSubaddGood_tail_of_decay hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
+        ENNReal.ofReal (2 * K'' * Real.exp (-c' * ((3 : ℝ) ^ V.scale) ^ s)) := by
   obtain ⟨C₂, hC₂, c₂, hc₂, hgood⟩ := exists_measure_not_cubeStatGood_le hd hpc
   obtain ⟨c', hc'⟩ : ∃ c' : ℝ, c' = min c c₂ := ⟨_, rfl⟩
   have hc'0 : 0 < c' := by rw [hc']; exact lt_min hc hc₂
@@ -91,12 +89,13 @@ theorem exists_cubeSubaddGood_tail_cube_of_decay [NeZero d] (hd : 2 ≤ d) {p : 
   obtain ⟨K'', hK''⟩ : ∃ K'' : ℝ, K'' = max K' (2 * C₂.toReal) := ⟨_, rfl⟩
   have hK''1 : K' ≤ K'' := by rw [hK'']; exact le_max_left _ _
   have hK''2 : 2 * C₂.toReal ≤ K'' := by rw [hK'']; exact le_max_right _ _
-  refine ⟨K, lam, s, c', K'', hK, hlam0, hlam1, hs0, hs1, hc'0, hK'.trans hK''1,
+  refine ⟨c', K'', hc'0, hK'.trans hK''1,
     fun m z => ?_, fun V => ?_⟩
   · have h := htail m
     rw [← measure_preimage_configurationTranslation_general p z] at h
     refine h.trans (ENNReal.ofReal_le_ofReal ?_)
-    have hX : 0 ≤ ((3 : ℝ) ^ m) ^ s := by positivity
+    have hX : 0 ≤ ((3 : ℝ) ^ m) ^ s :=
+      zero_le_one.trans (Real.one_le_rpow (one_le_pow₀ (by norm_num)) hs0.le)
     refine mul_le_mul hK''1 (Real.exp_le_exp.2 ?_) (Real.exp_pos _).le (hK'.trans hK''1)
     have := mul_le_mul_of_nonneg_right hc'c hX
     linarith
@@ -137,6 +136,26 @@ theorem exists_cubeSubaddGood_tail_cube_of_decay [NeZero d] (hd : 2 ≤ d) {p : 
     rw [← ENNReal.ofReal_add hK''0 hK''0]
     refine ENNReal.ofReal_le_ofReal ?_
     linarith
+
+
+/-- **Proposition 5.2 with stretched-exponential tails on every triadic cube** (given the bound
+of Lemma 5.9). -/
+theorem exists_cubeSubaddGood_tail_cube_of_decay [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
+    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
+    (h59 : ∀ n, N₉ ≤ n → cubeOmegaD (d := d) p n ≤
+      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * cubeTau (d := d) p l) :
+    ∃ K lam s c K' : ℝ, 0 ≤ K ∧ 0 < lam ∧ lam < 1 ∧ 0 < s ∧ s ≤ 1 ∧ 0 < c ∧ 0 ≤ K' ∧
+      (∀ (m : ℕ) (z : Vertex d), latticeBondLaw d p
+        {ω | ¬ CubeSubaddGood p (configurationTranslation z ω) ⟨m, 0⟩ K lam} ≤
+          ENNReal.ofReal (K' * Real.exp (-c * ((3 : ℝ) ^ m) ^ s))) ∧
+      ∀ V : TriadicCube d, latticeBondLaw d p {ω | ¬ CubeSubaddGood p ω V K lam} ≤
+        ENNReal.ofReal (2 * K' * Real.exp (-c * ((3 : ℝ) ^ V.scale) ^ s)) := by
+  obtain ⟨K, lam, s, c, K', hK, hlam0, hlam1, hs0, hs1, hc, hK', htail⟩ :=
+    exists_cubeSubaddGood_tail_of_decay hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
+  obtain ⟨c', K'', hc', hK'', htr, hcube⟩ :=
+    exists_cubeSubaddGood_tail_cube_of_origin_tail hd hpc hs0 hs1 hc hK' htail
+  exact ⟨K, lam, s, c', K'', hK, hlam0, hlam1, hs0, hs1, hc', hK'', htr, hcube⟩
 
 theorem TriadicCube.center_mem_vertices (V : TriadicCube d) : V.center ∈ V.vertices := by
   intro i
@@ -183,26 +202,22 @@ theorem isOsBond_toReal_of_exp_moment_general {p : unitInterval}
   simp only [e]
   exact ⟨hint, hle⟩
 
-/-- **Definition 5.12 and Proposition 5.13 of Armstrong and Dario for a general mesoscopic
-scale** (every dimension `d ≥ 2`, given the bound of Lemma 5.9): for every scale `n(m) ≤ m` with
-`m ≤ L n(m)` there is a random scale `𝒩 ≤ O_r(θ)` such that, whenever `𝒩 ≤ 3ᵐ`, Proposition 5.2
-holds at level `K λ^{n(m)}` on every triadic subcube of `□_m` of scale `n(m)` and on `□_{n(m)}` in
-the configuration translated by `-z`, for every `z ∈ □_m`. -/
-theorem exists_cubeBoundN_general_of_decay [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
-    (hpc : criticalProbability d < (p : ℝ)) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
-    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
-    (h59 : ∀ n, N₉ ≤ n → cubeOmegaD (d := d) p n ≤
-      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * cubeTau (d := d) p l)
+/-- A prescribed origin-cube tail yields a common mesoscopic scale with exponent `s / L`. -/
+theorem exists_cubeBoundN_general_of_tail [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) {K lam s c₀ K₀ : ℝ}
+    (hs0 : 0 < s) (hs1 : s ≤ 1) (hc₀ : 0 < c₀) (hK₀ : 0 ≤ K₀)
+    (htail : ∀ m : ℕ, latticeBondLaw d p {ω | ¬ CubeSubaddGood p ω ⟨m, 0⟩ K lam} ≤
+      ENNReal.ofReal (K₀ * Real.exp (-c₀ * ((3 : ℝ) ^ m) ^ s)))
     {L : ℕ} (hL : 0 < L) (nf : ℕ → ℕ) (hnf : ∀ m, nf m ≤ m ∧ m ≤ L * nf m) :
-    ∃ K lam r θ : ℝ, 0 ≤ K ∧ 0 < lam ∧ lam < 1 ∧ 0 < r ∧ 0 < θ ∧
-      ∃ N : Configuration d → ℝ, Measurable N ∧ (∀ ω, 0 ≤ N ω) ∧ IsOsBond d p N r θ ∧
+    ∃ θ : ℝ, 0 < θ ∧ ∃ N : Configuration d → ℝ,
+      Measurable N ∧ (∀ ω, 0 ≤ N ω) ∧ IsOsBond d p N (s / L) θ ∧
         ∀ᵐ ω ∂(latticeBondLaw d p), ∀ m : ℕ, N ω ≤ 3 ^ m →
           (∀ V : TriadicCube d, V.scale = nf m →
             V.vertices ⊆ (⟨m, 0⟩ : TriadicCube d).vertices → CubeSubaddGood p ω V K lam) ∧
           ∀ z ∈ (⟨m, 0⟩ : TriadicCube d).vertices,
             CubeSubaddGood p (configurationTranslation (-z) ω) ⟨nf m, 0⟩ K lam := by
-  obtain ⟨K, lam, s, c, K', hK, hlam0, hlam1, hs0, hs1, hc, hK', htr, hcube⟩ :=
-    exists_cubeSubaddGood_tail_cube_of_decay hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
+  obtain ⟨c, K', hc, hK', htr, hcube⟩ :=
+    exists_cubeSubaddGood_tail_cube_of_origin_tail hd hpc hs0 hs1 hc₀ hK₀ htail
   set μ := latticeBondLaw d p with hμ
   obtain ⟨bad, hbad⟩ : ∃ bad : ℕ → Set (Configuration d), ∀ m, bad m = {ω |
       ¬ ((∀ V : TriadicCube d, V.scale = nf m →
@@ -310,7 +325,7 @@ theorem exists_cubeBoundN_general_of_decay [NeZero d] (hd : 2 ≤ d) {p : unitIn
         rw [Real.rpow_pow_comm (show (0 : ℝ) ≤ 3 by norm_num) (s / L) m]
         exact hEμ m)
   have hos := isOsBond_toReal_of_exp_moment_general (p := p) hθ hint hle
-  refine ⟨K, lam, s / L, 3 * θ, hK, hlam0, hlam1, hs'0, by positivity,
+  refine ⟨3 * θ, by positivity,
     fun ω => 3 * (exceptionalScale E ω).toReal,
     ((measurable_exceptionalScale E hEm).ennreal_toReal).const_mul 3,
     fun ω => by positivity, Rigidity.Proofs.S2.IsOsBond.const_mul (by norm_num) hos, ?_⟩
@@ -333,6 +348,30 @@ theorem exists_cubeBoundN_general_of_decay [NeZero d] (hd : 2 ≤ d) {p : unitIn
     exact absurd hlt (not_lt.2 h3)
   by_contra h
   exact hnot (by rw [hbad]; exact h)
+
+
+/-- **Definition 5.12 and Proposition 5.13 of Armstrong and Dario for a general mesoscopic
+scale** (every dimension `d ≥ 2`, given the bound of Lemma 5.9). -/
+theorem exists_cubeBoundN_general_of_decay [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
+    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
+    (h59 : ∀ n, N₉ ≤ n → cubeOmegaD (d := d) p n ≤
+      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * cubeTau (d := d) p l)
+    {L : ℕ} (hL : 0 < L) (nf : ℕ → ℕ) (hnf : ∀ m, nf m ≤ m ∧ m ≤ L * nf m) :
+    ∃ K lam r θ : ℝ, 0 ≤ K ∧ 0 < lam ∧ lam < 1 ∧ 0 < r ∧ 0 < θ ∧
+      ∃ N : Configuration d → ℝ, Measurable N ∧ (∀ ω, 0 ≤ N ω) ∧ IsOsBond d p N r θ ∧
+        ∀ᵐ ω ∂(latticeBondLaw d p), ∀ m : ℕ, N ω ≤ 3 ^ m →
+          (∀ V : TriadicCube d, V.scale = nf m →
+            V.vertices ⊆ (⟨m, 0⟩ : TriadicCube d).vertices → CubeSubaddGood p ω V K lam) ∧
+          ∀ z ∈ (⟨m, 0⟩ : TriadicCube d).vertices,
+            CubeSubaddGood p (configurationTranslation (-z) ω) ⟨nf m, 0⟩ K lam := by
+  obtain ⟨K, lam, s, c, K', hK, hlam0, hlam1, hs0, hs1, hc, hK', htail⟩ :=
+    exists_cubeSubaddGood_tail_of_decay hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
+  obtain ⟨θ, hθ, N, hNm, hN0, hNos, hN⟩ :=
+    exists_cubeBoundN_general_of_tail hd hpc hs0 hs1 hc hK' htail hL nf hnf
+  refine ⟨K, lam, s / L, θ, hK, hlam0, hlam1, ?_, hθ, N, hNm, hN0, hNos, hN⟩
+  have hL0 : (0 : ℝ) < L := by exact_mod_cast hL
+  positivity
 
 /-- **Definition 5.12 and Proposition 5.13 of Armstrong and Dario** (every dimension `d ≥ 2`,
 given the bound of Lemma 5.9): a random scale `𝒩 ≤ O_r(θ)` above which, with `n = ⌈m/4⌉`,

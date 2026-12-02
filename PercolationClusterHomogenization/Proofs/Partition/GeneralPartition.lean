@@ -145,6 +145,31 @@ theorem exists_events_stoppingSize_le_general (μ : Measure (Configuration d))
     fun ω m hω x hx => not_lt.1 fun hlt => hω ⟨x, hx, hlt⟩⟩
 
 /-- The exceptional events of the bound on `∑_{x ∈ Q_m} size(x)^τ` for a general partition. -/
+theorem exists_events_sum_stoppingSize_le_with_exponent (hd : 0 < d) (p : unitInterval)
+    (G : Configuration d → Set (TriadicCube d))
+    (hGm : ∀ T : TriadicCube d, MeasurableSet {ω | T ∈ G ω})
+    (hloc : ∀ T : TriadicCube d,
+      MeasurableSet[localEdgeSigma T.centeredTriple] {ω | T ∉ G ω})
+    {C1 c s0 : ℝ} (hC1 : 0 ≤ C1) (hc : 0 < c) (hs0 : 0 < s0) (hs1 : s0 ≤ 1)
+    (hq : ∀ T : TriadicCube d, latticeBondLaw d p {ω | T ∉ G ω} ≤
+      ENNReal.ofReal (C1 * Real.exp (-c * ((3 : ℝ) ^ T.scale) ^ s0)))
+    (τ : ℕ) :
+    ∃ E : ℕ → Set (Configuration d), (∀ m, MeasurableSet (E m)) ∧
+      (∃ (C : ℝ≥0∞) (c' : ℝ), C ≠ ∞ ∧ 0 < c' ∧ ∀ m, latticeBondLaw d p (E m) ≤
+        C * ENNReal.ofReal (Real.exp (-c' * ((3 : ℝ) ^ m) ^
+          (s0 / ((2 * (d + τ + 1) : ℕ) : ℝ))))) ∧
+      ∃ Cf : ℝ, ∀ (ω : Configuration d) (m : ℕ), ω ∉ E m →
+        ∑ x ∈ (originCube d m).toIntegerCube.vertices,
+          TriadicCube.stoppingSize (G ω) x ^ τ ≤ Cf * 3 ^ (d * m) := by
+  obtain ⟨Cfin, Ctot, hCtot_ne, c', hc', hE⟩ :=
+    exists_measure_sum_stoppingSize_gt_le hd p G hGm hloc hC1 hc hs0 hs1 hq τ
+  refine ⟨fun m => {ω | Cfin * 3 ^ (d * m) < ∑ x ∈ (originCube d m).toIntegerCube.vertices,
+      TriadicCube.stoppingSize (G ω) x ^ τ}, fun m => measurableSet_lt measurable_const
+      (Finset.measurable_sum _ fun x _ =>
+        (TriadicCube.measurable_stoppingSize _ hGm x).pow_const τ),
+    ⟨Ctot, c', hCtot_ne, hc', fun m => hE (originCube d m)⟩, Cfin, fun ω m hω => not_lt.1 hω⟩
+
+/-- The exceptional events of the bound on `∑_{x ∈ Q_m} size(x)^τ` for a general partition. -/
 theorem exists_events_sum_stoppingSize_le (hd : 0 < d) (p : unitInterval)
     (G : Configuration d → Set (TriadicCube d))
     (hGm : ∀ T : TriadicCube d, MeasurableSet {ω | T ∈ G ω})
@@ -160,21 +185,16 @@ theorem exists_events_sum_stoppingSize_le (hd : 0 < d) (p : unitInterval)
       ∃ Cf : ℝ, ∀ (ω : Configuration d) (m : ℕ), ω ∉ E m →
         ∑ x ∈ (originCube d m).toIntegerCube.vertices,
           TriadicCube.stoppingSize (G ω) x ^ τ ≤ Cf * 3 ^ (d * m) := by
-  obtain ⟨Cfin, Ctot, hCtot_ne, c', hc', hE⟩ :=
-    exists_measure_sum_stoppingSize_gt_le hd p G hGm hloc hC1 hc hs0 hs1 hq τ
-  refine ⟨fun m => {ω | Cfin * 3 ^ (d * m) < ∑ x ∈ (originCube d m).toIntegerCube.vertices,
-      TriadicCube.stoppingSize (G ω) x ^ τ}, fun m => measurableSet_lt measurable_const
-      (Finset.measurable_sum _ fun x _ =>
-        (TriadicCube.measurable_stoppingSize _ hGm x).pow_const τ),
-    ⟨Ctot, c', s0 / ((2 * (d + τ + 1) : ℕ) : ℝ), hCtot_ne, hc', by positivity,
-      fun m => hE (originCube d m)⟩, Cfin, fun ω m hω => not_lt.1 hω⟩
+  obtain ⟨E, hEm, ⟨C, c', hC, hc', hE⟩, Cf, hCf⟩ :=
+    exists_events_sum_stoppingSize_le_with_exponent hd p G hGm hloc hC1 hc hs0 hs1 hq τ
+  exact ⟨E, hEm, ⟨C, c', s0 / ((2 * (d + τ + 1) : ℕ) : ℝ), hC, hc', by positivity, hE⟩, Cf, hCf⟩
 
 /-- **Armstrong and Dario, Proposition 2.4**, for a general random collection of good cubes
 satisfying (2.1) and (2.2) with `0 < s ≤ 1`: for every `τ ∈ ℕ` and `α > 0` there are `C`, `s' > 0`
 and one measurable random scale `M`, finite almost surely, with a stretched-exponential moment of
 order `s'` such that, almost surely, whenever `M < 3ᵐ`, `∑_{x ∈ Q_m} size(x)^τ ≤ C 3^{d m}` and
 every vertex of `Q_m` has stopping size at most `3^{α m}`. -/
-theorem exists_minimalScale_general (hd : 0 < d) (p : unitInterval)
+theorem exists_minimalScale_general_with_exponent (hd : 0 < d) (p : unitInterval)
     (G : Configuration d → Set (TriadicCube d))
     (hGm : ∀ T : TriadicCube d, MeasurableSet {ω | T ∈ G ω})
     (hloc : ∀ T : TriadicCube d,
@@ -183,11 +203,12 @@ theorem exists_minimalScale_general (hd : 0 < d) (p : unitInterval)
     (hq : ∀ T : TriadicCube d, latticeBondLaw d p {ω | T ∉ G ω} ≤
       ENNReal.ofReal (C1 * Real.exp (-c * ((3 : ℝ) ^ T.scale) ^ s0)))
     (τ : ℕ) {α : ℝ} (hα : 0 < α) :
-    ∃ C s : ℝ, 0 < s ∧ ∃ M : Configuration d → ℝ≥0∞, Measurable M ∧
+    ∃ C : ℝ, 0 < min (s0 / ((2 * (d + τ + 1) : ℕ) : ℝ)) (α * s0) ∧
+      ∃ M : Configuration d → ℝ≥0∞, Measurable M ∧
       (∀ᵐ ω ∂(latticeBondLaw d p), M ω ≠ ∞) ∧
       (∃ θ : ℝ, 0 < θ ∧
-        Integrable (fun ω => Real.exp (((M ω).toReal / θ) ^ s)) (latticeBondLaw d p) ∧
-        (∫ ω, Real.exp (((M ω).toReal / θ) ^ s) ∂(latticeBondLaw d p)) ≤ 2) ∧
+        Integrable (fun ω => Real.exp (((M ω).toReal / θ) ^ (min (s0 / ((2 * (d + τ + 1) : ℕ) : ℝ)) (α * s0)))) (latticeBondLaw d p) ∧
+        (∫ ω, Real.exp (((M ω).toReal / θ) ^ (min (s0 / ((2 * (d + τ + 1) : ℕ) : ℝ)) (α * s0))) ∂(latticeBondLaw d p)) ≤ 2) ∧
       ∀ᵐ ω ∂(latticeBondLaw d p), ∀ m : ℕ, M ω < 3 ^ m →
         ∑ x ∈ (originCube d m).toIntegerCube.vertices,
           TriadicCube.stoppingSize (G ω) x ^ τ ≤ C * 3 ^ (d * m) ∧
@@ -195,13 +216,13 @@ theorem exists_minimalScale_general (hd : 0 < d) (p : unitInterval)
           TriadicCube.stoppingSize (G ω) x ≤ ((3 : ℝ) ^ m) ^ α := by
   set μ := latticeBondLaw d p with hμdef
   obtain ⟨-, ⟨θ, hθ, hmom⟩, -⟩ := partition_estimates_general hd μ G hGm hC1 hc hs0 hq
-  obtain ⟨E1, hE1m, ⟨C1', c1, s1, hC1', hc1, hs1', hE1⟩, Cf, hCf⟩ :=
-    exists_events_sum_stoppingSize_le hd p G hGm hloc hC1 hc hs0 hs1 hq τ
+  obtain ⟨E1, hE1m, ⟨C1', c1, hC1', hc1, hE1⟩, Cf, hCf⟩ :=
+    exists_events_sum_stoppingSize_le_with_exponent hd p G hGm hloc hC1 hc hs0 hs1 hq τ
   obtain ⟨E2, hE2m, ⟨C2, c2, hC2, hc2, hE2⟩, hE2prop⟩ :=
     exists_events_stoppingSize_le_general μ G hGm hθ hs0 hmom (originCube d) (fun _ => rfl) hα
   have hαs : 0 < α * s0 := mul_pos hα hs0
-  set s : ℝ := min s1 (α * s0) with hsdef
-  have hs : 0 < s := lt_min hs1' hαs
+  set s : ℝ := min (s0 / ((2 * (d + τ + 1) : ℕ) : ℝ)) (α * s0) with hsdef
+  have hs : 0 < s := lt_min (by positivity) hαs
   set c' : ℝ := min c1 c2 with hcdef
   have hc' : 0 < c' := lt_min hc1 hc2
   set E : ℕ → Set (Configuration d) := fun m => E1 m ∪ E2 m with hEdef
@@ -236,7 +257,7 @@ theorem exists_minimalScale_general (hd : 0 < d) (p : unitInterval)
       (Real.one_lt_rpow (by norm_num) hs) hc' (fun n => by
         rw [Real.rpow_pow_comm (show (0 : ℝ) ≤ 3 by norm_num) s n]
         exact hE n)
-  refine ⟨Cf, s, hs, exceptionalScale E, measurable_exceptionalScale E hEm, hfin,
+  refine ⟨Cf, hs, exceptionalScale E, measurable_exceptionalScale E hEm, hfin,
     ⟨θ', hθ', hint, hle⟩, Filter.Eventually.of_forall fun ω m hm => ?_⟩
   have hnot : ω ∉ E m := by
     intro hωE
@@ -245,5 +266,33 @@ theorem exists_minimalScale_general (hd : 0 < d) (p : unitInterval)
       exact le_iSup_of_le m (by rw [if_pos hωE])
     exact absurd hm (not_lt.2 h3)
   exact ⟨hCf ω m fun h => hnot (Or.inl h), hE2prop ω m fun h => hnot (Or.inr h)⟩
+
+/-- **Armstrong and Dario, Proposition 2.4**, for a general random collection of good cubes
+satisfying (2.1) and (2.2) with `0 < s ≤ 1`: for every `τ ∈ ℕ` and `α > 0` there are `C`, `s' > 0`
+and one measurable random scale `M`, finite almost surely, with a stretched-exponential moment of
+order `s'` such that, almost surely, whenever `M < 3ᵐ`, `∑_{x ∈ Q_m} size(x)^τ ≤ C 3^{d m}` and
+every vertex of `Q_m` has stopping size at most `3^{α m}`. -/
+theorem exists_minimalScale_general (hd : 0 < d) (p : unitInterval)
+    (G : Configuration d → Set (TriadicCube d))
+    (hGm : ∀ T : TriadicCube d, MeasurableSet {ω | T ∈ G ω})
+    (hloc : ∀ T : TriadicCube d,
+      MeasurableSet[localEdgeSigma T.centeredTriple] {ω | T ∉ G ω})
+    {C1 c s0 : ℝ} (hC1 : 0 ≤ C1) (hc : 0 < c) (hs0 : 0 < s0) (hs1 : s0 ≤ 1)
+    (hq : ∀ T : TriadicCube d, latticeBondLaw d p {ω | T ∉ G ω} ≤
+      ENNReal.ofReal (C1 * Real.exp (-c * ((3 : ℝ) ^ T.scale) ^ s0)))
+    (τ : ℕ) {α : ℝ} (hα : 0 < α) :
+    ∃ C s : ℝ, 0 < s ∧ ∃ M : Configuration d → ℝ≥0∞, Measurable M ∧
+      (∀ᵐ ω ∂(latticeBondLaw d p), M ω ≠ ∞) ∧
+      (∃ θ : ℝ, 0 < θ ∧
+        Integrable (fun ω => Real.exp (((M ω).toReal / θ) ^ s)) (latticeBondLaw d p) ∧
+        (∫ ω, Real.exp (((M ω).toReal / θ) ^ s) ∂(latticeBondLaw d p)) ≤ 2) ∧
+      ∀ᵐ ω ∂(latticeBondLaw d p), ∀ m : ℕ, M ω < 3 ^ m →
+        ∑ x ∈ (originCube d m).toIntegerCube.vertices,
+          TriadicCube.stoppingSize (G ω) x ^ τ ≤ C * 3 ^ (d * m) ∧
+        ∀ x ∈ (originCube d m).vertices,
+          TriadicCube.stoppingSize (G ω) x ≤ ((3 : ℝ) ^ m) ^ α := by
+  obtain ⟨C, hs, M, hMm, hfin, hmoment, hprop⟩ :=
+    exists_minimalScale_general_with_exponent hd p G hGm hloc hC1 hc hs0 hs1 hq τ hα
+  exact ⟨C, _, hs, M, hMm, hfin, hmoment, hprop⟩
 
 end Rigidity.Percolation
