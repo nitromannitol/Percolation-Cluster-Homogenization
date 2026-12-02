@@ -1227,6 +1227,147 @@ Departures from Armstrong and Dario, besides those of the planar section above:
   and the tiles, the faces of the tiles, the block of Lemma 6.3, the sums of the increments of the datum, the
   homogenized solution for `σ I`) are stated in every dimension and used by both proofs.
 
+## Continuum results, separate from the discrete Theorem 1
+
+The following statements are deferred. They record the continuum objects
+and estimates independently of the lattice Dirichlet solution used by
+Theorem 1.
+
+### Lemma 6.4 (i), (ii) and (iv)
+
+Use the setting of AD18 v2 Section 6, lines 4044–4095 and 4179–4254.
+For $m\geq 1$, let $Q=[-(3^m-1)/2,(3^m-1)/2]^d$,
+$D=Q\cap\mathbb Z^d$, and $N_m=3^{dm}=\#D$.
+Take $u\in\mathcal A_*(D)$ and write $g=[u]_{\mathcal P}$ on
+the resolved box $D$. The normalization is
+$\sum_{z\in D}g(z)=0$, as in the choice of additive constant in
+line 1762. For the exponent $p>2$, put
+$$
+G(z)=|\nabla u\,\mathbf 1_{\{\mathbf a\ne0\}}|(z)
+\quad(z\in\mathcal C_*(D)),\qquad
+M=\left(N_m^{-1}\sum_{z\in\mathcal C_*(D)}G(z)^p\right)^{1/p}.
+$$
+The modified lattice datum is $u(z)$ at
+$z\in\mathcal C_*(D)\cap\partial Q$ and $g(z)$ elsewhere in
+$D$. Denote its constant extension on the half-open cells
+$z+(-1/2,1/2]^d$ by $\widetilde w$, extended by zero outside
+their union. Take $\rho\geq0$ smooth with compact support in
+$(-1/2,1/2)^d$ and integral one. The function in the estimates is
+$w(y)=\int\widetilde w(z)\rho(y-z)\,dz$.
+For $y\in Q$, the convolution uses only the unit cells indexed
+by $D$.
+
+For $x\in D$, let
+$$
+ A_x=\sum_{\substack{z\in D\\ |z-x|_\infty\leq1}}|\nabla g|(z),
+ \qquad
+ B_x=\sum_{\substack{P\in\mathcal P,\ P\subseteq D\\
+                \operatorname{dist}(P,P_{\mathcal P}(x))\leq1}}
+                   \sum_{z\in P\cap\mathcal C_*(D)}G(z).
+$$
+The gradients are those of AD18 v2 (1.4) on their indicated sets.
+Distance uses the coordinate maximum norm, as in line 400.
+
+- **(i)** For every $x\in D$ and
+  $y\in Q\cap(x+[-1/2,1/2]^d)$,
+  $$
+  |w(y)-g(x)|\leq A_x+
+    \mathbf 1_{\{\operatorname{dist}(x,\partial Q)\leq1\}}B_x.
+  $$
+- **(ii)** At the same points,
+  $$
+  |\nabla w(y)|\leq C_\rho\left(A_x+
+    \mathbf 1_{\{\operatorname{dist}(x,\partial Q)\leq1\}}B_x\right),
+    \qquad C_\rho=\sup_{\mathbb R^d}|\nabla\rho|.
+  $$
+- **(iv)** With the Section 6 partition moment condition
+  $3^m\geq\mathcal M_\tau(\mathcal Q)$ for a sufficiently large
+  moment index $\tau$, there is a constant $C$ depending on
+  the dimension, the percolation parameters and $p$, uniform in
+  $m$ and $u$, such that for $2\leq p'\leq(p+2)/2$,
+  $$
+  \left(N_m^{-1}\int_Q |w(y)|^{p'}\,dy\right)^{1/p'}
+      \leq C M 3^m .
+  $$
+
+### Proposition 6.5, corrected strength
+
+Fix $d\geq2$ and $t>2$ with the ellipticity parameters of the
+homogenized matrix $\overline{\mathbf a}$ fixed. There are
+$r\in(2,t)$ and $C<\infty$, depending only on $d,t$ and the
+ellipticity parameters, such that the following holds for every
+source cube $Q$ above. Let $f\in W^{1,t}(Q)$ and $v\in H^1(Q)$
+with $v-f\in H^1_0(Q)$, and suppose
+$\int_Q\nabla\phi\cdot\overline{\mathbf a}\nabla v=0$
+for every $\phi\in H^1_0(Q)$. The Sobolev spaces are on the
+open cube. Then $v\in W^{1,r}(Q)$ and
+$$
+  \left(N_m^{-1}\int_Q|\nabla v|^r\right)^{1/r}
+      \leq C\left(N_m^{-1}\int_Q|\nabla f|^t\right)^{1/t}.
+$$
+For every cube $Q'$ compactly contained in the interior of $Q$,
+$v|_{Q'}\in H^2(Q')$ and, with
+$\delta=\operatorname{dist}(Q',\partial Q)$,
+$$
+  \delta\left(N_m^{-1}\int_{Q'}|D^2v|^2\right)^{1/2}
+      \leq C\left(N_m^{-1}\int_Q|\nabla f|^t\right)^{1/t}.
+$$
+Equivalently, when the Hessian is averaged using the volume of
+$Q'$, multiply the right-hand side by
+$(N_m/\operatorname{Leb}(Q'))^{1/2}$. With Lebesgue normalization
+on both cubes the ratio is
+$(\operatorname{Leb}(Q)/\operatorname{Leb}(Q'))^{1/2}$.
+
+In AD18 v2 lines 4639–4658, the displayed right-hand sides use
+$\nabla v$ with exponent $t$, although the $W^{1,t}$ datum
+is $f$. The Hessian expression uses $\widetilde w$, while
+the proposition concerns $v$. The application at lines
+4660–4669 uses the datum's gradient and the Hessian of the
+solution on a comparable-volume inner cube. These facts give
+the replacements above.
+
+For the spatial corrections, take the square $(0,1)^2$ and
+$f=v=\operatorname{Re}(z^\alpha)$ on the first quadrant, where
+$1-2/t<\alpha<1$. This is harmonic with its own boundary trace.
+At radius $|z|$, the gradient has size comparable to
+$|z|^{\alpha-1}$ and belongs to $L^t$. The Hessian has size
+comparable to $|z|^{\alpha-2}$ and has infinite global $L^2$ norm.
+On $Q'_\delta=[\delta,2\delta]^2$ its local mean $L^2$ norm
+is comparable to $\delta^{\alpha-2}$. Thus the distance
+$\delta$ times that mean norm grows as $\delta^{\alpha-1}$,
+with fixed finite $\|\nabla f\|_{L^t(Q)}$. The global
+$H^2(Q)$ conclusion and a uniform inner-volume Hessian mean
+over all interior cubes both fail in the printed form.
+
+### Providers for a later v4.35 formalization
+
+- Mathlib supplies the bump and convolution calculus in
+  `Analysis/Calculus/BumpFunction/Convolution.lean` and
+  `Analysis/Calculus/ContDiff/Convolution.lean`. The finite
+  unit-cell embedding and donor-cell geometry are specific to
+  Lemma 6.4. Use the lattice datum `boundaryInterpolation`,
+  the narrow anchor paths in `Proofs/Partition/Local.lean`,
+  and the existing partition moment and lattice Sobolev bounds
+  for the finite estimates.
+- Mathlib Lax–Milgram and Lattice-Probability's
+  `Analysis/Elliptic/WeakDirichlet.lean` supply variational
+  infrastructure and the $H^1_0$ carrier.
+- EllipticRegularityLean at `1e29da0` exports
+  `PDE.exists_meyers_constants` in `MeyersStatements/Meyers.lean`.
+  Its interior and zero-trace Dirichlet estimates are on the unit
+  ball. For the cube, first subtract the datum and reflect the
+  zero-trace function and divergence datum. Apply the interior
+  estimate on a finite cover and return to the cube scale.
+- CoarseGraining at `c7ddd76` provides cube reflection and
+  weak Hessian estimates in `CubeDirichletH2` and
+  `CubeNeumannW22CZ/WeakInteriorDQ`. The interior provider
+  `exists_hasWeakHessianOn_restrict_hessianCoordL2NormSum_le_of_strict_inner_margin`
+  in `LimitHessianPointwise.lean` is the route for the interior
+  Hessian. `ReflectionWeakEquation.lean` supplies the
+  scalar-forcing reflection identity. The divergence-datum
+  reflection and compatibility of the weak Sobolev carriers
+  need to be proved for the intended imports.
+
 ## Lemma 7.1 and the order-zero regularity in dimension two from Theorem 1
 
 Lemma 7.1 of Armstrong and Dario, the harmonic approximation of the coarsening `[u]_𝒫` on the balls of the
