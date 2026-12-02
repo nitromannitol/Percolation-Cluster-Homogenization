@@ -96,7 +96,7 @@ declarations, including planar forms and departures from the paper.
 | Corollary 2.10 | `Rigidity.Percolation.reachable_partitionAnchor_of_walk` | Along a lattice path, the anchors of the partition cubes are joined by an open path through those cubes. |
 | Lemma 3.2 | `Rigidity.Percolation.partition_sum_abs_sub_coarseAnchor_rpow_le` | `w − [w]_𝒫` is bounded in `Lˢ` by the gradient of `w`, weighted by the local scale of the partition. |
 | Lemma 3.3 | `Rigidity.Percolation.partition_sum_gradNormIn_coarseAnchor_rpow_le` | The gradient of the coarsening `[w]_𝒫` is bounded in `Lˢ` by the weighted gradient of `w`. |
-| Proposition 3.4 | `Rigidity.Percolation.exists_partition_sum_rpow_le_of_sum_eq_zero`, `Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary` | Reach-weighted Sobolev inequalities on the crossing cluster of a resolved cube, including functions of mean zero or functions vanishing on the open boundary. |
+| Proposition 3.4 | `Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary_cell_size`, `Rigidity.Percolation.exists_partition_sum_rpow_le_of_sum_eq_zero` | The zero open-boundary case has the paper’s cell-size weight. The mean-zero and other trace forms use reach weights on resolved cubes. |
 | Lemma 3.5 | `Rigidity.Proofs.Cluster.caccioppoli_cluster` | The Caccioppoli inequality on a cluster, with the constant `8d`. |
 | Lemma 3.6 | `Rigidity.Proofs.Cluster.reverse_holder_partition_cube` | The reverse Hölder inequality for the gradient of a harmonic function, for one configuration. |
 | Proposition 3.8 | `Rigidity.Proofs.Cluster.meyers_cluster` | The Meyers estimate, for one configuration. |
@@ -139,7 +139,6 @@ The percolation results that the proofs use are proved as well:
 
 ## What is not proved
 
-- **Proposition 3.4 with the boundary condition `w = 0` on `∂_𝐚U`**. The other three cases are proved.
 - **Lemma 6.4 (i), (ii) and (iv) and Proposition 6.5**, which concern the continuum homogenized
   problem; the Lean proof of Theorem 1 uses the discrete one (see [Scope](#scope)).
 

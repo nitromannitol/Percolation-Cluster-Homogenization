@@ -1,5 +1,6 @@
 import PercolationClusterHomogenization.Proofs.Cluster.OpenBoundaryAnchor
 import PercolationClusterHomogenization.Proofs.Cluster.SobolevCoarseZero
+import PercolationClusterHomogenization.Proofs.Partition.Local
 import PercolationClusterHomogenization.Proofs.Percolation.GeneralDim.CubeEnergy
 
 /-!
@@ -124,5 +125,56 @@ theorem openBoundaryPartitionCoarseData_zero_trace (hd : 0 < d) (hP : PartitionE
   obtain ⟨hC, b', hb', hab'⟩ := Classical.choose_spec h
   exact hw _ (mem_crossingClusterVertices.2
     (crossingCluster_partitionCube_subset hd hP hxU (hU x hxU) hC)) b' hb' hab'
+
+/-- The boundary-adapted anchors with one-point paths in a narrow
+thickening of their partition cells. The two-point regions stay unchanged. -/
+noncomputable def openBoundaryLocalPartitionCoarseData (hd : 0 < d) (hP : PartitionEvent ω)
+    (U : TriadicCube d) (hU : PartitionResolved ω U) : CoarseData d ω :=
+  let P := openBoundaryPartitionCoarseData hd hP U hU
+  { P with
+    region := fun x => U.toIntegerCube.vertices.filter fun y =>
+      y ∈ (partitionCube ω x).thickening (((partitionCube ω x).side + 9) / 10)
+    joinedWithin_region := by
+      intro x hx
+      let Q := partitionCube ω x
+      let r : ℤ := (Q.side + 9) / 10
+      let S := U.toIntegerCube.vertices.filter fun y => y ∈ Q.thickening r
+      have hxC := mem_crossingClusterVertices.1 hx
+      have hxU := U.crossingCluster_subset ω hxC
+      have hr : 0 ≤ r := by
+        have := Q.side_pos
+        dsimp only [r]
+        omega
+      have hReach := reachable_partitionAnchor_of_mem_crossingCluster_local hd hP hxU (hU x hxU) hxC
+      have hStart : x ∈ U.crossingCluster ω ∩ Q.thickening r :=
+        ⟨hxC, Q.vertices_subset_thickening hr (mem_partitionCube hP x)⟩
+      have hOld : JoinedWithin ω ↑(S ∩ crossingClusterVertices ω U) x (partitionAnchor ω x) := by
+        apply (joinedWithin_of_reachable_openIn hReach hStart).mono
+        intro y hy
+        have hyC := mem_crossingClusterVertices.2 hy.1
+        exact Finset.mem_coe.2 (Finset.mem_inter.2
+          ⟨Finset.mem_filter.2 ⟨(Finset.mem_filter.1 hyC).1, hy.2⟩, hyC⟩)
+      refine joinedWithin_append hOld (old_joinedWithin_openBoundaryAnchor hd hP hU x hxU S ?_)
+      intro y hy
+      exact Finset.mem_filter.2
+        ⟨Finset.mem_coe.1 (P.part_subset x (P.cluster_subset hx) hy), Q.vertices_subset_thickening hr hy⟩ }
+
+/-- The one-point regions have bounded overlap with neighbouring cells
+of comparable scales. -/
+theorem openBoundaryLocalPartitionCoarseData_regionOverlap (hd : 0 < d) (hP : PartitionEvent ω)
+    (U : TriadicCube d) (hU : PartitionResolved ω U) :
+    (openBoundaryLocalPartitionCoarseData hd hP U hU).RegionOverlap (7 ^ d) (21 ^ d) 1 := by
+  apply CoarseData.regionOverlap_of_near
+  · intro x _ z hz
+    have ht : z ∈ (partitionCube ω x).thickening (((partitionCube ω x).side + 9) / 10) :=
+      (Finset.mem_filter.1 (Finset.mem_inter.1 hz).1).2
+    have hNear : (partitionCube ω z).Near (partitionCube ω x) :=
+      (partitionCube_near_of_mem_thickening_local hP ht).2.2
+    exact hNear.symm
+  · intro _ _ _ _ hn
+    obtain ⟨a, ha, b, hb, hab⟩ := hn
+    have h := partitionCube_scales_close hP hab
+    rw [partitionCube_eq_of_mem hP ha, partitionCube_eq_of_mem hP hb] at h
+    exact h.1
 
 end Rigidity.Percolation

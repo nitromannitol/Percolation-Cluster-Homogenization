@@ -1386,3 +1386,8 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Percolation.exists_osBound_cubeMuLocalGradientDiscrepancy
 #print axioms Rigidity.Percolation.exists_osBound_translatedCubeMuEnergyDiscrepancy
 #print axioms Rigidity.Percolation.exists_osBound_translatedCubeMuGradientDiscrepancy
+
+-- Cell-size weight for a zero open-boundary trace in Proposition 3.4
+#print axioms Rigidity.Percolation.openBoundaryLocalPartitionCoarseData
+#print axioms Rigidity.Percolation.openBoundaryLocalPartitionCoarseData_regionOverlap
+#print axioms Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary_cell_size

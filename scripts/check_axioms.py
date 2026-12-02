@@ -1338,6 +1338,10 @@ groups = {
          'Rigidity.Percolation.exists_osBound_cubeMuLocalGradientDiscrepancy',
          'Rigidity.Percolation.exists_osBound_translatedCubeMuEnergyDiscrepancy',
          'Rigidity.Percolation.exists_osBound_translatedCubeMuGradientDiscrepancy'],
+    'Cell-size weight for a zero open-boundary trace in Proposition 3.4':
+        ['Rigidity.Percolation.openBoundaryLocalPartitionCoarseData',
+         'Rigidity.Percolation.openBoundaryLocalPartitionCoarseData_regionOverlap',
+         'Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary_cell_size'],
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 

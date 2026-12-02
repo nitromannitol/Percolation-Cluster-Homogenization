@@ -52,7 +52,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Definition 3.1 | `Rigidity.Percolation.CoarseData.coarsen`, `Rigidity.Percolation.partitionAnchor` | Evaluation of a vertex function at the anchor. AD use a function on the crossing cluster and define its coarsening on the partition closure. |
 | Lemma 3.2 | `Rigidity.Percolation.partition_sum_abs_sub_coarseAnchor_rpow_le` | every `d`, on cubes resolved by the partition, with the reach weight |
 | Lemma 3.3 | `Rigidity.Percolation.partition_sum_gradNormIn_coarseAnchor_rpow_le` | every `d`, on resolved cubes |
-| Proposition 3.4 | `Rigidity.Percolation.exists_partition_sum_rpow_le_of_sum_eq_zero`, `Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary`, and the coarsening variants below | All four trace or mean conditions, with `d ≥ 2`, `s ≥ d/(d − 1)`, on resolved cubes and with reach weights. |
+| Proposition 3.4 | `Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary_cell_size`, `Rigidity.Percolation.exists_partition_sum_rpow_le_of_sum_eq_zero`, and the coarsening variants below | All four trace or mean conditions on resolved cubes for `d ≥ 2`, `s ≥ d/(d − 1)`. The zero open-boundary trace of `w` uses the source cell-size weight. The other cases use reach weights. |
 | Lemma 3.5 | `Rigidity.Proofs.Cluster.caccioppoli_cluster` | every `d` |
 | Lemma 3.6 | `Rigidity.Proofs.Cluster.reverse_holder_partition_cube` | every `d`, deterministic part; the probability bound through the reverse Hölder cubes (Section 3 below) |
 | Definition 3.7, Proposition 3.8 | `Rigidity.Proofs.Cluster.meyers_cluster`, `Rigidity.Proofs.Cluster.planar_meyers_rh_uniform` | deterministic part in every `d`; above the partition `𝓡` in every `d` and in `d = 2` |
@@ -451,16 +451,19 @@ Departures from Armstrong and Dario:
 - **Paths and the weights of Lemma 3.2.** The proof of AD, Lemma 3.2, joins a vertex to its anchor
   inside the partition cubes at distance at most one from its own, from the identity
   `C_*(□_{n+1}(z)) ∩ □_n(z) = C_∞ ∩ □_n(z)` stated after AD, Definition 2.9, which need not hold at
-  the vertices near the boundary of `□_n(z)`. The Lean proof uses the paths of step 2, inside the
-  `⌈s/10⌉`-neighbourhood of the partition cube; this neighbourhood can meet much smaller partition
-  cubes, so the weight `size(□_𝒫(z))^{sd}` of Lemma 3.2 becomes `3^{sdρ(z)}`, where the reach scale
-  `ρ(z) ≥ scale(□_𝒫(z))` is the largest scale of a partition cube whose connecting paths may pass through `z`.
-  Lemma 3.3 keeps the weights of AD. Lemmas 3.2 and 3.3 and Proposition 3.4 are proved on cubes
-  resolved by the partition, with the weight `3^{tdρ(z)}` in Proposition 3.4.
+  the vertices near the boundary of `□_n(z)`. The reach-weighted form of Lemma 3.2
+  uses the parent of the partition cell and the neighborhood of the starting vertex in
+  `partitionRegion`. The reach scale `ρ(z)` records the largest scale of a cell whose region
+  contains `z`. Lemma 3.3 keeps the weights of AD. The reach-weighted forms of Proposition 3.4
+  use `3^{tdρ(z)}` on cubes resolved by the partition.
 - **Proposition 3.4.** For zero open-boundary trace of `w`, each boundary cell has an anchor in the
   crossing cluster with an open edge leaving `U`. The coarsening with these anchors vanishes at
-  every vertex of the lattice boundary, so the lattice Sobolev inequality applies. For zero
-  open-boundary trace of `[w]_𝒫`, the original coarsening is constant on each cell and therefore
+  every vertex of the lattice boundary, so the lattice Sobolev inequality applies.
+  [`exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary_cell_size`](PercolationClusterHomogenization/Proofs/Cluster/OpenBoundarySobolev.lean)
+  uses one-point paths in the `⌈ℓ/10⌉`-neighborhood of each partition cell of side `ℓ`.
+  All cells visited by these paths are neighboring cells with comparable scales. The resulting
+  bounded overlap gives the weight `size(□_𝒫(z))^{sd}` with `t = sd/(s+d)` as printed in (3.5).
+  For zero open-boundary trace of `[w]_𝒫`, the original coarsening is constant on each cell and therefore
   also vanishes on the lattice boundary.
 - **The Sobolev inequality of `ℤᵈ`** is proved, where AD obtain it from that of `ℝᵈ` by affine
   interpolation: with zero boundary values from the `ℓ¹` inequality, and on cubes by reflection and
