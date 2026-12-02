@@ -81,7 +81,8 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Lemma 5.11 | `Rigidity.Percolation.exists_cubeOmega_isOsBond`, `Rigidity.Percolation.exists_cubeRho_tail` | every `d`, in the `O_s` form with `s = 1/(2d − 1)` and in tail form |
 | Definition 5.12, Proposition 5.13 | `Rigidity.Percolation.exists_cubeBoundN` | every `d`: a stretched-exponentially integrable scale controlling the subcube errors; the theorem constructs a suitable scale rather than identifying it with the displayed supremum |
 | Proposition 6.1, Lemmas 6.2 to 6.4 | `Rigidity.Dirichlet.sum_sq_sub_le_of_inner_energy_chain`, `Rigidity.Dirichlet.innerEdgeEnergy_dirichletSolution_div_le_of_coarse`; `Rigidity.Dirichlet.cube_sum_sq_sub_uhom_le`, `Rigidity.Dirichlet.cube_lemmaSixTwo`, `Rigidity.Dirichlet.cube_lemmaSixThree`, `Rigidity.Dirichlet.cube_sum_abs_grad_boundaryInterpolation_rpow_div_le` | every `d`, deterministic steps on the lattice; every `d ≥ 2` on the cluster of the partition into good cubes |
-| Proposition 6.5 | — | the continuum estimates are replaced by lattice interior estimates in the proof |
+| Lemma 6.4 (i), (ii), (iv) | [Continuum estimates](#lemma-64-i-ii-and-iv) | Pointwise value and gradient bounds and the normalized integrability bound for the mollified datum. |
+| Proposition 6.5 | [`cubeAhom_dirichlet_regularity`](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedProposition65.lean) | Corrected continuum bounds conditional on the cube Meyers and interior Hessian estimates. The proof of Theorem 1 uses lattice interior estimates. |
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.planarHarmonicApproximationTwo_holds`; `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The lattice-ball form used in the proof of Lemma 7.3, for the planar partition in `d = 2` and the good-cube partition in every `d ≥ 2`. The statement in (7.2) concerns continuum harmonic approximation on triadic cubes. |
 | Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic` | The abstract iteration assumes harmonic excess decay. The lattice result supplies that decay in every degree and retains the harmonic-approximation hypothesis. |
 | Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_with_dimension_exponent` | (7.18) in every degree on origin balls above a common scale in the unit-conductance Bernoulli model, for `𝔭_c(d) < p ≤ 1`. The scale has a dimension-only stretched-exponential exponent. At `p = 1`, the proof uses the lattice harmonic polynomial comparison with decay exponent one and deterministic scale. |
@@ -1229,11 +1230,15 @@ Departures from Armstrong and Dario, besides those of the planar section above:
 
 ## Continuum results, separate from the discrete Theorem 1
 
-The following statements are deferred. They record the continuum objects
-and estimates independently of the lattice Dirichlet solution used by
-Theorem 1.
+The continuum estimates concern the mollified datum on the real cube and
+the scalar Dirichlet equation. Theorem 1 uses the lattice Dirichlet solution.
 
 ### Lemma 6.4 (i), (ii) and (iv)
+
+| Paper | Lean declaration | Form |
+| --- | --- | --- |
+| Lemma 6.4 (i) and (ii) | [`mollifiedCubeDatum_pointwise_le`](PercolationClusterHomogenization/Proofs/Continuum/LemmaSixFourPointwise.lean) | The value and Euclidean gradient estimates on a resolved origin cube. |
+| Lemma 6.4 (iv) | [`exists_normalized_mollifiedBoundaryDatum_le_of_partitionMoment`](PercolationClusterHomogenization/Proofs/Continuum/LemmaSixFourLp.lean), [`exists_mollifiedBoundaryDatum_scale`](PercolationClusterHomogenization/Proofs/Continuum/LemmaSixFourLpStochastic.lean) | The mean-zero datum estimate for a bounded partition moment and above a random partition scale for supercritical unit-bond percolation. |
 
 Use the setting of AD18 v2 Section 6, lines 4044–4095 and 4179–4254.
 For $m\geq 1$, let $Q=[-(3^m-1)/2,(3^m-1)/2]^d$,
@@ -1290,7 +1295,32 @@ Distance uses the coordinate maximum norm, as in line 400.
       \leq C M 3^m .
   $$
 
+The value and gradient bounds hold for all lattice data on the resolved
+cube. For the boundary term, the anchor path stays in cells at distance at
+most one from the cell of the base point. The narrower test cube in the
+path proof keeps this support, including when the donor belongs to a
+different partition cell. The width-two lattice layer is the set of
+centres within distance one of the boundary of the real cube. The norm of
+the Fréchet derivative of the kernel equals the Euclidean gradient norm.
+
+For (iv), put $q=(p+2)/2$. The deterministic Lean estimate uses a bound
+on the average of the cell sizes to power $qdp/(p-q)+d$ over $D$. The
+extra $d$ accounts for the reach-scale moment. The paper's moment for the
+coarser partition $mathcal Q$ over its closure bounds this local moment
+by refinement. The stochastic Lean theorem supplies the local moment
+and resolution directly above a minimal scale for $mathcal P$.
+
 ### Proposition 6.5, corrected strength
+
+[`cubeAhom_dirichlet_regularity`](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedProposition65.lean)
+gives the corrected estimates below for the homogenized matrix of
+supercritical unit-bond percolation. The weak equation is the integral
+against the gradients of zero-trace tests. The positive scalar identity
+for the homogenized coefficient reduces it to the scalar equation.
+The exponent and common constant are uniform in the cube, law and
+functions. The declaration takes `CubeDivergenceMeyers` and
+`CubeInteriorHessianEstimate` as explicit hypotheses.
+[Analytic estimates](PercolationClusterHomogenization/Proofs/Continuum/AnalyticEstimates.lean)
 
 Fix $d\geq2$ and $t>2$ with the ellipticity parameters of the
 homogenized matrix $\overline{\mathbf a}$ fixed. There are
@@ -1307,7 +1337,7 @@ $$
 $$
 For every cube $Q'$ compactly contained in the interior of $Q$,
 $v|_{Q'}\in H^2(Q')$ and, with
-$\delta=\operatorname{dist}(Q',\partial Q)$,
+$\delta=\operatorname{dist}(Q',\partial Q)$ in the coordinate maximum metric,
 $$
   \delta\left(N_m^{-1}\int_{Q'}|D^2v|^2\right)^{1/2}
       \leq C\left(N_m^{-1}\int_Q|\nabla f|^t\right)^{1/t}.
@@ -1339,34 +1369,14 @@ with fixed finite $\|\nabla f\|_{L^t(Q)}$. The global
 $H^2(Q)$ conclusion and a uniform inner-volume Hessian mean
 over all interior cubes both fail in the printed form.
 
-### Providers for a later v4.35 formalization
-
-- Mathlib supplies the bump and convolution calculus in
-  `Analysis/Calculus/BumpFunction/Convolution.lean` and
-  `Analysis/Calculus/ContDiff/Convolution.lean`. The finite
-  unit-cell embedding and donor-cell geometry are specific to
-  Lemma 6.4. Use the lattice datum `boundaryInterpolation`,
-  the narrow anchor paths in `Proofs/Partition/Local.lean`,
-  and the existing partition moment and lattice Sobolev bounds
-  for the finite estimates.
-- Mathlib Lax–Milgram and Lattice-Probability's
-  `Analysis/Elliptic/WeakDirichlet.lean` supply variational
-  infrastructure and the $H^1_0$ carrier.
-- EllipticRegularityLean at `1e29da0` exports
-  `PDE.exists_meyers_constants` in `MeyersStatements/Meyers.lean`.
-  Its interior and zero-trace Dirichlet estimates are on the unit
-  ball. For the cube, first subtract the datum and reflect the
-  zero-trace function and divergence datum. Apply the interior
-  estimate on a finite cover and return to the cube scale.
-- CoarseGraining at `c7ddd76` provides cube reflection and
-  weak Hessian estimates in `CubeDirichletH2` and
-  `CubeNeumannW22CZ/WeakInteriorDQ`. The interior provider
-  `exists_hasWeakHessianOn_restrict_hessianCoordL2NormSum_le_of_strict_inner_margin`
-  in `LimitHessianPointwise.lean` is the route for the interior
-  Hessian. `ReflectionWeakEquation.lean` supplies the
-  scalar-forcing reflection identity. The divergence-datum
-  reflection and compatibility of the weak Sobolev carriers
-  need to be proved for the intended imports.
+The first input is the zero-trace cube estimate for an equation with
+divergence-form forcing. The difference between solution and datum has
+zero trace and satisfies that equation with the negative datum gradient
+as forcing. The second input bounds the local weak Hessian by the outer
+gradient energy. Testing the homogeneous equation with the zero-trace
+difference bounds that energy by the energy of the datum. The cube has
+side $3^m-1$, so its volume divided by $N_m$ is at most one. This gives
+the normalized comparison between the $L^2$ and $L^t$ gradient norms.
 
 ## Lemma 7.1 and the order-zero regularity in dimension two from Theorem 1
 

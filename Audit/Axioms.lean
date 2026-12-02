@@ -1,4 +1,35 @@
 import PercolationClusterHomogenization
+import PercolationClusterHomogenization.Proofs.Continuum.BoundaryDatumLp
+import PercolationClusterHomogenization.Proofs.Continuum.CellMollification
+import PercolationClusterHomogenization.Proofs.Continuum.CubeCellCover
+import PercolationClusterHomogenization.Proofs.Continuum.DonorTestCube
+import PercolationClusterHomogenization.Proofs.Continuum.MollifiedLp
+import PercolationClusterHomogenization.Proofs.Continuum.NearTriadicCells
+import PercolationClusterHomogenization.Proofs.Continuum.PartitionMomentScale
+import PercolationClusterHomogenization.Proofs.Continuum.PathGradient
+import PercolationClusterHomogenization.Proofs.Continuum.WeakSobolev
+import PercolationClusterHomogenization.Proofs.Continuum.CellKernelWeights
+import PercolationClusterHomogenization.Proofs.Continuum.CubeMeasure
+import PercolationClusterHomogenization.Proofs.Continuum.DonorBounds
+import PercolationClusterHomogenization.Proofs.Continuum.ScalarEnergy
+import PercolationClusterHomogenization.Proofs.Continuum.WeakSobolevAlgebra
+import PercolationClusterHomogenization.Proofs.Continuum.AnalyticEstimates
+import PercolationClusterHomogenization.Proofs.Continuum.DonorAnchorPath
+import PercolationClusterHomogenization.Proofs.Continuum.FiniteVolumeSobolev
+import PercolationClusterHomogenization.Proofs.Continuum.HomogenizedDirichlet
+import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourLp
+import PercolationClusterHomogenization.Proofs.Continuum.ScalarEnergyIntegral
+import PercolationClusterHomogenization.Proofs.Continuum.ForcedEquation
+import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourLpStochastic
+import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourPointwise
+import PercolationClusterHomogenization.Proofs.Continuum.NormalizedEnergy
+import PercolationClusterHomogenization.Proofs.Continuum.DatumReduction
+import PercolationClusterHomogenization.Proofs.Continuum.HessianEstimate
+import PercolationClusterHomogenization.Proofs.Continuum.GradientNorm
+import PercolationClusterHomogenization.Proofs.Continuum.MeyersUpgrade
+import PercolationClusterHomogenization.Proofs.Continuum.QuantitativeMeyers
+import PercolationClusterHomogenization.Proofs.Continuum.Proposition65
+import PercolationClusterHomogenization.Proofs.Continuum.HomogenizedProposition65
 
 /-!
 # Axiom report
@@ -1391,3 +1422,173 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Percolation.openBoundaryLocalPartitionCoarseData
 #print axioms Rigidity.Percolation.openBoundaryLocalPartitionCoarseData_regionOverlap
 #print axioms Rigidity.Percolation.exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary_cell_size
+
+-- The continuum mollified datum in Armstrong and Dario, Lemma 6.4
+#print axioms Rigidity.Continuum.sum_abs_boundaryInterpolation_rpow_le
+#print axioms Rigidity.Continuum.sum_abs_boundaryInterpolation_rpow_div_le_of_partitionMoment
+#print axioms Rigidity.Continuum.exists_normalized_boundaryInterpolation_rpow_le_of_partitionMoment
+#print axioms Rigidity.Continuum.unitCell
+#print axioms Rigidity.Continuum.closedCube
+#print axioms Rigidity.Continuum.cellExtension
+#print axioms Rigidity.Continuum.cellMollification
+#print axioms Rigidity.Continuum.measurableSet_unitCell
+#print axioms Rigidity.Continuum.volume_unitCell
+#print axioms Rigidity.Continuum.integrable_cellExtension
+#print axioms Rigidity.Continuum.contDiff_cellMollification
+#print axioms Rigidity.Continuum.halfUnitBox
+#print axioms Rigidity.Continuum.measurableSet_halfUnitBox
+#print axioms Rigidity.Continuum.volume_halfUnitBox
+#print axioms Rigidity.Continuum.CellKernel
+#print axioms Rigidity.Continuum.unitCell_eq_of_mem
+#print axioms Rigidity.Continuum.cellExtension_eq_of_mem
+#print axioms Rigidity.Continuum.hasFDerivAt_cellMollification
+#print axioms Rigidity.Continuum.cellCentre_near
+#print axioms Rigidity.Continuum.abs_cellExtension_sub_le_of_donors
+#print axioms Rigidity.Continuum.abs_cellMollification_sub_le_of_donors
+#print axioms Rigidity.Continuum.CellKernel.fderiv_eq_zero_of_eq_zero
+#print axioms Rigidity.Continuum.CellKernel.integral_fderiv_eq_zero
+#print axioms Rigidity.Continuum.CellKernel.integrable_fderiv
+#print axioms Rigidity.Continuum.CellKernel.bddAbove_fderiv_norm
+#print axioms Rigidity.Continuum.CellKernel.gradientSup
+#print axioms Rigidity.Continuum.CellKernel.fderiv_norm_le_gradientSup
+#print axioms Rigidity.Continuum.CellKernel.gradientSup_nonneg
+#print axioms Rigidity.Continuum.CellKernel.integral_fderiv_norm_le
+#print axioms Rigidity.Continuum.norm_fderiv_cellMollification_le_of_donors
+#print axioms Rigidity.Continuum.CellKernel.toFun
+#print axioms Rigidity.Continuum.CellKernel.smooth
+#print axioms Rigidity.Continuum.CellKernel.compactSupport
+#print axioms Rigidity.Continuum.CellKernel.nonneg
+#print axioms Rigidity.Continuum.CellKernel.tsupport_subset
+#print axioms Rigidity.Continuum.CellKernel.integral_one
+#print axioms Rigidity.Continuum.exists_latticeCell_of_mem_enlargedCube
+#print axioms Rigidity.Continuum.exists_latticeCell_of_sub_mem_halfUnitBox
+#print axioms Rigidity.Percolation.TriadicCube.exists_narrow_testCube_near
+#print axioms Rigidity.Percolation.TriadicCube.IsWellConnectedRoot.exists_narrow_testCube_reachable_or
+#print axioms Rigidity.Continuum.abs_sum_mul_rpow_le
+#print axioms Rigidity.Continuum.integrable_abs_sum_mul_rpow_and_integral_le
+#print axioms Rigidity.Continuum.normalized_integral_abs_sum_mul_rpow_le
+#print axioms Rigidity.Continuum.normalized_sum_abs_add_rpow_le
+#print axioms Rigidity.Continuum.normalized_integral_le_of_discrete_decomposition
+#print axioms Rigidity.Percolation.TriadicCube.near_of_abs_sub_le_pow
+#print axioms Rigidity.Continuum.exists_partitionMomentScale
+#print axioms Rigidity.Percolation.abs_sub_le_sum_gradNormIn_of_walk_support
+#print axioms Rigidity.Continuum.cellKernelWeight
+#print axioms Rigidity.Continuum.DonorCellCover
+#print axioms Rigidity.Continuum.donorCellCover_of_exists
+#print axioms Rigidity.Continuum.cellKernelWeight_nonneg
+#print axioms Rigidity.Continuum.cellKernelWeight_eq_convolution
+#print axioms Rigidity.Continuum.integrable_cellKernelWeight
+#print axioms Rigidity.Continuum.integrableOn_cellKernelWeight
+#print axioms Rigidity.Continuum.integral_cellKernelWeight
+#print axioms Rigidity.Continuum.setIntegral_cellKernelWeight_le_one
+#print axioms Rigidity.Continuum.cellMollification_eq_sum_cellKernelWeight
+#print axioms Rigidity.Continuum.sum_cellKernelWeight_eq_one
+#print axioms Rigidity.Continuum.cellKernelWeight_le_one
+#print axioms Rigidity.Continuum.donorUnitVertices
+#print axioms Rigidity.Continuum.donorNearCellVertices
+#print axioms Rigidity.Continuum.donorBoundaryGradientSum
+#print axioms Rigidity.Continuum.DonorAnchorSupport
+#print axioms Rigidity.Continuum.abs_sub_anchor_le_donorBoundaryGradientSum
+#print axioms Rigidity.Continuum.exists_walk_donorUnitVertices
+#print axioms Rigidity.Continuum.abs_sub_le_donorUnitGradientSum
+#print axioms Rigidity.Continuum.mem_cubeLayer_two_of_near_boundaryDonor
+#print axioms Rigidity.Continuum.boundaryInterpolation_le_donorSums_of_support
+#print axioms Rigidity.Continuum.donorAnchorSupport_of_near
+#print axioms Rigidity.Continuum.measurableSet_closedCube
+#print axioms Rigidity.Continuum.donorCellCover_closedCube
+#print axioms Rigidity.Continuum.normalized_cellMollification_rpow_le
+#print axioms Rigidity.Continuum.exists_normalized_mollifiedBoundaryDatum_le_of_partitionMoment
+#print axioms Rigidity.Continuum.exists_mollifiedBoundaryDatum_scale
+#print axioms Rigidity.Continuum.mollifiedCubeDatum_pointwise_le
+
+-- Scalar continuum Dirichlet estimates in Armstrong and Dario, Proposition 6.5
+#print axioms PercolationClusterHomogenization.Continuum.Point
+#print axioms PercolationClusterHomogenization.Continuum.TestFunction
+#print axioms PercolationClusterHomogenization.Continuum.partialDeriv
+#print axioms PercolationClusterHomogenization.Continuum.IsWeakPartial
+#print axioms PercolationClusterHomogenization.Continuum.WeakW1
+#print axioms PercolationClusterHomogenization.Continuum.H1Product
+#print axioms PercolationClusterHomogenization.Continuum.test_memLp
+#print axioms PercolationClusterHomogenization.Continuum.test_partial_memLp
+#print axioms PercolationClusterHomogenization.Continuum.testGraph
+#print axioms PercolationClusterHomogenization.Continuum.graph
+#print axioms PercolationClusterHomogenization.Continuum.HasZeroTrace
+#print axioms PercolationClusterHomogenization.Continuum.WeakH2
+#print axioms PercolationClusterHomogenization.Continuum.gradMagnitude
+#print axioms PercolationClusterHomogenization.Continuum.hessMagnitude
+#print axioms PercolationClusterHomogenization.Continuum.triadicOpenCube
+#print axioms PercolationClusterHomogenization.Continuum.cubeNormalization
+#print axioms PercolationClusterHomogenization.Continuum.normalizedPower
+#print axioms PercolationClusterHomogenization.Continuum.norm_le_of_inner_sub_eq_zero
+#print axioms PercolationClusterHomogenization.Continuum.TestFunction.val
+#print axioms PercolationClusterHomogenization.Continuum.TestFunction.smooth
+#print axioms PercolationClusterHomogenization.Continuum.TestFunction.compact
+#print axioms PercolationClusterHomogenization.Continuum.TestFunction.supported
+#print axioms PercolationClusterHomogenization.Continuum.WeakW1.value
+#print axioms PercolationClusterHomogenization.Continuum.WeakW1.grad
+#print axioms PercolationClusterHomogenization.Continuum.WeakW1.value_memLp
+#print axioms PercolationClusterHomogenization.Continuum.WeakW1.grad_memLp
+#print axioms PercolationClusterHomogenization.Continuum.WeakW1.weak_grad
+#print axioms PercolationClusterHomogenization.Continuum.WeakH2.hess
+#print axioms PercolationClusterHomogenization.Continuum.WeakH2.hess_memLp
+#print axioms PercolationClusterHomogenization.Continuum.WeakH2.weak_hess
+#print axioms PercolationClusterHomogenization.Continuum.centered_triadicOpenCube
+#print axioms PercolationClusterHomogenization.Continuum.isOpen_triadicOpenCube
+#print axioms PercolationClusterHomogenization.Continuum.closure_centered_triadicOpenCube
+#print axioms PercolationClusterHomogenization.Continuum.frontier_centered_triadicOpenCube
+#print axioms PercolationClusterHomogenization.Continuum.volume_triadicOpenCube
+#print axioms PercolationClusterHomogenization.Continuum.volume_triadicOpenCube_le_normalization
+#print axioms PercolationClusterHomogenization.Continuum.cubeMeasure
+#print axioms PercolationClusterHomogenization.Continuum.cubeMeasure_univ
+#print axioms PercolationClusterHomogenization.Continuum.cubeMeasure_univ_le_one
+#print axioms PercolationClusterHomogenization.Continuum.cube_eLpNorm_mono
+#print axioms PercolationClusterHomogenization.Continuum.normalizedPower_eq_eLpNorm
+#print axioms PercolationClusterHomogenization.Continuum.normalizedPower_mono
+#print axioms PercolationClusterHomogenization.Continuum.GradientL2
+#print axioms PercolationClusterHomogenization.Continuum.graphGradient
+#print axioms PercolationClusterHomogenization.Continuum.SameTrace
+#print axioms PercolationClusterHomogenization.Continuum.IsScalarHarmonic
+#print axioms PercolationClusterHomogenization.Continuum.graphGradient_sub
+#print axioms PercolationClusterHomogenization.Continuum.scalar_energy_estimate
+#print axioms PercolationClusterHomogenization.Continuum.l2_norm_sq
+#print axioms PercolationClusterHomogenization.Continuum.gradient_norm_sq_eq_integrals
+#print axioms PercolationClusterHomogenization.Continuum.WeakW1.sub
+#print axioms PercolationClusterHomogenization.Continuum.graph_sub
+#print axioms PercolationClusterHomogenization.Continuum.forcingGraph
+#print axioms PercolationClusterHomogenization.Continuum.IsScalarForced
+#print axioms PercolationClusterHomogenization.Continuum.CubeDivergenceMeyers
+#print axioms PercolationClusterHomogenization.Continuum.openCube
+#print axioms PercolationClusterHomogenization.Continuum.cubeBoundaryDistance
+#print axioms PercolationClusterHomogenization.Continuum.CubeInteriorHessianEstimate
+#print axioms PercolationClusterHomogenization.Continuum.isFiniteMeasure_triadicOpenCube
+#print axioms PercolationClusterHomogenization.Continuum.weakW1_mono_exponent
+#print axioms PercolationClusterHomogenization.Continuum.graph_gradient_product_integrable
+#print axioms PercolationClusterHomogenization.Continuum.graph_gradient_inner_eq_integrals
+#print axioms PercolationClusterHomogenization.Continuum.IsHomogenizedHarmonic
+#print axioms PercolationClusterHomogenization.Continuum.homogenized_integrand_integrable
+#print axioms PercolationClusterHomogenization.Continuum.isScalarHarmonic_of_isHomogenizedHarmonic
+#print axioms PercolationClusterHomogenization.Continuum.scalar_energy_integrals
+#print axioms PercolationClusterHomogenization.Continuum.scalar_energy_normalized_integrals
+#print axioms PercolationClusterHomogenization.Continuum.gradient_norm_sq_eq_integral
+#print axioms PercolationClusterHomogenization.Continuum.scalar_energy_integral
+#print axioms PercolationClusterHomogenization.Continuum.scalar_forced_of_graph_sub
+#print axioms PercolationClusterHomogenization.Continuum.integrable_gradMagnitude_sq
+#print axioms PercolationClusterHomogenization.Continuum.normalizedEnergy_le
+#print axioms PercolationClusterHomogenization.Continuum.datumForce
+#print axioms PercolationClusterHomogenization.Continuum.datumForce_memLp
+#print axioms PercolationClusterHomogenization.Continuum.forcingGraph_datumForce
+#print axioms PercolationClusterHomogenization.Continuum.hasZeroTrace_sub
+#print axioms PercolationClusterHomogenization.Continuum.scalar_forced_sub
+#print axioms PercolationClusterHomogenization.Continuum.aestronglyMeasurable_gradMagnitude
+#print axioms PercolationClusterHomogenization.Continuum.datum_hessian_bound
+#print axioms PercolationClusterHomogenization.Continuum.vectorAt
+#print axioms PercolationClusterHomogenization.Continuum.gradMagnitude_eq_norm
+#print axioms PercolationClusterHomogenization.Continuum.gradMagnitude_add_le
+#print axioms PercolationClusterHomogenization.Continuum.normalizedPower_grad_add_le
+#print axioms PercolationClusterHomogenization.Continuum.gradMagnitude_smul
+#print axioms PercolationClusterHomogenization.Continuum.normalizedPower_grad_smul
+#print axioms PercolationClusterHomogenization.Continuum.solution_weakW1_of_cubeMeyers
+#print axioms PercolationClusterHomogenization.Continuum.solution_gradient_of_cubeMeyers
+#print axioms PercolationClusterHomogenization.Continuum.scalarHarmonic_one_of_pos
+#print axioms PercolationClusterHomogenization.Continuum.scalar_cube_dirichlet_regularity
+#print axioms PercolationClusterHomogenization.Continuum.cubeAhom_dirichlet_regularity

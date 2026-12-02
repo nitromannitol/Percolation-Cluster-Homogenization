@@ -83,7 +83,7 @@ under names containing `planar` or `Two`.
 
 Each row names one declaration that proves the result in every dimension; several hold for one
 configuration, on the event that the partition into good cubes behaves well (see [Scope](#scope)).
-The results that are not proved are listed in [What is not proved](#what-is-not-proved).
+The remaining analytic inputs are listed in [Open estimates](#open-estimates).
 [`CORRESPONDENCE.md`](CORRESPONDENCE.md) maps numbered results of the paper to the available
 declarations, including planar forms and departures from the paper.
 
@@ -137,10 +137,25 @@ The percolation results that the proofs use are proved as well:
 | Well-connected cubes, `d ≥ 3` | `Rigidity.Percolation.wellConnected_of_three_le` |
 | Crossings of long rectangles, `d = 2` (Kesten, Theorem 11.1) | `Rigidity.Percolation.kesten_rectangle_crossing` |
 
-## What is not proved
+## Continuum estimates
 
-- **Lemma 6.4 (i), (ii) and (iv) and Proposition 6.5**, which concern the continuum homogenized
-  problem; the Lean proof of Theorem 1 uses the discrete one (see [Scope](#scope)).
+The mollified boundary datum is defined on the real cube. Lemma 6.4 (i) and (ii)
+give its pointwise value and gradient bounds on a cube resolved by the good-cube
+partition. Lemma 6.4 (iv) bounds the normalized $L^{p'}$ norm of the mollification
+above a random partition scale when the coarsened lattice datum has mean zero.
+The proofs are in
+[the continuum modules](PercolationClusterHomogenization/Proofs/Continuum/).
+
+The corrected Proposition 6.5 gives higher integrability and a local Hessian
+estimate for the homogenized Dirichlet equation from two named analytic
+hypotheses. The proof uses the weak equation with the prescribed trace and
+bounds both estimates by the norm of the datum gradient. [Homogenized Dirichlet regularity](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedProposition65.lean)
+
+## Open estimates
+
+- The zero-trace cube Meyers estimate with divergence-form forcing and the
+  quantitative interior Hessian bound from the outer gradient energy remain
+  inputs to the corrected Proposition 6.5. [Analytic estimates](PercolationClusterHomogenization/Proofs/Continuum/AnalyticEstimates.lean)
 
 ## Corrections
 
@@ -173,8 +188,8 @@ nonempty trim, so the statement assumes `n < m`.
 ## Checking the proofs
 
 - **No `sorry`, no `axiom`, no `native_decide`.** The library is compiled with `warningAsError`.
-- **Standard axioms only.** [`Audit/Axioms.lean`](Audit/Axioms.lean) prints the axioms of 1,048
-  declarations, and [`scripts/check_axioms.py`](scripts/check_axioms.py) fails on any axiom other
+- **Standard axioms only.** [`Audit/Axioms.lean`](Audit/Axioms.lean) prints the axioms of the
+  audited declarations, and [`scripts/check_axioms.py`](scripts/check_axioms.py) fails on any axiom other
   than `propext`, `Classical.choice` and `Quot.sound`.
 - **Independent check of a statement.** Theorem 2 (iii) at `k = 0` has a comparator pair in
   [`HomogenizationAudit/OrderZero/`](HomogenizationAudit/OrderZero/). `Challenge.lean` restates it
@@ -234,7 +249,8 @@ rejected; its logs are kept under `.lake/comparator-logs/`.
 | `PercolationClusterHomogenization/Proofs/Partition/` | Section 2: good cubes, the partition, minimal scales |
 | `PercolationClusterHomogenization/Proofs/Cluster/` | Sections 3 to 5: functional inequalities on the cluster and the subadditive quantities |
 | `PercolationClusterHomogenization/Proofs/Percolation/` | Sections 4 and 5 for `d = 2` and in every dimension (`GeneralDim/`); planar percolation geometry |
-| `PercolationClusterHomogenization/Proofs/Dirichlet/` | Section 6 and Theorem 1 |
+| `PercolationClusterHomogenization/Proofs/Dirichlet/` | The discrete Dirichlet comparison and Theorem 1 |
+| `PercolationClusterHomogenization/Proofs/Continuum/` | Continuum estimates for the mollified datum and the scalar Dirichlet problem |
 | `PercolationClusterHomogenization/Proofs/Regularity/` | Section 7 and Theorem 2 |
 | `PercolationClusterHomogenization/Proofs/Multiscale/` | Appendix A, Proposition A.2 |
 | `PercolationClusterHomogenization/Proofs/Density/` | the concentration of the density of the infinite cluster |
