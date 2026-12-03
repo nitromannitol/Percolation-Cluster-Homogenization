@@ -31,6 +31,9 @@ import PercolationClusterHomogenization.Proofs.Continuum.QuantitativeMeyers
 import PercolationClusterHomogenization.Proofs.Continuum.Proposition65
 import PercolationClusterHomogenization.Proofs.Continuum.HomogenizedProposition65
 import PercolationClusterHomogenization.Proofs.Continuum.InteriorHessianEstimate
+import PercolationClusterHomogenization.Proofs.Continuum.CubeDivergenceMeyersLowDimension
+import PercolationClusterHomogenization.Proofs.Continuum.OneDimensionalMeyersValue
+import PercolationClusterHomogenization.Proofs.Continuum.HomogenizedDirichletRegularity
 
 /-!
 # Axiom report
@@ -1593,6 +1596,20 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms PercolationClusterHomogenization.Continuum.scalarHarmonic_one_of_pos
 #print axioms PercolationClusterHomogenization.Continuum.scalar_cube_dirichlet_regularity
 #print axioms PercolationClusterHomogenization.Continuum.cubeAhom_dirichlet_regularity
+
+-- The cube Meyers estimate and continuum Dirichlet regularity
+#print axioms PDE.Gehring.gehring_global
+#print axioms PercolationClusterHomogenization.Continuum.exists_cube_boundary_energy_gehring
+#print axioms PercolationClusterHomogenization.Continuum.exists_cube_interior_energy_gehring
+#print axioms PercolationClusterHomogenization.Continuum.exists_axisCube_raw_reverse_holder
+#print axioms PercolationClusterHomogenization.Continuum.exists_gehringRH_of_raw_axisCube_bound
+#print axioms PercolationClusterHomogenization.Continuum.WeakW1.memLp_value_triadicOpenCube
+#print axioms PercolationClusterHomogenization.Continuum.cube_gradient_upgrade_of_gehringRH
+#print axioms PercolationClusterHomogenization.Continuum.cubeDivergenceMeyers_of_gehringRH
+#print axioms PercolationClusterHomogenization.Continuum.cubeDivergenceMeyers_zero
+#print axioms PercolationClusterHomogenization.Continuum.oneDimensional_cubeDivergenceMeyers
+#print axioms PercolationClusterHomogenization.Continuum.cubeDivergenceMeyers_of_two_le
+#print axioms PercolationClusterHomogenization.Continuum.cubeAhom_dirichlet_regularity_of_two_le
 
 -- The scalar interior Hessian estimate for Proposition 6.5 and its analytic lemmas
 #print axioms PercolationClusterHomogenization.Continuum.isOpen_openCube
