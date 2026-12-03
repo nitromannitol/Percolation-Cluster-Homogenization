@@ -23,6 +23,15 @@ theorem gradMagnitude_eq_norm {d : ℕ} (g : Fin d → Point d → ℝ) (x : Poi
   rw [PiLp.norm_eq_of_L2]
   simp only [vectorAt, gradMagnitude, Real.norm_eq_abs, sq_abs]
 
+/-- Coordinate membership implies membership of the Euclidean magnitude. -/
+theorem memLp_gradMagnitude {d : ℕ} {μ : Measure (Point d)} {p : ℝ≥0∞}
+    (g : Fin d → Point d → ℝ) (hg : ∀ i, MemLp (g i) p μ) :
+    MemLp (gradMagnitude g) p μ := by
+  have hvec : MemLp (vectorAt g) p μ := memLp_piLp_iff.mpr hg
+  convert hvec.norm using 1
+  funext x
+  exact gradMagnitude_eq_norm g x
+
 /-- Euclidean magnitudes satisfy the pointwise triangle inequality. -/
 theorem gradMagnitude_add_le {d : ℕ} (g h : Fin d → Point d → ℝ) (x : Point d) :
     gradMagnitude (g + h) x ≤ gradMagnitude g x + gradMagnitude h x := by
