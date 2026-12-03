@@ -1418,6 +1418,8 @@ groups = {
          'Rigidity.Continuum.normalized_cellMollification_rpow_le',
          'Rigidity.Continuum.exists_normalized_mollifiedBoundaryDatum_le_of_partitionMoment',
          'Rigidity.Continuum.exists_mollifiedBoundaryDatum_scale',
+         'Rigidity.Continuum.exists_normalized_gradient_mollifiedCubeDatum_le_of_partitionMoment',
+         'Rigidity.Continuum.exists_mollifiedBoundaryGradient_scale',
          'Rigidity.Continuum.mollifiedCubeDatum_pointwise_le'],
     'Scalar continuum Dirichlet estimates in Armstrong and Dario, Proposition 6.5':
         ['PercolationClusterHomogenization.Continuum.Point',

@@ -81,7 +81,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Lemma 5.11 | `Rigidity.Percolation.exists_cubeOmega_isOsBond`, `Rigidity.Percolation.exists_cubeRho_tail` | every `d`, in the `O_s` form with `s = 1/(2d − 1)` and in tail form |
 | Definition 5.12, Proposition 5.13 | `Rigidity.Percolation.exists_cubeBoundN` | every `d`: a stretched-exponentially integrable scale controlling the subcube errors; the theorem constructs a suitable scale rather than identifying it with the displayed supremum |
 | Proposition 6.1, Lemmas 6.2 to 6.4 | `Rigidity.Dirichlet.sum_sq_sub_le_of_inner_energy_chain`, `Rigidity.Dirichlet.innerEdgeEnergy_dirichletSolution_div_le_of_coarse`; `Rigidity.Dirichlet.cube_sum_sq_sub_uhom_le`, `Rigidity.Dirichlet.cube_lemmaSixTwo`, `Rigidity.Dirichlet.cube_lemmaSixThree`, `Rigidity.Dirichlet.cube_sum_abs_grad_boundaryInterpolation_rpow_div_le` | every `d`, deterministic steps on the lattice; every `d ≥ 2` on the cluster of the partition into good cubes |
-| Lemma 6.4 (i), (ii), (iv) | [Continuum estimates](#lemma-64-i-ii-and-iv) | Pointwise value and gradient bounds and the normalized integrability bound for the mollified datum. |
+| Lemma 6.4 | [Continuum estimates](#continuum-lemma-64) | Pointwise value and gradient bounds on a resolved cube, and normalized bounds above a random partition scale. |
 | Proposition 6.5 | [`cubeAhom_dirichlet_regularity_of_two_le`](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedDirichletRegularity.lean) | Corrected continuum bounds in dimensions at least two. The proof of Theorem 1 uses lattice interior estimates. |
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.planarHarmonicApproximationTwo_holds`; `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The lattice-ball form used in the proof of Lemma 7.3, for the planar partition in `d = 2` and the good-cube partition in every `d ≥ 2`. The statement in (7.2) concerns continuum harmonic approximation on triadic cubes. |
 | Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic` | The abstract iteration assumes harmonic excess decay. The lattice result supplies that decay in every degree and retains the harmonic-approximation hypothesis. |
@@ -1233,11 +1233,12 @@ Departures from Armstrong and Dario, besides those of the planar section above:
 The continuum estimates concern the mollified datum on the real cube and
 the scalar Dirichlet equation. Theorem 1 uses the lattice Dirichlet solution.
 
-### Lemma 6.4 (i), (ii) and (iv)
+### Continuum Lemma 6.4
 
 | Paper | Lean declaration | Form |
 | --- | --- | --- |
 | Lemma 6.4 (i) and (ii) | [`mollifiedCubeDatum_pointwise_le`](PercolationClusterHomogenization/Proofs/Continuum/LemmaSixFourPointwise.lean) | The value and Euclidean gradient estimates on a resolved origin cube. |
+| Lemma 6.4 (iii) | [`exists_normalized_gradient_mollifiedCubeDatum_le_of_partitionMoment`](PercolationClusterHomogenization/Proofs/Continuum/MollifiedGradientUniform.lean), [`exists_mollifiedBoundaryGradient_scale`](PercolationClusterHomogenization/Proofs/Continuum/MollifiedGradientStochastic.lean) | The normalized Euclidean gradient estimate under a partition moment bound and above a random partition scale. The constant may depend on the fixed kernel. |
 | Lemma 6.4 (iv) | [`exists_normalized_mollifiedBoundaryDatum_le_of_partitionMoment`](PercolationClusterHomogenization/Proofs/Continuum/LemmaSixFourLp.lean), [`exists_mollifiedBoundaryDatum_scale`](PercolationClusterHomogenization/Proofs/Continuum/LemmaSixFourLpStochastic.lean) | The mean-zero datum estimate for a bounded partition moment and above a random partition scale for supercritical unit-bond percolation. |
 
 Use the setting of AD18 v2 Section 6, lines 4044–4095 and 4179–4254.
@@ -1285,6 +1286,12 @@ Distance uses the coordinate maximum norm, as in line 400.
     \mathbf 1_{\{\operatorname{dist}(x,\partial Q)\leq1\}}B_x\right),
     \qquad C_\rho=\sup_{\mathbb R^d}|\nabla\rho|.
   $$
+- **(iii)** Under the partition moment condition, for
+  $2\leq p'\leq(p+2)/2$, the continuum bound is
+  $$
+  \left(N_m^{-1}\int_Q |\nabla w(y)|^{p'}\,dy\right)^{1/p'}\leq C M.
+  $$
+  For a fixed kernel, the Lean constant is uniform in $m$, $u$ and $p'$.
 - **(iv)** With the Section 6 partition moment condition
   $3^m\geq\mathcal M_\tau(\mathcal Q)$ for a sufficiently large
   moment index $\tau$, there is a constant $C$ depending on
@@ -1303,12 +1310,14 @@ different partition cell. The width-two lattice layer is the set of
 centres within distance one of the boundary of the real cube. The norm of
 the Fréchet derivative of the kernel equals the Euclidean gradient norm.
 
-For (iv), put $q=(p+2)/2$. The deterministic Lean estimate uses a bound
-on the average of the cell sizes to power $qdp/(p-q)+d$ over $D$. The
-extra $d$ accounts for the reach-scale moment. The paper's moment for the
-coarser partition $mathcal Q$ over its closure bounds this local moment
-by refinement. The stochastic Lean theorem supplies the local moment
-and resolution directly above a minimal scale for $mathcal P$.
+For (iii) and (iv), put $q=(p+2)/2$. The deterministic Lean estimates use
+a bound on the average of the cell sizes to power $qdp/(p-q)+d$ over $D$.
+The extra $d$ accounts for the reach-scale moment. In the paper's setting,
+refinement bounds this local moment by the moment of the coarser partition
+$\mathcal Q$ over its closure. The stochastic Lean declarations obtain the
+local moment and resolution above a scale for $\mathcal P$ through
+`exists_partitionMomentScale`. A formal comparison to the paper's scale
+for $\mathcal Q$ remains open.
 
 ### Proposition 6.5, corrected strength
 

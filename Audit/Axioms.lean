@@ -21,6 +21,7 @@ import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourLp
 import PercolationClusterHomogenization.Proofs.Continuum.ScalarEnergyIntegral
 import PercolationClusterHomogenization.Proofs.Continuum.ForcedEquation
 import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourLpStochastic
+import PercolationClusterHomogenization.Proofs.Continuum.MollifiedGradientStochastic
 import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourPointwise
 import PercolationClusterHomogenization.Proofs.Continuum.NormalizedEnergy
 import PercolationClusterHomogenization.Proofs.Continuum.DatumReduction
@@ -1503,6 +1504,8 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Continuum.normalized_cellMollification_rpow_le
 #print axioms Rigidity.Continuum.exists_normalized_mollifiedBoundaryDatum_le_of_partitionMoment
 #print axioms Rigidity.Continuum.exists_mollifiedBoundaryDatum_scale
+#print axioms Rigidity.Continuum.exists_normalized_gradient_mollifiedCubeDatum_le_of_partitionMoment
+#print axioms Rigidity.Continuum.exists_mollifiedBoundaryGradient_scale
 #print axioms Rigidity.Continuum.mollifiedCubeDatum_pointwise_le
 
 -- Scalar continuum Dirichlet estimates in Armstrong and Dario, Proposition 6.5

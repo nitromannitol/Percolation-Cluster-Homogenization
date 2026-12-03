@@ -141,8 +141,10 @@ The percolation results that the proofs use are proved as well:
 
 The mollified boundary datum is defined on the real cube. Lemma 6.4 (i) and (ii)
 give its pointwise value and gradient bounds on a cube resolved by the good-cube
-partition. Lemma 6.4 (iv) bounds the normalized $L^{p'}$ norm of the mollification
-above a random partition scale when the coarsened lattice datum has mean zero.
+partition. Above a random partition scale, Lemma 6.4 (iii) gives a normalized
+$L^{p'}$ bound for the gradient of the mollification. Lemma 6.4 (iv) bounds the
+normalized $L^{p'}$ norm of the value when the coarsened lattice datum has mean
+zero. [Continuum scope and scale comparison](CORRESPONDENCE.md#continuum-lemma-64)
 The proofs are in
 [the continuum modules](PercolationClusterHomogenization/Proofs/Continuum/).
 
