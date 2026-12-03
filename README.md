@@ -147,15 +147,15 @@ The proofs are in
 [the continuum modules](PercolationClusterHomogenization/Proofs/Continuum/).
 
 The corrected Proposition 6.5 gives higher integrability and a local Hessian
-estimate for the homogenized Dirichlet equation from two named analytic
-hypotheses. The proof uses the weak equation with the prescribed trace and
-bounds both estimates by the norm of the datum gradient. [Homogenized Dirichlet regularity](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedProposition65.lean)
+estimate for the homogenized Dirichlet equation, assuming the zero-trace cube
+Meyers estimate. The interior Hessian bound follows from the scalar weak
+equation and controls the local Hessian by the outer gradient energy.
+The proof bounds both estimates by the norm of the datum gradient. [Homogenized Dirichlet regularity](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedProposition65.lean)
 
 ## Open estimates
 
-- The zero-trace cube Meyers estimate with divergence-form forcing and the
-  quantitative interior Hessian bound from the outer gradient energy remain
-  inputs to the corrected Proposition 6.5. [Analytic estimates](PercolationClusterHomogenization/Proofs/Continuum/AnalyticEstimates.lean)
+- The zero-trace cube Meyers estimate with divergence-form forcing remains
+  an input to the corrected Proposition 6.5. [Analytic estimates](PercolationClusterHomogenization/Proofs/Continuum/AnalyticEstimates.lean)
 
 ## Corrections
 

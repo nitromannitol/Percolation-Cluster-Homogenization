@@ -82,7 +82,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Definition 5.12, Proposition 5.13 | `Rigidity.Percolation.exists_cubeBoundN` | every `d`: a stretched-exponentially integrable scale controlling the subcube errors; the theorem constructs a suitable scale rather than identifying it with the displayed supremum |
 | Proposition 6.1, Lemmas 6.2 to 6.4 | `Rigidity.Dirichlet.sum_sq_sub_le_of_inner_energy_chain`, `Rigidity.Dirichlet.innerEdgeEnergy_dirichletSolution_div_le_of_coarse`; `Rigidity.Dirichlet.cube_sum_sq_sub_uhom_le`, `Rigidity.Dirichlet.cube_lemmaSixTwo`, `Rigidity.Dirichlet.cube_lemmaSixThree`, `Rigidity.Dirichlet.cube_sum_abs_grad_boundaryInterpolation_rpow_div_le` | every `d`, deterministic steps on the lattice; every `d ≥ 2` on the cluster of the partition into good cubes |
 | Lemma 6.4 (i), (ii), (iv) | [Continuum estimates](#lemma-64-i-ii-and-iv) | Pointwise value and gradient bounds and the normalized integrability bound for the mollified datum. |
-| Proposition 6.5 | [`cubeAhom_dirichlet_regularity`](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedProposition65.lean) | Corrected continuum bounds conditional on the cube Meyers and interior Hessian estimates. The proof of Theorem 1 uses lattice interior estimates. |
+| Proposition 6.5 | [`cubeAhom_dirichlet_regularity`](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedProposition65.lean) | Corrected continuum bounds conditional on the cube Meyers estimate, with the interior Hessian estimate proved. The proof of Theorem 1 uses lattice interior estimates. |
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.planarHarmonicApproximationTwo_holds`; `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The lattice-ball form used in the proof of Lemma 7.3, for the planar partition in `d = 2` and the good-cube partition in every `d ≥ 2`. The statement in (7.2) concerns continuum harmonic approximation on triadic cubes. |
 | Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic` | The abstract iteration assumes harmonic excess decay. The lattice result supplies that decay in every degree and retains the harmonic-approximation hypothesis. |
 | Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_with_dimension_exponent` | (7.18) in every degree on origin balls above a common scale in the unit-conductance Bernoulli model, for `𝔭_c(d) < p ≤ 1`. The scale has a dimension-only stretched-exponential exponent. At `p = 1`, the proof uses the lattice harmonic polynomial comparison with decay exponent one and deterministic scale. |
@@ -1318,9 +1318,9 @@ supercritical unit-bond percolation. The weak equation is the integral
 against the gradients of zero-trace tests. The positive scalar identity
 for the homogenized coefficient reduces it to the scalar equation.
 The exponent and common constant are uniform in the cube, law and
-functions. The declaration takes `CubeDivergenceMeyers` and
-`CubeInteriorHessianEstimate` as explicit hypotheses.
-[Analytic estimates](PercolationClusterHomogenization/Proofs/Continuum/AnalyticEstimates.lean)
+functions. The declaration takes `CubeDivergenceMeyers` as an explicit
+hypothesis. The quantitative interior estimate follows from the proved
+[`cube_interior_hessian_estimate_one`](PercolationClusterHomogenization/Proofs/Continuum/InteriorHessianEstimate.lean).
 
 Fix $d\geq2$ and $t>2$ with the ellipticity parameters of the
 homogenized matrix $\overline{\mathbf a}$ fixed. There are

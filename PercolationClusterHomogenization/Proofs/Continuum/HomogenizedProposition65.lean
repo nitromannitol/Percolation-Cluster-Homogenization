@@ -14,10 +14,10 @@ open MeasureTheory LatticeProb.Percolation
 open scoped ENNReal
 
 /-- The corrected Proposition 6.5 for the homogenized matrix of supercritical
-unit-bond percolation, from the two scalar analytic estimates. -/
+unit-bond percolation, assuming the zero-trace cube Meyers estimate. -/
 theorem cubeAhom_dirichlet_regularity (d : ℕ) [NeZero d] (hd : 2 ≤ d)
     (t : ℝ) (ht : 2 < t)
-    (meyers : CubeDivergenceMeyers d 1 t) (hessian : CubeInteriorHessianEstimate d 1) :
+    (meyers : CubeDivergenceMeyers d 1 t) :
     ∃ r : ℝ, 2 < r ∧ r < t ∧ ∃ C : ℝ≥0∞, C < ⊤ ∧
       ∀ (prob : unitInterval), criticalProbability d < (prob : ℝ) →
       ∀ (m : ℕ) (corner : Point d) (v : WeakW1 (triadicOpenCube m corner) 2)
@@ -40,7 +40,7 @@ theorem cubeAhom_dirichlet_regularity (d : ℕ) [NeZero d] (hd : 2 ≤ d)
               normalizedPower m (openCube innerCorner side) 2 (hessMagnitude h.hess) ≤
             C * normalizedPower m (triadicOpenCube m corner) t (gradMagnitude f.grad) := by
   obtain ⟨r, hr, hrt, C, hC, hregular⟩ :=
-    scalar_cube_dirichlet_regularity d t ht meyers hessian
+    scalar_cube_dirichlet_regularity d t ht meyers
   refine ⟨r, hr, hrt, C, hC, ?_⟩
   intro prob hpc m corner v f f2 htrace hv
   obtain ⟨a, ha, hvscalar⟩ := isScalarHarmonic_of_isHomogenizedHarmonic hd hpc v hv

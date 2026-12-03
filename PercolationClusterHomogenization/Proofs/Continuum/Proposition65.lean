@@ -1,4 +1,5 @@
 import PercolationClusterHomogenization.Proofs.Continuum.QuantitativeMeyers
+import PercolationClusterHomogenization.Proofs.Continuum.InteriorHessianEstimate
 
 /-!
 # Scalar constant-coefficient Dirichlet regularity on cubes
@@ -21,11 +22,11 @@ theorem scalarHarmonic_one_of_pos {d : ℕ} {U : Set (Point d)} {a : ℝ}
   simp only [one_mul]
   exact (mul_eq_zero.mp h).resolve_left (ne_of_gt ha)
 
-/-- Corrected scalar cube regularity, conditional on the divergence-data Meyers and
-interior Hessian estimates. The exponent and constant precede the positive scalar,
+/-- Corrected scalar cube regularity, assuming the divergence-data Meyers estimate.
+The exponent and constant precede the positive scalar,
 scale, domain and functions. -/
 theorem scalar_cube_dirichlet_regularity (d : ℕ) (t : ℝ) (ht : 2 < t)
-    (meyers : CubeDivergenceMeyers d 1 t) (hessian : CubeInteriorHessianEstimate d 1) :
+    (meyers : CubeDivergenceMeyers d 1 t) :
     ∃ r : ℝ, 2 < r ∧ r < t ∧ ∃ C : ℝ≥0∞, C < ⊤ ∧
       ∀ (a : ℝ), 0 < a →
       ∀ (m : ℕ) (corner : Point d) (v : WeakW1 (triadicOpenCube m corner) 2)
@@ -49,7 +50,7 @@ theorem scalar_cube_dirichlet_regularity (d : ℕ) (t : ℝ) (ht : 2 < t)
             C * normalizedPower m (triadicOpenCube m corner) t (gradMagnitude f.grad) := by
   obtain ⟨r, hr2, hrt, CM, hCM, hm⟩ :=
     solution_gradient_of_cubeMeyers d 1 t (by norm_num) ht meyers
-  obtain ⟨CH, hCH, hh⟩ := datum_hessian_bound d 1 t (by norm_num) ht hessian
+  obtain ⟨CH, hCH, hh⟩ := datum_hessian_bound d 1 t (by norm_num) ht (cube_interior_hessian_estimate_one d)
   refine ⟨r, hr2, hrt, CM + CH, ?_, ?_⟩
   · finiteness
   intro a ha m corner v f f2 htrace hv
