@@ -83,7 +83,7 @@ under names containing `planar` or `Two`.
 
 Each row names one declaration that proves the result in every dimension; several hold for one
 configuration, on the event that the partition into good cubes behaves well (see [Scope](#scope)).
-The remaining analytic inputs are listed in [Open estimates](#open-estimates).
+The real-cube results are listed in [Continuum estimates](#continuum-estimates).
 [`CORRESPONDENCE.md`](CORRESPONDENCE.md) maps numbered results of the paper to the available
 declarations, including planar forms and departures from the paper.
 
@@ -277,6 +277,7 @@ dependency. Each copied file starts with a header naming its source repository, 
 | Leonardo Bonanno, [lean-formalizations](https://github.com/leobon12/lean-formalizations/tree/31e748330ee154d5f41537c4b01f71b8a5510c2d) (no licence stated upstream) | `31e748330ee154d5f41537c4b01f71b8a5510c2d` | `PercolationClusterHomogenization/Vendor/BonannoPerc/`: `Basic`, `Duality`, `DualityMain`, `Exclusive`, `ExclusiveMain`, `Paths`, `Peierls`, `StepSum`, from the files of the same names in `LQGMetric/Perc/` |
 | [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability/tree/a6fae9f9df6a47c15e338b928807feb20d9da4b0) (Apache License 2.0) | `a6fae9f9df6a47c15e338b928807feb20d9da4b0` | `PercolationClusterHomogenization/Proofs/Percolation/Kesten/`: `EdgeCrossing`, `DualDecayRectangle`, `RigidityCrossingAdapter` |
 | Lattice-High-Contrast-Homogenization (Apache License 2.0, text in [`PercolationClusterHomogenization/Vendor/LHCH/LICENSE`](PercolationClusterHomogenization/Vendor/LHCH/LICENSE)) | `f47a932a9f7a07e1692bfe4aae564d02e8ca0944` | the 48 modules under `PercolationClusterHomogenization/Vendor/LHCH/`, from the files of the same paths under `LatticeHC/`; [`PercolationClusterHomogenization/Proofs/Cluster/SobolevCubePoincare.lean`](PercolationClusterHomogenization/Proofs/Cluster/SobolevCubePoincare.lean), adapted from `LatticeHC/Support/Analysis/CubePoincare.lean` (squares replaced by `p`-th powers) |
+| [EllipticRegularityLean](https://github.com/scottnarmstrong/EllipticRegularityLean/tree/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002) (Apache License 2.0) | `1e29da02bcc6e3c2359a5b8e0559e76d02ec4002` | 38 modules under [`PercolationClusterHomogenization/Proofs/Continuum/Gehring/`](PercolationClusterHomogenization/Proofs/Continuum/Gehring/) |
 
 The repository of Leonardo Bonanno does not state a licence, and none is claimed here for the
 modules copied from it.

@@ -1370,11 +1370,11 @@ with fixed finite $\|\nabla f\|_{L^t(Q)}$. The global
 $H^2(Q)$ conclusion and a uniform inner-volume Hessian mean
 over all interior cubes both fail in the printed form.
 
-The first input is the zero-trace cube estimate for an equation with
-divergence-form forcing. The difference between solution and datum has
-zero trace and satisfies that equation with the negative datum gradient
-as forcing. The second input bounds the local weak Hessian by the outer
-gradient energy. Testing the homogeneous equation with the zero-trace
+The zero-trace cube estimate applies to the difference between solution
+and datum. This difference has zero trace and satisfies the scalar
+equation with the negative datum gradient as divergence-form forcing.
+The interior Hessian estimate bounds the local weak Hessian by the
+outer gradient energy. Testing the homogeneous equation with the zero-trace
 difference bounds that energy by the energy of the datum. The cube has
 side $3^m-1$, so its volume divided by $N_m$ is at most one. This gives
 the normalized comparison between the $L^2$ and $L^t$ gradient norms.
