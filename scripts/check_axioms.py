@@ -27,6 +27,13 @@ groups = {
         ['Rigidity.Proofs.S2.planar_cluster_density_concentration'],
     'The concentration of the density of the infinite cluster in every dimension (Dario and Gu, Proposition A.1)':
         ['Rigidity.Proofs.S2.cluster_density_concentration'],
+    'The continuum multiscale Poincaré inequality of Armstrong and Dario (Proposition A.1)':
+        ['PercolationClusterHomogenization.Continuum.WeakW1.exists_smooth_approximation_physical_cube',
+         'PercolationClusterHomogenization.Continuum.tendsto_appendixALattice_mean',
+         'PercolationClusterHomogenization.Continuum.tendsto_appendixALattice_sampled_gradient_integral',
+         'PercolationClusterHomogenization.Continuum.tendsto_appendixALattice_subcube_gradient_mean_sq_integral',
+         'PercolationClusterHomogenization.Continuum.exists_appendixA_smooth_multiscalePoincare',
+         'PercolationClusterHomogenization.Continuum.exists_appendixA_weak_multiscalePoincare'],
     'The multiscale Poincaré inequality of Armstrong and Dario (Proposition A.2) and its affine form':
         ['Rigidity.Proofs.Multiscale.multiscalePoincare_holds',
          'Rigidity.Proofs.Multiscale.exists_multiscalePoincare_affine'],

@@ -157,6 +157,10 @@ The zero-trace cube Meyers estimate with divergence-form forcing follows from
 interior and boundary ball estimates and the global Gehring theorem.
 [Cube Meyers estimate](PercolationClusterHomogenization/Proofs/Continuum/CubeDivergenceMeyers.lean)
 
+The continuum multiscale Poincaré inequality in Proposition A.1 holds on
+physical triadic cubes for weak Sobolev functions.
+[Continuum multiscale Poincaré](PercolationClusterHomogenization/Proofs/Continuum/AppendixAWeakPoincare.lean)
+
 ## Corrections
 
 The Lean statements follow arXiv v2 of the paper. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) records

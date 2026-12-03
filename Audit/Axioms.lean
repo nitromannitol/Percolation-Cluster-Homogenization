@@ -23,6 +23,7 @@ import PercolationClusterHomogenization.Proofs.Continuum.ForcedEquation
 import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourLpStochastic
 import PercolationClusterHomogenization.Proofs.Continuum.MollifiedGradientStochastic
 import PercolationClusterHomogenization.Proofs.Continuum.GeometricMeyersGradient
+import PercolationClusterHomogenization.Proofs.Continuum.AppendixAWeakPoincare
 import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourPointwise
 import PercolationClusterHomogenization.Proofs.Continuum.NormalizedEnergy
 import PercolationClusterHomogenization.Proofs.Continuum.DatumReduction
@@ -65,6 +66,14 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 
 -- The concentration of the density of the infinite cluster in every dimension (Dario and Gu, Proposition A.1)
 #print axioms Rigidity.Proofs.S2.cluster_density_concentration
+
+-- The continuum multiscale Poincaré inequality of Armstrong and Dario (Proposition A.1)
+#print axioms PercolationClusterHomogenization.Continuum.WeakW1.exists_smooth_approximation_physical_cube
+#print axioms PercolationClusterHomogenization.Continuum.tendsto_appendixALattice_mean
+#print axioms PercolationClusterHomogenization.Continuum.tendsto_appendixALattice_sampled_gradient_integral
+#print axioms PercolationClusterHomogenization.Continuum.tendsto_appendixALattice_subcube_gradient_mean_sq_integral
+#print axioms PercolationClusterHomogenization.Continuum.exists_appendixA_smooth_multiscalePoincare
+#print axioms PercolationClusterHomogenization.Continuum.exists_appendixA_weak_multiscalePoincare
 
 -- The multiscale Poincaré inequality of Armstrong and Dario (Proposition A.2) and its affine form
 #print axioms Rigidity.Proofs.Multiscale.multiscalePoincare_holds

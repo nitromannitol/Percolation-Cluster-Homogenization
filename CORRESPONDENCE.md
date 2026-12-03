@@ -86,7 +86,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Lemma 7.1 | `Rigidity.Proofs.Regularity.planarHarmonicApproximationTwo_holds`; `Rigidity.Proofs.Regularity.cubeHarmonicApproximation_holds` | The lattice-ball form used in the proof of Lemma 7.3, for the planar partition in `d = 2` and the good-cube partition in every `d ≥ 2`. The statement in (7.2) concerns continuum harmonic approximation on triadic cubes. |
 | Lemma 7.2 | `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2`, `Rigidity.Proofs.Regularity.armstrongDario_lemma_7_2_latticeNewtonHarmonic` | The abstract iteration assumes harmonic excess decay. The lattice result supplies that decay in every degree and retains the harmonic-approximation hypothesis. |
 | Lemma 7.3 | `Rigidity.Proofs.Regularity.mesoscopicContinuumPolynomialDecay_unitBond_with_dimension_exponent` | (7.18) in every degree on origin balls above a common scale in the unit-conductance Bernoulli model, for `𝔭_c(d) < p ≤ 1`. The scale has a dimension-only stretched-exponential exponent. At `p = 1`, the proof uses the lattice harmonic polynomial comparison with decay exponent one and deterministic scale. |
-| Proposition A.1 | — | the cited continuum inequality is replaced by a discrete argument |
+| Proposition A.1 | [`exists_appendixA_weak_multiscalePoincare`](PercolationClusterHomogenization/Proofs/Continuum/AppendixAWeakPoincare.lean) | Continuum multiscale Poincaré on physical triadic cubes for weak Sobolev functions, with a dimension-only constant. |
 | Proposition A.2 | `Rigidity.Proofs.Multiscale.multiscalePoincare_holds`, `Rigidity.Proofs.Multiscale.exists_multiscalePoincare_affine` | every `d` |
 
 In the displayed definition of `𝒩` in AD Definition 5.12, the `μ` term has a minus sign
@@ -362,6 +362,19 @@ Departures from Armstrong and Dario:
 - **Affine form.** The averages of `∇u` are compared with `(1 − 3^{−k}) ξ`, the exact average of the
   gradient of `ℓ_ξ` over a subcube, where AD write `ξ`; the difference adds at most `(m − n)|ξ|` to
   the right side.
+
+### Continuum Proposition A.1
+
+The continuum estimate holds for an actual weak Sobolev graph on the open
+centered cube of side $3^m$ and every cutoff $n<m$. The averages use Lebesgue
+volume; the gradient mean on each translated subcube uses that subcube's
+Lebesgue volume. The constant depends only on the dimension.
+[`exists_appendixA_weak_multiscalePoincare`](PercolationClusterHomogenization/Proofs/Continuum/AppendixAWeakPoincare.lean)
+
+The proof applies the lattice estimate to successively finer samples of a
+smooth function, takes the limits of the normalized energies and finite
+block means, and passes to weak Sobolev functions by smooth approximation
+of the actual values and gradients.
 
 ## Partitions into good cubes and functional inequalities on the cluster
 
