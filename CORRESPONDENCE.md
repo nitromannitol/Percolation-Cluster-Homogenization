@@ -1316,8 +1316,13 @@ The extra $d$ accounts for the reach-scale moment. In the paper's setting,
 refinement bounds this local moment by the moment of the coarser partition
 $\mathcal Q$ over its closure. The stochastic Lean declarations obtain the
 local moment and resolution above a scale for $\mathcal P$ through
-`exists_partitionMomentScale`. A formal comparison to the paper's scale
-for $\mathcal Q$ remains open.
+`exists_partitionMomentScale`. For (iii), the intersection of the geometric
+and Meyers good families also defines a common coarsening. Its measurable
+threshold controls the moment and resolution of the actual partition
+used for the datum.
+[Gradient bound at the common partition scale](PercolationClusterHomogenization/Proofs/Continuum/GeometricMeyersGradient.lean)
+A formal comparison between this threshold and the paper's scale for the
+Meyers partition $\mathcal Q$ remains open.
 
 ### Proposition 6.5, corrected strength
 

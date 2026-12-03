@@ -22,6 +22,7 @@ import PercolationClusterHomogenization.Proofs.Continuum.ScalarEnergyIntegral
 import PercolationClusterHomogenization.Proofs.Continuum.ForcedEquation
 import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourLpStochastic
 import PercolationClusterHomogenization.Proofs.Continuum.MollifiedGradientStochastic
+import PercolationClusterHomogenization.Proofs.Continuum.GeometricMeyersGradient
 import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourPointwise
 import PercolationClusterHomogenization.Proofs.Continuum.NormalizedEnergy
 import PercolationClusterHomogenization.Proofs.Continuum.DatumReduction
@@ -1506,6 +1507,16 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Continuum.exists_mollifiedBoundaryDatum_scale
 #print axioms Rigidity.Continuum.exists_normalized_gradient_mollifiedCubeDatum_le_of_partitionMoment
 #print axioms Rigidity.Continuum.exists_mollifiedBoundaryGradient_scale
+#print axioms Rigidity.Proofs.Cluster.GeneralDim.geometricMeyersGood
+#print axioms Rigidity.Proofs.Cluster.GeneralDim.partitionCube_subset_geometricMeyers
+#print axioms Rigidity.Proofs.Cluster.GeneralDim.measurableSet_not_mem_geometricMeyersGood_local
+#print axioms Rigidity.Proofs.Cluster.GeneralDim.measure_not_mem_geometricMeyersGood_le
+#print axioms Rigidity.Proofs.Cluster.GeneralDim.exists_geometricMeyersFailureBound
+#print axioms Rigidity.Proofs.Cluster.GeneralDim.exists_geometricMeyersPartition
+#print axioms Rigidity.Proofs.Cluster.GeneralDim.exists_geometricMeyersMinimalScales
+#print axioms Rigidity.Continuum.partitionCube_scale_le_geometricMeyers
+#print axioms Rigidity.Continuum.partitionResolved_and_moment_of_geometricMeyers
+#print axioms Rigidity.Continuum.exists_mollifiedBoundaryGradient_geometricMeyers_scale
 #print axioms Rigidity.Continuum.mollifiedCubeDatum_pointwise_le
 
 -- Scalar continuum Dirichlet estimates in Armstrong and Dario, Proposition 6.5
