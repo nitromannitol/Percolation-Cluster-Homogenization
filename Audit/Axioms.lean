@@ -23,6 +23,7 @@ import PercolationClusterHomogenization.Proofs.Continuum.ForcedEquation
 import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourLpStochastic
 import PercolationClusterHomogenization.Proofs.Continuum.MollifiedGradientStochastic
 import PercolationClusterHomogenization.Proofs.Continuum.GeometricMeyersGradient
+import PercolationClusterHomogenization.Proofs.Cluster.CenteredThreeQuarter
 import PercolationClusterHomogenization.Proofs.Continuum.MollifiedDirichletBoundaryScale
 import PercolationClusterHomogenization.Proofs.Continuum.AppendixAWeakPoincare
 import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourPointwise
@@ -1517,6 +1518,11 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Continuum.exists_mollifiedBoundaryDatum_scale
 #print axioms Rigidity.Continuum.exists_normalized_gradient_mollifiedCubeDatum_le_of_partitionMoment
 #print axioms Rigidity.Continuum.exists_mollifiedBoundaryGradient_scale
+#print axioms Rigidity.Proofs.Cluster.enlSquare_eq_origin_shift
+#print axioms Rigidity.Proofs.Cluster.centeredTripleGood_congr
+#print axioms Rigidity.Proofs.Cluster.centeredTripleGood_iff_mem_goodCubes
+#print axioms Rigidity.Proofs.Cluster.sourceThreeQuarter_eq
+#print axioms Rigidity.Proofs.Cluster.centeredTripleGood_iff_source
 #print axioms Rigidity.Proofs.Cluster.GeneralDim.geometricMeyersGood
 #print axioms Rigidity.Proofs.Cluster.GeneralDim.partitionCube_subset_geometricMeyers
 #print axioms Rigidity.Proofs.Cluster.GeneralDim.measurableSet_not_mem_geometricMeyersGood_local

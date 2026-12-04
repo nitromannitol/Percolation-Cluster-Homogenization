@@ -1338,6 +1338,13 @@ used for the datum.
 A formal comparison between this threshold and the paper's scale for the
 Meyers partition $\mathcal Q$ remains open.
 
+The paper's Meyers test requires geometric goodness of the centered triple.
+The formalization identifies that triple as an integer translate and matches
+the test regions on the triple and its children using the paper's rounded,
+centered half-open dilation. The translated goodness agrees with the
+repository's `goodCubes` on the triple when the base scale is at least two.
+[Centered triple and its three-quarter test regions](PercolationClusterHomogenization/Proofs/Cluster/CenteredThreeQuarter.lean)
+
 ### Proposition 6.5, corrected strength
 
 [`cubeAhom_dirichlet_regularity_of_two_le`](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedDirichletRegularity.lean)
