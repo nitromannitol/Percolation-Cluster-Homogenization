@@ -55,6 +55,24 @@ import PercolationClusterHomogenization.Proofs.Continuum.OneDimensionalMeyersVal
 import PercolationClusterHomogenization.Proofs.Continuum.HomogenizedDirichletRegularity
 import PercolationClusterHomogenization.Proofs.Continuum.DirichletExistence
 import PercolationClusterHomogenization.Proofs.Continuum.HomogenizedSolutionSmooth
+import PercolationClusterHomogenization.Proofs.Continuum.ZeroTraceTruncation
+import PercolationClusterHomogenization.Proofs.Continuum.WeakComparison
+import PercolationClusterHomogenization.Proofs.Continuum.BoundaryContinuity
+import PercolationClusterHomogenization.Proofs.Continuum.ScaledRadialKernel
+import PercolationClusterHomogenization.Proofs.Continuum.DiscreteLaplacianConsistency
+import PercolationClusterHomogenization.Proofs.Continuum.ThinLayerPoincare
+import PercolationClusterHomogenization.Proofs.Continuum.SmoothRepresentative
+import PercolationClusterHomogenization.Proofs.Continuum.CubeLayerHolder
+import PercolationClusterHomogenization.Proofs.Continuum.NarrowCellKernel
+import PercolationClusterHomogenization.Proofs.Dirichlet.LatticeLayerPoincare
+import PercolationClusterHomogenization.Proofs.Dirichlet.LatticeErrorEnergy
+import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumShellBounds
+import PercolationClusterHomogenization.Proofs.Dirichlet.LatticeNearBounds
+import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumNearBounds
+import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumComparison
+import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumRates
+import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumAssembly
+import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumTheoremOne
 
 /-!
 # Axiom report
@@ -1781,6 +1799,137 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms PercolationClusterHomogenization.Continuum.exists_contDiffOn_ae_eq_of_isScalarHarmonic
 #print axioms PercolationClusterHomogenization.Continuum.volume_triadicOpenCube_ne_top
 #print axioms PercolationClusterHomogenization.Continuum.exists_sameTrace_isHomogenizedHarmonic_smooth
+
+-- Truncation in the zero-trace closure, the weak comparison principle and the continuity up to the boundary of the Dirichlet solution with a smooth datum
+#print axioms PercolationClusterHomogenization.Continuum.memLp_two_of_continuous_triadicOpenCube
+#print axioms PercolationClusterHomogenization.Continuum.exists_cutoff_triadicOpenCube
+#print axioms PercolationClusterHomogenization.Continuum.exists_truncation_mem_zeroTraceSubmodule
+#print axioms PercolationClusterHomogenization.Continuum.sum_integral_mul_partialDeriv_eq
+#print axioms PercolationClusterHomogenization.Continuum.ae_le_of_sum_integral_nonpos
+#print axioms PercolationClusterHomogenization.Continuum.partialDeriv_comp_apply
+#print axioms PercolationClusterHomogenization.Continuum.sum_partialDeriv_partialDeriv_comp_apply
+#print axioms PercolationClusterHomogenization.Continuum.cubeSmoothGraph
+#print axioms PercolationClusterHomogenization.Continuum.ae_abs_sub_le_barrier
+#print axioms PercolationClusterHomogenization.Continuum.exists_continuousOn_closure_of_sameTrace
+
+-- Scaled radial kernels and the local mean value property, the lattice Laplacian of harmonic functions, the thin-layer Poincaré inequality, the smooth representative, Hölder's inequality on layers and the narrow cell kernel
+#print axioms PercolationClusterHomogenization.Continuum.contDiff_partialDeriv_of_contDiff
+#print axioms PercolationClusterHomogenization.Continuum.hasCompactSupport_partialDeriv
+#print axioms PercolationClusterHomogenization.Continuum.partialDeriv_const_mul_comp_smul
+#print axioms PercolationClusterHomogenization.Continuum.scaledKernel
+#print axioms PercolationClusterHomogenization.Continuum.scaledProfile
+#print axioms PercolationClusterHomogenization.Continuum.contDiff_scaledKernel
+#print axioms PercolationClusterHomogenization.Continuum.contDiff_scaledProfile
+#print axioms PercolationClusterHomogenization.Continuum.scaledProfile_eq_zero
+#print axioms PercolationClusterHomogenization.Continuum.scaledKernel_eq_deriv
+#print axioms PercolationClusterHomogenization.Continuum.integral_scaledKernel
+#print axioms PercolationClusterHomogenization.Continuum.scaledKernel_eq_zero_of_lt_norm
+#print axioms PercolationClusterHomogenization.Continuum.tsupport_scaledKernel_subset
+#print axioms PercolationClusterHomogenization.Continuum.hasCompactSupport_scaledKernel
+#print axioms PercolationClusterHomogenization.Continuum.partialDeriv_partialDeriv_scaledKernel
+#print axioms PercolationClusterHomogenization.Continuum.exists_bound_partialDeriv_partialDeriv_radialMollifier
+#print axioms PercolationClusterHomogenization.Continuum.convolution_mul_swap
+#print axioms PercolationClusterHomogenization.Continuum.partialDeriv_convolution_right
+#print axioms PercolationClusterHomogenization.Continuum.partialDeriv_convolution_left
+#print axioms PercolationClusterHomogenization.Continuum.partialDeriv_three_convolution
+#print axioms PercolationClusterHomogenization.Continuum.contDiff_bump_mul
+#print axioms PercolationClusterHomogenization.Continuum.hasCompactSupport_bump_mul
+#print axioms PercolationClusterHomogenization.Continuum.partialDeriv_partialDeriv_congr
+#print axioms PercolationClusterHomogenization.Continuum.integral_mul_scaledKernel_eq
+#print axioms PercolationClusterHomogenization.Continuum.abs_secondDifference_sub_le
+#print axioms PercolationClusterHomogenization.Continuum.hasDerivAt_comp_line
+#print axioms PercolationClusterHomogenization.Continuum.deriv_comp_line_eq
+#print axioms PercolationClusterHomogenization.Continuum.norm_smul_single_le
+#print axioms PercolationClusterHomogenization.Continuum.abs_integral_mul_le_of_support
+#print axioms PercolationClusterHomogenization.Continuum.setIntegral_closedBall_sub_eq
+#print axioms PercolationClusterHomogenization.Continuum.partialDeriv_partialDeriv_scaledKernel_eq_zero
+#print axioms PercolationClusterHomogenization.Continuum.exists_abs_latticeLaplacian_le
+#print axioms PercolationClusterHomogenization.Continuum.deriv_expNegInvGlue_nonneg
+#print axioms PercolationClusterHomogenization.Continuum.setIntegral_layer_sq_le
+#print axioms PercolationClusterHomogenization.Continuum.continuous_mul_of_tsupport_subset
+#print axioms PercolationClusterHomogenization.Continuum.integral_mul_partialDeriv_test
+#print axioms PercolationClusterHomogenization.Continuum.ae_eq_partialDeriv_of_ae_eq
+#print axioms PercolationClusterHomogenization.Continuum.scaledKernel_nonneg
+#print axioms PercolationClusterHomogenization.Continuum.sq_sub_le_integral_of_harmonic
+#print axioms PercolationClusterHomogenization.Continuum.setIntegral_sq_le_of_lintegral_rpow
+#print axioms PercolationClusterHomogenization.Continuum.lintegral_rpow_le_of_normalizedPower_le
+#print axioms PercolationClusterHomogenization.Continuum.volume_triadicOpenCube_inter_slab_le
+#print axioms Rigidity.Continuum.narrowBump
+#print axioms Rigidity.Continuum.norm_le_of_mem_tsupport_narrowBump
+#print axioms Rigidity.Continuum.narrowCellKernel
+#print axioms Rigidity.Continuum.cellMollification_narrow_eq
+#print axioms Rigidity.Continuum.cellMollification_narrow_comp_eq
+
+-- The comparison of the discrete and the continuum Dirichlet solutions on the origin cube, and Theorem 1 of Armstrong and Dario with the continuum homogenized solution
+#print axioms Rigidity.Dirichlet.sum_comp_add_le_of_nonneg
+#print axioms Rigidity.Dirichlet.mem_vertices_of_mem_cubeInterior
+#print axioms Rigidity.Dirichlet.mem_vertices_of_add_unit_mem_cubeInterior
+#print axioms Rigidity.Dirichlet.sq_grad_eq_zero_of_not_mem
+#print axioms Rigidity.Dirichlet.sum_sq_lowerSlab_le
+#print axioms Rigidity.Dirichlet.sum_sq_upperSlab_le
+#print axioms Rigidity.Dirichlet.sum_sq_cubeLayer_le
+#print axioms Rigidity.Dirichlet.cubeLayer_mono
+#print axioms Rigidity.Dirichlet.cubeLayer_size_eq_vertices
+#print axioms Rigidity.Dirichlet.coversEdges_cubeInterior
+#print axioms Rigidity.Dirichlet.add_unit_mem_vertices_of_mem_cubeInterior
+#print axioms Rigidity.Dirichlet.sub_unit_mem_vertices_of_mem_cubeInterior
+#print axioms Rigidity.Dirichlet.interiorDifference
+#print axioms Rigidity.Dirichlet.latticeSecondDifference
+#print axioms Rigidity.Dirichlet.interiorDifference_eq_zero
+#print axioms Rigidity.Dirichlet.interiorDifference_eq_of_mem
+#print axioms Rigidity.Dirichlet.sum_grad_sq_interiorDifference_eq
+#print axioms Rigidity.Dirichlet.abs_mul_le_young
+#print axioms Rigidity.Dirichlet.nearInterior
+#print axioms Rigidity.Dirichlet.interiorShell
+#print axioms Rigidity.Dirichlet.sum_sq_sub_le_of_shell_bounds
+#print axioms Rigidity.Dirichlet.cast_add_unit
+#print axioms Rigidity.Dirichlet.cast_sub_unit
+#print axioms Rigidity.Dirichlet.originCube_size
+#print axioms Rigidity.Dirichlet.originCube_corner_cast
+#print axioms Rigidity.Dirichlet.closedBall_subset_triadicOpenCube
+#print axioms Rigidity.Dirichlet.not_mem_triadicOpenCube_of_not_mem_cubeInterior
+#print axioms Rigidity.Dirichlet.sq_setIntegral_abs_le
+#print axioms Rigidity.Dirichlet.card_filter_dist_le
+#print axioms Rigidity.Dirichlet.sum_setIntegral_closedBall_le
+#print axioms Rigidity.Dirichlet.exists_sum_sq_latticeSecondDifference_shell_le
+#print axioms Rigidity.Dirichlet.add_unit_mem_cubeLayer_of_mem_nearInterior
+#print axioms Rigidity.Dirichlet.sub_unit_mem_cubeLayer_of_mem_nearInterior
+#print axioms Rigidity.Dirichlet.mem_cubeLayer_of_mem_nearInterior
+#print axioms Rigidity.Dirichlet.sum_sq_latticeSecondDifference_near_le
+#print axioms Rigidity.Dirichlet.not_mem_cubeLayer_one_of_mem_cubeInterior
+#print axioms Rigidity.Dirichlet.exists_scaledKernel_le
+#print axioms Rigidity.Dirichlet.closedBall_subset_of_corner
+#print axioms Rigidity.Dirichlet.not_mem_triadicOpenCube_of_corner
+#print axioms Rigidity.Dirichlet.exists_sum_sq_sample_sub_layer_le
+#print axioms Rigidity.Dirichlet.exists_sum_sq_discrete_sub_continuum_le
+#print axioms Rigidity.Dirichlet.setIntegral_sq_le_of_normalizedPower_le
+#print axioms Rigidity.Dirichlet.setIntegral_sq_le_of_volume_le
+#print axioms Rigidity.Dirichlet.cube_factor_eq
+#print axioms Rigidity.Dirichlet.layer_factor_le
+#print axioms Rigidity.Dirichlet.sum_edge_sq_le_card_rpow
+#print axioms Rigidity.Dirichlet.rate_layer_le
+#print axioms Rigidity.Dirichlet.rate_shell_le
+#print axioms Rigidity.Dirichlet.toReal_volume_origin_slab_le
+#print axioms Rigidity.Dirichlet.continuum_slab_integral_le
+#print axioms Rigidity.Dirichlet.lattice_edge_layer_le
+#print axioms Rigidity.Dirichlet.comparison_algebra
+#print axioms Rigidity.Dirichlet.CubeContinuumHomogenizationError
+#print axioms Rigidity.Dirichlet.narrowDatum
+#print axioms Rigidity.Dirichlet.contDiff_narrowDatum
+#print axioms Rigidity.Dirichlet.hasCompactSupport_narrowDatum
+#print axioms Rigidity.Dirichlet.gradMagnitude_sq
+#print axioms Rigidity.Dirichlet.sq_le_gradMagnitude_sq
+#print axioms Rigidity.Dirichlet.aestronglyMeasurable_gradMagnitude
+#print axioms Rigidity.Dirichlet.error_form_le
+#print axioms Rigidity.Dirichlet.sq_sum_le_of_error_form
+#print axioms Rigidity.Dirichlet.toReal_volume_triadicOpenCube_le
+#print axioms Rigidity.Dirichlet.setIntegral_sum_sq_grad_le
+#print axioms Rigidity.Dirichlet.exists_layer_scale
+#print axioms Rigidity.Dirichlet.sum_slab_integrals_le
+#print axioms Rigidity.Dirichlet.mul_rpow_two_div
+#print axioms Rigidity.Dirichlet.exists_sum_sq_discrete_sub_continuum_rate_le
+#print axioms Rigidity.Dirichlet.error_combine
+#print axioms Rigidity.Dirichlet.cubeContinuumHomogenizationError_holds
 
 -- The scalar interior Hessian estimate for Proposition 6.5 and its analytic lemmas
 #print axioms PercolationClusterHomogenization.Continuum.isOpen_openCube

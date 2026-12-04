@@ -31,7 +31,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 
 | AD | Lean declaration | Form |
 | --- | --- | --- |
-| Theorem 1 | `Rigidity.Dirichlet.planarHomogenizationError_holds`; `Rigidity.Dirichlet.cubeHomogenizationError_holds` | `d = 2` for the planar partition; every `d ≥ 2` for the partition into good cubes. Both cover `𝔭_c(d) < p ≤ 1` and every exponent `p' > 2`. The homogenized matrix is `σ I`, and the homogenized solution is discrete. |
+| Theorem 1 | `Rigidity.Dirichlet.cubeContinuumHomogenizationError_holds`; `Rigidity.Dirichlet.planarHomogenizationError_holds`; `Rigidity.Dirichlet.cubeHomogenizationError_holds` | Every `d ≥ 2` with the continuum homogenized solution of the paper (see [Theorem 1 of Armstrong and Dario with the continuum homogenized solution](#theorem-1-of-armstrong-and-dario-with-the-continuum-homogenized-solution)); `d = 2` for the planar partition and every `d ≥ 2` for the partition into good cubes with the lattice Dirichlet solution as the homogenized solution. All cover `𝔭_c(d) < p ≤ 1` and every exponent `p' > 2`. The homogenized matrix is `σ I`. |
 | Theorem 2 (i), (ii), and (iii), every degree including the fully open law | `Rigidity.Proofs.Regularity.higherOrderRegularity_unitBond_holds` | For a fixed unit-conductance Bernoulli law with `𝔭_c(d) < p ≤ 1`, all three conclusions use one common scale as in the declaration below. |
 | Theorem 2 (i), (ii), and (iii), every degree | `Rigidity.Proofs.Regularity.higherOrderRegularity_holds`, `Rigidity.Proofs.Regularity.ComponentPolynomialRegularityAt` | For `d ≥ 2` and one fixed unit-conductance Bernoulli law with `𝔭_c(d) < p < 1`, the same stretched-exponential random scale and positive approximation exponent work in all degrees. The global comparisons use (1.17) on nonempty origin balls. The local estimate uses one element of the order-`k` growth space on the entire radius interval and has exponent `k+1`. The continuum harmonic polynomials use the coordinate Laplacian. |
 | Theorem 2 (iii), `k = 0` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZeroTwo_holds`; `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` | `d = 2`; every `d ≥ 2` (the input `LatticeProb.External.ArmstrongDarioOrderZero`); no hypothesis |
@@ -1192,7 +1192,8 @@ Departures from Armstrong and Dario:
 - **The homogenized solution is discrete.** `u_hom` is the solution of the discrete Dirichlet problem for the
   constant conductance `σ = ā` on the lattice cube, with the datum built from the coarsened `u` (as in
   [The Dirichlet problem and the excess-decay iteration](#the-dirichlet-problem-and-the-excess-decay-iteration)); AD
-  take an `ā`-harmonic function on the continuum cube.
+  take an `ā`-harmonic function on the continuum cube. That form is proved in every dimension `d ≥ 2` in
+  [Theorem 1 of Armstrong and Dario with the continuum homogenized solution](#theorem-1-of-armstrong-and-dario-with-the-continuum-homogenized-solution).
 - **Triadic mesoscopic cubes.** The cubes are `z + □_k` with `z ∈ 3^k ℤ²` and `k = ⌈m/8⌉`, the triadic subcubes of
   `□_m`, in place of `z + □_n` with `n = ⌈m/4⌉` of Definition 5.12; Lemma 6.2 then averages the triadic tests over all
   translates.
@@ -1243,10 +1244,77 @@ Departures from Armstrong and Dario, besides those of the planar section above:
   and the tiles, the faces of the tiles, the block of Lemma 6.3, the sums of the increments of the datum, the
   homogenized solution for `σ I`) are stated in every dimension and used by both proofs.
 
+## Theorem 1 of Armstrong and Dario with the continuum homogenized solution
+
+Theorem 1 of Armstrong and Dario holds in every dimension `d ≥ 2`, for every `𝔭_c(d) < p ≤ 1` and every exponent
+`p' > 2`, with the continuum homogenized solution of the paper
+([`Rigidity.Dirichlet.cubeContinuumHomogenizationError_holds`](PercolationClusterHomogenization/Proofs/Dirichlet/ContinuumTheoremOne.lean)),
+in the form `CubeContinuumHomogenizationError d p p'` of the same file. It keeps the random scale, the event and the
+harmonicity of `u` of `CubeHomogenizationError` and changes what concerns `u_hom`: for `3^m ≥ 𝒳` and every `u`
+harmonic on `C_*(□_m)` at the vertices whose lattice neighbours lie in `□_m`, there are `u_hom : ℝᵈ → ℝ` and a weak
+Sobolev graph `v` on the open cube `Q = (−(3^m − 1)/2, (3^m − 1)/2)ᵈ` such that `u_hom` is continuous on the closure
+of `Q`, `v = u_hom` almost everywhere on `Q` and `v` solves the homogenized equation against every zero-trace graph
+(`IsHomogenizedHarmonic`), `u_hom(x) = u(x)` at the points `x` of `C_*(□_m)` outside the lattice interior of `□_m`,
+`3^{−dm} ∫_Q |∇v|² ≤ C M²` (1.14), and `3^{−m} (3^{−dm} Σ_{x ∈ C_*(□_m)} (u(x) − u_hom(x))²)^{1/2} ≤ C 3^{−αm} M`
+(1.15), with `M = cubeGradNorm ω m p' u`.
+
+Points of the statement:
+
+- **The closed cube.** Every admissible scale has `m ≥ 3`, so the closure of `triadicOpenCube` is the closed cube
+  `[−(3^m − 1)/2, (3^m − 1)/2]ᵈ` of the source. Continuity on the closure together with the almost-everywhere
+  agreement with `v` pins the boundary values of `u_hom`, so the boundary condition cannot be met by changing `u_hom`
+  on the boundary alone.
+- **The energy.** (1.14) is normalized by `3^{dm}`; the source takes the mean over the cube of side `3^m − 1`. The two
+  differ by at most the factor `(3/2)ᵈ`, which is absorbed in `C`.
+- **The error.** The error clause is (1.15) with `|□_m| = 3^{dm}` and the values `u_hom(x)` at the cluster points.
+- **The datum.** The boundary datum of `v` is the lattice datum `cubeDatum` of the discrete proof mollified by a cell
+  kernel of radius `1/8` (`narrowCellKernel`); it equals the lattice datum on the boxes of half-width `1/4` about the
+  lattice points of `□_m`, so `u_hom = u` at the cluster points of the boundary.
+
+The proof compares the continuum solution with the lattice Dirichlet solution `u_d` of the discrete form
+(`canonicalCubeHomogenizationError_holds`), which has the same boundary values; the two are Laplace problems since
+`ā = σ I`.
+
+- **Regularity of `u_hom`.** `v` is the weak Dirichlet solution (`exists_sameTrace_isHomogenizedHarmonic`). It agrees
+  almost everywhere with a function that is smooth and harmonic in `Q` (Weyl's lemma), and that function extends
+  continuously to the closed cube by the datum (`exists_continuousOn_closure_of_sameTrace`): the difference with the
+  datum is in the zero-trace closure, and the weak comparison principle in that closure against the barriers
+  `K (x_i − a_i)(a_i + 3^m − 1 − x_i)/2`, one per coordinate, bounds it by `C dist(x, ∂Q)`. The comparison principle
+  uses truncations `G(E − b)` of zero-trace graphs, which stay in the zero-trace closure with the chain-rule gradient.
+- **The comparison.** With `e = u_d − u_hom` at the lattice points of `□_m`, which vanishes outside the lattice interior,
+  summation by parts gives `Σ |∇e|² = Σ_{int} e Δ_h u_hom`. On the interior shells at distance `[3^k, 3^{k+1})` from the
+  boundary, `k ≥ l`, the lattice Laplacian of the samples of `u_hom` at `x` is at most `C r^{−d−2}` times the integral
+  of `|∇u_hom|` over the ball of radius `r + 1` about `x`, with `r` of order `3^k`, by the mean value property for
+  scaled radial kernels, so its square sum over the shell is at most `C 81^{−k} E`; within distance `3^l`
+  of the boundary it is controlled by `u_hom − F` at the lattice points, sampled by the mean value property and bounded
+  by the thin-layer Poincaré inequality for the zero-trace difference `v − F`, and by the edge differences of the
+  datum. Young's inequality and the layer Poincaré inequality on the lattice give
+  `Σ_{□_m} (u_d − u_hom)² ≤ 2·9^m (4·9^l A + 96 C E 9^{−l})`, `E = ∫_Q |∇u_hom|²`.
+- **The rate.** Hölder's inequality with the higher integrability of `∇v`
+  (`exists_mollifiedHomogenized_regularity_geometricMeyers_scale`, exponent `r > 2`), of the gradient of the mollified
+  datum (6.21) and of the lattice datum (exponent `t = (p' + 2)/2`, from the moment bounds of (2.13)) bounds the layer
+  terms by `(3^l/3^m)^κ`, `κ = min(1 − 2/r, 1 − 2/t)`. The layer scale `l = ⌊κm/8⌋` gives
+  `Σ_{□_m} (u_d − u_hom)² ≤ C 3^{dm} 9^m 3^{−κm/4} M²` for `3^m ≥ 3^{⌈16/κ⌉}`, and the triangle inequality with the
+  discrete theorem gives the rate `min(α, κ/8)`, where `α` is the rate of the discrete form. The random scale is the
+  maximum of the scale of the discrete form, the two higher-integrability scales, two minimal scales of (2.13) and
+  `3^{⌈16/κ⌉}`.
+
+| Lean declaration | Statement |
+| --- | --- |
+| [`exists_truncation_mem_zeroTraceSubmodule`](PercolationClusterHomogenization/Proofs/Continuum/ZeroTraceTruncation.lean), [`ae_le_of_sum_integral_nonpos`](PercolationClusterHomogenization/Proofs/Continuum/WeakComparison.lean), [`ae_abs_sub_le_barrier`, `exists_continuousOn_closure_of_sameTrace`](PercolationClusterHomogenization/Proofs/Continuum/BoundaryContinuity.lean) | truncations in the zero-trace closure, the weak comparison principle, the barrier bound near the faces and the continuous extension of the Dirichlet solution with a smooth compactly supported datum to the closed cube. |
+| [`integral_mul_scaledKernel_eq`](PercolationClusterHomogenization/Proofs/Continuum/ScaledRadialKernel.lean), [`exists_abs_latticeLaplacian_le`](PercolationClusterHomogenization/Proofs/Continuum/DiscreteLaplacianConsistency.lean), [`setIntegral_layer_sq_le`](PercolationClusterHomogenization/Proofs/Continuum/ThinLayerPoincare.lean), [`ae_eq_partialDeriv_of_ae_eq`, `sq_sub_le_integral_of_harmonic`](PercolationClusterHomogenization/Proofs/Continuum/SmoothRepresentative.lean) | the local mean value property for scaled radial kernels, the lattice Laplacian of a harmonic function at a point by the gradient integrals over a ball, the Poincaré inequality in thin layers for the zero-trace closure, the weak derivatives of a smooth representative and the sampling bound `(h(x) − F(x))² ≤ K ∫_{B(x, r)} (h − F)²`. |
+| [`sum_sq_cubeLayer_le`](PercolationClusterHomogenization/Proofs/Dirichlet/LatticeLayerPoincare.lean), [`sum_sq_sub_le_of_shell_bounds`](PercolationClusterHomogenization/Proofs/Dirichlet/LatticeErrorEnergy.lean), [`exists_sum_sq_latticeSecondDifference_shell_le`](PercolationClusterHomogenization/Proofs/Dirichlet/ContinuumShellBounds.lean), [`sum_sq_latticeSecondDifference_near_le`](PercolationClusterHomogenization/Proofs/Dirichlet/LatticeNearBounds.lean), [`exists_sum_sq_sample_sub_layer_le`](PercolationClusterHomogenization/Proofs/Dirichlet/ContinuumNearBounds.lean), [`exists_sum_sq_discrete_sub_continuum_le`](PercolationClusterHomogenization/Proofs/Dirichlet/ContinuumComparison.lean) | the layer Poincaré inequality on the lattice, the energy bound for the difference from the shell bounds, the shell and near-boundary bounds of the lattice Laplacian of the samples, and the comparison of the discrete and the continuum solutions. |
+| [`setIntegral_sq_le_of_lintegral_rpow`, `volume_triadicOpenCube_inter_slab_le`](PercolationClusterHomogenization/Proofs/Continuum/CubeLayerHolder.lean), [`narrowCellKernel`, `cellMollification_narrow_comp_eq`](PercolationClusterHomogenization/Proofs/Continuum/NarrowCellKernel.lean), [`rate_layer_le`, `rate_shell_le`](PercolationClusterHomogenization/Proofs/Dirichlet/ContinuumRates.lean), [`continuum_slab_integral_le`, `lattice_edge_layer_le`](PercolationClusterHomogenization/Proofs/Dirichlet/ContinuumAssembly.lean) | Hölder's inequality on layers of the cube, the cell kernel of radius `1/8`, the rates at the layer scale and the layer bounds. |
+| [`exists_sum_sq_discrete_sub_continuum_rate_le`, `error_combine`, `cubeContinuumHomogenizationError_holds`](PercolationClusterHomogenization/Proofs/Dirichlet/ContinuumTheoremOne.lean) | the comparison with the rate, the triangle inequality for the error, and Theorem 1 with the continuum homogenized solution. |
+
+The reports for the declarations of this section are in the three groups of [`Audit/Axioms.lean`](Audit/Axioms.lean)
+that follow the group of the radial mean value property.
+
 ## Continuum results, separate from the discrete Theorem 1
 
 The continuum estimates concern the mollified datum on the real cube and
-the scalar Dirichlet equation. Theorem 1 uses the lattice Dirichlet solution.
+the scalar Dirichlet equation. The discrete form of Theorem 1 uses the lattice Dirichlet solution; the form with the
+continuum solution is in [the section above](#theorem-1-of-armstrong-and-dario-with-the-continuum-homogenized-solution).
 
 ### Continuum Lemma 6.4
 

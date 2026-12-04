@@ -11,7 +11,7 @@ A Lean 4 formalization of results of the paper
 > [doi:10.1002/cpa.21726](https://doi.org/10.1002/cpa.21726).
 
 On large scales, harmonic functions on the infinite percolation cluster are close to solutions of a constant-coefficient equation, with an algebraic rate.
-Lean proves a discrete version of the Dirichlet comparison in Theorem 1, with the homogenized problem posed on the lattice.
+Lean proves the Dirichlet comparison in Theorem 1 with the continuum homogenized solution of the paper, and also a discrete version with the homogenized problem posed on the lattice.
 It proves all three parts of Theorem 2 for unit-conductance Bernoulli percolation, with a single random scale that works in every degree.
 The numbering is that of arXiv v2.
 
@@ -57,7 +57,8 @@ correctors satisfy `‖χ_q‖_{L̲²(𝒞_∞ ∩ B_r)} ≤ C |q| r^{1−δ}` (
 
 | Paper | Lean declaration |
 | --- | --- |
-| Theorem 1, every `d ≥ 2`, every `p' > 2` | `Rigidity.Dirichlet.cubeHomogenizationError_holds` |
+| Theorem 1, every `d ≥ 2`, every `p' > 2`, with the continuum homogenized solution | `Rigidity.Dirichlet.cubeContinuumHomogenizationError_holds` |
+| Theorem 1, every `d ≥ 2`, every `p' > 2`, with the lattice homogenized solution | `Rigidity.Dirichlet.cubeHomogenizationError_holds` |
 | Theorem 2 (i), (ii), and (iii), every degree for a fixed law with `𝔭_c(d) < p ≤ 1` | `Rigidity.Proofs.Regularity.higherOrderRegularity_unitBond_holds` |
 | Theorem 2 (iii), `k = 0`, and `dim 𝒜₀ = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` |
 | Theorem 2 (iii), `k = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_holds` |
@@ -69,7 +70,8 @@ correctors satisfy `‖χ_q‖_{L̲²(𝒞_∞ ∩ B_r)} ≤ C |q| r^{1−δ}` (
 
 The main declarations for Theorems 1 and 2 assume `2 ≤ d` and `𝔭_c(d) < p ≤ 1`.
 The separate degree-specific declarations for Theorem 2 can require `p < 1`.
-Theorem 1 is in [`Proofs/Dirichlet/GeneralScaleForms.lean`](PercolationClusterHomogenization/Proofs/Dirichlet/GeneralScaleForms.lean),
+Theorem 1 is in [`Proofs/Dirichlet/ContinuumTheoremOne.lean`](PercolationClusterHomogenization/Proofs/Dirichlet/ContinuumTheoremOne.lean)
+and, with the lattice homogenized solution, in [`Proofs/Dirichlet/GeneralScaleForms.lean`](PercolationClusterHomogenization/Proofs/Dirichlet/GeneralScaleForms.lean),
 and the parts of Theorem 2 are in [`Proofs/Regularity/`](PercolationClusterHomogenization/Proofs/Regularity/).
 
 How to read the statements: the law of the edges is `LatticeProb.Percolation.latticeBondLaw d p`,
@@ -167,6 +169,14 @@ The continuum multiscale Poincaré inequality in Proposition A.1 holds on
 physical triadic cubes for weak Sobolev functions.
 [Continuum multiscale Poincaré](PercolationClusterHomogenization/Proofs/Continuum/AppendixAWeakPoincare.lean)
 
+The weak Dirichlet solution of the homogenized equation on a triadic open cube with a smooth datum is
+smooth and harmonic in the cube (Weyl's lemma) and extends continuously to the closed cube by the
+datum (the weak comparison principle against quadratic barriers). Its samples at the lattice points
+are compared with the lattice Dirichlet solution with the same boundary values through the mean value
+property, a thin-layer Poincaré inequality and the higher integrability of the gradients; this gives
+Theorem 1 with the continuum homogenized solution.
+[Theorem 1 with the continuum solution](CORRESPONDENCE.md#theorem-1-of-armstrong-and-dario-with-the-continuum-homogenized-solution)
+
 ## Corrections
 
 The Lean statements follow arXiv v2 of the paper. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) records
@@ -183,9 +193,13 @@ nonempty trim, so the statement assumes `n < m`.
 ## Scope
 
 - **Conductances.** Only bond percolation, with conductances `0` and `1`.
-- **The homogenized problem is discrete.** In Theorem 1, `u_hom` solves the Dirichlet problem for the
-  lattice Laplacian on the cube, and the homogenized matrix is proved to be `σ I` with `σ > 0`. The
-  paper uses the continuum problem with a mollified boundary datum.
+- **The homogenized problem.** The homogenized matrix is proved to be `σ I` with `σ > 0`. In
+  `cubeContinuumHomogenizationError_holds`, `u_hom` is, as in the paper, continuous on the closed cube
+  `[−(3ᵐ−1)/2, (3ᵐ−1)/2]ᵈ` and a weak solution of the homogenized equation in its interior, with the
+  lattice boundary datum mollified by a cell kernel of radius `1/8`; the energy (1.14) is normalized by
+  `3^{dm}`, which differs from the mean over the cube by at most `(3/2)ᵈ`. The proof compares it with the
+  lattice form `cubeHomogenizationError_holds`, in which `u_hom` solves the Dirichlet problem for the
+  lattice Laplacian on the cube.
 - **Lemma 7.1** is proved in the form that the proof of Lemma 7.3 uses, on balls of `ℤᵈ`, with the
   lattice harmonic functions.
 - **Lemma 7.2.** The abstract iteration assumes excess decay for the approximating harmonic functions.
@@ -259,7 +273,7 @@ rejected; its logs are kept under `.lake/comparator-logs/`.
 | `PercolationClusterHomogenization/Proofs/Partition/` | Section 2: good cubes, the partition, minimal scales |
 | `PercolationClusterHomogenization/Proofs/Cluster/` | Sections 3 to 5: functional inequalities on the cluster and the subadditive quantities |
 | `PercolationClusterHomogenization/Proofs/Percolation/` | Sections 4 and 5 for `d = 2` and in every dimension (`GeneralDim/`); planar percolation geometry |
-| `PercolationClusterHomogenization/Proofs/Dirichlet/` | The discrete Dirichlet comparison and Theorem 1 |
+| `PercolationClusterHomogenization/Proofs/Dirichlet/` | The discrete Dirichlet comparison, Theorem 1, and the comparison of the lattice and the continuum Dirichlet solutions |
 | `PercolationClusterHomogenization/Proofs/Continuum/` | Continuum estimates for the mollified datum and the scalar Dirichlet problem |
 | `PercolationClusterHomogenization/Proofs/Regularity/` | Section 7 and Theorem 2 |
 | `PercolationClusterHomogenization/Proofs/Multiscale/` | Appendix A, Proposition A.2 |
