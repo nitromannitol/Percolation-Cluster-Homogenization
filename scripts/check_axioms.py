@@ -1461,6 +1461,7 @@ groups = {
          'Rigidity.Proofs.Cluster.centeredFiniteMeyersGood_subset_goodCubes',
          'Rigidity.Proofs.Cluster.exists_centeredFiniteMeyersGood_failure_bound',
          'Rigidity.Proofs.Cluster.exists_centeredFiniteMeyersGood_partition',
+         'Rigidity.Proofs.Cluster.GeneralDim.exists_centeredFiniteMeyersMinimalScales',
          'Rigidity.Proofs.Cluster.GeneralDim.geometricMeyersGood',
          'Rigidity.Proofs.Cluster.GeneralDim.partitionCube_subset_geometricMeyers',
          'Rigidity.Proofs.Cluster.GeneralDim.measurableSet_not_mem_geometricMeyersGood_local',

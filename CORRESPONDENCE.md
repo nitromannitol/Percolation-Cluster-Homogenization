@@ -1396,6 +1396,14 @@ cells contains the geometric partition cell at the same vertex. Identification
 with the paper's bare family and the minimal-scale comparison remain open.
 [Central-child stopping partition](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersPartition.lean)
 
+For each real moment exponent $t \geq 1$, the central-child partition has a
+nonnegative measurable scale with a stretched-exponential moment. Above
+that scale, the normalized $t$-moment of the cell sides is bounded on origin
+cubes of side $3^m$, and each cell meeting the cube has side at most
+$(3^m)^{d/(d+t)}$. The exponent and constant of the central-child test are
+chosen before $t$.
+[Central-child scale and moment bounds](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersMinimalScales.lean)
+
 ### Proposition 6.5, corrected strength
 
 [`cubeAhom_dirichlet_regularity_of_two_le`](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedDirichletRegularity.lean)
