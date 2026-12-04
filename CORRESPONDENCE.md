@@ -1407,6 +1407,12 @@ source's literal dilation and the identification of its bare family with this
 centered interpretation remain open.
 [Unshifted centered stopping partition](PercolationClusterHomogenization/Proofs/Cluster/UnshiftedCenteredFiniteMeyersPartition.lean)
 
+An auxiliary family tests every grandchild of each cube of scale at least
+four. The translated determining regions lie inside the centered triple
+of the testing cube. The auxiliary and unshifted families satisfy uniform
+all-scale failure bounds for the same test parameters.
+[Auxiliary family for the centered tests](PercolationClusterHomogenization/Proofs/Cluster/JointCenteredFiniteMeyersGood.lean)
+
 For each real moment exponent $t \geq 1$, the central-child partition has a
 nonnegative measurable scale with a stretched-exponential moment. Above
 that scale, the normalized $t$-moment of the cell sides is bounded on origin
