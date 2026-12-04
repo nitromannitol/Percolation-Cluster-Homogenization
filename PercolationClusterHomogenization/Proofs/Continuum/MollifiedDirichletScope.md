@@ -6,8 +6,8 @@ trace. The quantity controlled on the right is the discrete gradient norm
 `cubeGradNorm` at exponent `p`.
 
 The geometric–Meyers scale is not compared here with the original Meyers
-threshold used in the paper. The interior estimate assumes `1 ≤ l < m`; no
-specialization to `l = ceil(7m/8)` is asserted without its scale conditions.
+threshold used in the paper. The interior estimate assumes `1 ≤ l < m`.
+The boundary-scale specialization takes `l = ceil(7m/8)` for `m ≥ 8`.
 The proof converts the outer lattice-cardinality normalization to the
 Lebesgue average on each physical cube. The open and closed inner cubes give
 the same restricted Lebesgue measure.

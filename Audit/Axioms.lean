@@ -23,7 +23,7 @@ import PercolationClusterHomogenization.Proofs.Continuum.ForcedEquation
 import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourLpStochastic
 import PercolationClusterHomogenization.Proofs.Continuum.MollifiedGradientStochastic
 import PercolationClusterHomogenization.Proofs.Continuum.GeometricMeyersGradient
-import PercolationClusterHomogenization.Proofs.Continuum.MollifiedDirichletAverages
+import PercolationClusterHomogenization.Proofs.Continuum.MollifiedDirichletBoundaryScale
 import PercolationClusterHomogenization.Proofs.Continuum.AppendixAWeakPoincare
 import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourPointwise
 import PercolationClusterHomogenization.Proofs.Continuum.NormalizedEnergy
@@ -1531,6 +1531,8 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms PercolationClusterHomogenization.Continuum.volumeAveragePower_le_normalizedPower
 #print axioms PercolationClusterHomogenization.Continuum.triadic_inner_hessian_bound
 #print axioms Rigidity.Continuum.exists_mollifiedHomogenized_averages_geometricMeyers_scale
+#print axioms Rigidity.Continuum.seven_eighths_ceil_bounds
+#print axioms Rigidity.Continuum.exists_mollifiedHomogenized_averages_seven_eighths
 #print axioms Rigidity.Continuum.mollifiedCubeDatum_pointwise_le
 
 -- Scalar continuum Dirichlet estimates in Armstrong and Dario, Proposition 6.5

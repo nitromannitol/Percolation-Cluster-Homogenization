@@ -155,8 +155,9 @@ Both estimates are controlled by the norm of the datum gradient.
 
 For the mollified boundary datum, (6.21) and (6.22) hold above the common
 geometric–Meyers scale. Each estimate uses the Lebesgue volume of its own cube.
-The Hessian estimate uses the inner scale $1 \leq l < m$.
-[Gradient and Hessian estimates](PercolationClusterHomogenization/Proofs/Continuum/MollifiedDirichletAverages.lean)
+For $m \geq 8$, the Hessian estimate uses the paper’s inner scale
+$l=\lceil 7m/8\rceil$.
+[Gradient and Hessian estimates](PercolationClusterHomogenization/Proofs/Continuum/MollifiedDirichletBoundaryScale.lean)
 
 The zero-trace cube Meyers estimate with divergence-form forcing follows from
 interior and boundary ball estimates and the global Gehring theorem.

@@ -1441,6 +1441,8 @@ groups = {
          'PercolationClusterHomogenization.Continuum.volumeAveragePower_le_normalizedPower',
          'PercolationClusterHomogenization.Continuum.triadic_inner_hessian_bound',
          'Rigidity.Continuum.exists_mollifiedHomogenized_averages_geometricMeyers_scale',
+         'Rigidity.Continuum.seven_eighths_ceil_bounds',
+         'Rigidity.Continuum.exists_mollifiedHomogenized_averages_seven_eighths',
          'Rigidity.Continuum.mollifiedCubeDatum_pointwise_le'],
     'Scalar continuum Dirichlet estimates in Armstrong and Dario, Proposition 6.5':
         ['PercolationClusterHomogenization.Continuum.Point',
