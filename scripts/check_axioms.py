@@ -1437,6 +1437,10 @@ groups = {
          'Rigidity.Continuum.partitionCube_scale_le_geometricMeyers',
          'Rigidity.Continuum.partitionResolved_and_moment_of_geometricMeyers',
          'Rigidity.Continuum.exists_mollifiedBoundaryGradient_geometricMeyers_scale',
+         'PercolationClusterHomogenization.Continuum.restrict_openCube_eq_closed',
+         'PercolationClusterHomogenization.Continuum.volumeAveragePower_le_normalizedPower',
+         'PercolationClusterHomogenization.Continuum.triadic_inner_hessian_bound',
+         'Rigidity.Continuum.exists_mollifiedHomogenized_averages_geometricMeyers_scale',
          'Rigidity.Continuum.mollifiedCubeDatum_pointwise_le'],
     'Scalar continuum Dirichlet estimates in Armstrong and Dario, Proposition 6.5':
         ['PercolationClusterHomogenization.Continuum.Point',
