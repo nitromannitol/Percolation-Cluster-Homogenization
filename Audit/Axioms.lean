@@ -53,6 +53,7 @@ import PercolationClusterHomogenization.Proofs.Continuum.InteriorHessianEstimate
 import PercolationClusterHomogenization.Proofs.Continuum.CubeDivergenceMeyersLowDimension
 import PercolationClusterHomogenization.Proofs.Continuum.OneDimensionalMeyersValue
 import PercolationClusterHomogenization.Proofs.Continuum.HomogenizedDirichletRegularity
+import PercolationClusterHomogenization.Proofs.Continuum.DirichletExistence
 
 /-!
 # Axiom report
@@ -1713,6 +1714,34 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms PercolationClusterHomogenization.Continuum.oneDimensional_cubeDivergenceMeyers
 #print axioms PercolationClusterHomogenization.Continuum.cubeDivergenceMeyers_of_two_le
 #print axioms PercolationClusterHomogenization.Continuum.cubeAhom_dirichlet_regularity_of_two_le
+
+-- Existence and uniqueness of the weak Dirichlet solution, and the zero-trace Poincaré inequality
+#print axioms PercolationClusterHomogenization.Continuum.TestFunction.zero
+#print axioms PercolationClusterHomogenization.Continuum.TestFunction.add
+#print axioms PercolationClusterHomogenization.Continuum.testGraph_zero
+#print axioms PercolationClusterHomogenization.Continuum.testGraph_add
+#print axioms PercolationClusterHomogenization.Continuum.testGraph_mulSmooth_const
+#print axioms PercolationClusterHomogenization.Continuum.zeroTraceSubmodule
+#print axioms PercolationClusterHomogenization.Continuum.mem_zeroTraceSubmodule
+#print axioms PercolationClusterHomogenization.Continuum.isClosed_zeroTraceSubmodule
+#print axioms PercolationClusterHomogenization.Continuum.setIntegral_test_mul_partialDeriv
+#print axioms PercolationClusterHomogenization.Continuum.isWeakPartial_of_mem_zeroTraceSubmodule
+#print axioms PercolationClusterHomogenization.Continuum.norm_test_le_of_abs_coord_le
+#print axioms PercolationClusterHomogenization.Continuum.norm_le_of_mem_zeroTraceSubmodule
+#print axioms PercolationClusterHomogenization.Continuum.graphGradientL
+#print axioms PercolationClusterHomogenization.Continuum.graphGradientL_apply
+#print axioms PercolationClusterHomogenization.Continuum.norm_sq_eq_value_add_graphGradient
+#print axioms PercolationClusterHomogenization.Continuum.norm_le_graphGradient_of_mem_zeroTraceSubmodule
+#print axioms PercolationClusterHomogenization.Continuum.zeroTraceGradient
+#print axioms PercolationClusterHomogenization.Continuum.zeroTraceGradient_apply
+#print axioms PercolationClusterHomogenization.Continuum.IsWeakPartial.sub
+#print axioms PercolationClusterHomogenization.Continuum.WeakW1.subZeroTrace
+#print axioms PercolationClusterHomogenization.Continuum.graph_subZeroTrace
+#print axioms PercolationClusterHomogenization.Continuum.exists_sameTrace_isScalarHarmonic
+#print axioms PercolationClusterHomogenization.Continuum.graph_eq_of_sameTrace_isScalarHarmonic
+#print axioms PercolationClusterHomogenization.Continuum.ae_eq_of_sameTrace_isScalarHarmonic
+#print axioms PercolationClusterHomogenization.Continuum.exists_sameTrace_isHomogenizedHarmonic
+#print axioms PercolationClusterHomogenization.Continuum.ae_eq_of_sameTrace_isHomogenizedHarmonic
 
 -- The scalar interior Hessian estimate for Proposition 6.5 and its analytic lemmas
 #print axioms PercolationClusterHomogenization.Continuum.isOpen_openCube

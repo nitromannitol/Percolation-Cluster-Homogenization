@@ -1517,6 +1517,26 @@ difference bounds that energy by the energy of the datum. The cube has
 side $3^m-1$, so its volume divided by $N_m$ is at most one. This gives
 the normalized comparison between the $L^2$ and $L^t$ gradient norms.
 
+### The homogenized Dirichlet solution
+
+The paper takes $v$ in Proposition 6.5 and $u_{\mathrm{hom}}$ in Theorem 1 to be
+the solution of the Dirichlet problem. For supercritical unit-bond percolation
+in dimension at least two, every datum $f\in H^1(Q)$ on a triadic open cube has
+a graph $v$ with $v-f$ in the zero-trace closure that solves the homogenized
+equation against every zero-trace graph, and two such graphs agree almost
+everywhere with their gradients.
+[`exists_sameTrace_isHomogenizedHarmonic`, `ae_eq_of_sameTrace_isHomogenizedHarmonic`](PercolationClusterHomogenization/Proofs/Continuum/DirichletExistence.lean)
+The scalar forms hold on every domain of bounded width in one coordinate.
+Integration by parts against $x_i-c$ gives
+$\|\varphi\|_{L^2}^2=-2\int(x_i-c)\varphi\,\partial_i\varphi$ for supported
+tests, hence $\|\varphi\|_{L^2}\le 2R\|\partial_i\varphi\|_{L^2}$ when
+$|x_i-c|\le R$ on the domain, and the inequality passes to the zero-trace
+closure.
+[Zero-trace Poincaré inequality](PercolationClusterHomogenization/Proofs/Continuum/ZeroTracePoincare.lean)
+The zero-trace gradients therefore form a closed subspace of the $L^2$
+gradient fields, and the solution subtracts from the datum the zero-trace
+graph whose gradient is the orthogonal projection of the datum gradient.
+
 ## Lemma 7.1 and the order-zero regularity in dimension two from Theorem 1
 
 Lemma 7.1 of Armstrong and Dario, the harmonic approximation of the coarsening `[u]_𝒫` on the balls of the
