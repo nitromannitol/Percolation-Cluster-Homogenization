@@ -1523,6 +1523,8 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Proofs.Cluster.centeredTripleGood_iff_mem_goodCubes
 #print axioms Rigidity.Proofs.Cluster.roundedCenteredThreeQuarter_eq
 #print axioms Rigidity.Proofs.Cluster.centeredTripleGood_iff_roundedCentered
+#print axioms Rigidity.Proofs.Cluster.lower_corner_testCube_disagrees
+#print axioms Rigidity.Proofs.Cluster.lower_corner_triple_disagrees
 #print axioms Rigidity.Proofs.Cluster.GeneralDim.geometricMeyersGood
 #print axioms Rigidity.Proofs.Cluster.GeneralDim.partitionCube_subset_geometricMeyers
 #print axioms Rigidity.Proofs.Cluster.GeneralDim.measurableSet_not_mem_geometricMeyersGood_local

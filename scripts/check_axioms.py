@@ -1432,6 +1432,8 @@ groups = {
          'Rigidity.Proofs.Cluster.centeredTripleGood_iff_mem_goodCubes',
          'Rigidity.Proofs.Cluster.roundedCenteredThreeQuarter_eq',
          'Rigidity.Proofs.Cluster.centeredTripleGood_iff_roundedCentered',
+         'Rigidity.Proofs.Cluster.lower_corner_testCube_disagrees',
+         'Rigidity.Proofs.Cluster.lower_corner_triple_disagrees',
          'Rigidity.Proofs.Cluster.GeneralDim.geometricMeyersGood',
          'Rigidity.Proofs.Cluster.GeneralDim.partitionCube_subset_geometricMeyers',
          'Rigidity.Proofs.Cluster.GeneralDim.measurableSet_not_mem_geometricMeyersGood_local',

@@ -1338,20 +1338,20 @@ used for the datum.
 A formal comparison between this threshold and the paper's scale for the
 Meyers partition $\mathcal Q$ remains open.
 
-The Meyers test uses goodness of a triple. Under the convention that dilation
-is about the geometric center, with rounded side length and left-closed,
-right-open endpoints, the centered triple is an integer translate and its
-three-quarter test selections agree with the existing selections, including
-for its children. Goodness is tested by pulling the configuration back along
-that translation; it agrees with `goodCubes` for base scale at least two.
-The paper (AD18.tex:404–408) instead literally calls the lower corner the
-center: for the scale-two origin cube `[-4,5)^2`, its rounded three-quarter
-cube is `[-4,2)^2`, while the centered convention gives `[-3,3)^2`. Likewise,
-the literal triple of `[-1,2)^2` is `[-1,8)^2`, while the geometrically
-centered triple is `[-4,5)^2`. The source does not settle the convention
-used here, and goodness off the triadic grid needs an interpretation. The bare
-paper family and its stochastic threshold are not identified with these
-constructions. The harmonic and energy conditions also remain separate.
+The geometric-center construction rounds the side length and uses left-closed,
+right-open intervals. For this construction, translating the center to the
+origin identifies the triple and its three-quarter test regions, including
+those of its children. The goodness predicate tests the translated
+configuration at the origin. It agrees with `goodCubes` in that configuration
+when the base scale is at least two.
+
+AD18.tex lines 404–408 call the lower corner the center. Applying that rule
+to `[-4,5)^2` gives the three-quarter cube `[-4,2)^2`. Geometric centering gives
+`[-3,3)^2`. The singleton at `(-4,0)` distinguishes the test selections.
+The two readings of the triple of `[-1,2)^2` give `[-1,8)^2` and `[-4,5)^2`,
+respectively. The source interpretation of dilation and goodness for triples
+off the triadic grid remains unresolved, as do the harmonic component,
+energy estimate, and threshold comparison.
 [Centered triple and its three-quarter test regions](PercolationClusterHomogenization/Proofs/Cluster/CenteredThreeQuarter.lean)
 
 ### Proposition 6.5, corrected strength
