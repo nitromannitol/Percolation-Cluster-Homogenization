@@ -19,9 +19,9 @@ namespace Rigidity.Continuum
 /-- The mollified Dirichlet solution satisfies the gradient and interior Hessian
 estimates in physical cube averages above the common geometric–Meyers scale. -/
 theorem exists_mollifiedHomogenized_averages_geometricMeyers_scale
-    {d : ℕ} [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
-    (hpc : criticalProbability d < (prob : ℝ)) {p : ℝ} (hp : 2 < p) (ρ : CellKernel d) :
+    {d : ℕ} [NeZero d] (hd : 2 ≤ d) {p : ℝ} (hp : 2 < p) :
     ∃ r : ℝ, 2 < r ∧ r < (p + 2) / 2 ∧ ∃ C : ℝ≥0∞, C < ⊤ ∧
+    ∀ (prob : unitInterval), criticalProbability d < (prob : ℝ) → ∀ (ρ : CellKernel d),
     ∃ ε CM K s θ : ℝ, 0 < ε ∧ 0 ≤ CM ∧ 1 ≤ K ∧ 0 < s ∧ 0 < θ ∧
       ∃ M : Configuration d → ℝ, Measurable M ∧ (∀ ω, 0 ≤ M ω) ∧ IsOsBond d prob M s θ ∧
         ∀ᵐ ω ∂latticeBondLaw d prob, ∃ hP : PartitionEvent ω,
@@ -51,11 +51,13 @@ theorem exists_mollifiedHomogenized_averages_geometricMeyers_scale
                   ENNReal.ofReal ((3 : ℝ) ^ l) *
                     volumeAveragePower (openCube innerCorner side) 2 (hessMagnitude h.hess) ≤
                   C * ENNReal.ofReal (K * cubeGradNorm ω m p u) := by
-  obtain ⟨r, hr, hrt, C, hC, ε, CM, K, s, θ, hε, hCM, hK, hs, hθ,
-    M, hMm, hM0, hMos, hM⟩ :=
-    exists_mollifiedHomogenized_regularity_geometricMeyers_scale hd hpc hp ρ
-  refine ⟨r, hr, hrt, (2 : ℝ≥0∞) ^ d * 3 * C, by finiteness,
-    ε, CM, K, s, θ, hε, hCM, hK, hs, hθ, M, hMm, hM0, hMos, ?_⟩
+  obtain ⟨r, hr, hrt, C, hC, hregularity⟩ :=
+    exists_mollifiedHomogenized_regularity_geometricMeyers_scale hd hp
+  refine ⟨r, hr, hrt, (2 : ℝ≥0∞) ^ d * 3 * C, by finiteness, ?_⟩
+  intro prob hpc ρ
+  obtain ⟨ε, CM, K, s, θ, hε, hCM, hK, hs, hθ, M, hMm, hM0, hMos, hM⟩ :=
+    hregularity prob hpc ρ
+  refine ⟨ε, CM, K, s, θ, hε, hCM, hK, hs, hθ, M, hMm, hM0, hMos, ?_⟩
   filter_upwards [hM] with ω hω
   obtain ⟨hP, hQ, hscales⟩ := hω
   refine ⟨hP, hQ, fun m hm => ?_⟩
