@@ -182,8 +182,8 @@ three-quarter cubes. -/
 def TriadicCube.wellConnectedCubes (ω : Configuration d) : Set (TriadicCube d) :=
   {Q | 2 ≤ Q.scale ∧ Q.wellConnectedIn Q.threeQuarterCube.vertices ω}
 
-/-- The good cubes (Armstrong and Dario, Definition 2.6): a cube is good when it and all its
-children are well-connected cubes of scale at least two. -/
+/-- A cube belongs to the good family when it and all its children have scale at least two
+and are well-connected relative to the rounded half-open cubes at their geometric centers. -/
 def TriadicCube.goodCubes (ω : Configuration d) : Set (TriadicCube d) :=
   goodOfWellConnected (wellConnectedCubes ω)
 

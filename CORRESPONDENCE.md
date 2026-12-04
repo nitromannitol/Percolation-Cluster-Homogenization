@@ -44,7 +44,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Lemma 2.3 | `Rigidity.Percolation.exceptionalScale_exp_moment` | a related event-tail formulation of the exceptional-scale moment bound |
 | Proposition 2.4 | `Rigidity.Percolation.exists_minimalScale`, `Rigidity.Percolation.exists_minimalScale_general`, `Rigidity.Proofs.Cluster.exists_planar_minimalScale`, `Rigidity.Dirichlet.cubeMinimalScales_holds`, `Rigidity.Proofs.Cluster.planarMinimalScales_holds` | The first two declarations use natural moment exponents and a strict threshold. The planar local-family variant has a non-strict threshold. The last two use real moment exponents and a non-strict threshold for the good-cube and planar partitions. They sum over the cube and give some positive stretched-exponential exponent. AD sum over the partition closure and specify a range of exponents. |
 | Definition 2.5 | `Rigidity.Percolation.CrossableRegion`, `Rigidity.Percolation.HasCrossingComponent`, `Rigidity.Percolation.TriadicCube.crossingCluster` | Reachability across prescribed discrete faces and the union of all crossing components. |
-| Definition 2.6 | `Rigidity.Percolation.TriadicCube.wellConnectedCubes`, `Rigidity.Percolation.TriadicCube.goodCubes` | Rounded discrete test regions and coordinate diameters. The Lean good cubes have side at least 27. AD require side at least 3. |
+| Definition 2.6 | `Rigidity.Percolation.TriadicCube.wellConnectedCubes`, `Rigidity.Percolation.TriadicCube.goodCubes` | The repository uses a rounded half-open region at the geometric center and good cubes have side at least 27. AD specify side at least 3. Identification of the two families remains open. |
 | Lemma 2.7 | `Rigidity.Percolation.exists_measure_not_mem_goodCubes_le` | every `d` |
 | Lemma 2.8 | `Rigidity.Percolation.TriadicCube.reachable_of_mem_goodCubes` | every `d` |
 | Definition 2.9 | `Rigidity.Percolation.PartitionEvent`, `Rigidity.Percolation.partitionCube` | The maximal stopping partition almost surely. The cube function uses the singleton cube when no maximal stopping cube contains the vertex. |
@@ -388,12 +388,12 @@ inequalities of §3, with the Sobolev inequality on the cluster (AD, Proposition
 
 | Lean declaration | Statement |
 | --- | --- |
-| [`Rigidity.Percolation.partition_estimates`](PercolationClusterHomogenization/Proofs/Partition/AlmostSure.lean) | AD Proposition 2.1 for the good cubes: almost surely every vertex lies in exactly one maximal stopping cube `□_𝒫(x)` of the partition `𝒫`, `E[exp(size(□_𝒫(x))/θ)] ≤ 2` for every vertex `x`, and the partition is approximately local. |
+| [`Rigidity.Percolation.partition_estimates`](PercolationClusterHomogenization/Proofs/Partition/AlmostSure.lean) | For the repository family, almost surely every vertex lies in exactly one maximal stopping cube `□_𝒫(x)` of the partition `𝒫`, `E[exp(size(□_𝒫(x))/θ)] ≤ 2` for every vertex `x`, and the partition is approximately local. |
 | [`Rigidity.Percolation.partition_estimates_general`](PercolationClusterHomogenization/Proofs/Partition/GeneralPartition.lean) | AD Proposition 2.1 for any random collection of good cubes whose failure probabilities are at most `C exp(−c 3^{ns})`, with `E[exp((size/θ)^s)] ≤ 2`. |
-| [`Rigidity.Percolation.exists_minimalScale`](PercolationClusterHomogenization/Proofs/Partition/MinimalScaleCombined.lean) | AD Proposition 2.4 for `𝒫`: for every `t ∈ ℕ` there are `C` and a measurable random scale `M`, finite almost surely, with a stretched exponential moment such that, almost surely, `M < 3ᵐ` implies `Λ_t(□_m) ≤ C` and that every vertex of `□_m` lies in a partition cube of size at most `3^{dm/(d+t)}`. |
+| [`Rigidity.Percolation.exists_minimalScale`](PercolationClusterHomogenization/Proofs/Partition/MinimalScaleCombined.lean) | For the repository partition `𝒫`, for every `t ∈ ℕ` there are `C` and a measurable random scale `M`, finite almost surely, with a stretched exponential moment such that, almost surely, `M < 3ᵐ` implies `Λ_t(□_m) ≤ C` and that every vertex of `□_m` lies in a partition cube of size at most `3^{dm/(d+t)}`. |
 | [`Rigidity.Percolation.exists_minimalScale_general`](PercolationClusterHomogenization/Proofs/Partition/GeneralPartition.lean) | AD Proposition 2.4 for a random collection of good cubes satisfying AD (2.1) and (2.2) with `0 < s ≤ 1`. |
-| [`Rigidity.Percolation.exists_measure_not_mem_goodCubes_le`](PercolationClusterHomogenization/Proofs/Partition/AlmostSure.lean) | AD Lemma 2.7: a triadic cube of scale `n` fails to be good with probability at most `C exp(−c 3ⁿ)`. |
-| [`Rigidity.Percolation.TriadicCube.reachable_of_mem_goodCubes`](PercolationClusterHomogenization/Proofs/Partition/Adjacent.lean) | AD Lemma 2.8: the crossing clusters of two good cubes containing lattice neighbours, whose scales are equal or differ by one, are joined by an open path inside the union of the two cubes. |
+| [`Rigidity.Percolation.exists_measure_not_mem_goodCubes_le`](PercolationClusterHomogenization/Proofs/Partition/AlmostSure.lean) | For the repository family, a triadic cube of scale `n` fails to be good with probability at most `C exp(−c 3ⁿ)`. |
+| [`Rigidity.Percolation.TriadicCube.reachable_of_mem_goodCubes`](PercolationClusterHomogenization/Proofs/Partition/Adjacent.lean) | For the repository family, the crossing clusters of two good cubes containing lattice neighbours, whose scales are equal or differ by one, are joined by an open path inside the union of the two cubes. |
 | [`Rigidity.Percolation.reachable_partitionAnchor_of_walk`](PercolationClusterHomogenization/Proofs/Partition/Paths.lean) | AD Corollary 2.10: along every lattice walk from `x` to `y`, the anchors of `□_𝒫(x)` and `□_𝒫(y)` are joined by an open path inside the union of the partition cubes of the vertices of the walk. |
 | [`Rigidity.Percolation.partition_sum_abs_sub_coarseAnchor_rpow_le`](PercolationClusterHomogenization/Proofs/Cluster/PartitionCoarseData.lean) | AD Lemma 3.2 on a triadic cube `U` resolved by the partition, for `1 ≤ s < ∞`: `Σ_{x ∈ C_*(U)} \|w(x) − [w]_𝒫(x)\|^s ≤ C^s Σ_{z ∈ C_*(U)} 3^{sdρ(z)} \|∇w 1_{𝐚≠0}\|^s(z)`, with `ρ(z) ≥ scale(□_𝒫(z))` the reach scale. |
 | [`Rigidity.Percolation.partition_sum_gradNormIn_coarseAnchor_rpow_le`](PercolationClusterHomogenization/Proofs/Cluster/PartitionCoarseData.lean) | AD Lemma 3.3 on a resolved cube `U`, for `1 ≤ s < ∞`: `Σ_{x ∈ U} \|∇[w]_𝒫\|^s(x) ≤ C^s Σ_{z ∈ C_*(U)} size(□_𝒫(z))^{sd−1} \|∇w 1_{𝐚≠0}\|^s(z)`. |
@@ -417,15 +417,16 @@ are in [`PercolationClusterHomogenization/Proofs/Partition/`](PercolationCluster
 [`PercolationClusterHomogenization/Proofs/Cluster/`](PercolationClusterHomogenization/Proofs/Cluster/).
 
 1. **Good cubes and the partition** (`CrossingCluster.lean`, `Adjacent.lean`, `PartitionCube.lean`,
-   `AlmostSure.lean`, `GeneralPartition.lean`, `Measurability.lean`, `GoodCubesLocal.lean`). A
-   triadic cube of scale at least two is well-connected when it is well-connected relative to its
-   rounded three-quarter cube, the notion of the proof of Proposition 2.3; its crossing cluster
-   `C_*(Q)` is the union of the open components of `Q` meeting all its faces (AD, Definition 2.5),
-   which is then the component of a root. A cube is good when it and its children are well-connected
-   (AD, Definition 2.6). Proposition 2.3 bounds the probability that a cube is not good (AD,
-   Lemma 2.7), and the stopping-time construction of AD gives the partition `𝒫` into maximal good
-   cubes, with its exponential moments, its approximate locality and the measurability of its
-   cubes and anchors (AD, Proposition 2.1, for `𝒫` and for a general collection of good cubes).
+   `AlmostSure.lean`, `GeneralPartition.lean`, `Measurability.lean`, `GoodCubesLocal.lean`). The
+   repository tests well-connectedness in a half-open region of rounded three-quarter side,
+   placed at the geometric center. A good cube and each of its children pass those tests and
+   have scale at least two, so good cubes have side at least 27. Its crossing cluster `C_*(Q)`
+   is the union of the open components of `Q` meeting all its faces, which is then the
+   component of a root. The repository family has exponentially small failure probabilities.
+   Applying the stopping construction of AD Proposition 2.1 gives the partition `𝒫` and its
+   exponential moments, approximate locality, and measurable cubes and anchors.
+   Identification of this family with AD Definition 2.6 remains open. See the
+   [dilation conventions](#continuum-lemma-64).
 2. **Paths** (`Adjacent.lean`, `Paths.lean`, `Resolved.lean`, `Local.lean`, `SetCluster.lean`). Two
    good cubes of comparable scales containing lattice neighbours have joined crossing clusters
    (AD, Lemma 2.8), which joins the anchors of the partition cubes along every lattice walk (AD,
