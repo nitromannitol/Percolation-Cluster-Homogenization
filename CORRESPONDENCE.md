@@ -1413,6 +1413,13 @@ of the testing cube. The auxiliary and unshifted families satisfy uniform
 all-scale failure bounds for the same test parameters.
 [Auxiliary family for the centered tests](PercolationClusterHomogenization/Proofs/Cluster/JointCenteredFiniteMeyersGood.lean)
 
+At each vertex of a cube stable for this auxiliary family, both centered
+stopping constructions have maximal cubes. Their sides are bounded by
+the side of the auxiliary cube. This uses preservation of influence
+under taking parents and the corresponding stability of children and
+grandchildren.
+[Comparison of centered stopping cubes](PercolationClusterHomogenization/Proofs/Cluster/JointCenteredFiniteMeyersTransfer.lean)
+
 For each real moment exponent $t \geq 1$, the central-child partition has a
 nonnegative measurable scale with a stretched-exponential moment. Above
 that scale, the normalized $t$-moment of the cell sides is bounded on origin
