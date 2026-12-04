@@ -1537,6 +1537,24 @@ The zero-trace gradients therefore form a closed subspace of the $L^2$
 gradient fields, and the solution subtracts from the datum the zero-trace
 graph whose gradient is the orthogonal projection of the datum gradient.
 
+The paper treats $u_{\mathrm{hom}}$ as a classical $\overline{\mathbf a}$-harmonic
+function. The homogenized solution agrees almost everywhere on the open cube
+with a function that is smooth there and has vanishing Laplacian.
+[`exists_sameTrace_isHomogenizedHarmonic_smooth`](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedSolutionSmooth.lean)
+This is Weyl's lemma for the scalar equation on open sets of finite measure.
+[Weyl's lemma](PercolationClusterHomogenization/Proofs/Continuum/WeylLemma.lean)
+Its proof uses a mean value property for radial kernels $z\mapsto G'(|z|^2)$
+with $G$ smooth and vanishing on $[r^2,\infty)$: differentiating
+$s\mapsto\int H(x-sz)G'(|z|^2)\,dz$ and integrating by parts against
+$G(|z|^2)$ gives the derivative $-\tfrac s2\int\Delta H(x-sz)G(|z|^2)\,dz$.
+[Radial mean value property](PercolationClusterHomogenization/Proofs/Continuum/RadialMeanValue.lean)
+For a normalized radial kernel $\rho$ of radius $r$ and a normalized bump $\varphi$
+of radius at most $r$, the mean value property for the harmonic mollification
+$v\star\varphi$ and the identity $(v\star\varphi)\star\rho=(v\star\rho)\star\varphi$
+give $(v\star\varphi)(x)=((v\star\rho)\star\varphi)(x)$ when the closed ball of
+radius $2r$ about $x$ lies in the set. As $\varphi$ shrinks, the left side tends
+to $v(x)$ almost everywhere and the right side to $(v\star\rho)(x)$.
+
 ## Lemma 7.1 and the order-zero regularity in dimension two from Theorem 1
 
 Lemma 7.1 of Armstrong and Dario, the harmonic approximation of the coarsening `[u]_𝒫` on the balls of the
