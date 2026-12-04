@@ -1355,6 +1355,12 @@ the triadic grid in the source, and the original threshold comparison,
 remain open.
 [Centered triple and its three-quarter test regions](PercolationClusterHomogenization/Proofs/Cluster/CenteredThreeQuarter.lean)
 
+The centered goodness event is measurable using the edges in the translated
+threefold enlargement of the triple. For base scales at least two its failure
+probability is bounded by $C\exp(-c\,3^k)$ uniformly in the center, under the
+supercritical unit-bond law.
+[Centered triple failure bound](PercolationClusterHomogenization/Proofs/Cluster/CenteredTripleGoodTail.lean)
+
 For the centered-triple construction in positive dimension and at positive
 base scale, a well-connected root determines a finite open component.
 That component contains the base crossing cluster and equals the reachable
