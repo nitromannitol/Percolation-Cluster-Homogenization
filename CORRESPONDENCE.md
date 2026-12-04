@@ -1375,9 +1375,11 @@ also vanishes.
 The centered finite test combines the geometric guard with the root estimate
 for every harmonic function on the component identified by the base crossing
 cluster. Its failure has a uniform stretched-exponential outer-measure bound
-at base scales at least two. The locality and measurability of the combined
-test, its stopping partition, and the comparison with the paper's original
-threshold remain open.
+at base scales at least two. In positive dimension and at positive base scale,
+the test is measurable using open edges with both endpoints in the translated
+threefold enlargement of the centered triple. The stopping partition and the
+comparison with the paper's original threshold remain open.
+[Local measurability of the centered finite test](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersMeasurable.lean)
 [Centered finite test and failure bound](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersTail.lean)
 
 ### Proposition 6.5, corrected strength
