@@ -1404,6 +1404,12 @@ $(3^m)^{d/(d+t)}$. The exponent and constant of the central-child test are
 chosen before $t$.
 [Central-child scale and moment bounds](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersMinimalScales.lean)
 
+Containment of the geometric cells transfers the moment and size bounds to
+the partition used to construct the boundary datum. In particular, above
+the central-child minimal scale the actual mollification satisfies the
+normalized gradient bound in Lemma 6.4 (iii) for $2 \leq s \leq (p+2)/2$.
+[Gradient bound at the central-child scale](PercolationClusterHomogenization/Proofs/Continuum/CenteredFiniteMeyersGradient.lean)
+
 ### Proposition 6.5, corrected strength
 
 [`cubeAhom_dirichlet_regularity_of_two_le`](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedDirichletRegularity.lean)
