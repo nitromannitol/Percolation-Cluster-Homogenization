@@ -1350,10 +1350,21 @@ AD18.tex lines 404–408 call the lower corner the center. Applying that rule
 to `[-4,5)^2` gives the three-quarter cube `[-4,2)^2`. Geometric centering gives
 `[-3,3)^2`. The singleton at `(-4,0)` distinguishes the test selections.
 The two readings of the triple of `[-1,2)^2` give `[-1,8)^2` and `[-4,5)^2`,
-respectively. The source interpretation of dilation and goodness for triples
-off the triadic grid remains unresolved, as do the harmonic component,
-energy estimate, and threshold comparison.
+respectively. The interpretation of dilation and goodness for triples off
+the triadic grid in the source, and the original threshold comparison,
+remain open.
 [Centered triple and its three-quarter test regions](PercolationClusterHomogenization/Proofs/Cluster/CenteredThreeQuarter.lean)
+
+For the centered-triple construction in positive dimension and at positive
+base scale, a well-connected root determines a finite open component.
+That component contains the base crossing cluster and equals the reachable
+set of any vertex of that cluster. Under the repository's `MeyersCube`
+estimate, the centered root-form bound uses harmonicity on the open interior
+of this component, the base crossing cluster in the numerator, and the
+component in the denominator. Each average is normalized by the cardinality
+of its ambient cube. If the denominator energy vanishes, the numerator
+also vanishes.
+[Finite component Meyers estimate](PercolationClusterHomogenization/Proofs/Cluster/FiniteClusterMeyersBridge.lean)
 
 ### Proposition 6.5, corrected strength
 
