@@ -39,7 +39,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Theorem 2 (ii), `k = 1` | `Rigidity.Proofs.Regularity.planarCorrectedPlaneExistenceTwo_of_sublinearL2Ae`, `Rigidity.Proofs.Regularity.GeneralDim.correctedPlaneExistence_holds`, `Rigidity.Proofs.Regularity.correctorSublinearL2At_holds`, `Rigidity.Proofs.Regularity.GeneralDim.correctorSublinearL2Ae_holds` | `d = 2`, the corrected planes from the sublinearity (1.18); every `d ≥ 2` with no hypothesis, the corrected planes and (1.18) with a minimal scale of class `O_s` |
 | Remark 1.1, (1.22) | `Rigidity.Proofs.Regularity.GeneralDim.correctorOscSublinear_holds` | every `d ≥ 2` with no hypothesis, in the oscillation form |
 | Theorem 2 (i), `k = 1` | `Rigidity.Proofs.Regularity.orderOneGlobalApproximation_holds`, `Rigidity.Proofs.Regularity.GeneralDim.orderOneDimension_le`, `Rigidity.Proofs.Regularity.GeneralDim.supercriticalBondCorrectorInput_holds` | (1.17) for `d ≥ 2` and a fixed unit-conductance Bernoulli law with `𝔭_c(d) < p < 1`. One affine polynomial works at every radius above the random scale, where the cluster ball is nonempty. The tail exponent may depend on the law. The degree-one dimension bound and qualitative corrected-plane description are also recorded. |
-| Proposition 2.1 | `Rigidity.Percolation.partition_estimates`, `Rigidity.Percolation.partition_estimates_general` | every `d`; the partition into good cubes, and for any family of good cubes with stretched exponential failure bounds |
+| Proposition 2.1 | `Rigidity.Percolation.partition_estimates`, `Rigidity.Percolation.partition_estimates_general` | The repository partition and a general construction for measurable families with stretched-exponential failure probabilities. The general result bounds the discrepancy with the restricted construction. |
 | Lemma 2.2 | `Rigidity.Percolation.partition_estimates_general` | Discrepancy probability for the local partition. The stated moment exponent in (2.8) fails for `1<t′<d` in the general scheme. |
 | Lemma 2.3 | `Rigidity.Percolation.exceptionalScale_exp_moment` | a related event-tail formulation of the exceptional-scale moment bound |
 | Proposition 2.4 | `Rigidity.Percolation.exists_minimalScale`, `Rigidity.Percolation.exists_minimalScale_general`, `Rigidity.Proofs.Cluster.exists_planar_minimalScale`, `Rigidity.Dirichlet.cubeMinimalScales_holds`, `Rigidity.Proofs.Cluster.planarMinimalScales_holds` | The first two declarations use natural moment exponents and a strict threshold. The planar local-family variant has a non-strict threshold. The last two use real moment exponents and a non-strict threshold for the good-cube and planar partitions. They sum over the cube and give some positive stretched-exponential exponent. AD sum over the partition closure and specify a range of exponents. |
@@ -389,12 +389,12 @@ inequalities of §3, with the Sobolev inequality on the cluster (AD, Proposition
 | Lean declaration | Statement |
 | --- | --- |
 | [`Rigidity.Percolation.partition_estimates`](PercolationClusterHomogenization/Proofs/Partition/AlmostSure.lean) | For the repository family, almost surely every vertex lies in exactly one maximal stopping cube `□_𝒫(x)` of the partition `𝒫`, `E[exp(size(□_𝒫(x))/θ)] ≤ 2` for every vertex `x`, and the partition is approximately local. |
-| [`Rigidity.Percolation.partition_estimates_general`](PercolationClusterHomogenization/Proofs/Partition/GeneralPartition.lean) | AD Proposition 2.1 for any random collection of good cubes whose failure probabilities are at most `C exp(−c 3^{ns})`, with `E[exp((size/θ)^s)] ≤ 2`. |
+| [`Rigidity.Percolation.partition_estimates_general`](PercolationClusterHomogenization/Proofs/Partition/GeneralPartition.lean) | For a measurable random family with failure probabilities at most `C exp(−c 3^{ns})`, gives almost-sure unique maximal stopping cubes, `E[exp((size/θ)^s)] ≤ 2`, and a probability bound for disagreement with the construction restricted to a box. Local-environment measurability of the restricted construction requires locality of the good-cube events. |
 | [`Rigidity.Percolation.exists_minimalScale`](PercolationClusterHomogenization/Proofs/Partition/MinimalScaleCombined.lean) | For the repository partition `𝒫`, for every `t ∈ ℕ` there are `C` and a measurable random scale `M`, finite almost surely, with a stretched exponential moment such that, almost surely, `M < 3ᵐ` implies `Λ_t(□_m) ≤ C` and that every vertex of `□_m` lies in a partition cube of size at most `3^{dm/(d+t)}`. |
 | [`Rigidity.Percolation.exists_minimalScale_general`](PercolationClusterHomogenization/Proofs/Partition/GeneralPartition.lean) | AD Proposition 2.4 for a random collection of good cubes satisfying AD (2.1) and (2.2) with `0 < s ≤ 1`. |
 | [`Rigidity.Percolation.exists_measure_not_mem_goodCubes_le`](PercolationClusterHomogenization/Proofs/Partition/AlmostSure.lean) | For the repository family, a triadic cube of scale `n` fails to be good with probability at most `C exp(−c 3ⁿ)`. |
 | [`Rigidity.Percolation.TriadicCube.reachable_of_mem_goodCubes`](PercolationClusterHomogenization/Proofs/Partition/Adjacent.lean) | For the repository family, the crossing clusters of two good cubes containing lattice neighbours, whose scales are equal or differ by one, are joined by an open path inside the union of the two cubes. |
-| [`Rigidity.Percolation.reachable_partitionAnchor_of_walk`](PercolationClusterHomogenization/Proofs/Partition/Paths.lean) | AD Corollary 2.10: along every lattice walk from `x` to `y`, the anchors of `□_𝒫(x)` and `□_𝒫(y)` are joined by an open path inside the union of the partition cubes of the vertices of the walk. |
+| [`Rigidity.Percolation.reachable_partitionAnchor_of_walk`](PercolationClusterHomogenization/Proofs/Partition/Paths.lean) | For the repository partition, along every lattice walk from `x` to `y`, the anchors of `□_𝒫(x)` and `□_𝒫(y)` are joined by an open path inside the union of the partition cubes of the vertices of the walk. |
 | [`Rigidity.Percolation.partition_sum_abs_sub_coarseAnchor_rpow_le`](PercolationClusterHomogenization/Proofs/Cluster/PartitionCoarseData.lean) | AD Lemma 3.2 on a triadic cube `U` resolved by the partition, for `1 ≤ s < ∞`: `Σ_{x ∈ C_*(U)} \|w(x) − [w]_𝒫(x)\|^s ≤ C^s Σ_{z ∈ C_*(U)} 3^{sdρ(z)} \|∇w 1_{𝐚≠0}\|^s(z)`, with `ρ(z) ≥ scale(□_𝒫(z))` the reach scale. |
 | [`Rigidity.Percolation.partition_sum_gradNormIn_coarseAnchor_rpow_le`](PercolationClusterHomogenization/Proofs/Cluster/PartitionCoarseData.lean) | AD Lemma 3.3 on a resolved cube `U`, for `1 ≤ s < ∞`: `Σ_{x ∈ U} \|∇[w]_𝒫\|^s(x) ≤ C^s Σ_{z ∈ C_*(U)} size(□_𝒫(z))^{sd−1} \|∇w 1_{𝐚≠0}\|^s(z)`. |
 | [`Rigidity.Percolation.exists_partition_sum_rpow_le_of_latticeSobolevOn`](PercolationClusterHomogenization/Proofs/Cluster/PartitionSobolev.lean) | AD Proposition 3.4 on a resolved cube `U`, for `1 ≤ t ≤ s` and `w` of mean zero on `C_*(U)`, given the Sobolev inequality `Σ_U \|f − (f)_U\|^s ≤ S (Σ_U \|∇f\|^t)^{s/t}` of the lattice cube: `Σ_{C_*(U)} \|w\|^s ≤ K (Σ_{z ∈ C_*(U)} 3^{tdρ(z)} \|∇w 1_{𝐚≠0}\|^t(z))^{s/t}`. |
@@ -427,10 +427,10 @@ are in [`PercolationClusterHomogenization/Proofs/Partition/`](PercolationCluster
    exponential moments, approximate locality, and measurable cubes and anchors.
    Identification of this family with AD Definition 2.6 remains open. See the
    [dilation conventions](#continuum-lemma-64).
-2. **Paths** (`Adjacent.lean`, `Paths.lean`, `Resolved.lean`, `Local.lean`, `SetCluster.lean`). Two
-   good cubes of comparable scales containing lattice neighbours have joined crossing clusters
-   (AD, Lemma 2.8), which joins the anchors of the partition cubes along every lattice walk (AD,
-   Corollary 2.10). On a cube `U` resolved by the partition (every partition cube meeting `U` lies in
+2. **Paths** (`Adjacent.lean`, `Paths.lean`, `Resolved.lean`, `Local.lean`, `SetCluster.lean`).
+   The repository-family analogue of AD Lemma 2.8 joins the crossing clusters of two good
+   cubes of comparable scales containing lattice neighbours. It yields the connection of
+   the repository partition anchors along every lattice walk, corresponding to AD Corollary 2.10. On a cube `U` resolved by the partition (every partition cube meeting `U` lies in
    `U`), every vertex of `C_*(U)` is joined to the anchor of its partition cube by an open path inside
    `C_*(U)` and the `⌈s/10⌉`-neighbourhood of that cube of side `s`.
 3. **Minimal scales** (`MinimalScale*.lean`, `Lambda*.lean`, `BadCubes.lean`, `PartitionSize.lean`,
@@ -440,7 +440,7 @@ are in [`PercolationClusterHomogenization/Proofs/Partition/`](PercolationCluster
 4. **Coarsening** (`Rigidity/Proofs/Cluster/`: `CoarseData.lean`, `CoarseInequalities.lean`,
    `CoarseNear.lean`, `CoarseReach.lean`, `PartitionCoarseData.lean`, `PartitionReach*.lean`). The
    coarsened function `[w]_𝒫(x) = w(z̄(□_𝒫(x)))` (AD, Definition 3.1) is compared with `w` along the
-   paths of step 2 and its gradient along the paths of Lemma 2.8, which gives Lemmas 3.2 and 3.3 of
+   paths of step 2 and its gradient along the paths joining neighboring repository good cubes, which gives Lemmas 3.2 and 3.3 of
    AD with the weights described below; every moment of the reach of the partition is finite.
 5. **Sobolev inequality** (`CoarseSobolev.lean`, `PartitionSobolev.lean`, `PlanarLatticeSobolev.lean`,
    `PartitionSobolevTwo.lean`, `Sobolev*.lean`). The Sobolev inequality of `ℤᵈ` with zero boundary

@@ -89,10 +89,10 @@ declarations, including planar forms and departures from the paper.
 
 | Paper | Lean declaration | Content |
 | --- | --- | --- |
-| Proposition 2.1 | `Rigidity.Percolation.partition_estimates` | Almost surely `ℤᵈ` is partitioned into good triadic cubes, and the size of the cube of each point has an exponential moment. |
+| Proposition 2.1 | `Rigidity.Percolation.partition_estimates` | Almost surely `ℤᵈ` is partitioned into the repository’s good triadic cubes, and the size of the cube of each point has an exponential moment. |
 | Proposition 2.4 | `Rigidity.Percolation.exists_minimalScale` | Above a minimal scale with a stretched exponential moment, the partition cubes in `□_m` are small and their moments are bounded. |
 | Lemma 2.7 | `Rigidity.Percolation.exists_measure_not_mem_goodCubes_le` | A triadic cube of side `3ⁿ` is not good with probability at most `C exp(−c 3ⁿ)`. |
-| Lemma 2.8 | `Rigidity.Percolation.TriadicCube.reachable_of_mem_goodCubes` | The crossing clusters of two neighbouring good cubes of comparable sizes are joined inside their union. |
+| Lemma 2.8 | `Rigidity.Percolation.TriadicCube.reachable_of_mem_goodCubes` | For the repository good-cube family, the crossing clusters of two neighbouring good cubes of comparable sizes are joined inside their union. |
 | Corollary 2.10 | `Rigidity.Percolation.reachable_partitionAnchor_of_walk` | Along a lattice path, the anchors of the partition cubes are joined by an open path through those cubes. |
 | Lemma 3.2 | `Rigidity.Percolation.partition_sum_abs_sub_coarseAnchor_rpow_le` | `w − [w]_𝒫` is bounded in `Lˢ` by the gradient of `w`, weighted by the local scale of the partition. |
 | Lemma 3.3 | `Rigidity.Percolation.partition_sum_gradNormIn_coarseAnchor_rpow_le` | The gradient of the coarsening `[w]_𝒫` is bounded in `Lˢ` by the weighted gradient of `w`. |

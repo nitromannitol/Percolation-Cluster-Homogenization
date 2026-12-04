@@ -22,8 +22,9 @@ open scoped ENNReal
 
 variable {d : ℕ}
 
-/-- **Armstrong and Dario, Proposition 2.1**, for a general random collection of good cubes with
-stretched-exponential failure probabilities. -/
+/-- Maximal stopping cubes, their stretched-exponential moments, and a discrepancy bound
+for the construction restricted to a box. The bound uses measurable good-cube events
+with stretched-exponential failure probabilities. -/
 theorem partition_estimates_general (hd : 0 < d) {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (G : Ω → Set (TriadicCube d))
     (hGm : ∀ T : TriadicCube d, MeasurableSet {ω | T ∈ G ω}) {C1 c s0 : ℝ} (hC1 : 0 ≤ C1)
