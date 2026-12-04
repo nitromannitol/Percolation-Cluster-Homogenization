@@ -34,6 +34,7 @@ import PercolationClusterHomogenization.Proofs.Cluster.CenteredFiniteMeyersParti
 import PercolationClusterHomogenization.Proofs.Cluster.UnshiftedCenteredFiniteMeyersPartition
 import PercolationClusterHomogenization.Proofs.Cluster.JointCenteredFiniteMeyersGood
 import PercolationClusterHomogenization.Proofs.Cluster.JointCenteredFiniteMeyersTransfer
+import PercolationClusterHomogenization.Proofs.Cluster.JointCenteredFiniteMeyersMinimalScales
 import PercolationClusterHomogenization.Proofs.Cluster.CenteredFiniteMeyersMinimalScales
 import PercolationClusterHomogenization.Proofs.Continuum.CenteredFiniteMeyersGradient
 import PercolationClusterHomogenization.Proofs.Continuum.CenteredFiniteMeyersDirichletAverages
@@ -1583,6 +1584,7 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Proofs.Cluster.child_mem_stableGood_centered
 #print axioms Rigidity.Proofs.Cluster.stopping_sides_le_of_mem_stableGood_joint
 #print axioms Rigidity.Proofs.Cluster.exists_maximalStopping_sides_le_of_mem_stableGood_joint
+#print axioms Rigidity.Proofs.Cluster.GeneralDim.exists_jointCenteredFiniteMeyersMinimalScales
 #print axioms Rigidity.Proofs.Cluster.GeneralDim.exists_centeredFiniteMeyersMinimalScales
 #print axioms Rigidity.Continuum.partitionResolved_and_moment_of_cell_containment
 #print axioms Rigidity.Continuum.exists_mollifiedBoundaryGradient_centeredFiniteMeyers_scale

@@ -1479,6 +1479,7 @@ groups = {
          'Rigidity.Proofs.Cluster.child_mem_stableGood_centered',
          'Rigidity.Proofs.Cluster.stopping_sides_le_of_mem_stableGood_joint',
          'Rigidity.Proofs.Cluster.exists_maximalStopping_sides_le_of_mem_stableGood_joint',
+         'Rigidity.Proofs.Cluster.GeneralDim.exists_jointCenteredFiniteMeyersMinimalScales',
          'Rigidity.Proofs.Cluster.GeneralDim.exists_centeredFiniteMeyersMinimalScales',
          'Rigidity.Continuum.partitionResolved_and_moment_of_cell_containment',
          'Rigidity.Continuum.exists_mollifiedBoundaryGradient_centeredFiniteMeyers_scale',

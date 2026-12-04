@@ -1420,6 +1420,13 @@ under taking parents and the corresponding stability of children and
 grandchildren.
 [Comparison of centered stopping cubes](PercolationClusterHomogenization/Proofs/Cluster/JointCenteredFiniteMeyersTransfer.lean)
 
+For each real $t \geq 1$, one nonnegative measurable scale with a
+stretched-exponential bound controls both centered stopping partitions. Above
+it, each partition has the origin-cube $t$-moment bound and the pointwise
+size bound with exponent $d/(d+t)$ on the same full-measure event. This is a
+common upper threshold; the order of the original minimal scales remains open.
+[Common centered stopping scale](PercolationClusterHomogenization/Proofs/Cluster/JointCenteredFiniteMeyersMinimalScales.lean)
+
 For each real moment exponent $t \geq 1$, the central-child partition has a
 nonnegative measurable scale with a stretched-exponential moment. Above
 that scale, the normalized $t$-moment of the cell sides is bounded on origin
