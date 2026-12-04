@@ -1881,6 +1881,21 @@ groups = {
          'PercolationClusterHomogenization.Continuum.testSpace.toLp',
          'PercolationClusterHomogenization.Continuum.testSpace.partialLp',
          'PercolationClusterHomogenization.Continuum.exists_weakPartial_of_bound'],
+    'Conductances in {0} ∪ [λ, 1]: the bound O_s under an arbitrary law, the probability of an occupied edge and the Bernoulli law of the occupied edges under the product law (Armstrong and Dario, Section 1.2)':
+        ['Rigidity.Conductance.IsOs',
+         'Rigidity.Conductance.isOs_latticeBondLaw_iff',
+         'Rigidity.Conductance.isOs_iff_of_nonneg',
+         'Rigidity.Conductance.IsOs.of_map',
+         'Rigidity.Conductance.conductanceValues',
+         'Rigidity.Conductance.openProbability',
+         'Rigidity.Conductance.measurable_occupied',
+         'Rigidity.Conductance.measurable_occupation',
+         'Rigidity.Conductance.measure_pos_eq_measure_ne_zero',
+         'Rigidity.Conductance.map_occupied_eq_bernoulliMeasure',
+         'Rigidity.Conductance.infinitePi_map_occupation',
+         'Rigidity.Conductance.IsOsBond.comp_occupation',
+         'Rigidity.Conductance.ae_comp_occupation',
+         'Rigidity.Conductance.ae_forall_mem_conductanceValues'],
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 

@@ -73,6 +73,7 @@ import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumComparison
 import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumRates
 import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumAssembly
 import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumTheoremOne
+import PercolationClusterHomogenization.Proofs.Conductance.Occupation
 
 /-!
 # Axiom report
@@ -2014,3 +2015,19 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms PercolationClusterHomogenization.Continuum.testSpace.toLp
 #print axioms PercolationClusterHomogenization.Continuum.testSpace.partialLp
 #print axioms PercolationClusterHomogenization.Continuum.exists_weakPartial_of_bound
+
+-- Conductances in {0} ∪ [λ, 1]: the bound O_s under an arbitrary law, the probability of an occupied edge and the Bernoulli law of the occupied edges under the product law (Armstrong and Dario, Section 1.2)
+#print axioms Rigidity.Conductance.IsOs
+#print axioms Rigidity.Conductance.isOs_latticeBondLaw_iff
+#print axioms Rigidity.Conductance.isOs_iff_of_nonneg
+#print axioms Rigidity.Conductance.IsOs.of_map
+#print axioms Rigidity.Conductance.conductanceValues
+#print axioms Rigidity.Conductance.openProbability
+#print axioms Rigidity.Conductance.measurable_occupied
+#print axioms Rigidity.Conductance.measurable_occupation
+#print axioms Rigidity.Conductance.measure_pos_eq_measure_ne_zero
+#print axioms Rigidity.Conductance.map_occupied_eq_bernoulliMeasure
+#print axioms Rigidity.Conductance.infinitePi_map_occupation
+#print axioms Rigidity.Conductance.IsOsBond.comp_occupation
+#print axioms Rigidity.Conductance.ae_comp_occupation
+#print axioms Rigidity.Conductance.ae_forall_mem_conductanceValues
