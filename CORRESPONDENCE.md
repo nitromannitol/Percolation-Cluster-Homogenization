@@ -1382,6 +1382,12 @@ comparison with the paper's original threshold remain open.
 [Local measurability of the centered finite test](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersMeasurable.lean)
 [Centered finite test and failure bound](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersTail.lean)
 
+Applying the centered finite test to the central child of a triadic cube
+makes the determining region the cube's centered triple. At cube scales
+at least three, membership implies geometric goodness of the cube, and
+failure has a uniform stretched-exponential bound in the cube scale.
+[Central-child test on triadic cubes](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersCube.lean)
+
 ### Proposition 6.5, corrected strength
 
 [`cubeAhom_dirichlet_regularity_of_two_le`](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedDirichletRegularity.lean)

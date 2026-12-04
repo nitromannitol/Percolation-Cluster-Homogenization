@@ -29,6 +29,7 @@ import PercolationClusterHomogenization.Proofs.Cluster.CenteredComponentIdentifi
 import PercolationClusterHomogenization.Proofs.Cluster.FiniteClusterMeyersBridge
 import PercolationClusterHomogenization.Proofs.Cluster.CenteredFiniteMeyersTail
 import PercolationClusterHomogenization.Proofs.Cluster.CenteredFiniteMeyersMeasurable
+import PercolationClusterHomogenization.Proofs.Cluster.CenteredFiniteMeyersCube
 import PercolationClusterHomogenization.Proofs.Continuum.MollifiedDirichletBoundaryScale
 import PercolationClusterHomogenization.Proofs.Continuum.AppendixAWeakPoincare
 import PercolationClusterHomogenization.Proofs.Continuum.LemmaSixFourPointwise
@@ -1547,6 +1548,11 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Proofs.Cluster.centeredFiniteMeyers_congr
 #print axioms Rigidity.Proofs.Cluster.measurableSet_centeredFiniteMeyers_local
 #print axioms Rigidity.Proofs.Cluster.measurableSet_centeredFiniteMeyers
+#print axioms Rigidity.Proofs.Cluster.base_cube_eq_center_child
+#print axioms Rigidity.Proofs.Cluster.translated_centeredTriple_eq
+#print axioms Rigidity.Proofs.Cluster.mem_goodCubes_of_centeredFiniteMeyers
+#print axioms Rigidity.Proofs.Cluster.measurableSet_centeredFiniteMeyers_cube_local
+#print axioms Rigidity.Proofs.Cluster.exists_measure_not_centeredFiniteMeyers_cube_le
 #print axioms Rigidity.Proofs.Cluster.GeneralDim.geometricMeyersGood
 #print axioms Rigidity.Proofs.Cluster.GeneralDim.partitionCube_subset_geometricMeyers
 #print axioms Rigidity.Proofs.Cluster.GeneralDim.measurableSet_not_mem_geometricMeyersGood_local
