@@ -1,13 +1,13 @@
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralRHPartition
 
 /-!
-# The partition `𝓠_a` of Definition 3.9 of Armstrong and Dario, in every dimension
+# The repository Meyers stopping partition
 
 Armstrong and Dario (Definition 3.9) apply Proposition 2.1 to the family of the cubes on which a
 deterministic Meyers estimate holds, with the exponent `ε` and the constant `C` of
 Proposition 3.8, and call `𝓠_a` the resulting partition, with its minimal scales `𝓜_t(𝓠_a)`
-and their tails (3.21). As for the partition `𝓡` of
-Definition 3.7 (`GeneralRHPartition`), a cube `□ = cube k x` satisfies the Meyers estimate
+and their tails (3.21). The construction here uses the repository family. A cube
+`□ = cube k x` satisfies the Meyers estimate
 (`MeyersCube ε C ω k x`) when for every set `U₀ ⊆ 3□` closed under the open edges inside `3□` and
 every function `u` harmonic at the points of `U₀` all of whose open edges stay in `U₀`,
 `avg_□ |∇u 1_{𝐚≠0}|^{2+ε} ≤ C (avg_{3□} |∇u 1_{𝐚≠0}|²)^{1+ε/2}`; a triadic cube of positive scale is
@@ -15,15 +15,16 @@ good (`meyersGood`) when the estimate holds on each of its children, and cubes o
 good. The estimate on a child reads only the open edges at the points of its triple and their
 lattice neighbours, so the failure event of `T` belongs to the σ-algebra of the open edges inside
 `3T` (`measurableSet_not_mem_meyersGood_local`), the hypothesis (2.1) of Proposition 2.1.
+The paper's test uses the maximal cluster containing the base crossing cluster and requires
+geometric goodness of the triple. Identification of the two families remains open.
 
-The failure bound (2.2) for this family is (3.17) of Armstrong and Dario
+The failure bound (2.2) for this family is the analogue of (3.17) of Armstrong and Dario
 (`exists_meyersFailureBound`): by Proposition 3.8 above the partition `𝓡`
 (`meyers_rh_uniform`), the estimate holds on `cube k x` as soon as the cells of `𝓡` meeting the
 triple are of scale at most `k` and `∑_{cube k x} size^t ≤ K |cube k x|`, and by Propositions 2.1
 and 2.4 for `𝓡` both fail with stretched-exponentially small probability
 (`exists_measure_stoppingScale_large_le`, for any local family with the bound (2.2)).
-Propositions 2.1 and 2.4 applied to `meyersGood` give the partition `𝓠_a` with its minimal scales
-(`meyersPartition_holds`).
+The stopping and scale estimates applied to `meyersGood` give `meyersPartition_holds`.
 -/
 
 namespace Rigidity.Proofs.Cluster.GeneralDim
@@ -195,8 +196,7 @@ end Tails
 section Local
 
 /-- **The Meyers estimate on `cube k x`** for every set of the triple closed under its open edges
-and every function harmonic on it, with exponent `ε` and constant `C` (Armstrong and Dario,
-Proposition 3.8, and the quantity `ME_ε(□)` before it). -/
+and every function harmonic on it, with exponent `ε` and constant `C`. -/
 def MeyersCube (ε C : ℝ) (ω : Configuration d) (k : ℕ) (x : Vertex d) : Prop :=
   ∀ U₀ : Finset (Vertex d), U₀ ⊆ enl 1 k x →
     (∀ z ∈ U₀, ∀ w, (openGraph ω).Adj z w → w ∈ enl 1 k x → w ∈ U₀) →
@@ -205,9 +205,8 @@ def MeyersCube (ε C : ℝ) (ω : Configuration d) (k : ℕ) (x : Vertex d) : Pr
       avg (cube k x) (fun z => clusterEnergy ω U₀ u z ^ (1 + ε / 2)) ≤
         C * avg (enl 1 k x) (clusterEnergy ω U₀ u) ^ (1 + ε / 2)
 
-/-- **The local family of good cubes for the Meyers estimate** (Definition 3.9 of Armstrong and
-Dario): the cubes of scale zero, and the cubes of positive scale on each of whose children
-`MeyersCube` holds. -/
+/-- The repository Meyers family consists of cubes of scale zero and positive-scale cubes
+whose children all satisfy `MeyersCube`. -/
 def meyersGood (ε C : ℝ) (ω : Configuration d) : Set (TriadicCube d) :=
   {T | ∀ k : ℕ, T.scale = k + 1 → ∀ x ∈ T.vertices, MeyersCube ε C ω k x}
 
@@ -400,12 +399,8 @@ theorem exists_meyersFailureBound [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
 
 end FailureBound
 
-/-- **The partition `𝓠_a` of Definition 3.9 with its minimal scales** (Armstrong and Dario,
-Definition 3.9 with Propositions 2.1 and 2.4, in every dimension): for an exponent `ε > 0` and a
-constant `C`, a cell scale `s` whose cells `cube (s x) x` form a partition with comparable
-neighbours, whose predecessors are in the local family of the cubes with the Meyers estimate, and
-whose minimal scales have stretched-exponential tails (the bound (3.21),
-`𝓜_t(𝓠_a) = 𝒪_r(C)`). -/
+/-- The stopping partition for `meyersGood` has comparable neighboring cells and
+stretched-exponential bounds for failures of the cell-size and moment controls. -/
 def MeyersPartition (d : ℕ) (p : unitInterval) : Prop :=
   ∃ ε C : ℝ, 0 < ε ∧ 0 ≤ C ∧ ∃ s : Configuration d → Vertex d → ℕ,
     (∀ᵐ ω ∂(latticeBondLaw d p),
@@ -419,8 +414,8 @@ def MeyersPartition (d : ℕ) (p : unitInterval) : Prop :=
           K * (cube k y).card < ∑ x ∈ cube k y, ((3 : ℝ) ^ s ω x) ^ t} ≤
         ENNReal.ofReal (C' * Real.exp (-c' * ((3 : ℝ) ^ k) ^ r))
 
-/-- **The partition `𝓠_a` of Definition 3.9 of Armstrong and Dario with its minimal scales**, in
-every dimension `d ≥ 2`, for supercritical bond percolation. -/
+/-- The repository `meyersGood` partition and its scale bounds hold for supercritical
+bond percolation in dimension at least two. -/
 theorem meyersPartition_holds [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
     (hpc : criticalProbability d < (p : ℝ)) : MeyersPartition d p := by
   have hd0 : 0 < d := by omega

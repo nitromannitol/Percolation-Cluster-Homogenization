@@ -56,7 +56,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Lemma 3.5 | `Rigidity.Proofs.Cluster.caccioppoli_cluster` | every `d` |
 | Lemma 3.6 | `Rigidity.Proofs.Cluster.reverse_holder_partition_cube` | every `d`, deterministic part; the probability bound through the reverse Hölder cubes (Section 3 below) |
 | Definition 3.7, Proposition 3.8 | `Rigidity.Proofs.Cluster.meyers_cluster`, `Rigidity.Proofs.Cluster.planar_meyers_rh_uniform` | deterministic part in every `d`; above the partition `𝓡` in every `d` and in `d = 2` |
-| Definition 3.9 | `Rigidity.Proofs.Cluster.GeneralDim.meyersPartition_holds` | every `d` |
+| Definition 3.9 | `Rigidity.Proofs.Cluster.GeneralDim.meyersPartition_holds` | Repository `meyersGood` partition in `d ≥ 2`, with stretched-exponential scale bounds. Identification with the source family remains open. |
 | Definition 4.1 | `Rigidity.Percolation.cubeMu`, `Rigidity.Percolation.cubeNu` | every `d` (`planarMu`, `planarNu` in the planar modules) |
 | Lemma 4.2 | `Rigidity.Percolation.exists_cubeMu_minimizer`, `Rigidity.Percolation.exists_cubeNu_maximizer`, `Rigidity.Percolation.cubeMu_mul_latticeVolume_add_cubeForm_sub`, `Rigidity.Percolation.cubeFluxPairing_sub_add_cubeForm_sub` | every `d`, on resolved cubes: first variations at optimizers and second variations for functions satisfying the first variation equations |
 | Lemma 4.3 | `Rigidity.Percolation.exists_cubeNu_maximizer_affine`, `Rigidity.Percolation.exists_cubeNu_eq_of_affine_boundary`, `Rigidity.Percolation.cubeNu_le_of_affine_boundary` | Every `d`, on resolved cubes. A maximizer has affine boundary values up to a constant. The latter two declarations give attainment and the lower bound for the cell problem. |
@@ -2071,8 +2071,8 @@ bounded through the partition into good cubes.
 | [`Rigidity.Percolation.cubeNu_signedPerm`](PercolationClusterHomogenization/Proofs/Cluster/GeneralAhomIsotropic.lean), [`cubeNuLimit_signedPermSlope`](PercolationClusterHomogenization/Proofs/Cluster/GeneralAhomIsotropic.lean), [`exists_cubeAhom_eq_smul_one`](PercolationClusterHomogenization/Proofs/Cluster/GeneralAhomIsotropic.lean) | the invariance of `ν` and of the limit of its expectations under the signed permutations of the coordinates, and `ā = σ I` with `σ > 0` in every dimension `d ≥ 2`. |
 
 The thirteen reports for the declarations of this section are in
-[`Audit/Axioms.lean`](Audit/Axioms.lean). Definition 3.9 (the partition `𝓠_a` for the Meyers
-estimate) and the localization of `μ` are proved in
+[`Audit/Axioms.lean`](Audit/Axioms.lean). The repository analogue of the Meyers partition
+and the localization of `μ` are described in
 [Localization, stationarity and the limit of μ, and Definition 3.9, in every dimension](#localization-stationarity-and-the-limit-of-μ-and-definition-39-in-every-dimension).
 
 Departures from Armstrong and Dario: the good cubes of the local family ask the reverse Hölder inequality for all sets of
@@ -2085,7 +2085,7 @@ place of the stretched exponentials of the tails of `𝓡`, as in the planar sec
 For every `d ≥ 2` and `𝔭_c(d) < p < 1`, the localization of the partition and of `μ` (Propositions 4.9 and 4.10),
 the locality (4.39) and stationarity (4.40), the subadditivity error (4.32) in expectation, the approximate
 monotonicity (4.48) and the limit of `E[−μ(□_m, q)]`, with the duality inequality and the bounds (5.1) for `μ`, and the
-partition `𝓠_a` of Definition 3.9 with its minimal scales, are proved in
+repository `meyersGood` partition with its scale bounds, are proved in
 [`PercolationClusterHomogenization/Proofs/Cluster/`](PercolationClusterHomogenization/Proofs/Cluster/) (the eleven files `GeneralMu*.lean` and
 `GeneralMeyersPartition.lean`; namespace `Rigidity.Percolation`, and `Rigidity.Proofs.Cluster.GeneralDim` for the last
 file). They continue the section
@@ -2105,8 +2105,8 @@ and
 | [`Rigidity.Percolation.cubeMuLimit_smul_add_smul`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMuQuadratic.lean), [`Rigidity.Percolation.exists_cubeMuLimit_bounds`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMuQuadratic.lean) | The limit of `E[−μ(□_m, q)]` is a quadratic form in `q`, bounded above by `C \|q\|₁²`. |
 | [`Rigidity.Percolation.sum_mul_le_neg_cubeMu_add_cubeNu`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMuDuality.lean), [`Rigidity.Percolation.sum_mul_le_cubeMuLimit_add_cubeNuLimit`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMuDuality.lean) | AD Corollary 4.6 with its face errors, and the duality inequality between the limits, every `d ≥ 2`: `q · ξ ≤ lim E[−μ(□_m, q)] + lim E[ν(□_m, ξ)]`. |
 | [`Rigidity.Percolation.exists_cubeMuLimit_two_sided`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMuDuality.lean) | The bounds (5.1) for `μ`, every `d ≥ 2`: `c \|q\|² ≤ lim E[−μ(□_m, q)] ≤ C \|q\|₁²`, from the duality inequality and `ā = σ I`. |
-| [`Rigidity.Proofs.Cluster.GeneralDim.exists_meyersFailureBound`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMeyersPartition.lean), [`Rigidity.Proofs.Cluster.GeneralDim.exists_measure_stoppingScale_large_le`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMeyersPartition.lean) | AD (3.17) as the failure bound (2.2) for the good cubes of the Meyers estimate, `C₁ exp(−c 3^{ns})` for a cube of scale `n`, and the tail bound of the minimal scales of a local family (Propositions 2.1 and 2.4). |
-| [`Rigidity.Proofs.Cluster.GeneralDim.meyersPartition_holds`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMeyersPartition.lean) | AD Definition 3.9, every `d ≥ 2` and `p > 𝔭_c(d)`: the partition `𝓠_a` with minimal scales whose tails `P[cells near □_k too large, or Σ size^t > K \|□_k\|] ≤ C exp(−c 3^{kr})` are stretched exponential, for every `t > 0`. |
+| [`Rigidity.Proofs.Cluster.GeneralDim.exists_meyersFailureBound`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMeyersPartition.lean), [`Rigidity.Proofs.Cluster.GeneralDim.exists_measure_stoppingScale_large_le`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMeyersPartition.lean) | The analogue of AD (3.17) for the repository `meyersGood` family, `C₁ exp(−c 3^{ns})` for a cube of scale `n`, and the tail bound of the minimal scales of a local family (Propositions 2.1 and 2.4). |
+| [`Rigidity.Proofs.Cluster.GeneralDim.meyersPartition_holds`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMeyersPartition.lean) | For `d ≥ 2` and `p > 𝔭_c(d)`, the repository `meyersGood` partition has scale bounds `P[cells near □_k too large, or Σ size^t > K \|□_k\|] ≤ C exp(−c 3^{kr})` are stretched exponential, for every `t > 0`. |
 
 The axiom reports for this section are in [`Audit/Axioms.lean`](Audit/Axioms.lean).
 [`exists_osBound_translatedCubeMuEnergyDiscrepancy`](PercolationClusterHomogenization/Proofs/Cluster/GeneralMuBoxEnergyTail.lean)
@@ -2151,10 +2151,11 @@ Departures from Armstrong and Dario
 - **Subadditivity error (4.32).** The error in expectation is bounded through the exceptional edges (those that leave
   the subcube or are unresolved), counted at exceptional vertices, with Young's inequality at the parameter
   `3^{−n/4}`; the rate in (4.48) is `3^{−n/4}`, as printed.
-- **Definition 3.9.** `meyersGood` asks the Meyers estimate on each child, for every set of the triple closed under its
-  open edges and every function harmonic on it, as `rhGood` does for `𝓡`, in place of the estimate `ME_ε(□)` with
-  `𝒞_max(3□)`. The printed family has `ME_ε(□_m) ≤ C` where `ME_ε(□) ≤ C` is meant. The minimal scales have the
-  stretched exponential tails stated in the table.
+- **Definition 3.9.** The repository `meyersGood` family tests the estimate on each child, for every
+  edge-closed set in its triple and every function harmonic on that set. The paper's `ME_ε(□)` tests
+  the maximal open cluster containing the base crossing cluster and includes a geometric guard on
+  the triple. The scale bounds in the table apply to the repository partition. Identification with
+  the paper's partition and the comparison of its threshold remain open.
 
 ## Propositions 5.2 and 5.13, Definition 5.12 and Lemma 5.11 in every dimension, from the bound of Lemma 5.9
 

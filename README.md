@@ -100,7 +100,7 @@ declarations, including planar forms and departures from the paper.
 | Lemma 3.5 | `Rigidity.Proofs.Cluster.caccioppoli_cluster` | The Caccioppoli inequality on a cluster, with the constant `8d`. |
 | Lemma 3.6 | `Rigidity.Proofs.Cluster.reverse_holder_partition_cube` | The reverse Hölder inequality for the gradient of a harmonic function, for one configuration. |
 | Proposition 3.8 | `Rigidity.Proofs.Cluster.meyers_cluster` | The Meyers estimate, for one configuration. |
-| Definition 3.9 | `Rigidity.Proofs.Cluster.GeneralDim.meyersPartition_holds` | The partition of the Meyers estimate exists, with stretched exponential tails of its minimal scales. |
+| Definition 3.9 | `Rigidity.Proofs.Cluster.GeneralDim.meyersPartition_holds` | The repository’s `meyersGood` family gives a stopping partition and stretched-exponential scale tails. Identification with the paper’s family remains open. |
 | Lemma 4.2 | `Rigidity.Percolation.exists_cubeMu_minimizer` | The subadditive quantity `μ(U, q)` is attained at a solution of its first variation equation. |
 | Corollary 4.6 | `Rigidity.Percolation.sum_mul_le_neg_cubeMu_add_cubeNu` | `q · ξ ≤ −μ(U, q) + ν(U, ξ)`, up to boundary errors. |
 | Lemma 4.7 | `Rigidity.Percolation.exists_cubeMu_le_neg_sum_sq` | The upper bound (4.30) of `μ(U, q)` by `−c\|q\|²` plus boundary errors. |
