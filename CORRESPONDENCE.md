@@ -1396,6 +1396,17 @@ cells contains the geometric partition cell at the same vertex. Identification
 with the paper's bare family and the minimal-scale comparison remain open.
 [Central-child stopping partition](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersPartition.lean)
 
+For the centered finite test applied to the cube itself at scale at least two,
+the determining region has side nine times the cube side. Its failure has an
+all-scale stretched-exponential bound and its maximal stopping cubes partition
+the lattice almost surely. For a parent of scale at least three, its
+central-child family membership is equivalent to membership of the central
+child in this unshifted family with the same test parameters. A comparison or
+binding of the two minimal scales is not established by this equivalence. The
+source's literal dilation and the identification of its bare family with this
+centered interpretation remain open.
+[Unshifted centered stopping partition](PercolationClusterHomogenization/Proofs/Cluster/UnshiftedCenteredFiniteMeyersPartition.lean)
+
 For each real moment exponent $t \geq 1$, the central-child partition has a
 nonnegative measurable scale with a stretched-exponential moment. Above
 that scale, the normalized $t$-moment of the cell sides is bounded on origin
