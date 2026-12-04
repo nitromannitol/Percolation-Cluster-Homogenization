@@ -1410,6 +1410,13 @@ the central-child minimal scale the actual mollification satisfies the
 normalized gradient bound in Lemma 6.4 (iii) for $2 \leq s \leq (p+2)/2$.
 [Gradient bound at the central-child scale](PercolationClusterHomogenization/Proofs/Continuum/CenteredFiniteMeyersGradient.lean)
 
+At the same central-child scale, the homogenized weak solution with the
+mollified trace satisfies (6.21) and (6.22) in physical cube averages. The
+exponent in (6.21) is fixed before the law and the mollifier. The inner
+Hessian bound uses $3^l$ for $1 \leq l < m$, and the specialization takes
+$l=\lceil 7m/8\rceil$ for $m \geq 8$.
+[Homogenized solution estimates at the central-child scale](PercolationClusterHomogenization/Proofs/Continuum/CenteredFiniteMeyersDirichletAverages.lean)
+
 ### Proposition 6.5, corrected strength
 
 [`cubeAhom_dirichlet_regularity_of_two_le`](PercolationClusterHomogenization/Proofs/Continuum/HomogenizedDirichletRegularity.lean)
