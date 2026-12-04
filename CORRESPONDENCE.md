@@ -1338,11 +1338,20 @@ used for the datum.
 A formal comparison between this threshold and the paper's scale for the
 Meyers partition $\mathcal Q$ remains open.
 
-The paper's Meyers test requires geometric goodness of the centered triple.
-The formalization identifies that triple as an integer translate and matches
-the test regions on the triple and its children using the paper's rounded,
-centered half-open dilation. The translated goodness agrees with the
-repository's `goodCubes` on the triple when the base scale is at least two.
+The Meyers test uses goodness of a triple. Under the convention that dilation
+is about the geometric center, with rounded side length and left-closed,
+right-open endpoints, the centered triple is an integer translate and its
+three-quarter test selections agree with the existing selections, including
+for its children. Goodness is tested by pulling the configuration back along
+that translation; it agrees with `goodCubes` for base scale at least two.
+The paper (AD18.tex:404–408) instead literally calls the lower corner the
+center: for the scale-two origin cube `[-4,5)^2`, its rounded three-quarter
+cube is `[-4,2)^2`, while the centered convention gives `[-3,3)^2`. Likewise,
+the literal triple of `[-1,2)^2` is `[-1,8)^2`, while the geometrically
+centered triple is `[-4,5)^2`. The source does not settle the convention
+used here, and goodness off the triadic grid needs an interpretation. The bare
+paper family and its stochastic threshold are not identified with these
+constructions. The harmonic and energy conditions also remain separate.
 [Centered triple and its three-quarter test regions](PercolationClusterHomogenization/Proofs/Cluster/CenteredThreeQuarter.lean)
 
 ### Proposition 6.5, corrected strength
