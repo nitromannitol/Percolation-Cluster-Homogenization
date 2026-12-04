@@ -1377,8 +1377,8 @@ for every harmonic function on the component identified by the base crossing
 cluster. Its failure has a uniform stretched-exponential outer-measure bound
 at base scales at least two. In positive dimension and at positive base scale,
 the test is measurable using open edges with both endpoints in the translated
-threefold enlargement of the centered triple. The stopping partition and the
-comparison with the paper's original threshold remain open.
+threefold enlargement of the centered triple. The comparison with the
+paper's original threshold remains open.
 [Local measurability of the centered finite test](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersMeasurable.lean)
 [Centered finite test and failure bound](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersTail.lean)
 
@@ -1387,6 +1387,14 @@ makes the determining region the cube's centered triple. At cube scales
 at least three, membership implies geometric goodness of the cube, and
 failure has a uniform stretched-exponential bound in the cube scale.
 [Central-child test on triadic cubes](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersCube.lean)
+
+The central-child family contains only cubes of scale at least three.
+An enlarged deterministic prefactor gives its failure bound at every cube
+scale. For the same exponent and root constant as in the failure bound,
+the central-child stopping partition exists almost surely, and each of its
+cells contains the geometric partition cell at the same vertex. Identification
+with the paper's bare family and the minimal-scale comparison remain open.
+[Central-child stopping partition](PercolationClusterHomogenization/Proofs/Cluster/CenteredFiniteMeyersPartition.lean)
 
 ### Proposition 6.5, corrected strength
 
