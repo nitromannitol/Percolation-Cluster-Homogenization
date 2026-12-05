@@ -2556,3 +2556,26 @@ The convergence `E[−μ(□_n, q)] → ½ q · ā⁻¹ q` of AD18:2696 (`tendst
 of Section 5 and is not stated. The reports for the declarations of this section are in the two groups
 "Conductances in {0} ∪ [λ, 1]: the comparison of μ and ν, ..." and "Conductances in {0} ∪ [λ, 1]: the homogenized
 matrix of Definition 5.1, ..." of [`Audit/Axioms.lean`](Audit/Axioms.lean).
+
+## Conductances in {0} ∪ [λ, 1]: the convergence of the means of μ
+
+The modules `CubeMuMeasurable`, `CubeMuMoment`, `CubeMuLocal`, `CubeMuSubadditiveError`, `CubeMuSubadditiveMoments`,
+`CubeMuStationary`, `CubeMuConvergence`, `MuMeans`, `Independence`, `CubeMuLoc` and `CubeMuLocalization` of
+[`PercolationClusterHomogenization/Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/)
+prove that the means of `−μ` converge with conductances, and the locality and independence that Section 5 uses.
+
+| Lean declaration | Statement |
+| --- | --- |
+| `measurable_envCubeMu_indicator`, `exists_lintegral_neg_envCubeMu_le` | `1{P, □ resolved} (−μ(□, q))` is measurable, and its expectation is at most `C |q|₁²` with `C` depending on `d`, `λ` and the law. |
+| `envCubeMu_eq_of_equiv`, `envCubeMu_eq_of_bond_eq_of_anchor_eq`, `envCubeMu_envTranslation_of_partition` | `μ(□, q)` with conductances depends only on the conductances of the bonds of `□` and the anchors of its partition cubes, and is covariant under the translations of the lattice. |
+| `sum_envCubeMu_subcubes_sub_le`, `exists_lintegral_sum_envCubeMu_subcubes_sub_le` | Lemma 4.8, (4.32), with conductances: the error in the subadditivity of `μ` over the subcubes, deterministically by the exceptional edges (constant `8d²C₃²λ⁻² + d² 9^d`) and in expectation `C |q|₁² |□| 3^{−n/4}`. |
+| `exists_lintegral_neg_envCubeMu_le_of_scale_eq`, `exists_lintegral_neg_envCubeMu_le_of_scale_le` | the means of `−μ` on triadic cubes of one scale agree up to a small error, and are almost monotone in the scale. |
+| `envCubeMuMean`, `exists_tendsto_envCubeMuMean`, `envCubeMuLimit`, `tendsto_envCubeMuLimit` | the means `E[1{P, □_n resolved} (−μ(□_n, q))]` converge as `n → ∞` (Section 5, after Definition 5.1, AD18:2696). |
+| `exists_abs_envNegMuMean_sub_envCubeMuMean_le`, `tendsto_envNegMuMean_envCubeMuLimit` | the means of `−μ` on the closure of `□_n` (`envNegMuMean`) and on the resolved cube differ by at most `C |q|₁² exp(−c 3ⁿ)`, so they converge to the same limit. |
+| `indep_envBondSigma_of_disjoint`, `indep_envLocalBondSigma`, `indepFun_envCubeMuLoc`, `indepFun_envCubeNu` | under the environment law the conductances on disjoint sets of bonds are independent, and so are the local versions of `μ` and `ν` on cubes with disjoint local regions. |
+| `envCubeMuLoc`, `envCubeMuLoc_eq_of_good`, `exists_envCubeMuLoc_localization` | the local version of `μ` equals `μ` on the event that the partition near the cube is good, and the two means differ by a small error. |
+
+The limit is not yet identified with `½ q · ā⁻¹ q` (AD18:2696, `tendsto_envNegMuMean` in the plan); the identification
+needs Proposition 5.2 and Lemma 5.9 with conductances. The reports for the declarations of this section are in the two
+groups "Conductances in {0} ∪ [λ, 1]: measurability, moments, ..." and "Conductances in {0} ∪ [λ, 1]: independence of
+the conductances ..." of [`Audit/Axioms.lean`](Audit/Axioms.lean).

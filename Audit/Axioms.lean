@@ -93,6 +93,17 @@ import PercolationClusterHomogenization.Proofs.Conductance.CubeNuLowerBound
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuLowerBoundMean
 import PercolationClusterHomogenization.Proofs.Conductance.NuMeans
 import PercolationClusterHomogenization.Proofs.Conductance.Ahom
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuMeasurable
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuMoment
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuLocal
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuSubadditiveError
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuSubadditiveMoments
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuStationary
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuConvergence
+import PercolationClusterHomogenization.Proofs.Conductance.MuMeans
+import PercolationClusterHomogenization.Proofs.Conductance.Independence
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuLoc
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuLocalization
 
 /-!
 # Axiom report
@@ -2303,3 +2314,82 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.eq_envAhom_iff
 #print axioms Rigidity.Conductance.tendsto_envNuMean
 #print axioms Rigidity.Conductance.envAhom_unitLaw
+
+-- Conductances in {0} ∪ [λ, 1]: measurability, moments, locality, subadditivity, stationarity and convergence of the means of μ on triadic cubes and on the closure (Armstrong and Dario, Lemma 4.8, (4.32), Section 5 after Definition 5.1)
+#print axioms Rigidity.Conductance.measurableSet_envPartitionEvent_resolved
+#print axioms Rigidity.Conductance.measurable_envCubeMu_indicator
+#print axioms Rigidity.Conductance.exists_lintegral_neg_envCubeMu_le
+#print axioms Rigidity.Conductance.envForm_comp_symm
+#print axioms Rigidity.Conductance.comp_symm_mem_envCubeHarmonic_iff
+#print axioms Rigidity.Conductance.envCubeMu_eq_of_equiv
+#print axioms Rigidity.Conductance.envCubeMu_eq_of_edgeConductance_eq_of_anchor_eq
+#print axioms Rigidity.Conductance.envCubeMu_eq_of_bond_eq_of_anchor_eq
+#print axioms Rigidity.Conductance.cubeCoarsePairing_comp_symm_translation
+#print axioms Rigidity.Conductance.envCubeMu_envTranslation
+#print axioms Rigidity.Conductance.envCubeMu_envTranslation_of_partition
+#print axioms Rigidity.Conductance.envMuSubaddConst
+#print axioms Rigidity.Conductance.envMuSubaddConst_nonneg
+#print axioms Rigidity.Conductance.sum_vertexVariation_sq_le_envForm
+#print axioms Rigidity.Conductance.sum_exceptionalEdgeCount_sq_le
+#print axioms Rigidity.Conductance.mul_le_envMuSubaddConst_mul_of_young_bound
+#print axioms Rigidity.Conductance.sum_envCubeMu_subcubes_sub_le
+#print axioms Rigidity.Conductance.exists_lintegral_sum_envCubeMu_subcubes_sub_le
+#print axioms Rigidity.Conductance.neg_envCubeMu_le_latticeVolume_sq
+#print axioms Rigidity.Conductance.envCubeMu_indicator_le
+#print axioms Rigidity.Conductance.envTranslation_envTranslation_neg
+#print axioms Rigidity.Conductance.envCubeMu_indicator_shift_eq_of_good
+#print axioms Rigidity.Conductance.envCubeMuStat
+#print axioms Rigidity.Conductance.measurable_envCubeMuStat
+#print axioms Rigidity.Conductance.lintegral_envCubeMuStat_eq
+#print axioms Rigidity.Conductance.envCubeMuStat_eq_of_good
+#print axioms Rigidity.Conductance.exists_measure_not_envCubeStatGood_le
+#print axioms Rigidity.Conductance.exists_envCubeMuStat_localization
+#print axioms Rigidity.Conductance.exists_lintegral_neg_envCubeMu_le_of_scale_eq
+#print axioms Rigidity.Conductance.exists_lintegral_neg_envCubeMu_le_of_scale_le
+#print axioms Rigidity.Conductance.envCubeMuMean
+#print axioms Rigidity.Conductance.exists_tendsto_envCubeMuMean
+#print axioms Rigidity.Conductance.envCubeMuLimit
+#print axioms Rigidity.Conductance.tendsto_envCubeMuLimit
+#print axioms Rigidity.Conductance.exists_abs_envNegMuMean_sub_le
+#print axioms Rigidity.Conductance.envCubeMuMean_eq_integral
+#print axioms Rigidity.Conductance.exists_abs_envNegMuMean_sub_envCubeMuMean_le
+#print axioms Rigidity.Conductance.tendsto_envNegMuMean_envCubeMuLimit
+
+-- Conductances in {0} ∪ [λ, 1]: independence of the conductances on disjoint bonds and the local versions of μ and ν (Armstrong and Dario, Section 5)
+#print axioms Rigidity.Conductance.envBondSigma
+#print axioms Rigidity.Conductance.envLocalBondSigma
+#print axioms Rigidity.Conductance.envBondSigma_mono
+#print axioms Rigidity.Conductance.envLocalBondSigma_mono
+#print axioms Rigidity.Conductance.envBondSigma_le
+#print axioms Rigidity.Conductance.measurable_apply_envBondSigma
+#print axioms Rigidity.Conductance.iIndepFun_envCoord
+#print axioms Rigidity.Conductance.indep_envBondSigma_of_disjoint
+#print axioms Rigidity.Conductance.indep_envLocalBondSigma
+#print axioms Rigidity.Conductance.comap_openEdges_localBondSigma_le
+#print axioms Rigidity.Conductance.measurable_openEdges_envLocalBondSigma
+#print axioms Rigidity.Conductance.measurable_comp_openEdges_envLocalBondSigma
+#print axioms Rigidity.Conductance.indep_comap_openEdges
+#print axioms Rigidity.Conductance.measurable_envBondSigma_of_eq
+#print axioms Rigidity.Conductance.adj_iff_of_cubeLocalData_eq
+#print axioms Rigidity.Conductance.eq_of_adj_iff_of_bond_inside
+#print axioms Rigidity.Conductance.measurable_of_measurable_on_fibres'
+#print axioms Rigidity.Conductance.EnvLocalRealised
+#print axioms Rigidity.Conductance.envLocalWitness
+#print axioms Rigidity.Conductance.envLocalExtend
+#print axioms Rigidity.Conductance.envLocalWitness_spec
+#print axioms Rigidity.Conductance.envLocalExtend_of_inside
+#print axioms Rigidity.Conductance.openEdges_envLocalExtend
+#print axioms Rigidity.Conductance.cubeLocalGood_envLocalExtend
+#print axioms Rigidity.Conductance.measurable_envLocalExtend
+#print axioms Rigidity.Conductance.envCubeMuLocOf
+#print axioms Rigidity.Conductance.envCubeMuLoc
+#print axioms Rigidity.Conductance.envCubeMuLoc_eq_of_good
+#print axioms Rigidity.Conductance.envCubeMuLoc_le
+#print axioms Rigidity.Conductance.measurable_envCubeMuLoc
+#print axioms Rigidity.Conductance.envCubeMuLoc_eq_of_bond_eq
+#print axioms Rigidity.Conductance.measurable_envCubeMuLoc_envLocalBondSigma
+#print axioms Rigidity.Conductance.indepFun_envCubeMuLoc
+#print axioms Rigidity.Conductance.exists_measure_not_envCubeLocalGood_le
+#print axioms Rigidity.Conductance.exists_envCubeMuLoc_localization
+#print axioms Rigidity.Conductance.measurable_envCubeNu_envLocalBondSigma
+#print axioms Rigidity.Conductance.indepFun_envCubeNu

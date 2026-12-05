@@ -196,8 +196,8 @@ nonempty trim, so the statement assumes `n < m`.
   The setting with conductances in `{0} ∪ [λ, 1]` (the environments and their law, the weighted
   Dirichlet form and operator, the quantities `μ`, `ν` of Definition 4.1 on the partition closure with
   their measurability, integrability and means, the weighted cube formulas of Section 4, and the
-  homogenized matrix `ā` of Definition 5.1 with the convergence of the means of `ν`; the convergence of
-  the means of `μ`, which needs Section 5, is not proved) is in [`Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/), with bridges to
+  homogenized matrix `ā` of Definition 5.1 with the convergence of the means of `ν` and of `μ`; the
+  identification of the limit of the means of `μ` with `½ q · ā⁻¹ q`, which needs Section 5, is not proved) is in [`Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/), with bridges to
   the unit case; the main theorems for it are not proved.
 - **The homogenized problem.** The homogenized matrix is proved to be `σ I` with `σ > 0`. In
   `cubeContinuumHomogenizationError_holds`, `u_hom` is, as in the paper, continuous on the closed cube
@@ -232,7 +232,7 @@ nonempty trim, so the statement assumes `n < m`.
   The **Comparator audit** workflow runs the comparator after each successful CI run on `main`, on
   the commit that CI built, and on manual dispatch.
 
-`PercolationClusterHomogenization/` contains 1580 Lean files with 284,901 lines.
+`PercolationClusterHomogenization/` contains 1591 Lean files with 287,082 lines.
 
 ## Building
 
