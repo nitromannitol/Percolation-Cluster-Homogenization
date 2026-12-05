@@ -91,11 +91,13 @@ theorem envCubeMuRestrictFieldError_le_sizeSum (hd : 0 < d) {a : Environment d l
     linarith
   exact mul_le_mul_of_nonneg_left hsum (by positivity)
 
-/-- **A measurable majorant of the quantity of Lemma 5.5 for a field and the weighted minimizers
-of `μ` with a second moment**: `E[M²] ≤ C G⁴ |q|⁴ |U|²`. -/
-theorem exists_envCubeMuRestrictFieldError_majorant [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ (q : Fin d → ℝ)
+/-- **The measurable majorant of Lemma 5.5 for a field and `μ`, uniformly**: `C` precedes `P₀`. -/
+theorem exists_envCubeMuRestrictFieldError_majorant_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ (q : Fin d → ℝ)
       (g : Vertex d → Fin d → ℝ) (G : ℝ), (∀ x i, |g x i| ≤ G) →
       ∃ M : Environment d lam → ℝ≥0∞, Measurable M ∧
         (∀ᵐ a ∂(environmentLaw d lam P₀ h.carried),
@@ -103,8 +105,8 @@ theorem exists_envCubeMuRestrictFieldError_majorant [NeZero d] {P₀ : Probabili
         ∫⁻ a, M a ^ 2 ∂(environmentLaw d lam P₀ h.carried) ≤
           C * ENNReal.ofReal (G ^ 2 * ∑ i, q i ^ 2) ^ 2 *
             (U.toIntegerCube.vertices.card : ℝ≥0∞) ^ 2 := by
-  have hd0 : 0 < d := by have := h.two_le; omega
-  obtain ⟨θ, hθ, hmom⟩ := exists_integral_sum_stoppingSize_pow_le h.two_le h.supercritical
+  have hd0 : 0 < d := by omega
+  obtain ⟨θ, hθ, hmom⟩ := exists_integral_sum_stoppingSize_pow_le hd hpc
   set c : ℝ := 16 * d ^ 2 * ((lam : ℝ)⁻¹ ^ 2 * (d * d * coarseGradConstant d ^ 2)) *
     coarseGradConstant d ^ 2 with hc
   have hc0 : 0 ≤ c := by
@@ -113,7 +115,8 @@ theorem exists_envCubeMuRestrictFieldError_majorant [NeZero d] {P₀ : Probabili
   set τ : ℕ := 4 * (2 * d - 1) with hτ
   set Cτ : ℝ := 2 * (τ.factorial : ℝ) * θ ^ τ with hCτ
   have hCτ0 : 0 ≤ Cτ := by positivity
-  refine ⟨ENNReal.ofReal (c ^ 2 * Cτ), ENNReal.ofReal_ne_top, fun U n hn q g G hg => ?_⟩
+  refine ⟨ENNReal.ofReal (c ^ 2 * Cτ), ENNReal.ofReal_ne_top, fun P₀ h hp U n hn q g G hg => ?_⟩
+  subst hp
   set P : ℝ := G ^ 2 * ∑ i, q i ^ 2 with hP
   have hP0 : 0 ≤ P := mul_nonneg (sq_nonneg G) (Finset.sum_nonneg fun i _ => sq_nonneg (q i))
   set N : ℝ := (U.toIntegerCube.vertices.card : ℝ) with hN
@@ -182,22 +185,38 @@ theorem exists_envCubeMuRestrictFieldError_majorant [NeZero d] {P₀ : Probabili
           rw [e, ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity),
             ENNReal.ofReal_pow hP0, ENNReal.ofReal_pow hN0.le, hN, ENNReal.ofReal_natCast]
 
-/-- **Lemma 5.5 of Armstrong and Dario for the pairings with a bounded field, with conductances**
-(the form used in Step 3 of the proof of Lemma 5.7, every dimension `d ≥ 2`): for
-`2d ≤ n < m ≤ 2n` and a field `g` with `|g| ≤ G`,
-`E[envCubeMuRestrictFieldError(□_m, n, q, g)] ≤ C G² |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`. -/
-theorem exists_lintegral_envCubeMuRestrictFieldError_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+/-- **A measurable majorant of the quantity of Lemma 5.5 for a field and the weighted minimizers
+of `μ` with a second moment**: `E[M²] ≤ C G⁴ |q|⁴ |U|²`. -/
+theorem exists_envCubeMuRestrictFieldError_majorant [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ) (q : Fin d → ℝ) (g : Vertex d → Fin d → ℝ) (G : ℝ),
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ (q : Fin d → ℝ)
+      (g : Vertex d → Fin d → ℝ) (G : ℝ), (∀ x i, |g x i| ≤ G) →
+      ∃ M : Environment d lam → ℝ≥0∞, Measurable M ∧
+        (∀ᵐ a ∂(environmentLaw d lam P₀ h.carried),
+          ENNReal.ofReal (envCubeMuRestrictFieldError a U n q g) ≤ M a) ∧
+        ∫⁻ a, M a ^ 2 ∂(environmentLaw d lam P₀ h.carried) ≤
+          C * ENNReal.ofReal (G ^ 2 * ∑ i, q i ^ 2) ^ 2 *
+            (U.toIntegerCube.vertices.card : ℝ≥0∞) ^ 2 := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_envCubeMuRestrictFieldError_majorant_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
+
+/-- **Lemma 5.5 for the pairings with a bounded field, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_lintegral_envCubeMuRestrictFieldError_le_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (n m : ℕ) (q : Fin d → ℝ) (g : Vertex d → Fin d → ℝ) (G : ℝ),
       (∀ x i, |g x i| ≤ G) → 2 * d ≤ n → n < m → m ≤ 2 * n →
       ∫⁻ a, ENNReal.ofReal (envCubeMuRestrictFieldError a ⟨m, 0⟩ n q g)
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (C * (G ^ 2 * ∑ i, q i ^ 2) *
           (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n)))) := by
-  have hd0 : 0 < d := by have := h.two_le; omega
+  have hd0 : 0 < d := by omega
   have hlam : (0 : ℝ) ≤ (lam : ℝ)⁻¹ := inv_nonneg.2 lam.2.1.le
-  set μ := environmentLaw d lam P₀ h.carried with hμ
-  obtain ⟨A₀, s, has, hpack⟩ := exists_environmentLaw_cubeRestrictBad_le h
+  obtain ⟨A₀, s, has, hpack⟩ := exists_environmentLaw_cubeRestrictBad_le_unif hd hpc
   obtain ⟨ε, hε, t, ht, hMU⟩ := meyers_rh_uniform_env hd0 lam A₀
   have hp1 : 1 < 1 + ε / 2 := by linarith
   have hpq : (1 + ε / 2).HolderConjugate (1 + ε / 2).conjExponent :=
@@ -209,15 +228,20 @@ theorem exists_lintegral_envCubeMuRestrictFieldError_le [NeZero d] {P₀ : Proba
   obtain ⟨K, hK, hMβ⟩ := htK t ht
   obtain ⟨CM, hCM, hMey⟩ := hMU K hK
   obtain ⟨Cb, hCb, hbad⟩ := hMβ 2 (4 * d + 1)
-  obtain ⟨CD, hCD, hdef⟩ := exists_lintegral_envCubeMuDefect_le_tau h
-  obtain ⟨Cmj, hCmj, hmaj⟩ := exists_envCubeMuRestrictFieldError_majorant h
+  obtain ⟨CD, hCD, hdef⟩ := exists_lintegral_envCubeMuDefect_le_tau_unif hd hpc
+  obtain ⟨Cmj, hCmj, hmaj⟩ := exists_envCubeMuRestrictFieldError_majorant_unif hd hpc
   set Λ₀ := (lam : ℝ)⁻¹ * restrictOffBadConst d (Aτ ^ (1 / r)) CM (1 + ε / 2) with hΛ₀def
   have hΛ₀ : 0 ≤ Λ₀ :=
     mul_nonneg hlam (restrictOffBadConst_nonneg (Real.rpow_nonneg hAτ _) hCM)
   set Ccs : ℝ := ((Cmj * Cb) ^ (1 / 2 : ℝ)).toReal with hCcs
   have hCcs0 : 0 ≤ Ccs := ENNReal.toReal_nonneg
-  have hae := (ae_partitionEvent_environmentLaw h).and has
-  refine ⟨Λ₀ * CD + Ccs, by positivity, fun n m q g G hg hn hnm hmn => ?_⟩
+  refine ⟨Λ₀ * CD + Ccs, by positivity, fun P₀ h hp n m q g G hg hn hnm hmn => ?_⟩
+  subst hp
+  set μ := environmentLaw d lam P₀ h.carried with hμ
+  have hae := (ae_partitionEvent_environmentLaw h).and (has P₀ h rfl)
+  have hdef := hdef P₀ h rfl
+  have hmaj := hmaj P₀ h rfl
+  have hbad := hbad P₀ h rfl
   set U : TriadicCube d := ⟨m, 0⟩ with hU
   have hUs : U.scale = m := rfl
   obtain ⟨M, hMm, hMle, hM2⟩ := hmaj U n hnm.le q g G hg
@@ -276,5 +300,22 @@ theorem exists_lintegral_envCubeMuRestrictFieldError_le [NeZero d] {P₀ : Proba
         have h3 : Ccs * (G ^ 2 * P) * (3 : ℝ) ^ (-(n : ℝ) / 4) ≤ Ccs * (G ^ 2 * P) * T :=
           mul_le_mul_of_nonneg_left hT1 (by positivity)
         nlinarith
+
+/-- **Lemma 5.5 of Armstrong and Dario for the pairings with a bounded field, with conductances**
+(the form used in Step 3 of the proof of Lemma 5.7, every dimension `d ≥ 2`): for
+`2d ≤ n < m ≤ 2n` and a field `g` with `|g| ≤ G`,
+`E[envCubeMuRestrictFieldError(□_m, n, q, g)] ≤ C G² |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`. -/
+theorem exists_lintegral_envCubeMuRestrictFieldError_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ) (q : Fin d → ℝ) (g : Vertex d → Fin d → ℝ) (G : ℝ),
+      (∀ x i, |g x i| ≤ G) → 2 * d ≤ n → n < m → m ≤ 2 * n →
+      ∫⁻ a, ENNReal.ofReal (envCubeMuRestrictFieldError a ⟨m, 0⟩ n q g)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * (G ^ 2 * ∑ i, q i ^ 2) *
+          (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n)))) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_envCubeMuRestrictFieldError_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance
