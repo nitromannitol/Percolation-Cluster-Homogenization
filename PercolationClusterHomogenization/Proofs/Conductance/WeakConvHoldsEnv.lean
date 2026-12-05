@@ -13,10 +13,9 @@ there is `C` such that for every triadic cube `V` of scale `n` and every slope `
 (`exists_lintegral_envCubeMuGradAvg_sub_le`), the expectation being under the environment law, the
 spatial average `envCubeMuGradAvg`, the matrix `envCubeAhomInvFinite` and `τ_n = envCubeTau h n`.
 The proof is the unit one. The cube `□_n` at the origin is
-    `exists_lintegral_envCubeMuGradAvg_origin_le`;
-for every cube `V` of scale `n` the spatial average at `a` equals the one on `□_n` at the
-    environment
-translated by minus the centre of `V`, on the stationary good event
+`exists_lintegral_envCubeMuGradAvg_origin_le`; for every cube `V` of scale `n` the spatial average
+at `a` equals the one on `□_n` at the environment translated by minus the centre of `V`, on the
+stationary good event
 (`envCubeMuGradAvg_eq_atOrigin_of_good`), whose complement has probability at most `C exp(-c 3ⁿ)`
 (`exists_measure_not_envCubeStatGood_le`); the translation preserves the environment law. The
 deterministic bound of the spatial average and of its mean carries the factor `λ⁻¹`

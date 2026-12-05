@@ -59,7 +59,8 @@ theorem envFieldPairing_sq_le_of_scale_le (hd : 0 < d) {a : Environment d lam}
     _ = _ := by ring
 
 theorem sq_envFieldPairing_sub_le {a : Environment d lam} {U : TriadicCube d}
-    {g g' q q' : Vertex d → Fin d → ℝ} {u u' : CubeFun (openEdges a) U} (hu : u ∈ envCubeHarmonic a U) (hu' : u' ∈ envCubeHarmonic a U)
+    {g g' q q' : Vertex d → Fin d → ℝ} {u u' : CubeFun (openEdges a) U}
+    (hu : u ∈ envCubeHarmonic a U) (hu' : u' ∈ envCubeHarmonic a U)
     (hv : ∀ w ∈ envCubeHarmonic a U, 𝓑[a, U] w u = cubeFieldPairing (openEdges a) U q w)
     (hv' : ∀ w ∈ envCubeHarmonic a U, 𝓑[a, U] w u' = cubeFieldPairing (openEdges a) U q' w)
     {K : ℝ} (hK0 : 0 ≤ K)
