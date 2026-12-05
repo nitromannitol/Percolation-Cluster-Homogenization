@@ -2613,7 +2613,7 @@ The bound `h59` of Lemma 5.9 with conductances (`exists_envH59`) and the limit `
 section are in the three groups "Conductances in {0} ∪ [λ, 1]: the signed permutations ...", "... the energy defects,
 ..." and "... the Caccioppoli, reverse Hölder and Meyers inequalities ..." of [`Audit/Axioms.lean`](Audit/Axioms.lean).
 
-## Conductances in {0} ∪ [λ, 1]: Lemmas 5.5 to 5.9 and the limit of the means of μ
+## Conductances in {0} ∪ [λ, 1]: Lemmas 5.5, 5.7, 5.8 and 5.9 and the limit of the means of μ
 
 The modules `RHMeyersEnv`, `RHProbEnv`, `RHPartitionEnv`, `RestrictQuadEnv`, `RestrictErrorGoodEnv`,
 `RestrictOffBadEnv`, `RestrictMajorantEnv`, `RestrictMomentsEnv`, `RestrictQuadCoarsenEnv`, `RestrictFieldEnv`,

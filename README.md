@@ -197,8 +197,8 @@ nonempty trim, so the statement assumes `n < m`.
   Dirichlet form and operator, the quantities `μ`, `ν` of Definition 4.1 on the partition closure with
   their measurability, integrability and means, the weighted cube formulas of Section 4, and the
   homogenized matrix `ā` of Definition 5.1 with the convergence of the means of `ν` and of `μ`, the
-  isotropy `ā = σ I`, the Caccioppoli, reverse Hölder and Meyers inequalities on clusters, Lemmas 5.5
-  to 5.9, and the limit `½ q · ā⁻¹ q` of the means of `μ`) is in [`Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/), with bridges to
+  isotropy `ā = σ I`, the Caccioppoli, reverse Hölder and Meyers inequalities on clusters, Lemmas 5.5,
+  5.7, 5.8 and 5.9, and the limit `½ q · ā⁻¹ q` of the means of `μ`) is in [`Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/), with bridges to
   the unit case; the main theorems for it are not proved.
 - **The homogenized problem.** The homogenized matrix is proved to be `σ I` with `σ > 0`. In
   `cubeContinuumHomogenizationError_holds`, `u_hom` is, as in the paper, continuous on the closed cube
