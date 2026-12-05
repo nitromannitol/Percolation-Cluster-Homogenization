@@ -10,8 +10,10 @@ import PercolationClusterHomogenization.Proofs.Partition.Resolution
 
 For the triadic cube `□_n = ⟨n, 0⟩` the closure mean `E[-μ(□_n, q)]` (`envNegMuMean`,
 AD18.tex:2696) and the integral `E[1{P, □_n res} (-μ(□_n, q))]` of the weighted cube formula
-differ only on the event that the partition does not resolve `□_n` (`envMu_eq_envCubeMu` on the
-event of resolution). There `μ` has no deterministic bound uniform in the environment, but it has
+differ only on the event `E` that the partition event fails or the partition does not resolve
+`□_n` (`envMu_eq_envCubeMu` on the event of resolution); the failure of the partition event is a
+null set, so `P(E)` is the probability that `□_n` is not resolved. There `μ` has no
+deterministic bound uniform in the environment, but it has
 the pointwise majorant `|μ(□_n, q)| ≤ (Σ|q_i|)² G` with
 `G = (d/λ) C₃² |□_n|⁻¹ ∑_{z ∈ □_n} size(𝒫(z))^{3d-2}` (`abs_envMu_le`). By the Cauchy–Schwarz
 inequality for sums and the moments of the partition sizes,
@@ -34,7 +36,8 @@ namespace Rigidity.Conductance
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
 /-- The closure mean `E[-μ(□_n, q)]` and the integral of the weighted cube formula on the event
-that `□_n` is resolved differ by at most `(Σ|q_i|)² C exp(-(c/2) 3ⁿ)`. -/
+that `□_n` is resolved differ by at most `(Σ|q_i|)² C exp(-c 3ⁿ)`, where `c` is half the rate of
+`exists_measure_not_resolved_le`. -/
 theorem exists_abs_envNegMuMean_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
     ∃ C c : ℝ, 0 ≤ C ∧ 0 < c ∧ ∀ (n : ℕ) (q : Fin d → ℝ),
@@ -236,7 +239,7 @@ theorem envCubeMuMean_eq_integral [NeZero d] {P₀ : ProbabilityMeasure ℝ}
   rfl
 
 /-- The closure mean of `-μ` and `envCubeMuMean` differ by at most
-`(Σ|q_i|)² C exp(-(c/2) 3ⁿ)`. -/
+`(Σ|q_i|)² C exp(-c 3ⁿ)`. -/
 theorem exists_abs_envNegMuMean_sub_envCubeMuMean_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
     ∃ C c : ℝ, 0 ≤ C ∧ 0 < c ∧ ∀ (n : ℕ) (q : Fin d → ℝ),

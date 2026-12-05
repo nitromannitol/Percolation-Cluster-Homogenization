@@ -66,7 +66,7 @@ theorem eq_of_adj_iff_of_bond_inside {V : TriadicCube d} {ω ω' : Configuration
     exact h4
 
 /-- A generalization of `measurable_of_measurable_on_fibres` to any target. -/
-theorem measurable_of_measurable_on_fibres' {Ω T β : Type*} [MeasurableSpace Ω]
+theorem measurable_of_measurable_on_countable_fibres {Ω T β : Type*} [MeasurableSpace Ω]
     [MeasurableSpace β] [Countable T] (φ : Ω → T) (hφ : ∀ t, MeasurableSet (φ ⁻¹' {t}))
     {g : Ω → β} (F : T → Ω → β) (hF : ∀ t, Measurable (F t))
     (hgF : ∀ ω, g ω = F (φ ω) ω) : Measurable g := by
@@ -198,7 +198,7 @@ theorem envCubeMuLoc_le (hd : 0 < d) (V : TriadicCube d) (q : Fin d → ℝ)
 /-- The local version of `-μ` is measurable. -/
 theorem measurable_envCubeMuLoc [NeZero d] (V : TriadicCube d) (q : Fin d → ℝ) :
     Measurable (envCubeMuLoc (lam := lam) V q) := by
-  refine measurable_of_measurable_on_fibres'
+  refine measurable_of_measurable_on_countable_fibres
     (fun a : Environment d lam => cubeLocalData (openEdges a) V)
     (fun t => measurable_openEdges (measurableSet_cubeLocalData_eq V t))
     (fun t => envCubeMuLocOf V q t) (fun t => ?_) fun a => rfl
