@@ -70,6 +70,8 @@ cubes, with conductances: `rhConst d CS CG / λ`. -/
 noncomputable def rhConstEnv (lam : Set.Ioc (0 : ℝ) 1) (d : ℕ) (CS CG : ℝ) : ℝ :=
   8 * d * CS * CG ^ (2 / (((d : ℝ) + 2) * lowerSobolevTwo d)) / (lam : ℝ) * (3 : ℝ) ^ (d + 2)
 
+/-- The constant of the weighted reverse Hölder event is the unit constant `rhConst d CS CG`
+divided by `λ`. -/
 theorem rhConstEnv_eq (lam : Set.Ioc (0 : ℝ) 1) (d : ℕ) (CS CG : ℝ) :
     rhConstEnv lam d CS CG = rhConst d CS CG / lam := by
   unfold rhConstEnv rhConst

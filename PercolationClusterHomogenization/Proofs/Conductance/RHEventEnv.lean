@@ -222,6 +222,8 @@ theorem measurableSet_not_mem_rhGoodLam_local (A₀ : ℝ) (T : TriadicCube d) :
   · intro hω
     exact ⟨ω, rfl, hω⟩
 
+/-- The event that a triadic cube is good for the reverse Hölder inequality, uniformly over the
+environments with the given open edges, is measurable. -/
 theorem measurableSet_mem_rhGoodLam (A₀ : ℝ) (T : TriadicCube d) :
     MeasurableSet {ω : Configuration d | T ∈ rhGoodLam lam A₀ ω} := by
   have h := localEdgeSigma_le _ _ (measurableSet_not_mem_rhGoodLam_local (lam := lam) A₀ T)
