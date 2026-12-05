@@ -3,15 +3,16 @@ import PercolationClusterHomogenization.Proofs.Conductance.Quantities
 /-!
 # A dual formula for the finite problems behind `μ` and `ν`
 
-For a finite set `S`, a test set `T` and a linear functional `G` on functions on `S` vanishing at zero
-energy, the maximum of `J(v) = −½ ⟨∇v, a∇v⟩_S + G v` over the functions harmonic for `−∇·a∇` at the
-points of `S` in `T` equals `inf_l sup_r Φ(l, r)`, where
-`Φ(l, r) = J(r) + Σ_{x ∈ S ∩ T} l(x) (−∇·a∇ r)(x)` and `l`, `r` range over rational functions on `S`
-(`exists_isGreatest_eq_iInf_iSup`). The proof is strong duality: at a maximizer `v`, the functional
-`G − ⟨∇·, a∇v⟩` vanishes on the harmonic functions, hence is a combination `−Σ λ₀(x) (−∇·a∇)(x)` of
-the constraints; at multipliers `λ₀ + δ` the objective is at most `J(v) + 2d Σ δ(x)²`
-(`sum_ite_mul_envOperatorAt_le`, Young's inequality on each edge), and rational points approach `v`
-and `λ₀`. The formula has countable index sets, which gives the measurability of `μ` and `ν`.
+For a finite set `S`, a test set `T` and a linear functional `G` on functions on `S` vanishing at
+zero energy, the maximum of `J(v) = −½ ⟨∇v, a∇v⟩_S + G v` over the functions harmonic for `−∇·a∇` at
+the points of `S` in `T` equals `inf_l sup_r Φ(l, r)`, where
+`Φ(l, r) = J(r) + Σ_{x ∈ S ∩ T} l(x) (−∇·a∇ r)(x)` and `l`, `r` range over rational functions on
+`S` (`exists_isGreatest_eq_iInf_iSup`). The proof is strong duality: at a maximizer `v`, the
+functional `G − ⟨∇·, a∇v⟩` vanishes on the harmonic functions, hence is a combination
+`−Σ λ₀(x) (−∇·a∇)(x)` of the constraints; at multipliers `λ₀ + δ` the objective is at most
+`J(v) + 2d Σ δ(x)²` (`sum_ite_mul_envOperatorAt_le`, Young's inequality on each edge), and
+rational points approach `v` and `λ₀`. The formula has countable index sets, which gives the
+measurability of `μ` and `ν`.
 -/
 
 open MeasureTheory LatticeProb LatticeProb.Percolation Rigidity.Percolation Rigidity.External
@@ -26,6 +27,8 @@ noncomputable def constraintMap (a : Environment d lam) (S : Finset (Vertex d))
     (T : Set (Vertex d)) : FiniteClusterFun S →ₗ[ℝ] (↥S → ℝ) :=
   LinearMap.pi fun x => if x.1 ∈ T then envOperatorAt a S x else 0
 
+/-- The kernel of the constraint map is the space of functions harmonic at the points of `S` in
+`T`. -/
 theorem ker_constraintMap (a : Environment d lam) (S : Finset (Vertex d)) (T : Set (Vertex d)) :
     LinearMap.ker (constraintMap a S T) =
       ⨅ (x : ↥S) (_ : x.1 ∈ T), LinearMap.ker (envOperatorAt a S x) := by
@@ -131,6 +134,7 @@ theorem dualObjectiveReal_of_mem (a : Environment d lam) (S : Finset (Vertex d))
   · rw [h x hx, mul_zero]
   · rw [zero_mul]
 
+/-- The objective with real multipliers is continuous in `v`. -/
 theorem continuous_dualObjectiveReal (a : Environment d lam) (S : Finset (Vertex d))
     (T : Set (Vertex d)) (G : Module.Dual ℝ (FiniteClusterFun S)) (l : ↥S → ℝ) :
     Continuous (dualObjectiveReal a S T G l) := by

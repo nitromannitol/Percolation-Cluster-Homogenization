@@ -9,12 +9,13 @@ import PercolationClusterHomogenization.Proofs.Partition.IntegerCubeLatticeConne
 
 For an environment `a` with conductances in `{0} ∪ [λ, 1]` on the partition event and a
 lattice-connected finite set `U`, the energy of the minimizer of `μ(U, q)` on `C_*(U)` is at most
-`(2d / λ) (Σ_i |q_i|)² K² Σ_{z ∈ C_*(U)} size(𝒫(z))^{2(d-1)}` (`envForm_envMu_minimizer_le`): the
-unit-conductance bound of `finiteClusterForm_partitionClosureMuMinimizer_le` (Lemma 3.3 and
-Corollary 2.10 of Armstrong and Dario, AD18.tex:1075–1147) applies to the occupied edges, and the
-weighted energy dominates `λ` times the unit energy there. By the first variation, `−μ(U, q)` is
-half this energy divided by `|cl_𝒫(U)| ≥ |U|`, so
-`|μ(U, q)| |U| ≤ (d / λ) (Σ_i |q_i|)² K² Σ_{z ∈ U} size(𝒫(z))^{3d-2}` (`abs_envMu_mul_card_le`).
+`(2d / λ) (Σ_i |q_i|)² C₃² Σ_{z ∈ C_*(U)} size(𝒫(z))^{2(d-1)}` (`envForm_envMu_minimizer_le`), where
+`C₃ = coarseGradConstant d` is the constant of Lemma 3.3 with `s = 1` (AD18.tex:1214–1227). The
+proof follows that of the unit-conductance bound `finiteClusterForm_partitionClosureMuMinimizer_le`
+(Lemma 3.3 and Corollary 2.10, AD18.tex:1115–1120): the argument is repeated for the weighted
+minimizer, whose energy dominates `λ` times the unit energy of the occupied edges. By the first
+variation, `−μ(U, q)` is half this energy divided by `|cl_𝒫(U)| ≥ |U|`, so
+`|μ(U, q)| |U| ≤ (d / λ) (Σ_i |q_i|)² C₃² Σ_{z ∈ U} size(𝒫(z))^{3d-2}` (`abs_envMu_mul_card_le`).
 For a triadic cube the majorant is integrable under the law of the environment, since the occupied
 edges have the Bernoulli bond law and the partition sizes have all moments
 (`exists_integrable_majorant_envMu`); hence `μ(U, q)` is integrable as soon as it is measurable
@@ -55,7 +56,7 @@ theorem lam_mul_finiteClusterForm_le_envForm (a : Environment d lam) (S : Finset
 /-- **The energy bound for the minimizer of `μ(U, q)`.** On the partition event, for a
 lattice-connected finite set `U` and a function `u` on `C_*(U)` with
 `⟨∇u, a∇u⟩ = ⟨q, ∇[u]_𝒫⟩` (the first variation of `μ(U, q)` tested against `u`), the energy of `u`
-is at most `(2d / λ) (Σ_i |q_i|)² K² Σ_{z ∈ C_*(U)} size(𝒫(z))^{2(d-1)}`. -/
+is at most `(2d / λ) (Σ_i |q_i|)² C₃² Σ_{z ∈ C_*(U)} size(𝒫(z))^{2(d-1)}`. -/
 theorem envForm_le_of_eq_muPairing (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : Finset (Vertex d)}
     (hU : LatticeConnected (↑U : Set (Vertex d))) (q : Fin d → ℝ)
@@ -105,7 +106,7 @@ theorem envForm_le_of_eq_muPairing (hd : 0 < d) {a : Environment d lam}
 
 /-- **The energy bound for the minimizer of `μ(U, q)`**, for the minimizer of
 `exists_envMu_minimizer`: with the first variation `⟨∇w, a∇u⟩ = ⟨q, ∇[w]_𝒫⟩` for `w ∈ A_*(U)`, the
-energy of `u` is at most `(2d / λ) (Σ_i |q_i|)² K² Σ_{z ∈ C_*(U)} size(𝒫(z))^{2(d-1)}`. -/
+energy of `u` is at most `(2d / λ) (Σ_i |q_i|)² C₃² Σ_{z ∈ C_*(U)} size(𝒫(z))^{2(d-1)}`. -/
 theorem envForm_envMu_minimizer_le (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : Finset (Vertex d)}
     (hU : LatticeConnected (↑U : Set (Vertex d))) (q : Fin d → ℝ) {u : envHarmonic a U}
@@ -123,7 +124,7 @@ theorem card_le_card_envClosure {a : Environment d lam} (hP : PartitionEvent (op
     mem_partitionClosure.2 ⟨x, hx, mem_partitionCube hP x⟩
 
 /-- **A partition-size bound of `μ(U, q)`.** On the partition event, for a lattice-connected finite
-set `U`, `|μ(U, q)| |U| ≤ (d / λ) (Σ_i |q_i|)² K² Σ_{z ∈ U} size(𝒫(z))^{2(d-1)+d}`: by the first
+set `U`, `|μ(U, q)| |U| ≤ (d / λ) (Σ_i |q_i|)² C₃² Σ_{z ∈ U} size(𝒫(z))^{2(d-1)+d}`: by the first
 variation `−μ(U, q) |cl_𝒫(U)| = ½ ⟨∇u, a∇u⟩` at the minimizer, the energy bound
 `envForm_envMu_minimizer_le`, `|U| ≤ |cl_𝒫(U)|` and the bound of the cluster moment by the moment
 on the original domain (`partitionSizeSum_partitionClosureClusterVertices_le`). -/
@@ -169,7 +170,7 @@ theorem abs_envMu_mul_card_le (hd : 0 < d) {a : Environment d lam}
       _ ≤ _ := mul_le_mul_of_nonneg_left hMle hC
 
 /-- The pointwise bound of `|μ(U, q)|` on the partition event for a nonempty lattice-connected
-finite set: `|μ(U, q)| ≤ (d / λ) (Σ_i |q_i|)² K² |U|⁻¹ Σ_{z ∈ U} size(𝒫(z))^{2(d-1)+d}`. -/
+finite set: `|μ(U, q)| ≤ (d / λ) (Σ_i |q_i|)² C₃² |U|⁻¹ Σ_{z ∈ U} size(𝒫(z))^{2(d-1)+d}`. -/
 theorem abs_envMu_le (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : Finset (Vertex d)} (hne : U.Nonempty)
     (hU : LatticeConnected (↑U : Set (Vertex d))) (q : Fin d → ℝ) :
@@ -213,8 +214,9 @@ theorem exists_integrable_majorant_envMu [NeZero d] {P₀ : ProbabilityMeasure �
 
 /-- **Integrability of `μ(U, q)` from its measurability.** For a triadic cube `U`, if
 `a ↦ μ(U, q)` is almost everywhere strongly measurable for the law of the environment, it is
-integrable (Armstrong and Dario, Lemma 4.4: `|μ(U, q)|` has the moment bound
-`exists_integrable_majorant_envMu`). -/
+integrable: `|μ(U, q)|` has the integrable majorant of `exists_integrable_majorant_envMu`, a
+variant of the bound of Armstrong and Dario, Lemma 4.4 (AD18.tex:1900–1925), with the exponent
+`3d - 2` and the average over `U` of the partition sizes. -/
 theorem integrable_envMu_of_aestronglyMeasurable [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (U : TriadicCube d) (q : Fin d → ℝ)
     (hm : AEStronglyMeasurable (fun a => envMu a U.toIntegerCube.vertices q)

@@ -19,6 +19,7 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
+/-- The coefficient `edgeConductance a x y` is a measurable function of the environment. -/
 theorem measurable_edgeConductance (x y : Vertex d) :
     Measurable fun a : Environment d lam => edgeConductance a x y := by
   classical
@@ -28,12 +29,15 @@ theorem measurable_edgeConductance (x y : Vertex d) :
   · simp only [edgeConductance, dif_neg h]
     exact measurable_const
 
+/-- The flux pairing at a fixed function is measurable in the environment. -/
 theorem measurable_envFlux_apply (S : Finset (Vertex d)) (p : Fin d → ℝ)
     (v : FiniteClusterFun S) : Measurable fun a : Environment d lam => envFlux a S p v := by
   simp only [envFlux_apply]
   exact measurable_const.mul (Finset.measurable_sum _ fun x _ => Finset.measurable_sum _ fun y _ =>
     (measurable_const.mul (measurable_edgeConductance x.1 y.1)).mul measurable_const)
 
+/-- The dual objective is measurable in the environment, for functionals `G a` measurable at every
+function. -/
 theorem measurable_dualObjective (S : Finset (Vertex d)) (T : Set (Vertex d))
     {G : Environment d lam → Module.Dual ℝ (FiniteClusterFun S)}
     (hG : ∀ v, Measurable fun a => G a v) (l r : ↥S → ℚ) :
@@ -162,7 +166,7 @@ theorem envNu_eq_iInf_iSup (a : Environment d lam) (U : Finset (Vertex d)) (p : 
 
 /-- On the partition event, a function of zero energy on `C_*(U)` has zero coarse pairing, in every
 dimension (for `d = 0` there are no lattice edges). -/
-theorem partitionClosureMuPairing_eq_zero_of_envForm' {a : Environment d lam}
+theorem partitionClosureMuPairing_eq_zero_of_envForm_of_partitionEvent {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) (U : Finset (Vertex d)) (q : Fin d → ℝ)
     {u : FiniteClusterFun (envCluster a U)} (hu : envForm a (envCluster a U) u u = 0) :
     partitionClosureMuPairing (openEdges a) U q u = 0 := by
@@ -180,7 +184,7 @@ theorem envMu_eq_neg_iInf_iSup {a : Environment d lam}
         (partitionClosureMuPairing (openEdges a) U q) l r) / ((envClosure a U).card : ℝ) := by
   obtain ⟨v, hv, hmax, heq⟩ := exists_isGreatest_eq_iInf_iSup a (envCluster a U)
     {x | x ∉ latticeBoundary (envClosure a U)} (partitionClosureMuPairing (openEdges a) U q)
-    (fun u hu => partitionClosureMuPairing_eq_zero_of_envForm' hP U q hu)
+    (fun u hu => partitionClosureMuPairing_eq_zero_of_envForm_of_partitionEvent hP U q hu)
   rw [← heq]
   have hls : IsLeast (Set.range (envMuObjective a U q))
       (-(-(envForm a (envCluster a U) v v / 2) + partitionClosureMuPairing (openEdges a) U q v) /
