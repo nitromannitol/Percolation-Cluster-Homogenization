@@ -255,29 +255,28 @@ theorem envCubeNuDefect_add_le (hd : 0 < d) {a : Environment d lam}
   rw [hD]
   linarith
 
-/-- **Lemma 5.4 of Armstrong and Dario for `ν` with conductances** (display (5.10), second term,
-before summing the increments), in every dimension `d ≥ 2`: for triadic cubes `V`, `U` with
-`n = V.scale ≤ U.scale`,
-`E[D^ν_n(U, p)] ≤ |U| (E[ν(V, p)] - E[ν(U, p)] + C |p|₁² / 3^{n/2})`;
-the constant `C` carries the factor `3^d/2` of `envCubeNuDefect_add_le`. -/
-theorem exists_lintegral_envCubeNuDefect_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (U V : TriadicCube d) (p : Fin d → ℝ), V.scale ≤ U.scale →
+/-- **The expected defect of `ν`, uniformly** (Lemma 5.4): `C` is chosen before `P₀`. -/
+theorem exists_lintegral_envCubeNuDefect_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (U V : TriadicCube d) (p : Fin d → ℝ), V.scale ≤ U.scale →
       ∫⁻ a, ENNReal.ofReal (envCubeNuDefect a U V.scale p)
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (U.latticeVolume *
           (∫ a, envCubeNu a V p ∂(environmentLaw d lam P₀ h.carried) -
             ∫ a, envCubeNu a U p ∂(environmentLaw d lam P₀ h.carried) +
               C * (∑ i, |p i|) ^ 2 / √3 ^ V.scale)) := by
-  obtain ⟨C, hC, herr⟩ := exists_exceptional_error_le h.two_le
-    (prob := openProbability P₀) h.supercritical
-  refine ⟨3 ^ d / 2 * C, by positivity, fun U V p hn => ?_⟩
+  obtain ⟨C, hC, herr⟩ := exists_exceptional_error_le hd
+    (prob := prob) hpc
+  refine ⟨3 ^ d / 2 * C, by positivity, fun P₀ h hp U V p hn => ?_⟩
+  subst hp
   haveI := isProbabilityMeasure_environmentLaw (d := d) h.carried
   set μ := environmentLaw d lam P₀ h.carried with hμ
   set n := V.scale
   set t := √3 ^ n with ht
   have ht0 : 0 < t := by positivity
-  have hd0 : 0 < d := by have := h.two_le; omega
+  have hd0 : 0 < d := by omega
   have hvol := U.latticeVolume_pos
   have hmeas : ∀ x, MeasurableSet {a : Environment d lam | ExceptionalMajorant (openEdges a) n x} :=
     fun x => (measurableSet_exceptionalMajorant n x).preimage measurable_openEdges
@@ -381,5 +380,23 @@ theorem exists_lintegral_envCubeNuDefect_le [NeZero d] {P₀ : ProbabilityMeasur
         have := mul_le_mul_of_nonneg_left hK hvol.le
         rw [e2] at this
         nlinarith
+
+/-- **Lemma 5.4 of Armstrong and Dario for `ν` with conductances** (display (5.10), second term,
+before summing the increments), in every dimension `d ≥ 2`: for triadic cubes `V`, `U` with
+`n = V.scale ≤ U.scale`,
+`E[D^ν_n(U, p)] ≤ |U| (E[ν(V, p)] - E[ν(U, p)] + C |p|₁² / 3^{n/2})`;
+the constant `C` carries the factor `3^d/2` of `envCubeNuDefect_add_le`. -/
+theorem exists_lintegral_envCubeNuDefect_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (U V : TriadicCube d) (p : Fin d → ℝ), V.scale ≤ U.scale →
+      ∫⁻ a, ENNReal.ofReal (envCubeNuDefect a U V.scale p)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (U.latticeVolume *
+          (∫ a, envCubeNu a V p ∂(environmentLaw d lam P₀ h.carried) -
+            ∫ a, envCubeNu a U p ∂(environmentLaw d lam P₀ h.carried) +
+              C * (∑ i, |p i|) ^ 2 / √3 ^ V.scale)) := by
+  obtain ⟨C, hC, H⟩ := exists_lintegral_envCubeNuDefect_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance

@@ -2,6 +2,7 @@ import PercolationClusterHomogenization.Proofs.Conductance.MuQuadratic
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuEnergyDefect
 import PercolationClusterHomogenization.Proofs.Conductance.CubeMuSubadditiveMoments
 import PercolationClusterHomogenization.Proofs.Conductance.CubeMuStationary
+import PercolationClusterHomogenization.Proofs.Conductance.UniformMomentsEnv
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralMuEnergyDefect
 
 /-!
@@ -191,6 +192,28 @@ theorem envCubeMuDefect_add_sum_sub_le (hd : 0 < d) {a : Environment d lam}
   rw [envCubeMuDefect, if_pos ⟨hP, hU⟩]
   linarith
 
+/-- **The expected subadditivity bound under the environment law, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_integral_envSubaddBound_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale →
+      Integrable (fun a : Environment d lam => 1 / √(√((3 : ℝ) ^ n)) *
+          partitionSizeSum (openEdges a) U.toIntegerCube.vertices (2 * (d - 1)) +
+        exceptionalSizeSum (openEdges a) U.toIntegerCube.vertices n / (1 / √(√((3 : ℝ) ^ n))))
+        (environmentLaw d lam P₀ h.carried) ∧
+      ∫ a, (1 / √(√((3 : ℝ) ^ n)) *
+          partitionSizeSum (openEdges a) U.toIntegerCube.vertices (2 * (d - 1)) +
+          exceptionalSizeSum (openEdges a) U.toIntegerCube.vertices n / (1 / √(√((3 : ℝ) ^ n))))
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        C * U.latticeVolume / √(√((3 : ℝ) ^ n)) := by
+  obtain ⟨C, hC, hbd⟩ := exists_integral_subaddBound_le hd
+    (p := prob) hpc
+  refine ⟨C, hC, fun P₀ h hp U n hn => ?_⟩
+  subst hp
+  obtain ⟨hI, hle⟩ := hbd U n hn
+  exact ⟨integrable_comp_openEdges h hI, (integral_comp_openEdges h hI).trans_le hle⟩
+
 /-- **The expected subadditivity bound** with `t = 3^{-n/4}` under the environment law:
 `E[t A + B / t] ≤ C |U| 3^{-n/4}`, `A = ∑_{z ∈ U} size(z)^{2d-2}`,
 `B = ∑_{z ∈ U} size(z)^{2d} 1{z exceptional}`; the unit bound transported through `openEdges`. -/
@@ -206,11 +229,39 @@ theorem exists_integral_envSubaddBound_le [NeZero d] {P₀ : ProbabilityMeasure 
           exceptionalSizeSum (openEdges a) U.toIntegerCube.vertices n / (1 / √(√((3 : ℝ) ^ n))))
           ∂(environmentLaw d lam P₀ h.carried) ≤
         C * U.latticeVolume / √(√((3 : ℝ) ^ n)) := by
-  obtain ⟨C, hC, hbd⟩ := exists_integral_subaddBound_le h.two_le
-    (p := openProbability P₀) h.supercritical
-  refine ⟨C, hC, fun U n hn => ?_⟩
-  obtain ⟨hI, hle⟩ := hbd U n hn
-  exact ⟨integrable_comp_openEdges h hI, (integral_comp_openEdges h hI).trans_le hle⟩
+  obtain ⟨C, hC, H⟩ := exists_integral_envSubaddBound_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
+
+/-- **Approximate stationarity of `E[-μ]`, uniformly**: `C` and `c` are chosen before `P₀`. -/
+theorem exists_integral_neg_envCubeMu_le_of_scale_eq_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (V W : TriadicCube d), V.scale = W.scale →
+      ∀ q : Fin d → ℝ,
+      ∫ a, (if PartitionEvent (openEdges a) ∧ PartitionResolved (openEdges a) W then
+          -envCubeMu a W q else 0) ∂(environmentLaw d lam P₀ h.carried) ≤
+        ∫ a, (if PartitionEvent (openEdges a) ∧ PartitionResolved (openEdges a) V then
+          -envCubeMu a V q else 0) ∂(environmentLaw d lam P₀ h.carried) +
+          C * ((∑ i, |q i|) ^ 2 * Real.exp (-c * (3 : ℝ) ^ V.scale)) := by
+  obtain ⟨C, hC, c, hc, hst⟩ := exists_lintegral_neg_envCubeMu_le_of_scale_eq_unif hd hpc
+  obtain ⟨C', -, hb⟩ := exists_lintegral_neg_envCubeMu_le_unif hd hpc
+  refine ⟨C.toReal, ENNReal.toReal_nonneg, c, hc, fun P₀ h hp V W hVW q => ?_⟩
+  subst hp
+  have hst := hst P₀ h rfl
+  have hb := hb P₀ h rfl
+  rw [integral_neg_envCubeMu_indicator_eq_toReal h, integral_neg_envCubeMu_indicator_eq_toReal h]
+  have hV : ∫⁻ a, (if PartitionEvent (openEdges a) ∧ PartitionResolved (openEdges a) V then
+      ENNReal.ofReal (-envCubeMu a V q) else 0) ∂(environmentLaw d lam P₀ h.carried) ≠ ∞ :=
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hb V q)
+  have hX : C * ENNReal.ofReal ((∑ i, |q i|) ^ 2 * Real.exp (-c * (3 : ℝ) ^ V.scale)) ≠ ∞ :=
+    ENNReal.mul_ne_top hC ENNReal.ofReal_ne_top
+  have h1 := ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hV, hX⟩) (hst V W hVW q)
+  rw [ENNReal.toReal_add hV hX, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal (by positivity)] at h1
+  exact h1
 
 /-- **Approximate stationarity of `E[-μ]` with conductances** across cubes of the same scale, for
 the real expectations on the event that the partition exists and resolves the cube. -/
@@ -223,19 +274,9 @@ theorem exists_integral_neg_envCubeMu_le_of_scale_eq [NeZero d] {P₀ : Probabil
         ∫ a, (if PartitionEvent (openEdges a) ∧ PartitionResolved (openEdges a) V then
           -envCubeMu a V q else 0) ∂(environmentLaw d lam P₀ h.carried) +
           C * ((∑ i, |q i|) ^ 2 * Real.exp (-c * (3 : ℝ) ^ V.scale)) := by
-  obtain ⟨C, hC, c, hc, hst⟩ := exists_lintegral_neg_envCubeMu_le_of_scale_eq h
-  obtain ⟨C', -, hb⟩ := exists_lintegral_neg_envCubeMu_le h
-  refine ⟨C.toReal, ENNReal.toReal_nonneg, c, hc, fun V W hVW q => ?_⟩
-  rw [integral_neg_envCubeMu_indicator_eq_toReal h, integral_neg_envCubeMu_indicator_eq_toReal h]
-  have hV : ∫⁻ a, (if PartitionEvent (openEdges a) ∧ PartitionResolved (openEdges a) V then
-      ENNReal.ofReal (-envCubeMu a V q) else 0) ∂(environmentLaw d lam P₀ h.carried) ≠ ∞ :=
-    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hb V q)
-  have hX : C * ENNReal.ofReal ((∑ i, |q i|) ^ 2 * Real.exp (-c * (3 : ℝ) ^ V.scale)) ≠ ∞ :=
-    ENNReal.mul_ne_top hC ENNReal.ofReal_ne_top
-  have h1 := ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hV, hX⟩) (hst V W hVW q)
-  rw [ENNReal.toReal_add hV hX, ENNReal.toReal_mul,
-    ENNReal.toReal_ofReal (by positivity)] at h1
-  exact h1
+  obtain ⟨C, hC, c, hc, H⟩ := exists_integral_neg_envCubeMu_le_of_scale_eq_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, c, hc, H P₀ h rfl⟩
+
 
 /-- On the partition event, the bound of `envExceptionalPairing_le` in terms of the partition sizes
 `size(z) = 3^{scale of □_𝒫(z)}`. -/
@@ -261,15 +302,12 @@ theorem envSubaddBound_eq {a : Environment d lam} (hP : PartitionEvent (openEdge
     · rw [if_neg hz, Set.indicator_of_notMem
         (show openEdges a ∉ {ω' | ExceptionalMajorant ω' n z} from hz)]
 
-/-- **Lemma 5.4 of Armstrong and Dario for `μ` with conductances** (display (5.10), first term,
-before summing the increments), in every dimension `d ≥ 2`: for triadic cubes `W`, `U` with
-`n = W.scale ≤ U.scale`,
-`E[D^μ_n(U, q)] ≤ |U| (E[-μ(W, q)] - E[-μ(U, q)] + C |q|₁² (3^{-n/4} + exp(-c 3ⁿ)))`, the
-expectations of `-μ` being taken on the event that the partition exists and resolves the cube; the
-constant `C` carries `K = envMuSubaddConst d lam`, i.e. the factor `λ⁻²`. -/
-theorem exists_lintegral_envCubeMuDefect_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ ∀ (U W : TriadicCube d) (q : Fin d → ℝ),
+/-- **The expected defect of `μ`, uniformly** (Lemma 5.4): `C` and `c` are chosen before `P₀`. -/
+theorem exists_lintegral_envCubeMuDefect_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (U W : TriadicCube d) (q : Fin d → ℝ),
       W.scale ≤ U.scale →
       ∫⁻ a, ENNReal.ofReal (envCubeMuDefect a U W.scale q)
           ∂(environmentLaw d lam P₀ h.carried) ≤
@@ -280,12 +318,15 @@ theorem exists_lintegral_envCubeMuDefect_le [NeZero d] {P₀ : ProbabilityMeasur
               -envCubeMu a U q else 0) ∂(environmentLaw d lam P₀ h.carried) +
             C * (∑ i, |q i|) ^ 2 *
               (1 / √(√((3 : ℝ) ^ W.scale)) + Real.exp (-c * (3 : ℝ) ^ W.scale)))) := by
-  have hd0 : 0 < d := by have := h.two_le; omega
-  obtain ⟨C₀, hC₀, hbd⟩ := exists_integral_envSubaddBound_le h
-  obtain ⟨Cs, hCs, c, hc, hstat⟩ := exists_integral_neg_envCubeMu_le_of_scale_eq h
+  have hd0 : 0 < d := by omega
+  obtain ⟨C₀, hC₀, hbd⟩ := exists_integral_envSubaddBound_le_unif hd hpc
+  obtain ⟨Cs, hCs, c, hc, hstat⟩ := exists_integral_neg_envCubeMu_le_of_scale_eq_unif hd hpc
   have hK0 : 0 ≤ envMuSubaddConst d lam := envMuSubaddConst_nonneg d lam
   refine ⟨envMuSubaddConst d lam * C₀ / 2 + Cs,
-    add_nonneg (div_nonneg (mul_nonneg hK0 hC₀) zero_le_two) hCs, c, hc, fun U W q hn => ?_⟩
+    add_nonneg (div_nonneg (mul_nonneg hK0 hC₀) zero_le_two) hCs, c, hc, fun P₀ h hp U W q hn => ?_⟩
+  subst hp
+  have hbd := hbd P₀ h rfl
+  have hstat := hstat P₀ h rfl
   obtain ⟨hBint, hBle⟩ := hbd U W.scale hn
   set μ := environmentLaw d lam P₀ h.carried with hμ
   set n := W.scale with hndef
@@ -409,5 +450,28 @@ theorem exists_lintegral_envCubeMuDefect_le [NeZero d] {P₀ : ProbabilityMeasur
           by ring
         rw [e1]
         nlinarith
+
+/-- **Lemma 5.4 of Armstrong and Dario for `μ` with conductances** (display (5.10), first term,
+before summing the increments), in every dimension `d ≥ 2`: for triadic cubes `W`, `U` with
+`n = W.scale ≤ U.scale`,
+`E[D^μ_n(U, q)] ≤ |U| (E[-μ(W, q)] - E[-μ(U, q)] + C |q|₁² (3^{-n/4} + exp(-c 3ⁿ)))`, the
+expectations of `-μ` being taken on the event that the partition exists and resolves the cube; the
+constant `C` carries `K = envMuSubaddConst d lam`, i.e. the factor `λ⁻²`. -/
+theorem exists_lintegral_envCubeMuDefect_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ ∀ (U W : TriadicCube d) (q : Fin d → ℝ),
+      W.scale ≤ U.scale →
+      ∫⁻ a, ENNReal.ofReal (envCubeMuDefect a U W.scale q)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (U.latticeVolume *
+          (∫ a, (if PartitionEvent (openEdges a) ∧ PartitionResolved (openEdges a) W then
+              -envCubeMu a W q else 0) ∂(environmentLaw d lam P₀ h.carried) -
+            ∫ a, (if PartitionEvent (openEdges a) ∧ PartitionResolved (openEdges a) U then
+              -envCubeMu a U q else 0) ∂(environmentLaw d lam P₀ h.carried) +
+            C * (∑ i, |q i|) ^ 2 *
+              (1 / √(√((3 : ℝ) ^ W.scale)) + Real.exp (-c * (3 : ℝ) ^ W.scale)))) := by
+  obtain ⟨C, hC, c, hc, H⟩ := exists_lintegral_envCubeMuDefect_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, c, hc, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance
