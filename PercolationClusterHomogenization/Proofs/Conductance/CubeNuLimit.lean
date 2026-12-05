@@ -1,4 +1,5 @@
 import PercolationClusterHomogenization.Proofs.Conductance.CubeLocal
+import PercolationClusterHomogenization.Proofs.Conductance.CubeNuMonotone
 import PercolationClusterHomogenization.Proofs.Conductance.CubeVariations
 import PercolationClusterHomogenization.Proofs.Percolation.GeneralDim.CubeNuLimit
 
@@ -12,11 +13,16 @@ first variation equation of `ν(U, e_i)`, then `∑_i ξ_i v_i` solves it for `�
 (`envCubeNu_eq_sum_polarization`). The expectations `E[ν(□_m, ξ)]` of the weighted cube formula on
 the triadic cubes `□_m` of scale `m` centred at the origin, under the law of the environment
 (`envCubeNuMean`), are therefore quadratic forms in the slope as well
-(`envCubeNuMean_eq_sum_polarization`), the polarization identity needed to define the homogenized
-matrix of Armstrong and Dario, Definition 5.1 (AD18.tex, Section 5).
+(`envCubeNuMean_eq_sum_polarization`). They are bounded by `d |ξ|₁²` and approximately
+nonincreasing in the scale (`exists_integral_envCubeNu_le_of_scale_le`), hence converge as
+`m → ∞` (`exists_tendsto_envCubeNuMean`); the limit is again a quadratic form. This defines the
+homogenized matrix `ā` of Armstrong and Dario, Definition 5.1 (AD18.tex, Section 5), with
+`(1/2) ξ · ā ξ = lim_{m → ∞} E[ν(□_m, ξ)]` and `0 ≤ (1/2) ξ · ā ξ ≤ d |ξ|₁²`
+(`envCubeAhom`, `envCubeNuLimit_eq_envCubeAhom`, `envCubeAhom_bounds`).
 -/
 
-open MeasureTheory LatticeProb LatticeProb.Percolation Rigidity.Percolation Rigidity.External
+open MeasureTheory Filter Topology LatticeProb LatticeProb.Percolation Rigidity.Percolation
+  Rigidity.External
 
 namespace Rigidity.Conductance
 
@@ -135,5 +141,80 @@ theorem envCubeNuMean_eq_sum_polarization [NeZero d] {P₀ : ProbabilityMeasure 
       exact (((hint _).sub (hint _)).sub (hint _)).const_mul _
   · intro i _
     exact integrable_finsetSum _ fun j _ => (((hint _).sub (hint _)).sub (hint _)).const_mul _
+
+/-- **Convergence of `E[ν(□_m, ξ)]`** for the weighted cube formula (AD18.tex, Section 5, before
+Definition 5.1). -/
+theorem exists_tendsto_envCubeNuMean [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) (ξ : Fin d → ℝ) :
+    ∃ L : ℝ, Tendsto (fun m => envCubeNuMean h m ξ) atTop (𝓝 L) ∧
+      0 ≤ L ∧ L ≤ d * (∑ i, |ξ i|) ^ 2 := by
+  obtain ⟨C, hC, hmono⟩ := exists_integral_envCubeNu_le_of_scale_le h
+  set M : ℝ := d * (∑ i, |ξ i|) ^ 2
+  have hbound : ∀ m, envCubeNuMean h m ξ ∈ Set.Icc 0 M := fun m =>
+    ⟨integral_nonneg fun a => envCubeNu_nonneg a _ ξ,
+      (integral_mono (integrable_envCubeNu h.carried _ ξ) (integrable_const M)
+        fun a => envCubeNu_le a _ ξ).trans (by simp)⟩
+  have hstep : ∀ m m', m ≤ m' → envCubeNuMean h m' ξ ≤
+      envCubeNuMean h m ξ + C * (∑ i, |ξ i|) ^ 2 * (1 / √3 ^ m) := by
+    intro m m' hmm'
+    have h' := hmono ⟨m', 0⟩ ⟨m, 0⟩ ξ hmm'
+    unfold envCubeNuMean
+    calc _ ≤ _ := h'
+      _ = _ := by ring
+  have hε : Tendsto (fun m => C * (∑ i, |ξ i|) ^ 2 * (1 / √3 ^ m)) atTop (𝓝 0) := by
+    simpa only [mul_zero] using tendsto_one_div_sqrt_three_pow'.const_mul (C * (∑ i, |ξ i|) ^ 2)
+  obtain ⟨L, hL⟩ := exists_tendsto_of_le_add_of_bounded hbound hε hstep
+  exact ⟨L, hL, ge_of_tendsto' hL fun m => (hbound m).1, le_of_tendsto' hL fun m => (hbound m).2⟩
+
+/-- The limit `lim_m E[ν(□_m, ξ)]` of the weighted cube means. -/
+noncomputable def envCubeNuLimit [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) (ξ : Fin d → ℝ) : ℝ :=
+  limUnder atTop fun m => envCubeNuMean h m ξ
+
+/-- The weighted cube means converge to `envCubeNuLimit`. -/
+theorem tendsto_envCubeNuLimit [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) (ξ : Fin d → ℝ) :
+    Tendsto (fun m => envCubeNuMean h m ξ) atTop (𝓝 (envCubeNuLimit h ξ)) := by
+  obtain ⟨L, hL, -⟩ := exists_tendsto_envCubeNuMean h ξ
+  rw [envCubeNuLimit, hL.limUnder_eq]
+  exact hL
+
+/-- **The homogenized matrix** `ā` (AD18.tex, Definition 5.1) of the weighted model: the
+polarization of the limit of the weighted cube means. -/
+noncomputable def envCubeAhom [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) : Matrix (Fin d) (Fin d) ℝ :=
+  fun i j => envCubeNuLimit h (Pi.single i 1 + Pi.single j 1) - envCubeNuLimit h (Pi.single i 1) -
+    envCubeNuLimit h (Pi.single j 1)
+
+/-- The homogenized matrix is symmetric. -/
+theorem envCubeAhom_symm [NeZero d] {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀)
+    (i j : Fin d) : envCubeAhom h i j = envCubeAhom h j i := by
+  simp only [envCubeAhom, add_comm (Pi.single i 1 : Fin d → ℝ)]
+  ring
+
+/-- **Definition of `ā`** (AD18.tex, Definition 5.1): `(1/2) ξ · ā ξ = lim_m E[ν(□_m, ξ)]`. -/
+theorem envCubeNuLimit_eq_envCubeAhom [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) (ξ : Fin d → ℝ) :
+    envCubeNuLimit h ξ = 1 / 2 * ∑ i, ∑ j, ξ i * envCubeAhom h i j * ξ j := by
+  have hlim : Tendsto (fun m => envCubeNuMean h m ξ) atTop
+      (𝓝 (1 / 2 * ∑ i, ∑ j, ξ i * ξ j * envCubeAhom h i j)) := by
+    simp only [envCubeNuMean_eq_sum_polarization h _ ξ]
+    refine Tendsto.const_mul _ (tendsto_finsetSum _ fun i _ => tendsto_finsetSum _ fun j _ =>
+      Tendsto.const_mul _ ?_)
+    exact ((tendsto_envCubeNuLimit h _).sub (tendsto_envCubeNuLimit h _)).sub
+      (tendsto_envCubeNuLimit h _)
+  rw [tendsto_nhds_unique (tendsto_envCubeNuLimit h ξ) hlim]
+  congr 1
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  ring
+
+/-- **Bounds on `ā`**: `0 ≤ (1/2) ξ · ā ξ ≤ d |ξ|₁²`. -/
+theorem envCubeAhom_bounds [NeZero d] {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀)
+    (ξ : Fin d → ℝ) :
+    0 ≤ 1 / 2 * ∑ i, ∑ j, ξ i * envCubeAhom h i j * ξ j ∧
+      1 / 2 * ∑ i, ∑ j, ξ i * envCubeAhom h i j * ξ j ≤ d * (∑ i, |ξ i|) ^ 2 := by
+  obtain ⟨L, hL, h0, h1⟩ := exists_tendsto_envCubeNuMean h ξ
+  rw [← envCubeNuLimit_eq_envCubeAhom, tendsto_nhds_unique (tendsto_envCubeNuLimit h ξ) hL]
+  exact ⟨h0, h1⟩
 
 end Rigidity.Conductance
