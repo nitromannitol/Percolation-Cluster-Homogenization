@@ -26,18 +26,19 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **A measurable majorant of the quantity of Lemma 5.5 for `μ` with conductances and a second
-moment**: `E[M²] ≤ C |q|⁴ |U|²`. -/
-theorem exists_envCubeMuRestrictError_majorant [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ q : Fin d → ℝ,
+/-- **The measurable majorant of Lemma 5.5 for `μ`, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_envCubeMuRestrictError_majorant_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ q : Fin d → ℝ,
       ∃ M : Environment d lam → ℝ≥0∞, Measurable M ∧
         (∀ᵐ a ∂(environmentLaw d lam P₀ h.carried),
           ENNReal.ofReal (envCubeMuRestrictError a U n q) ≤ M a) ∧
         ∫⁻ a, M a ^ 2 ∂(environmentLaw d lam P₀ h.carried) ≤
           C * ENNReal.ofReal (∑ i, q i ^ 2) ^ 2 * (U.toIntegerCube.vertices.card : ℝ≥0∞) ^ 2 := by
-  have hd0 : 0 < d := by have := h.two_le; omega
-  obtain ⟨θ, hθ, hmom⟩ := exists_integral_sum_stoppingSize_pow_le h.two_le h.supercritical
+  have hd0 : 0 < d := by omega
+  obtain ⟨θ, hθ, hmom⟩ := exists_integral_sum_stoppingSize_pow_le hd hpc
   set c : ℝ := 16 * d ^ 2 * ((lam : ℝ)⁻¹ ^ 2 * (d * d * coarseGradConstant d ^ 2)) *
     coarseGradConstant d ^ 2 with hc
   have hc0 : 0 ≤ c := by
@@ -46,7 +47,8 @@ theorem exists_envCubeMuRestrictError_majorant [NeZero d] {P₀ : ProbabilityMea
   set τ : ℕ := 4 * (2 * d - 1) with hτ
   set Cτ : ℝ := 2 * (τ.factorial : ℝ) * θ ^ τ with hCτ
   have hCτ0 : 0 ≤ Cτ := by positivity
-  refine ⟨ENNReal.ofReal (c ^ 2 * Cτ), ENNReal.ofReal_ne_top, fun U n hn q => ?_⟩
+  refine ⟨ENNReal.ofReal (c ^ 2 * Cτ), ENNReal.ofReal_ne_top, fun P₀ h hp U n hn q => ?_⟩
+  subst hp
   set P : ℝ := ∑ i, q i ^ 2 with hP
   have hP0 : 0 ≤ P := Finset.sum_nonneg fun i _ => sq_nonneg (q i)
   set N : ℝ := (U.toIntegerCube.vertices.card : ℝ) with hN
@@ -112,19 +114,35 @@ theorem exists_envCubeMuRestrictError_majorant [NeZero d] {P₀ : ProbabilityMea
           rw [e, ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity),
             ENNReal.ofReal_pow hP0, ENNReal.ofReal_pow hN0.le, hN, ENNReal.ofReal_natCast]
 
-/-- **A measurable majorant of the quantity of Lemma 5.5 for `ν` with conductances and a second
-moment**: `E[M²] ≤ C |ξ|₁⁴ |U|²`. -/
-theorem exists_envCubeNuRestrictError_majorant [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+/-- **A measurable majorant of the quantity of Lemma 5.5 for `μ` with conductances and a second
+moment**: `E[M²] ≤ C |q|⁴ |U|²`. -/
+theorem exists_envCubeMuRestrictError_majorant [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ ξ : Fin d → ℝ,
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ q : Fin d → ℝ,
+      ∃ M : Environment d lam → ℝ≥0∞, Measurable M ∧
+        (∀ᵐ a ∂(environmentLaw d lam P₀ h.carried),
+          ENNReal.ofReal (envCubeMuRestrictError a U n q) ≤ M a) ∧
+        ∫⁻ a, M a ^ 2 ∂(environmentLaw d lam P₀ h.carried) ≤
+          C * ENNReal.ofReal (∑ i, q i ^ 2) ^ 2 * (U.toIntegerCube.vertices.card : ℝ≥0∞) ^ 2 := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_envCubeMuRestrictError_majorant_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
+
+/-- **The measurable majorant of Lemma 5.5 for `ν`, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_envCubeNuRestrictError_majorant_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ ξ : Fin d → ℝ,
       ∃ M : Environment d lam → ℝ≥0∞, Measurable M ∧
         (∀ᵐ a ∂(environmentLaw d lam P₀ h.carried),
           ENNReal.ofReal (envCubeNuRestrictError a U n ξ) ≤ M a) ∧
         ∫⁻ a, M a ^ 2 ∂(environmentLaw d lam P₀ h.carried) ≤
           C * ENNReal.ofReal ((∑ i, |ξ i|) ^ 2) ^ 2 *
             (U.toIntegerCube.vertices.card : ℝ≥0∞) ^ 2 := by
-  have hd0 : 0 < d := by have := h.two_le; omega
-  obtain ⟨θ, hθ, hmom⟩ := exists_integral_sum_stoppingSize_pow_le h.two_le h.supercritical
+  have hd0 : 0 < d := by omega
+  obtain ⟨θ, hθ, hmom⟩ := exists_integral_sum_stoppingSize_pow_le hd hpc
   set c : ℝ := 16 * d ^ 3 * (lam : ℝ)⁻¹ * coarseGradConstant d ^ 2 with hc
   have hc0 : 0 ≤ c := by
     have : (0 : ℝ) ≤ (lam : ℝ)⁻¹ := inv_nonneg.2 lam.2.1.le
@@ -132,7 +150,8 @@ theorem exists_envCubeNuRestrictError_majorant [NeZero d] {P₀ : ProbabilityMea
   set τ : ℕ := 2 * (2 * d - 1) with hτ
   set Cτ : ℝ := 2 * (τ.factorial : ℝ) * θ ^ τ with hCτ
   have hCτ0 : 0 ≤ Cτ := by positivity
-  refine ⟨ENNReal.ofReal (c ^ 2 * Cτ), ENNReal.ofReal_ne_top, fun U n hn ξ => ?_⟩
+  refine ⟨ENNReal.ofReal (c ^ 2 * Cτ), ENNReal.ofReal_ne_top, fun P₀ h hp U n hn ξ => ?_⟩
+  subst hp
   set P : ℝ := (∑ i, |ξ i|) ^ 2 with hP
   have hP0 : 0 ≤ P := sq_nonneg _
   set N : ℝ := (U.toIntegerCube.vertices.card : ℝ) with hN
@@ -190,5 +209,21 @@ theorem exists_envCubeNuRestrictError_majorant [NeZero d] {P₀ : ProbabilityMea
           have e : (c * P) ^ 2 * N * (Cτ * N) = c ^ 2 * Cτ * P ^ 2 * N ^ 2 := by ring
           rw [e, ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity),
             ENNReal.ofReal_pow hP0, ENNReal.ofReal_pow hN0.le, hN, ENNReal.ofReal_natCast]
+
+/-- **A measurable majorant of the quantity of Lemma 5.5 for `ν` with conductances and a second
+moment**: `E[M²] ≤ C |ξ|₁⁴ |U|²`. -/
+theorem exists_envCubeNuRestrictError_majorant [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ ξ : Fin d → ℝ,
+      ∃ M : Environment d lam → ℝ≥0∞, Measurable M ∧
+        (∀ᵐ a ∂(environmentLaw d lam P₀ h.carried),
+          ENNReal.ofReal (envCubeNuRestrictError a U n ξ) ≤ M a) ∧
+        ∫⁻ a, M a ^ 2 ∂(environmentLaw d lam P₀ h.carried) ≤
+          C * ENNReal.ofReal ((∑ i, |ξ i|) ^ 2) ^ 2 *
+            (U.toIntegerCube.vertices.card : ℝ≥0∞) ^ 2 := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_envCubeNuRestrictError_majorant_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance
