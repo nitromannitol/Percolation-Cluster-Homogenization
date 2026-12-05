@@ -2372,7 +2372,7 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.measurable_envBondSigma_of_eq
 #print axioms Rigidity.Conductance.adj_iff_of_cubeLocalData_eq
 #print axioms Rigidity.Conductance.eq_of_adj_iff_of_bond_inside
-#print axioms Rigidity.Conductance.measurable_of_measurable_on_fibres'
+#print axioms Rigidity.Conductance.measurable_of_measurable_on_countable_fibres
 #print axioms Rigidity.Conductance.EnvLocalRealised
 #print axioms Rigidity.Conductance.envLocalWitness
 #print axioms Rigidity.Conductance.envLocalExtend

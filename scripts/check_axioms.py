@@ -2200,7 +2200,7 @@ groups = {
          'Rigidity.Conductance.measurable_envBondSigma_of_eq',
          'Rigidity.Conductance.adj_iff_of_cubeLocalData_eq',
          'Rigidity.Conductance.eq_of_adj_iff_of_bond_inside',
-         'Rigidity.Conductance.measurable_of_measurable_on_fibres'',
+         'Rigidity.Conductance.measurable_of_measurable_on_countable_fibres',
          'Rigidity.Conductance.EnvLocalRealised',
          'Rigidity.Conductance.envLocalWitness',
          'Rigidity.Conductance.envLocalExtend',
