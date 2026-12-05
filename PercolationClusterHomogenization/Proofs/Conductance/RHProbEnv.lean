@@ -161,16 +161,19 @@ theorem rhFailureBoundEnv_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 : �
   obtain ⟨A₀, C1, c, hC1, hc, hfail⟩ := rhFailureBoundEnv_holds_with_exponent hd lam hpc
   exact ⟨A₀, C1, c, rhConcExp d, hC1, hc, rhConcExp_pos d, rhConcExp_le_one d, hfail⟩
 
-/-- **The bound (2.2) under the law of the environment**: for the event
-`{a | T ∉ rhGoodLam lam A₀ (openEdges a)}`, which depends on the open edges only. -/
-theorem rhFailureBoundEnv_environmentLaw [NeZero d] {lam : Set.Ioc (0 : ℝ) 1}
-    {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀) :
-    ∃ A₀ C1 c : ℝ, 0 ≤ C1 ∧ 0 < c ∧ ∀ T : TriadicCube d,
+/-- **The bound (2.2) under the law of the environment, uniformly**: `A₀`, `C₁`, `c` are chosen before `P₀`. -/
+theorem rhFailureBoundEnv_environmentLaw_unif [NeZero d] {lam : Set.Ioc (0 : ℝ) 1}
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ A₀ C1 c : ℝ, 0 ≤ C1 ∧ 0 < c ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ T : TriadicCube d,
       environmentLaw d lam P₀ h.carried {a | T ∉ rhGoodLam lam A₀ (openEdges a)} ≤
         ENNReal.ofReal (C1 * Real.exp (-c * ((3 : ℝ) ^ T.scale) ^ rhConcExp d)) := by
   obtain ⟨A₀, C1, c, hC1, hc, hfail⟩ :=
-    rhFailureBoundEnv_holds_with_exponent h.two_le lam h.supercritical
-  refine ⟨A₀, C1, c, hC1, hc, fun T => ?_⟩
+    rhFailureBoundEnv_holds_with_exponent hd lam hpc
+  refine ⟨A₀, C1, c, hC1, hc, fun P₀ h hp T => ?_⟩
+  subst hp
   calc environmentLaw d lam P₀ h.carried {a | T ∉ rhGoodLam lam A₀ (openEdges a)}
       = environmentLaw d lam P₀ h.carried
           (openEdges ⁻¹' {ω : Configuration d | T ∉ rhGoodLam lam A₀ ω}) := rfl
@@ -180,5 +183,17 @@ theorem rhFailureBoundEnv_environmentLaw [NeZero d] {lam : Set.Ioc (0 : ℝ) 1}
     _ = latticeBondLaw d (openProbability P₀) {ω | T ∉ rhGoodLam lam A₀ ω} := by
         rw [environmentLaw_map_openEdges h.carried]
     _ ≤ _ := hfail T
+
+/-- **The bound (2.2) under the law of the environment**: for the event
+`{a | T ∉ rhGoodLam lam A₀ (openEdges a)}`, which depends on the open edges only. -/
+theorem rhFailureBoundEnv_environmentLaw [NeZero d] {lam : Set.Ioc (0 : ℝ) 1}
+    {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀) :
+    ∃ A₀ C1 c : ℝ, 0 ≤ C1 ∧ 0 < c ∧ ∀ T : TriadicCube d,
+      environmentLaw d lam P₀ h.carried {a | T ∉ rhGoodLam lam A₀ (openEdges a)} ≤
+        ENNReal.ofReal (C1 * Real.exp (-c * ((3 : ℝ) ^ T.scale) ^ rhConcExp d)) := by
+  obtain ⟨A₀, C1, c, hC1, hc, H⟩ :=
+    rhFailureBoundEnv_environmentLaw_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨A₀, C1, c, hC1, hc, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance

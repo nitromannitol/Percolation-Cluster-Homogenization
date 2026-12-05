@@ -193,6 +193,43 @@ theorem exists_measure_cubeRestrictBad_le_lam [NeZero d] (hd : 2 ≤ d) (lam : S
   exact measure_cubeRestrictBad_le hd0 (latticeBondLaw d p) s hCa hCb ENNReal.ofReal_ne_top
     ha hb' hc'
 
+/-- **The bad event of the proof of Lemma 5.5 for the environment law, uniformly**: `A₀`, `s`, `Aτ`, `K`
+and `C` are chosen before `P₀`. -/
+theorem exists_environmentLaw_cubeRestrictBad_le_unif [NeZero d] {lam : Set.Ioc (0 : ℝ) 1}
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ A₀ : ℝ, ∃ s : Configuration d → Vertex d → ℕ,
+      (∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀), openProbability P₀ = prob →
+        ∀ᵐ a ∂(environmentLaw d lam P₀ h.carried),
+        (∀ x, ∀ z ∈ cube (s (openEdges a) x) x, s (openEdges a) z = s (openEdges a) x) ∧
+        (∀ x y, Rigidity.Proofs.Cluster.supDist x y ≤ 1 →
+          s (openEdges a) y ≤ s (openEdges a) x + 1) ∧
+        ∀ (k : ℕ) (y : Vertex d), s (openEdges a) y ≤ k →
+          (⟨k, idx k y⟩ : TriadicCube d) ∈ rhGoodLam lam A₀ (openEdges a)) ∧
+      ∀ τ : ℕ, ∃ Aτ : ℝ, 0 ≤ Aτ ∧ ∀ t : ℝ, 0 < t → ∃ K : ℝ, 0 ≤ K ∧ ∀ M β : ℕ,
+        ∃ C : ℝ≥0∞, C ≠ ∞ ∧
+          ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+          openProbability P₀ = prob → ∀ (U : TriadicCube d) (n : ℕ), 2 * d ≤ n → n < U.scale →
+          U.scale ≤ M * n →
+            environmentLaw d lam P₀ h.carried {a | openEdges a ∈ cubeRestrictBad s t K τ Aτ U n} ≤
+              C * (3⁻¹ : ℝ≥0∞) ^ (β * n) := by
+  obtain ⟨A₀, s, hae, hpack⟩ :=
+    exists_measure_cubeRestrictBad_le_lam hd lam hpc
+  refine ⟨A₀, s, fun P₀ h hp => by subst hp; exact ae_openEdges h.carried hae, fun τ => ?_⟩
+  obtain ⟨Aτ, hAτ, htK⟩ := hpack τ
+  refine ⟨Aτ, hAτ, fun t ht => ?_⟩
+  obtain ⟨K, hK, hMβ⟩ := htK t ht
+  refine ⟨K, hK, fun M β => ?_⟩
+  obtain ⟨C, hC, hbad⟩ := hMβ M β
+  refine ⟨C, hC, fun P₀ h hp U n hn hnm hmn => ?_⟩
+  subst hp
+  calc environmentLaw d lam P₀ h.carried {a | openEdges a ∈ cubeRestrictBad s t K τ Aτ U n}
+      ≤ (environmentLaw d lam P₀ h.carried).map openEdges (cubeRestrictBad s t K τ Aτ U n) :=
+        Measure.le_map_apply measurable_openEdges.aemeasurable _
+    _ = latticeBondLaw d (openProbability P₀) (cubeRestrictBad s t K τ Aτ U n) := by
+        rw [environmentLaw_map_openEdges h.carried]
+    _ ≤ _ := hbad U n hn hnm hmn
+
 /-- **The bad event of the proof of Lemma 5.5 for the environment law**: the same statement for
 the preimage of the bad event under `openEdges`, which has at most the probability of the bad event
 for the law of the open edges, and the almost sure properties of the partition `s ∘ openEdges`. -/
@@ -210,20 +247,15 @@ theorem exists_environmentLaw_cubeRestrictBad_le [NeZero d] {lam : Set.Ioc (0 : 
           U.scale ≤ M * n →
             environmentLaw d lam P₀ h.carried {a | openEdges a ∈ cubeRestrictBad s t K τ Aτ U n} ≤
               C * (3⁻¹ : ℝ≥0∞) ^ (β * n) := by
-  obtain ⟨A₀, s, hae, hpack⟩ :=
-    exists_measure_cubeRestrictBad_le_lam h.two_le lam h.supercritical
-  refine ⟨A₀, s, ae_openEdges h.carried hae, fun τ => ?_⟩
-  obtain ⟨Aτ, hAτ, htK⟩ := hpack τ
+  obtain ⟨A₀, s, hae, H⟩ :=
+    exists_environmentLaw_cubeRestrictBad_le_unif (lam := lam) h.two_le h.supercritical
+  refine ⟨A₀, s, hae P₀ h rfl, fun τ => ?_⟩
+  obtain ⟨Aτ, hAτ, H1⟩ := H τ
   refine ⟨Aτ, hAτ, fun t ht => ?_⟩
-  obtain ⟨K, hK, hMβ⟩ := htK t ht
+  obtain ⟨K, hK, H2⟩ := H1 t ht
   refine ⟨K, hK, fun M β => ?_⟩
-  obtain ⟨C, hC, hbad⟩ := hMβ M β
-  refine ⟨C, hC, fun U n hn hnm hmn => ?_⟩
-  calc environmentLaw d lam P₀ h.carried {a | openEdges a ∈ cubeRestrictBad s t K τ Aτ U n}
-      ≤ (environmentLaw d lam P₀ h.carried).map openEdges (cubeRestrictBad s t K τ Aτ U n) :=
-        Measure.le_map_apply measurable_openEdges.aemeasurable _
-    _ = latticeBondLaw d (openProbability P₀) (cubeRestrictBad s t K τ Aτ U n) := by
-        rw [environmentLaw_map_openEdges h.carried]
-    _ ≤ _ := hbad U n hn hnm hmn
+  obtain ⟨C, hC, H3⟩ := H2 M β
+  exact ⟨C, hC, fun U n hn hnm hmn => H3 P₀ h rfl U n hn hnm hmn⟩
+
 
 end Rigidity.Conductance
