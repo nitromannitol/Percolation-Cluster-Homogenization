@@ -126,6 +126,44 @@ import PercolationClusterHomogenization.Proofs.Conductance.MeyersClusterEnv
 import PercolationClusterHomogenization.Proofs.Conductance.MeyersUniformEnv
 import PercolationClusterHomogenization.Proofs.Conductance.RHEventEnv
 import PercolationClusterHomogenization.Proofs.Conductance.RHScalesEnv
+import PercolationClusterHomogenization.Proofs.Conductance.RHMeyersEnv
+import PercolationClusterHomogenization.Proofs.Conductance.RHProbEnv
+import PercolationClusterHomogenization.Proofs.Conductance.RHPartitionEnv
+import PercolationClusterHomogenization.Proofs.Conductance.RestrictQuadEnv
+import PercolationClusterHomogenization.Proofs.Conductance.RestrictErrorGoodEnv
+import PercolationClusterHomogenization.Proofs.Conductance.RestrictOffBadEnv
+import PercolationClusterHomogenization.Proofs.Conductance.RestrictMajorantEnv
+import PercolationClusterHomogenization.Proofs.Conductance.RestrictMomentsEnv
+import PercolationClusterHomogenization.Proofs.Conductance.RestrictQuadCoarsenEnv
+import PercolationClusterHomogenization.Proofs.Conductance.RestrictFieldEnv
+import PercolationClusterHomogenization.Proofs.Conductance.RestrictFieldBoundsEnv
+import PercolationClusterHomogenization.Proofs.Conductance.FieldPairingLocalEnv
+import PercolationClusterHomogenization.Proofs.Conductance.CoarseEnergyMomentsEnv
+import PercolationClusterHomogenization.Proofs.Conductance.SubcubeCrossingEnv
+import PercolationClusterHomogenization.Proofs.Conductance.NablaAffineMomentsEnv
+import PercolationClusterHomogenization.Proofs.Conductance.NablaAffineExpectEnv
+import PercolationClusterHomogenization.Proofs.Conductance.FlatnessNuEnv
+import PercolationClusterHomogenization.Proofs.Conductance.FlatnessNuMeasurableEnv
+import PercolationClusterHomogenization.Proofs.Conductance.FlatnessNuExpectEnv
+import PercolationClusterHomogenization.Proofs.Conductance.OneVarEstEnv
+import PercolationClusterHomogenization.Proofs.Conductance.SwitchLocLocalEnv
+import PercolationClusterHomogenization.Proofs.Conductance.SwitchLocCompareEnv
+import PercolationClusterHomogenization.Proofs.Conductance.SwitchLocProbEnv
+import PercolationClusterHomogenization.Proofs.Conductance.WeakConvOriginEnv
+import PercolationClusterHomogenization.Proofs.Conductance.WeakConvHoldsEnv
+import PercolationClusterHomogenization.Proofs.Conductance.FlatnessMuEnv
+import PercolationClusterHomogenization.Proofs.Conductance.FlatnessMuMeasurableEnv
+import PercolationClusterHomogenization.Proofs.Conductance.FlatnessMuExpectEnv
+import PercolationClusterHomogenization.Proofs.Conductance.SubaddTailEnv
+import PercolationClusterHomogenization.Proofs.Conductance.OmegaCaccioppoliEnv
+import PercolationClusterHomogenization.Proofs.Conductance.OmegaChainEnv
+import PercolationClusterHomogenization.Proofs.Conductance.OmegaMeasurableEnv
+import PercolationClusterHomogenization.Proofs.Conductance.OmegaBoundEnv
+import PercolationClusterHomogenization.Proofs.Conductance.OmegaIntegralEnv
+import PercolationClusterHomogenization.Proofs.Conductance.OmegaTermEnv
+import PercolationClusterHomogenization.Proofs.Conductance.OmegaRateLemmasEnv
+import PercolationClusterHomogenization.Proofs.Conductance.OmegaRateEnv
+import PercolationClusterHomogenization.Proofs.Conductance.MuLimit
 
 /-!
 # Axiom report
@@ -2574,3 +2612,185 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.rhConstEnv_eq
 #print axioms Rigidity.Conductance.rhCubeEnv_of_scales
 #print axioms Rigidity.Conductance.rhCubeLam_of_scales
+
+-- Conductances in {0} ∪ [λ, 1]: the reverse Hölder event at every scale, the partition of Definition 3.7 for it and the restriction errors of Lemma 5.5 and their expectations (Armstrong and Dario, Sections 3 and 5)
+#print axioms Rigidity.Conductance.avg_clusterEnergy_le_of_rhCubeEnv
+#print axioms Rigidity.Conductance.avg_clusterEnergy_le_of_rhGoodLam
+#print axioms Rigidity.Conductance.meyers_rh_uniform_env
+#print axioms Rigidity.Conductance.rhFailureBoundEnv_holds_with_exponent
+#print axioms Rigidity.Conductance.RHFailureBoundEnv
+#print axioms Rigidity.Conductance.rhFailureBoundEnv_holds
+#print axioms Rigidity.Conductance.rhFailureBoundEnv_environmentLaw
+#print axioms Rigidity.Conductance.RHPartitionLam
+#print axioms Rigidity.Conductance.rhPartitionLam_of_failureBoundEnv
+#print axioms Rigidity.Conductance.rhPartitionLam_holds
+#print axioms Rigidity.Conductance.exists_measure_cubeRestrictBad_le_lam
+#print axioms Rigidity.Conductance.exists_environmentLaw_cubeRestrictBad_le
+#print axioms Rigidity.Conductance.cubeForm_le_inv_lam_mul_envForm
+#print axioms Rigidity.Conductance.nonneg_of_forall_scale_le
+#print axioms Rigidity.Conductance.sum_gradNormIn_coarse_sq_le_envForm
+#print axioms Rigidity.Conductance.latticeEdgePairing_cubeExtend_sq_le_envForm
+#print axioms Rigidity.Conductance.latticeEdgePairing_innerCubeCells_sq_le_env
+#print axioms Rigidity.Conductance.sum_latticeEdgePairing_sq_le_envCubeMuDefect
+#print axioms Rigidity.Conductance.envLaplacian_cubeExtend_eq_zero
+#print axioms Rigidity.Conductance.sub_mem_envCubeHarmonic_of_mem_subcubesAt
+#print axioms Rigidity.Conductance.envCubeMuRestrictError
+#print axioms Rigidity.Conductance.envCubeNuRestrictError
+#print axioms Rigidity.Conductance.envCubeNuRestrictError_eq
+#print axioms Rigidity.Conductance.cubeRestrictError_le_of_good_env
+#print axioms Rigidity.Conductance.envCubeMuRestrictError_le_of_good
+#print axioms Rigidity.Conductance.envCubeNuRestrictError_le_of_good
+#print axioms Rigidity.Conductance.EnvMeyersOn
+#print axioms Rigidity.Conductance.cubeRestrictError_le_of_not_mem_cubeRestrictBad_env
+#print axioms Rigidity.Conductance.envCubeMuRestrictError_le_of_not_mem_cubeRestrictBad
+#print axioms Rigidity.Conductance.envCubeNuRestrictError_le_of_not_mem_cubeRestrictBad
+#print axioms Rigidity.Conductance.sum_gradNormIn_coarse_sq_le_sizeSum_env
+#print axioms Rigidity.Conductance.sum_gradNormIn_coarse_envCubeMuMinimizer_le
+#print axioms Rigidity.Conductance.envCubeMuRestrictError_le_sizeSum
+#print axioms Rigidity.Conductance.envCubeNuRestrictError_le_sizeSum
+#print axioms Rigidity.Conductance.exists_envCubeMuRestrictError_majorant
+#print axioms Rigidity.Conductance.exists_envCubeNuRestrictError_majorant
+#print axioms Rigidity.Conductance.exists_lintegral_envCubeMuRestrictError_le
+#print axioms Rigidity.Conductance.exists_lintegral_envCubeNuRestrictError_le
+#print axioms Rigidity.Conductance.envCubeMuRestrictFieldError
+#print axioms Rigidity.Conductance.cubeRestrictFieldError_le_of_good_env
+#print axioms Rigidity.Conductance.cubeRestrictFieldError_le_of_not_mem_cubeRestrictBad_env
+#print axioms Rigidity.Conductance.envCubeMuRestrictFieldError_le_of_not_mem_cubeRestrictBad
+#print axioms Rigidity.Conductance.envCubeMuRestrictFieldError_le_sizeSum
+#print axioms Rigidity.Conductance.exists_envCubeMuRestrictFieldError_majorant
+#print axioms Rigidity.Conductance.exists_lintegral_envCubeMuRestrictFieldError_le
+
+-- Conductances in {0} ∪ [λ, 1]: the pairings on subcubes, the crossing estimates, the localized pairings, Lemma 5.7 and the flatness of the maximizers of ν and of the minimizers of μ (Armstrong and Dario, Section 5)
+#print axioms Rigidity.Conductance.envFlux_comp_symm
+#print axioms Rigidity.Conductance.envCubeMuGen_eq_of_equiv
+#print axioms Rigidity.Conductance.envCubeMuGen_eq_of_edgeConductance_eq_of_anchor_eq
+#print axioms Rigidity.Conductance.envCubeMuGen_eq_of_bond_eq_of_anchor_eq
+#print axioms Rigidity.Conductance.finiteClusterEval_cluster_eq
+#print axioms Rigidity.Conductance.fieldPairingOfAnchors
+#print axioms Rigidity.Conductance.fieldPairingOfAnchors_eq
+#print axioms Rigidity.Conductance.envCubeMuGen_eq_neg_iInf_iSup
+#print axioms Rigidity.Conductance.measurable_envCubeMuGen_indicator
+#print axioms Rigidity.Conductance.lintegral_ofReal_le_of_ae_le_partitionSizeSum
+#print axioms Rigidity.Conductance.envCubeNuSolution
+#print axioms Rigidity.Conductance.envCubeNuSolution_eq
+#print axioms Rigidity.Conductance.cubeForm_envCubeNuMaximizer_le
+#print axioms Rigidity.Conductance.exists_lintegral_coarse_envCubeNuSolution_le
+#print axioms Rigidity.Conductance.cubeForm_envCubeMuMinimizer_le
+#print axioms Rigidity.Conductance.sum_gradNormIn_coarse_envCubeMuMinimizer_le_rpow
+#print axioms Rigidity.Conductance.exists_lintegral_coarse_envCubeMuMinimizer_le
+#print axioms Rigidity.Conductance.exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le
+#print axioms Rigidity.Conductance.cubeBoundaryError_le_envComparison
+#print axioms Rigidity.Conductance.abs_cubeCoarsePairing_single_div_sub_le_env
+#print axioms Rigidity.Conductance.sum_sq_envCubeNuGradAvg_sub_le
+#print axioms Rigidity.Conductance.nablaAffineEnv_arith
+#print axioms Rigidity.Conductance.exists_lintegral_envCubeNuGradAvg_sub_le
+#print axioms Rigidity.Conductance.envCubeNuGradAvg
+#print axioms Rigidity.Conductance.sum_centers_coarsen_envNu_le
+#print axioms Rigidity.Conductance.exists_envCubeNuFlatness_le_pointwise
+#print axioms Rigidity.Conductance.measurable_envCubeNuSolution_edge
+#print axioms Rigidity.Conductance.aemeasurable_cubeCoarseEnergy_envCubeNuSolution
+#print axioms Rigidity.Conductance.aemeasurable_cubeCoarsePairing_envCubeNuSolution
+#print axioms Rigidity.Conductance.aemeasurable_envCubeNuGradAvg
+#print axioms Rigidity.Conductance.aemeasurable_envCubeNuRestrictError
+#print axioms Rigidity.Conductance.exists_lintegral_envCubeNuFlatness_le
+#print axioms Rigidity.Conductance.measurable_envCubeMuMinimizer_edge
+#print axioms Rigidity.Conductance.aemeasurable_latticeEdgePairing_envCubeMuMinimizer
+#print axioms Rigidity.Conductance.ofReal_sum_subcube_cubeSolenoidal_sq_le_env
+#print axioms Rigidity.Conductance.exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env
+#print axioms Rigidity.Conductance.adj_iff_of_bond_eq_inside
+#print axioms Rigidity.Conductance.envCubeMuGen_eq_of_bond_eq_of_anchor_eq_on
+#print axioms Rigidity.Conductance.envSwitchLocValue
+#print axioms Rigidity.Conductance.envSwitchLocValue_eq_of_cubeCapGood
+#print axioms Rigidity.Conductance.measurable_envSwitchLocValue
+#print axioms Rigidity.Conductance.EnvCapRealised
+#print axioms Rigidity.Conductance.envCapWitness
+#print axioms Rigidity.Conductance.envCapExtend
+#print axioms Rigidity.Conductance.envCapWitness_spec
+#print axioms Rigidity.Conductance.envCapExtend_of_inside
+#print axioms Rigidity.Conductance.openEdges_envCapExtend
+#print axioms Rigidity.Conductance.measurable_envCapExtend
+#print axioms Rigidity.Conductance.envSwitchLocOf
+#print axioms Rigidity.Conductance.envSwitchLoc
+#print axioms Rigidity.Conductance.abs_envSwitchLoc_le
+#print axioms Rigidity.Conductance.envSwitchLoc_eq_of_cubeCapGood
+#print axioms Rigidity.Conductance.measurable_envSwitchLoc
+#print axioms Rigidity.Conductance.envSwitchLoc_eq_of_bond_eq
+#print axioms Rigidity.Conductance.measurable_envSwitchLoc_envLocalBondSigma
+#print axioms Rigidity.Conductance.indepFun_envSwitchLoc
+#print axioms Rigidity.Conductance.envFieldPairing_sq_le_of_scale_le
+#print axioms Rigidity.Conductance.sq_envFieldPairing_sub_le
+#print axioms Rigidity.Conductance.abs_envSubcubePairing_le
+#print axioms Rigidity.Conductance.sq_sub_envSwitchLocValue_le
+#print axioms Rigidity.Conductance.exists_measure_not_envCubeCapGood_le
+#print axioms Rigidity.Conductance.exists_lintegral_sq_sub_envSwitchLoc_le
+#print axioms Rigidity.Conductance.envCubeMuGradAvg_eq_latticeEdgePairing
+#print axioms Rigidity.Conductance.measurable_latticeEdgePairing_envCubeMuMinimizer
+#print axioms Rigidity.Conductance.measurable_envCubeMuGradAvg
+#print axioms Rigidity.Conductance.abs_envCubeMuGradAvg_le
+#print axioms Rigidity.Conductance.integral_envCubeMuGradAvg_origin
+#print axioms Rigidity.Conductance.exists_variance_envCubeMuGradAvg_origin_le
+#print axioms Rigidity.Conductance.exists_lintegral_envCubeMuGradAvg_origin_le
+#print axioms Rigidity.Conductance.envCubeMuGradAvg_shift_eq_of_good
+#print axioms Rigidity.Conductance.envCubeMuGradAvg_eq_atOrigin_of_good
+#print axioms Rigidity.Conductance.envCubeWeakConvError
+#print axioms Rigidity.Conductance.measurable_envCubeWeakConvError
+#print axioms Rigidity.Conductance.abs_envCubeAhomInvFinite_mulVec_le
+#print axioms Rigidity.Conductance.envCubeWeakConvError_le
+#print axioms Rigidity.Conductance.lintegral_envCubeWeakConvError_le_atOrigin
+#print axioms Rigidity.Conductance.exists_lintegral_envCubeMuGradAvg_sub_le
+#print axioms Rigidity.Conductance.envCubeMuGradAvg
+#print axioms Rigidity.Conductance.sum_centers_coarsen_envMu_le
+#print axioms Rigidity.Conductance.exists_envCubeMuFlatness_le_pointwise
+#print axioms Rigidity.Conductance.exists_abs_envCubeAhomInvFinite_le
+#print axioms Rigidity.Conductance.exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le
+#print axioms Rigidity.Conductance.aemeasurable_cubeCoarseEnergy_envCubeMuMinimizer
+#print axioms Rigidity.Conductance.aemeasurable_envCubeMuRestrictError
+#print axioms Rigidity.Conductance.exists_lintegral_envCubeMuFlatness_le
+#print axioms Rigidity.Conductance.envComparisonCap
+#print axioms Rigidity.Conductance.envComparisonCap_nonneg
+#print axioms Rigidity.Conductance.envCubeComparisonError_le_of_sizeLe
+#print axioms Rigidity.Conductance.envCubeMuBound_le_of_sizeLe
+
+-- Conductances in {0} ∪ [λ, 1]: Lemma 5.9 and the limit of the means of μ, Proposition 5.2, qualitative part (Armstrong and Dario, Section 5)
+#print axioms Rigidity.Conductance.envForm_le_cubeForm
+#print axioms Rigidity.Conductance.caccioppoli_harm_env
+#print axioms Rigidity.Conductance.envForm_restrict_le_caccioppoli
+#print axioms Rigidity.Conductance.envForm_add_add_le
+#print axioms Rigidity.Conductance.envCubeNu_sub_envCubeMu_sub_le_envForm
+#print axioms Rigidity.Conductance.envForm_restrict_sub_le_envCubeMuDefect
+#print axioms Rigidity.Conductance.envForm_restrict_sub_le_envCubeNuDefect
+#print axioms Rigidity.Conductance.envCubeNu_sub_envCubeMu_chain
+#print axioms Rigidity.Conductance.measurable_cubeFlatnessError_envCubeMuMinimizer
+#print axioms Rigidity.Conductance.measurable_cubeFlatnessError_envCubeNuSolution
+#print axioms Rigidity.Conductance.envCaccioppoliFactor
+#print axioms Rigidity.Conductance.envOmegaConst
+#print axioms Rigidity.Conductance.envNuDefectMajorant
+#print axioms Rigidity.Conductance.envCaccioppoliFactor_nonneg
+#print axioms Rigidity.Conductance.envOmegaConst_nonneg
+#print axioms Rigidity.Conductance.envCubeNuDefect_le_envNuDefectMajorant
+#print axioms Rigidity.Conductance.envCubeNu_sub_envCubeMu_le_of_sizeLe
+#print axioms Rigidity.Conductance.envCubeOmegaX
+#print axioms Rigidity.Conductance.integrable_envCubeOmegaX
+#print axioms Rigidity.Conductance.integrable_card_filter_exceptionalMajorant_env
+#print axioms Rigidity.Conductance.integrable_envNuDefectMajorant
+#print axioms Rigidity.Conductance.integrable_of_lintegral_le_env
+#print axioms Rigidity.Conductance.integral_envCubeOmegaX_le
+#print axioms Rigidity.Conductance.exists_integral_envNuDefectMajorant_le
+#print axioms Rigidity.Conductance.envOmegaBad
+#print axioms Rigidity.Conductance.measurableSet_envOmegaBad
+#print axioms Rigidity.Conductance.exists_measure_envOmegaBad_le
+#print axioms Rigidity.Conductance.exists_integral_envOmegaBad_le
+#print axioms Rigidity.Conductance.envCaccioppoliFactor_mul_le
+#print axioms Rigidity.Conductance.caccioppoli_term_le_of_coeffs
+#print axioms Rigidity.Conductance.envCapConst
+#print axioms Rigidity.Conductance.envCapConst_nonneg
+#print axioms Rigidity.Conductance.envComparisonCap_le
+#print axioms Rigidity.Conductance.envOmegaRateConst
+#print axioms Rigidity.Conductance.envOmegaRateConst_nonneg
+#print axioms Rigidity.Conductance.envOmegaConst_le
+#print axioms Rigidity.Conductance.envCubeTau_le_sum
+#print axioms Rigidity.Conductance.integral_neg_envCubeMu_indicator_eq_envCubeMuMean
+#print axioms Rigidity.Conductance.exists_envCubeOmegaD_term_le
+#print axioms Rigidity.Conductance.exists_envCubeOmegaD_le_decay
+#print axioms Rigidity.Conductance.exists_envH59
+#print axioms Rigidity.Conductance.tendsto_envNegMuMean

@@ -2608,7 +2608,39 @@ weighted `μ`, `ν`, energies and means in place of the unit ones, and constants
 | `reverse_holder_env`, `reverse_holder_env_triadic`, `reverse_holder_env_partition`, `meyers_cluster_env`, `partition_meyers_env`, `meyers_cluster_env_uniform`, `partition_meyers_env_uniform` | the reverse Hölder inequality and the Meyers estimate on clusters and on the partition into good cubes (Lemma 3.6 and Proposition 3.8, deterministic parts), with the reverse Hölder constant divided by `λ`; in the uniform forms `ε` and `t` are chosen before the moment bound. |
 | `RHCubeLam`, `rhGoodLam`, `RHCubeLam.env`, `rhCubeLam_of_scales`, `measurableSet_mem_rhGoodLam` | the reverse Hölder event, required of every environment with the given open edges, so that it is an event of the open edges; it gives the inequality for the environment itself, holds on cubes whose partition cubes are small (Lemma 3.6, deterministic part, constant `rhConst/λ`) and is local and measurable. |
 
-The bound `h59` of Lemma 5.9 is not yet proved with conductances, so the limit of the means of `−μ` is identified with
-`½ q · ā⁻¹ q` only under it; `tendsto_envNegMuMean` of the plan is not stated. The reports for the declarations of this
+The bound `h59` of Lemma 5.9 with conductances (`exists_envH59`) and the limit `½ q · ā⁻¹ q` of the means of `−μ`
+(`tendsto_envNegMuMean`) are in the next section. The reports for the declarations of this
 section are in the three groups "Conductances in {0} ∪ [λ, 1]: the signed permutations ...", "... the energy defects,
 ..." and "... the Caccioppoli, reverse Hölder and Meyers inequalities ..." of [`Audit/Axioms.lean`](Audit/Axioms.lean).
+
+## Conductances in {0} ∪ [λ, 1]: Lemmas 5.5 to 5.9 and the limit of the means of μ
+
+The modules `RHMeyersEnv`, `RHProbEnv`, `RHPartitionEnv`, `RestrictQuadEnv`, `RestrictErrorGoodEnv`,
+`RestrictOffBadEnv`, `RestrictMajorantEnv`, `RestrictMomentsEnv`, `RestrictQuadCoarsenEnv`, `RestrictFieldEnv`,
+`RestrictFieldBoundsEnv`, `FieldPairingLocalEnv`, `CoarseEnergyMomentsEnv`, `SubcubeCrossingEnv`, `NablaAffineMomentsEnv`,
+`NablaAffineExpectEnv`, `FlatnessNuEnv`, `FlatnessNuMeasurableEnv`, `FlatnessNuExpectEnv`, `OneVarEstEnv`,
+`SwitchLocLocalEnv`, `SwitchLocCompareEnv`, `SwitchLocProbEnv`, `WeakConvOriginEnv`, `WeakConvHoldsEnv`, `FlatnessMuEnv`,
+`FlatnessMuMeasurableEnv`, `FlatnessMuExpectEnv`, `SubaddTailEnv`, `OmegaCaccioppoliEnv`, `OmegaChainEnv`,
+`OmegaMeasurableEnv`, `OmegaBoundEnv`, `OmegaIntegralEnv`, `OmegaTermEnv`, `OmegaRateLemmasEnv`, `OmegaRateEnv` and
+`MuLimit` of [`PercolationClusterHomogenization/Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/)
+state with conductances the results of the section "Lemmas 5.8 and 5.9 in every dimension, and Section 5 without
+hypothesis" above and of the lemmas it uses. As in the previous section, each statement is the one of the unit case
+with `h : SourceAssumptions d lam P₀`, the law of the environment and the weighted quantities; constants depend on `λ`
+where noted, and the conductance-free unit lemmas are used at the open edges `openEdges a`.
+
+| Lean declaration | Statement |
+| --- | --- |
+| `meyers_rh_uniform_env`, `rhFailureBoundEnv_environmentLaw`, `RHPartitionLam`, `rhPartitionLam_holds`, `exists_environmentLaw_cubeRestrictBad_le` | the Meyers estimate on the partition with constants uniform in the environment, the failure bound of the reverse Hölder event under the law of the environment (constant `rhConst/λ`), and the partition of Definition 3.7 for this event with the tail of its bad cubes. |
+| `exists_lintegral_envCubeMuRestrictError_le`, `exists_lintegral_envCubeNuRestrictError_le`, `exists_lintegral_envCubeMuRestrictFieldError_le` | Lemma 5.5, (5.12), in expectation, for `μ`, for `ν` and for the pairings with a field `g`, `\|g\| ≤ G`; the off-bad constant is `λ⁻¹ Λ₀` and the majorants carry `λ⁻²` for `μ` and `16 d³ λ⁻¹` in place of `4 d² 3^d` for `ν`. |
+| `exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env` | (5.30) with conductances. |
+| `envSwitchLoc`, `indepFun_envSwitchLoc`, `exists_lintegral_sq_sub_envSwitchLoc_le` | (5.31) with conductances: the local versions of the subcube pairings are measurable for the conductances of the bonds inside the subcube, independent across disjoint subcubes and close in mean square, with a constant carrying `λ⁻²`. |
+| `exists_variance_envCubeMuGradAvg_origin_le`, `exists_lintegral_envCubeMuGradAvg_origin_le`, `exists_lintegral_envCubeMuGradAvg_sub_le` | Lemma 5.7, (5.25), for `□_n` and for every triadic cube, with constants carrying `λ⁻²`. |
+| `exists_lintegral_envCubeNuFlatness_le`, `exists_lintegral_envCubeMuFlatness_le` | Lemma 5.8, (5.32), in expectation, for `ν` at the slope `ā⁻¹ q` and for `μ` at the slope `ā_{□_n}⁻¹ q`, with the rate `3^{−n/4}`. |
+| `envCubeComparisonError_le_of_sizeLe`, `envCubeMuBound_le_of_sizeLe` | the comparison error of Lemma 5.3 and the bound of `−μ` on the event of small partition cubes, with the cap `envComparisonCap`. |
+| `caccioppoli_harm_env`, `envCubeNu_sub_envCubeMu_chain`, `envCubeNu_sub_envCubeMu_le_of_sizeLe`, `integral_envCubeOmegaX_le`, `exists_integral_envOmegaBad_le` | the chain of the proof of Lemma 5.9 with conductances: the Caccioppoli step with `8d/(λ(3ⁿ−1)²)`, the pointwise bound of `ν − μ` and the expectations of its error terms. |
+| `exists_envCubeOmegaD_term_le`, `exists_envCubeOmegaD_le_decay`, `exists_envH59` | Lemma 5.9 with conductances: `D_n ≤ C 3^{−n/4} + C Σ_{l ≤ n} 3^{l−n} τ_l` for `n ≥ N`, in the form `h59` of `envCubeMuLimit_eq_envAhom_of_decay`. |
+| `tendsto_envNegMuMean` | Proposition 5.2, qualitative part, with conductances: `E[−μ(□_n, q)] → ½ q · ā⁻¹ q` (part F of the conductance setting). |
+
+The reports for the declarations of this section are in the three groups "Conductances in {0} ∪ [λ, 1]: the reverse
+Hölder event at every scale, ...", "... the pairings on subcubes, ..." and "... Lemma 5.9 and the limit of the means of
+μ, ..." of [`Audit/Axioms.lean`](Audit/Axioms.lean).

@@ -197,9 +197,8 @@ nonempty trim, so the statement assumes `n < m`.
   Dirichlet form and operator, the quantities `μ`, `ν` of Definition 4.1 on the partition closure with
   their measurability, integrability and means, the weighted cube formulas of Section 4, and the
   homogenized matrix `ā` of Definition 5.1 with the convergence of the means of `ν` and of `μ`, the
-  isotropy `ā = σ I`, the Caccioppoli, reverse Hölder and Meyers inequalities on clusters, and the
-  identification of the limit of the means of `μ` with `½ q · ā⁻¹ q` given Lemma 5.9; Lemma 5.9 with
-  conductances is not proved) is in [`Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/), with bridges to
+  isotropy `ā = σ I`, the Caccioppoli, reverse Hölder and Meyers inequalities on clusters, Lemmas 5.5
+  to 5.9, and the limit `½ q · ā⁻¹ q` of the means of `μ`) is in [`Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/), with bridges to
   the unit case; the main theorems for it are not proved.
 - **The homogenized problem.** The homogenized matrix is proved to be `σ I` with `σ > 0`. In
   `cubeContinuumHomogenizationError_holds`, `u_hom` is, as in the paper, continuous on the closed cube
@@ -234,7 +233,7 @@ nonempty trim, so the statement assumes `n < m`.
   The **Comparator audit** workflow runs the comparator after each successful CI run on `main`, on
   the commit that CI built, and on manual dispatch.
 
-`PercolationClusterHomogenization/` contains 1613 Lean files with 292,162 lines.
+`PercolationClusterHomogenization/` contains 1651 Lean files with 300,854 lines.
 
 ## Building
 
