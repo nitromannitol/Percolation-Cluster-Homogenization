@@ -5,10 +5,12 @@ import PercolationClusterHomogenization.Proofs.Partition.Resolution
 /-!
 # The closure means of `ν` converge to the polarization of the cube limit
 
-On the partition event, `ν(□_n, p)` of Definition 4.1 equals the weighted cube formula
-`envCubeNu` as soon as `□_n` is resolved by the partition (`envNu_eq_envCubeNu`). Both lie in
-`[0, d (Σ |p_i|)²]` and `□_n` fails to be resolved with probability at most `C exp(-c 3ⁿ)`
-(`exists_measure_not_resolved_le`), so the means differ by at most `d (Σ |p_i|)² C exp(-c 3ⁿ)`.
+For the triadic cube `□_n = ⟨n, 0⟩` centred at the origin and on the partition event,
+`ν(□_n, p)` of Definition 4.1 equals the weighted cube formula `envCubeNu` as soon as `□_n` is
+resolved by the partition (`envNu_eq_envCubeNu`). Both lie in `[0, d (Σ |p_i|)²]` and `□_n`
+fails to be resolved with probability at most `C exp(-c 3ⁿ)` (`exists_measure_not_resolved_le`),
+so the means differ by at most `d (Σ |p_i|)² C exp(-c 3ⁿ)`; the theorem states the weaker bound
+with `2 d`.
 Hence `E[ν(□_n, p)]` converges to `envCubeNuLimit`, whose polarization is `envCubeAhom`
 (AD18.tex:2684–2689).
 -/
