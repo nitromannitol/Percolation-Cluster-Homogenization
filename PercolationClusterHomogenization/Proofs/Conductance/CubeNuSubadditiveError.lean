@@ -21,7 +21,7 @@ bounds `∑ a(x, y)² (f(x) − f(y))² ≤ 2 B_a(f, f)` (the conductances lie i
 for every `s > 0`, where `G` is the number of exceptional vertices of `C_*(U)` (Armstrong and
 Dario, proof of Lemma 4.8, (4.33)). The constant is twice that of the unit-conductance file:
 the weighted energy is bounded by `2 |U| ν`, with `ν ≤ d |p|₁²` (`envCubeNu_le`), and
-`d ≤ 3^d`.
+`d ≤ 3^d`; that is, `2B ≤ 4 · 3^d |U| |p|₁²`, which gives `3^d / 2` in place of the unit `3^d / 4`.
 -/
 
 open LatticeProb LatticeProb.Percolation Rigidity.Percolation Rigidity.External

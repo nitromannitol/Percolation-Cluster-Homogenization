@@ -11,12 +11,13 @@ cubes `V`, `U` of scales `n ≤ m`,
 
 The weighted analogue of `Proofs/Percolation/GeneralDim/CubeNuMonotone.lean`. The subadditivity of
 `ν` with the exceptional vertices (`envCubeNu_mul_latticeVolume_le_sum_add`, with the constant
-`3^d / 2` in place of the unit one `3^d / 4`) is integrated with `s = 3^{n/2}`; the expectation of
+`3^d / 2` in place of the unit one `3^d / 4`, because the weighted energy bound is `2 |U| ν` with
+`ν ≤ d |p|₁²` and `d ≤ 3^d`) is integrated with `s = 3^{n/2}`; the expectation of
 `ν` is the same on all cubes of one scale (`integral_envCubeNu_eq_of_scale_eq`), and the expected
 number of exceptional vertices is bounded through the occupied edges, which have the Bernoulli bond
 law (`environmentLaw_exceptionalMajorant`), by the unit bound
 `exists_sum_measure_exceptionalMajorant_le` for the law `latticeBondLaw d (openProbability P₀)`.
-This is Armstrong and Dario, (4.49) (AD18.tex), in every dimension `d ≥ 2`, with the rate
+This is Armstrong and Dario, (4.49) (AD18.tex:2602), in every dimension `d ≥ 2`, with the rate
 `3^{-n/2}` in place of their `3^{-n}`.
 -/
 
@@ -139,7 +140,7 @@ theorem integral_envCubeNu_le_of_scale_le_aux [NeZero d] {P₀ : ProbabilityMeas
   exact div_nonneg hmono hvol.le
 
 /-- **Approximate monotonicity of the weighted `E[ν]` in the scale** (Armstrong and Dario, (4.49),
-in every dimension `d ≥ 2`, with the rate `3^{-n/2}`). -/
+AD18.tex:2602, in every dimension `d ≥ 2`, with the rate `3^{-n/2}`). -/
 theorem exists_integral_envCubeNu_le_of_scale_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (U V : TriadicCube d) (p : Fin d → ℝ), V.scale ≤ U.scale →

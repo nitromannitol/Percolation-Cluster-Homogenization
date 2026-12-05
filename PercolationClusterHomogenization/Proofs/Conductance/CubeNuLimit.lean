@@ -18,8 +18,8 @@ nonincreasing in the scale (`exists_integral_envCubeNu_le_of_scale_le`), hence c
 `m → ∞` (`exists_tendsto_envCubeNuMean`); the limit is again a quadratic form. Its polarization
 `envCubeAhom` satisfies `(1/2) ξ · A ξ = lim_{m → ∞} E[ν(□_m, ξ)]` and `0 ≤ (1/2) ξ · A ξ ≤ d |ξ|₁²`
 (`envCubeNuLimit_eq_envCubeAhom`, `envCubeAhom_bounds`). It is the candidate for the homogenized
-matrix `ā` of Armstrong and Dario, Definition 5.1 (AD18.tex:2684–2689), which is `envAhom`; the
-lower bound that makes `ā` positive definite is not proved here.
+matrix `ā` of Armstrong and Dario, Definition 5.1 (AD18.tex:2684–2689), to be defined from the
+limits of the means; the lower bound that makes `ā` positive definite is not proved here.
 -/
 
 open MeasureTheory Filter Topology LatticeProb LatticeProb.Percolation Rigidity.Percolation
