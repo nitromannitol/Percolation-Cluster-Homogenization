@@ -15,7 +15,8 @@ attained at a solution of the first variation equation (AD18.tex:1721–1742, Le
 supremum defining `ν(U, p)` is attained for every environment and every cube. At a solution `u`
 (resp. `v`) the second variations `|U| μ(U, q) + B(w − u, w − u) / 2 = B(w, w) / 2 − ℓ_q(w)` and
 `F_p(w) − B(w, w) / 2 + B(w − v, w − v) / 2 = |U| ν(U, p)` hold (AD18.tex, (4.4), (4.6)), which
-give `|U| μ = −B(u, u) / 2`, `|U| ν = B(v, v) / 2` ((4.7)) and the comparison identity (4.8). The
+give `|U| μ = −B(u, u) / 2` (first line of (4.19)), `|U| ν = B(v, v) / 2` ((4.7), second line of
+(4.19)) and the comparison identity (4.8). The
 maps `q ↦ μ(U, q)` and `p ↦ ν(U, p)` are quadratic forms.
 -/
 

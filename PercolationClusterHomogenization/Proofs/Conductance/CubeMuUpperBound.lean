@@ -16,8 +16,8 @@ inequality, on the partition event and for a resolved cube,
 `-μ(U, q) ≤ d C₃² λ⁻¹ |q|₁² |U|⁻¹ ∑_{z ∈ C_*(U)} size(□_𝒫(z))^{2d-2}`
 
 (`neg_envCubeMu_le`; Armstrong and Dario, Lemma 4.4, (4.12), with the factor `λ⁻¹` from the
-ellipticity), and the energy of the minimizer is `-2 |U| μ(U, q)`, which gives (4.20)
-(`envForm_envCubeMu_minimizer_le`).
+ellipticity), and the energy of the minimizer is `-2 |U| μ(U, q)`, which gives the weighted form of
+(4.19)–(4.20) (`envForm_envCubeMu_minimizer_le`).
 -/
 
 open LatticeProb LatticeProb.Percolation Rigidity.Percolation Rigidity.External
@@ -40,10 +40,10 @@ theorem lam_mul_cubeForm_le_envForm (a : Environment d lam) (U : TriadicCube d)
     unfold cubeFormTerm
     split_ifs with hadj
     · have hc := lam_le_edgeConductance a hadj
-      nlinarith [mul_nonneg (sq_nonneg (w x - w y)) (sub_nonneg.2 hc)]
+      linarith [mul_nonneg (sq_nonneg (w x - w y)) (sub_nonneg.2 hc)]
     · have h0 := (edgeConductance_mem_Icc a x.1 y.1).1
       rw [mul_zero]
-      nlinarith [mul_nonneg (sq_nonneg (w x - w y)) h0]
+      linarith [mul_nonneg (sq_nonneg (w x - w y)) h0]
   have h := Finset.sum_le_sum fun x (_ : x ∈ Finset.univ) =>
     Finset.sum_le_sum fun y (_ : y ∈ Finset.univ) => hpt x y
   simp only [← Finset.mul_sum] at h
@@ -167,8 +167,9 @@ theorem neg_envCubeMu_le (hd : 0 < d) {a : Environment d lam}
   rw [e]
   linarith
 
-/-- **Energy of the minimizer of `μ`** (Armstrong and Dario, (4.20)): on the partition event and for
-a resolved cube, `B_a(u, u) / |U| ≤ 2d C₃² λ⁻¹ |q|₁² |U|⁻¹ ∑_{z ∈ C_*(U)} size(□_𝒫(z))^{2d-2}`
+/-- **Energy of the minimizer of `μ`** (the weighted form of (4.19)–(4.20) of Armstrong and
+Dario): on the partition event and for a
+resolved cube, `B_a(u, u) / |U| ≤ 2d C₃² λ⁻¹ |q|₁² |U|⁻¹ ∑_{z ∈ C_*(U)} size(□_𝒫(z))^{2d-2}`
 at a solution `u ∈ A_*(U)` of the first variation equation. -/
 theorem envForm_envCubeMu_minimizer_le (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : TriadicCube d}

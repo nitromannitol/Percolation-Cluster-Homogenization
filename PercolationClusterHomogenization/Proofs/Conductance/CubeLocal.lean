@@ -39,6 +39,7 @@ noncomputable def envCubeNuObjective (a : Environment d lam) (U : TriadicCube d)
   (-(envForm a (crossingClusterVertices (openEdges a) U) v v / 2) +
     envFlux a (crossingClusterVertices (openEdges a) U) p v) / U.latticeVolume
 
+/-- The cube formula for `ν` is the supremum of its objective over `A_*(U)`. -/
 theorem envCubeNu_eq_iSup (a : Environment d lam) (U : TriadicCube d) (p : Fin d → ℝ) :
     envCubeNu a U p = ⨆ v : envCubeHarmonic a U, envCubeNuObjective a U p v := rfl
 
@@ -57,6 +58,8 @@ theorem envCubeNuObjective_le (a : Environment d lam) (U : TriadicCube d) (p : F
     _ ≤ U.latticeVolume * (2 * d * ((∑ i, |p i|) ^ 2 / 4)) := by gcongr
     _ = _ := mul_comm _ _
 
+/-- The objective of `ν` in the cube formula is bounded above, so its supremum is a genuine
+least upper bound. -/
 theorem bddAbove_envCubeNuObjective (a : Environment d lam) (U : TriadicCube d)
     (p : Fin d → ℝ) : BddAbove (Set.range (envCubeNuObjective a U p)) :=
   ⟨_, by rintro _ ⟨v, rfl⟩; exact envCubeNuObjective_le a U p v⟩
@@ -66,6 +69,7 @@ theorem envCubeNuObjective_le_envCubeNu (a : Environment d lam) (U : TriadicCube
     (v : envCubeHarmonic a U) : envCubeNuObjective a U p v ≤ envCubeNu a U p :=
   le_ciSup (bddAbove_envCubeNuObjective a U p) v
 
+/-- `0 ≤ ν(U, p)`, by comparison with the zero function. -/
 theorem envCubeNu_nonneg (a : Environment d lam) (U : TriadicCube d) (p : Fin d → ℝ) :
     0 ≤ envCubeNu a U p := by
   have h := envCubeNuObjective_le_envCubeNu a U p 0
@@ -305,6 +309,7 @@ def envTranslation (c : Vertex d) : Environment d lam ≃ Environment d lam wher
     rw [bondTranslation_add, add_neg_cancel,
       bondTranslation_zero]
 
+/-- The translated environment at a translated bond has the value of the original one. -/
 theorem envTranslation_apply_translated (c : Vertex d) (a : Environment d lam) (e : Bond d) :
     envTranslation c a (bondTranslation c e) = a e := by
   change a (bondTranslation (-c)
@@ -341,6 +346,8 @@ def envTranslationMeasurableEquiv (c : Vertex d) : Environment d lam ≃ᵐ Envi
   measurable_invFun := measurable_pi_lambda _ fun e =>
     measurable_pi_apply (bondTranslation c e)
 
+/-- The measurable equivalence `envTranslationMeasurableEquiv c` is the reindexing of the product
+of conductances by the bond translation `c`. -/
 theorem envTranslationMeasurableEquiv_eq_piCongrLeft (c : Vertex d) :
     envTranslationMeasurableEquiv (d := d) (lam := lam) c =
       MeasurableEquiv.piCongrLeft (fun _ : Bond d => ↥(conductanceValues lam))
@@ -363,6 +370,7 @@ theorem environmentLaw_map_envTranslation {P₀ : ProbabilityMeasure ℝ}
     (fun _ : Bond d => ((conductanceLaw lam P₀ hP₀ : ProbabilityMeasure ↥(conductanceValues lam)) :
       Measure ↥(conductanceValues lam))) (bondTranslation c)
 
+/-- The translation of environments preserves the law of the environment. -/
 theorem measurePreserving_envTranslation {P₀ : ProbabilityMeasure ℝ}
     (hP₀ : (P₀ : Measure ℝ) (conductanceValues lam)ᶜ = 0) (c : Vertex d) :
     MeasurePreserving (envTranslation c) (environmentLaw d lam P₀ hP₀)
