@@ -102,7 +102,8 @@ theorem sum_exceptionalEdgeCount_sq_le {ω : Configuration d} (hP : PartitionEve
 
 /-- The Cauchy–Schwarz and Young step: from `A ≤ (τ V + M / τ) / 2` with `τ = t / Q`, `V` bounded
 by the energy and `M` by the exceptional counts, `Q A ≤ K Q² (t S + SF / t) / 2`. -/
-theorem young_aux (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) {Q S SF t A V M : ℝ} (hQ : 0 < Q)
+theorem mul_le_envMuSubaddConst_mul_of_young_bound (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1)
+    {Q S SF t A V M : ℝ} (hQ : 0 < Q)
     (ht : 0 < t) (hS : 0 ≤ S) (hSF : 0 ≤ SF)
     (hY : A ≤ (t / Q * V + M / (t / Q)) / 2)
     (hV : V ≤ 4 * d * ((lam : ℝ)⁻¹ * (2 * d * coarseGradConstant d ^ 2 * (lam : ℝ)⁻¹ * Q ^ 2 * S)))
@@ -215,7 +216,7 @@ theorem sum_envCubeMu_subcubes_sub_le (hd : 0 < d) {a : Environment d lam}
     linarith
   have hV := hv2.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hB hli)
     (by positivity : (0 : ℝ) ≤ 4 * d))
-  have hfin := young_aux d lam hQpos ht hS0 hSF0 hY hV hN2
+  have hfin := mul_le_envMuSubaddConst_mul_of_young_bound d lam hQpos ht hS0 hSF0 hY hV hN2
   linarith [hsub, herr, hfin]
 
 end Rigidity.Conductance
