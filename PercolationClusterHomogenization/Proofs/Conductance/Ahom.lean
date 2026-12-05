@@ -1,5 +1,7 @@
+import PercolationClusterHomogenization.Proofs.Conductance.CubeNuLowerBoundMean
 import PercolationClusterHomogenization.Proofs.Conductance.NuMeans
 import PercolationClusterHomogenization.Proofs.Conductance.UnitBridge
+import PercolationClusterHomogenization.Proofs.Percolation.GeneralDim.CubeNuLowerBoundMean
 
 /-!
 # The homogenized matrix `ā` with conductances
@@ -46,6 +48,24 @@ theorem eq_of_dotProduct_mulVec_eq {A B : Matrix (Fin d) (Fin d) ℝ}
   rw [h, h _, h _] at h1
   linarith
 
+/-- A symmetric matrix whose quadratic form is bounded below by `c |ξ|²`, `c > 0`, is positive
+definite. -/
+theorem posDef_of_lower_bound {A : Matrix (Fin d) (Fin d) ℝ} (hA : ∀ i j, A i j = A j i)
+    {c : ℝ} (hc : 0 < c)
+    (hlow : ∀ ξ : Fin d → ℝ, c * ∑ i, ξ i ^ 2 ≤ 1 / 2 * ∑ i, ∑ j, ξ i * A i j * ξ j) :
+    A.PosDef := by
+  rw [Matrix.posDef_iff_dotProduct_mulVec]
+  refine ⟨Matrix.IsHermitian.ext fun i j => ?_, fun x hx => ?_⟩
+  · simpa using hA j i
+  · have hpos : 0 < ∑ i, x i ^ 2 := by
+      obtain ⟨i, hi⟩ := Function.ne_iff.1 hx
+      exact Finset.sum_pos' (fun j _ => sq_nonneg _) ⟨i, Finset.mem_univ _,
+        lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hi))⟩
+    have := hlow x
+    rw [← dotProduct_mulVec_eq_sum] at this
+    simp only [star_trivial]
+    nlinarith [mul_pos hc hpos]
+
 /-- Part F from a lower bound on the polarization matrix of the cube means. -/
 theorem existsUnique_envAhom_of_lower_bound [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀)
@@ -57,22 +77,12 @@ theorem existsUnique_envAhom_of_lower_bound [NeZero d] {P₀ : ProbabilityMeasur
   have hsymm : ∀ A : Matrix (Fin d) (Fin d) ℝ, A.PosDef → ∀ i j, A i j = A j i := fun A hA i j => by
     have := Matrix.IsHermitian.ext_iff.1 hA.isHermitian j i
     simpa using this
-  refine ⟨envCubeAhom h, ⟨?_, tendsto_envNuMean_envCubeAhom h⟩, ?_⟩
-  · rw [Matrix.posDef_iff_dotProduct_mulVec]
-    refine ⟨Matrix.IsHermitian.ext fun i j => ?_, fun x hx => ?_⟩
-    · simpa using envCubeAhom_symm h j i
-    · have hpos : 0 < ∑ i, x i ^ 2 := by
-        obtain ⟨i, hi⟩ := Function.ne_iff.1 hx
-        exact Finset.sum_pos' (fun j _ => sq_nonneg _) ⟨i, Finset.mem_univ _, 
-          lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hi))⟩
-      have := hlow x
-      rw [← dotProduct_mulVec_eq_sum] at this
-      simp only [star_trivial]
-      nlinarith [mul_pos hc hpos]
-  · rintro A ⟨hA, hlim⟩
-    refine eq_of_dotProduct_mulVec_eq (hsymm A hA) (envCubeAhom_symm h) fun p => ?_
-    have := tendsto_nhds_unique (hlim p) (tendsto_envNuMean_envCubeAhom h p)
-    linarith
+  refine ⟨envCubeAhom h, ⟨posDef_of_lower_bound (envCubeAhom_symm h) hc hlow,
+    tendsto_envNuMean_envCubeAhom h⟩, ?_⟩
+  rintro A ⟨hA, hlim⟩
+  refine eq_of_dotProduct_mulVec_eq (hsymm A hA) (envCubeAhom_symm h) fun p => ?_
+  have := tendsto_nhds_unique (hlim p) (tendsto_envNuMean_envCubeAhom h p)
+  linarith
 
 /-- At `λ = 1` and `P₀ = unitLaw p` the polarization matrix of the weighted cube means is
 `cubeAhom p`. -/
@@ -96,5 +106,50 @@ theorem envCubeAhom_unitLaw [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
   ext i j
   unfold envCubeAhom cubeAhom
   simp only [hlim]
+
+/-! ## The homogenized matrix (AD18.tex:2684–2696, Definition 5.1) -/
+
+/-- AD18.tex:2674–2689: under the standing assumptions there is exactly one symmetric positive
+definite matrix `ā` with `½ p·āp = lim_n E[ν(□_n, p)]` for every `p`. -/
+theorem existsUnique_envAhom [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃! A : Matrix (Fin d) (Fin d) ℝ, A.PosDef ∧ ∀ p : Fin d → ℝ,
+      Tendsto (fun n => envNuMean h n p) atTop (𝓝 (1 / 2 * (p ⬝ᵥ (A *ᵥ p)))) :=
+  existsUnique_envAhom_of_lower_bound h (exists_envCubeAhom_lower_bound h)
+
+/-- AD18.tex:2684–2689, Definition 5.1: the homogenized matrix `ā`, the matrix of
+`existsUnique_envAhom`. -/
+noncomputable def envAhom [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) : Matrix (Fin d) (Fin d) ℝ :=
+  Classical.choose (existsUnique_envAhom h).exists
+
+/-- The matrix `ā` is characterized by being positive definite with the limits of the means. -/
+theorem eq_envAhom_iff [NeZero d] {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀)
+    (A : Matrix (Fin d) (Fin d) ℝ) :
+    A = envAhom h ↔ A.PosDef ∧ ∀ p : Fin d → ℝ,
+      Tendsto (fun n => envNuMean h n p) atTop (𝓝 (1 / 2 * (p ⬝ᵥ (A *ᵥ p)))) := by
+  have hspec := Classical.choose_spec (existsUnique_envAhom h).exists
+  constructor
+  · rintro rfl
+    exact hspec
+  · intro hA
+    exact (existsUnique_envAhom h).unique hA hspec
+
+/-- The means `E[ν(□_n, p)]` converge to `½ p · ā p`. -/
+theorem tendsto_envNuMean [NeZero d] {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀)
+    (p : Fin d → ℝ) :
+    Tendsto (fun n => envNuMean h n p) atTop (𝓝 (1 / 2 * (p ⬝ᵥ (envAhom h *ᵥ p)))) :=
+  ((eq_envAhom_iff h (envAhom h)).1 rfl).2 p
+
+/-- At `λ = 1` and `P₀ = unitLaw p` the homogenized matrix is the one of the unit library. -/
+theorem envAhom_unitLaw [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
+    (hpc : criticalProbability d < (p : ℝ)) :
+    envAhom (sourceAssumptions_unitLaw hd hpc) = cubeAhom p := by
+  obtain ⟨c, hc, hlow⟩ := exists_cubeAhom_lower_bound hd hpc
+  symm
+  rw [eq_envAhom_iff]
+  refine ⟨posDef_of_lower_bound (cubeAhom_symm p) hc hlow, fun q => ?_⟩
+  rw [← envCubeAhom_unitLaw hd hpc]
+  exact tendsto_envNuMean_envCubeAhom _ q
 
 end Rigidity.Conductance
