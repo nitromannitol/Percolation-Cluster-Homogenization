@@ -74,6 +74,7 @@ import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumRates
 import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumAssembly
 import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumTheoremOne
 import PercolationClusterHomogenization.Proofs.Conductance.Occupation
+import PercolationClusterHomogenization.Proofs.Conductance.UnitBridge
 
 /-!
 # Axiom report
@@ -2031,3 +2032,92 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.IsOsBond.comp_occupation
 #print axioms Rigidity.Conductance.ae_comp_occupation
 #print axioms Rigidity.Conductance.ae_forall_mem_conductanceValues
+
+-- Conductances in {0} ∪ [λ, 1]: environments and their law, the weighted Dirichlet form, operator and flux, the quantities of Definition 4.1 on the partition closure, the cube formulas on resolved cubes and the unit conductances (Armstrong and Dario, Sections 1.2 and 4)
+#print axioms Rigidity.Conductance.Environment
+#print axioms Rigidity.Conductance.Environment.toReal
+#print axioms Rigidity.Conductance.openEdges
+#print axioms Rigidity.Conductance.measurableSet_conductanceValues
+#print axioms Rigidity.Conductance.isProbabilityMeasure_comap_val
+#print axioms Rigidity.Conductance.conductanceLaw
+#print axioms Rigidity.Conductance.map_val_conductanceLaw
+#print axioms Rigidity.Conductance.environmentLaw
+#print axioms Rigidity.Conductance.isProbabilityMeasure_environmentLaw
+#print axioms Rigidity.Conductance.measurable_toReal
+#print axioms Rigidity.Conductance.environmentLaw_map_toReal
+#print axioms Rigidity.Conductance.measurable_openEdges
+#print axioms Rigidity.Conductance.environmentLaw_map_openEdges
+#print axioms Rigidity.Conductance.IsOsBond.comp_openEdges
+#print axioms Rigidity.Conductance.ae_openEdges
+#print axioms Rigidity.Conductance.SourceAssumptions
+#print axioms Rigidity.Conductance.eq_zero_of_mem_conductanceValues_of_not_pos
+#print axioms Rigidity.Conductance.mem_Icc_of_mem_conductanceValues_of_pos
+#print axioms Rigidity.Conductance.mem_Icc_of_mem_conductanceValues
+#print axioms Rigidity.Conductance.edgeConductance
+#print axioms Rigidity.Conductance.edgeConductance_symm
+#print axioms Rigidity.Conductance.edgeConductance_eq_ite_openGraph
+#print axioms Rigidity.Conductance.lam_le_edgeConductance
+#print axioms Rigidity.Conductance.edgeConductance_mem_Icc
+#print axioms Rigidity.Conductance.edgeConductance_eq_zero_of_not_adj
+#print axioms Rigidity.Conductance.finiteClusterEval_coe
+#print axioms Rigidity.Conductance.envForm
+#print axioms Rigidity.Conductance.envForm_apply
+#print axioms Rigidity.Conductance.envForm_symm
+#print axioms Rigidity.Conductance.envForm_self_nonneg
+#print axioms Rigidity.Conductance.envOperatorAt
+#print axioms Rigidity.Conductance.envOperatorAt_apply
+#print axioms Rigidity.Conductance.envFlux
+#print axioms Rigidity.Conductance.envFlux_apply
+#print axioms Rigidity.Conductance.latticeBoundary
+#print axioms Rigidity.Conductance.envClosure
+#print axioms Rigidity.Conductance.envCluster
+#print axioms Rigidity.Conductance.IsSourceCluster
+#print axioms Rigidity.Conductance.reachable_openIn_of_joinedWithin
+#print axioms Rigidity.Conductance.envCluster_isSourceCluster
+#print axioms Rigidity.Conductance.eq_envCluster_of_isSourceCluster
+#print axioms Rigidity.Conductance.envHarmonic
+#print axioms Rigidity.Conductance.envMuObjective
+#print axioms Rigidity.Conductance.envNuObjective
+#print axioms Rigidity.Conductance.envMu
+#print axioms Rigidity.Conductance.envNu
+#print axioms Rigidity.Conductance.eq_of_envForm_self_eq_zero
+#print axioms Rigidity.Conductance.envFlux_eq_zero_of_envForm
+#print axioms Rigidity.Conductance.exists_envForm_minimizer
+#print axioms Rigidity.Conductance.partitionCube_subset_partitionClosure_of_mem
+#print axioms Rigidity.Conductance.partitionClosureMuPairing_eq_zero_of_envForm
+#print axioms Rigidity.Conductance.exists_envMu_min
+#print axioms Rigidity.Conductance.exists_envNu_max
+#print axioms Rigidity.Conductance.isLeast_envMu
+#print axioms Rigidity.Conductance.isGreatest_envNu
+#print axioms Rigidity.Conductance.exists_envMu_minimizer
+#print axioms Rigidity.Conductance.exists_envNu_maximizer
+#print axioms Rigidity.Conductance.envMu_nonpos
+#print axioms Rigidity.Conductance.envNu_nonneg
+#print axioms Rigidity.Conductance.card_filter_adj_le
+#print axioms Rigidity.Conductance.neg_envForm_add_envFlux_le
+#print axioms Rigidity.Conductance.envNu_le
+#print axioms Rigidity.Conductance.envCubeHarmonic
+#print axioms Rigidity.Conductance.envCubeMu
+#print axioms Rigidity.Conductance.envCubeNu
+#print axioms Rigidity.Conductance.iInf_envObjective_congr
+#print axioms Rigidity.Conductance.iSup_envObjective_congr
+#print axioms Rigidity.Conductance.envCluster_eq_crossingClusterVertices
+#print axioms Rigidity.Conductance.partitionClosure_toIntegerCube_vertices_eq
+#print axioms Rigidity.Conductance.not_mem_latticeBoundary_iff
+#print axioms Rigidity.Conductance.envMu_eq_envCubeMu
+#print axioms Rigidity.Conductance.envNu_eq_envCubeNu
+#print axioms Rigidity.Conductance.unitLaw
+#print axioms Rigidity.Conductance.unitLaw_carried
+#print axioms Rigidity.Conductance.openProbability_unitLaw
+#print axioms Rigidity.Conductance.environmentLaw_unitLaw_map_openEdges
+#print axioms Rigidity.Conductance.edgeConductance_one
+#print axioms Rigidity.Conductance.envForm_one
+#print axioms Rigidity.Conductance.envOperatorAt_one
+#print axioms Rigidity.Conductance.envHarmonic_one
+#print axioms Rigidity.Conductance.envCubeHarmonic_one
+#print axioms Rigidity.Conductance.envFlux_crossingClusterVertices_one
+#print axioms Rigidity.Conductance.envCubeMu_one
+#print axioms Rigidity.Conductance.envCubeNu_one
+#print axioms Rigidity.Conductance.unitEnvironmentEquiv
+#print axioms Rigidity.Conductance.unitEnvironmentEquiv_apply
+#print axioms Rigidity.Conductance.sourceAssumptions_unitLaw
