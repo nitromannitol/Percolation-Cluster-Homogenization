@@ -1896,7 +1896,7 @@ groups = {
          'Rigidity.Conductance.IsOsBond.comp_occupation',
          'Rigidity.Conductance.ae_comp_occupation',
          'Rigidity.Conductance.ae_forall_mem_conductanceValues'],
-    'Conductances in {0} ∪ [λ, 1]: environments and their law, the weighted Dirichlet form, operator and flux, the quantities of Definition 4.1 on the partition closure, the cube formulas on resolved cubes and the unit conductances (Armstrong and Dario, Sections 1.2 and 4)':
+    'Conductances in {0} ∪ [λ, 1]: environments and their law, the weighted Dirichlet form, operator and flux, the quantities of Definition 4.1 on the partition closure, the cube formulas on resolved cubes and the unit conductances (Armstrong and Dario, Sections 1.2, 2.2, 3.1 and 4)':
         ['Rigidity.Conductance.Environment',
          'Rigidity.Conductance.Environment.toReal',
          'Rigidity.Conductance.openEdges',
@@ -1956,7 +1956,7 @@ groups = {
          'Rigidity.Conductance.exists_envNu_maximizer',
          'Rigidity.Conductance.envMu_nonpos',
          'Rigidity.Conductance.envNu_nonneg',
-         'Rigidity.Conductance.card_filter_adj_le',
+         'Rigidity.Conductance.card_filter_lattice_adj_le',
          'Rigidity.Conductance.neg_envForm_add_envFlux_le',
          'Rigidity.Conductance.envNu_le',
          'Rigidity.Conductance.envCubeHarmonic',
@@ -1966,7 +1966,7 @@ groups = {
          'Rigidity.Conductance.iSup_envObjective_congr',
          'Rigidity.Conductance.envCluster_eq_crossingClusterVertices',
          'Rigidity.Conductance.partitionClosure_toIntegerCube_vertices_eq',
-         'Rigidity.Conductance.not_mem_latticeBoundary_iff',
+         'Rigidity.Conductance.not_mem_latticeBoundary_iff_isLatticeInterior',
          'Rigidity.Conductance.envMu_eq_envCubeMu',
          'Rigidity.Conductance.envNu_eq_envCubeNu',
          'Rigidity.Conductance.unitLaw',

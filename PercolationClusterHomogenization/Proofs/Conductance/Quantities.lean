@@ -345,7 +345,7 @@ theorem envNu_nonneg (a : Environment d lam) (U : Finset (Vertex d)) (p : Fin d 
 
 open scoped Classical in
 /-- A vertex has at most `2d` lattice neighbours in a finite set. -/
-theorem card_filter_adj_le {S : Finset (Vertex d)} (x : Vertex d) :
+theorem card_filter_lattice_adj_le {S : Finset (Vertex d)} (x : Vertex d) :
     (Finset.univ.filter fun y : ↥S => (nearestNeighborGraph d).Adj x y.1).card ≤ 2 * d := by
   classical
   rw [← Finset.card_map (Function.Embedding.subtype (· ∈ S))]
@@ -400,7 +400,7 @@ theorem neg_envForm_add_envFlux_le (a : Environment d lam) (S : Finset (Vertex d
     intro x
     rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
     gcongr
-    exact_mod_cast card_filter_adj_le (S := S) x.1
+    exact_mod_cast card_filter_lattice_adj_le (S := S) x.1
   have hcount : ∑ x : ↥S, ∑ y : ↥S,
       (if (nearestNeighborGraph d).Adj x.1 y.1 then P ^ 2 / 4 else 0) ≤
       (S.card : ℝ) * (2 * d * (P ^ 2 / 4)) := by

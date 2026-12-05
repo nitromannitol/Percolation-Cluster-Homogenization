@@ -2481,3 +2481,32 @@ Departures from Dario:
   the dependence reduces to the bonds inside the cube.
 - **Constants.** The constants are explicit: `L = 101 s`, the radius `47 L = 4747 s` and the bound of the
   sides `14244 s` in Percolation-Rigidity.
+
+## Conductances in {0} ∪ [λ, 1]: the setting and Definition 4.1
+
+The modules `Occupation`, `Environment`, `Form`, `Quantities`, `CubeTools` and `UnitBridge` of
+[`PercolationClusterHomogenization/Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/)
+(namespace `Rigidity.Conductance`) formalize the setting of Section 1.2 with conductances in
+`{0} ∪ [λ, 1]` and the quantities of Definition 4.1. The main theorems of the paper are not proved for
+this setting; the unit statements above are unchanged.
+
+| Lean declaration | Statement |
+| --- | --- |
+| `conductanceValues`, `Environment`, `openEdges`, `openProbability` | the values `{0} ∪ [λ, 1]` for `λ ∈ (0, 1]` (the type of `lam`), the fields `Ω = ({0} ∪ [λ, 1])^{𝔹_d}`, the occupied edges `a(e) > 0` and `𝔭 = P₀[a(e) ≠ 0]` (AD18:254–267). |
+| `conductanceLaw`, `environmentLaw`, `environmentLaw_map_toReal`, `environmentLaw_map_openEdges`, `IsOsBond.comp_openEdges`, `ae_openEdges`, `SourceAssumptions` | `P = P₀^{𝔹_d}` on `Ω` for a law `P₀` on `ℝ` carried by `{0} ∪ [λ, 1]`; its image in `ℝ^{𝔹_d}` is the product, the occupied edges have the Bernoulli bond law of parameter `𝔭`, and bounds `O_s` (`IsOs`) and almost sure statements transfer; the standing assumptions `d ≥ 2`, `P₀` carried, `𝔭 > 𝔭_c(d)`. |
+| `edgeConductance`, `envForm`, `envOperatorAt`, `envFlux` | the coefficient `1_{x∼y} a({x, y})`, `⟨∇u, a∇v⟩_S` with each edge counted once (AD18:320), `−∇·a∇` with the sign of AD18:324, and `⟨p, a∇v⟩_S` with the same normalization. |
+| `envClosure`, `envCluster`, `IsSourceCluster`, `envCluster_isSourceCluster`, `eq_envCluster_of_isSourceCluster` | `cl_𝒫(U)` and `C_*(U)`; on the partition event and for lattice-connected `U` the carrier is the printed `C_*(U)` (AD18:1136–1140). |
+| `envHarmonic`, `envMu`, `envNu`, `isLeast_envMu`, `isGreatest_envNu`, `envMu_nonpos`, `envNu_nonneg`, `envNu_le` | `A_*(U)` and `μ(U, q)`, `ν(U, p)` of Definition 4.1 on the closure (AD18:1721–1752); on the partition event the infimum is attained for every finite `U`, the supremum always, and `μ ≤ 0 ≤ ν ≤ d (Σ_i |p_i|)²`. |
+| `envCubeHarmonic`, `envCubeMu`, `envCubeNu`, `envMu_eq_envCubeMu`, `envNu_eq_envCubeNu` | the cube formulas, equal to `μ` and `ν` on resolved cubes on the partition event. |
+| `unitLaw`, `unitEnvironmentEquiv`, `envForm_one`, `envHarmonic_one`, `envCubeMu_one`, `envCubeNu_one`, `sourceAssumptions_unitLaw` | at `λ = 1` the environments are the bond configurations, `p δ₁ + (1 − p) δ₀` gives the Bernoulli bond law, and the weighted objects are the unit objects of the library. |
+
+Conventions:
+
+- **Domain of Definition 4.1.** `envClosure`, `envCluster`, `envHarmonic`, `envMu` and `envNu` are the
+  source's objects on the partition event and for `U` whose clusters `C_*(𝒫(z))` are joined in `cl_𝒫(U)`;
+  elsewhere their values are conventions of the library.
+- **Normalization.** The pairings with the constant field count each edge once, as the Dirichlet form of
+  AD18:320; the generic pairing of AD18:311 counts each edge twice.
+
+The 101 reports for the declarations of this section are in the two groups "Conductances in
+{0} ∪ [λ, 1]" of [`Audit/Axioms.lean`](Audit/Axioms.lean).

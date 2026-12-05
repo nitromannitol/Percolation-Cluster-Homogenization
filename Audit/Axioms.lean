@@ -2033,7 +2033,7 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.ae_comp_occupation
 #print axioms Rigidity.Conductance.ae_forall_mem_conductanceValues
 
--- Conductances in {0} ∪ [λ, 1]: environments and their law, the weighted Dirichlet form, operator and flux, the quantities of Definition 4.1 on the partition closure, the cube formulas on resolved cubes and the unit conductances (Armstrong and Dario, Sections 1.2 and 4)
+-- Conductances in {0} ∪ [λ, 1]: environments and their law, the weighted Dirichlet form, operator and flux, the quantities of Definition 4.1 on the partition closure, the cube formulas on resolved cubes and the unit conductances (Armstrong and Dario, Sections 1.2, 2.2, 3.1 and 4)
 #print axioms Rigidity.Conductance.Environment
 #print axioms Rigidity.Conductance.Environment.toReal
 #print axioms Rigidity.Conductance.openEdges
@@ -2093,7 +2093,7 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.exists_envNu_maximizer
 #print axioms Rigidity.Conductance.envMu_nonpos
 #print axioms Rigidity.Conductance.envNu_nonneg
-#print axioms Rigidity.Conductance.card_filter_adj_le
+#print axioms Rigidity.Conductance.card_filter_lattice_adj_le
 #print axioms Rigidity.Conductance.neg_envForm_add_envFlux_le
 #print axioms Rigidity.Conductance.envNu_le
 #print axioms Rigidity.Conductance.envCubeHarmonic
@@ -2103,7 +2103,7 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.iSup_envObjective_congr
 #print axioms Rigidity.Conductance.envCluster_eq_crossingClusterVertices
 #print axioms Rigidity.Conductance.partitionClosure_toIntegerCube_vertices_eq
-#print axioms Rigidity.Conductance.not_mem_latticeBoundary_iff
+#print axioms Rigidity.Conductance.not_mem_latticeBoundary_iff_isLatticeInterior
 #print axioms Rigidity.Conductance.envMu_eq_envCubeMu
 #print axioms Rigidity.Conductance.envNu_eq_envCubeNu
 #print axioms Rigidity.Conductance.unitLaw

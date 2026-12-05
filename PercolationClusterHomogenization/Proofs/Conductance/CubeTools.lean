@@ -113,7 +113,7 @@ theorem partitionClosure_toIntegerCube_vertices_eq {a : Environment d lam}
 
 /-- On the partition event and a resolved cube, the test points of `A_*(U)` in `C_*(U)` are the
 vertices of the crossing cluster in the lattice interior of `U`. -/
-theorem not_mem_latticeBoundary_iff {a : Environment d lam}
+theorem not_mem_latticeBoundary_iff_isLatticeInterior {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : TriadicCube d}
     (hU : PartitionResolved (openEdges a) U) {x : Vertex d}
     (hx : x ∈ envCluster a U.toIntegerCube.vertices) :
@@ -144,8 +144,8 @@ theorem envMu_eq_envCubeMu (hd : 0 < d) {a : Environment d lam}
   rw [hc]
   refine iInf_envObjective_congr a hS
     (T₁ := {x | x ∉ latticeBoundary (envClosure a U.toIntegerCube.vertices)})
-    (T₂ := {x | U.IsLatticeInterior x}) (fun x hx => not_mem_latticeBoundary_iff hP hU hx)
-    _ _ ?_ _
+    (T₂ := {x | U.IsLatticeInterior x})
+    (fun x hx => not_mem_latticeBoundary_iff_isLatticeInterior hP hU hx) _ _ ?_ _
   intro u₁ u₂ hu
   rw [partitionClosureMuPairing_apply, cubeCoarsePairing_eq_latticeEdgePairing, hclF]
   congr 1
@@ -174,6 +174,7 @@ theorem envNu_eq_envCubeNu (hd : 0 < d) {a : Environment d lam}
   rw [hc]
   exact iSup_envObjective_congr a hS
     (T₁ := {x | x ∉ latticeBoundary (envClosure a U.toIntegerCube.vertices)})
-    (T₂ := {x | U.IsLatticeInterior x}) (fun x hx => not_mem_latticeBoundary_iff hP hU hx) p _
+    (T₂ := {x | U.IsLatticeInterior x})
+    (fun x hx => not_mem_latticeBoundary_iff_isLatticeInterior hP hU hx) p _
 
 end Rigidity.Conductance
