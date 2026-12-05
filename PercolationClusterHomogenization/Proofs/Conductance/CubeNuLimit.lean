@@ -15,10 +15,11 @@ the triadic cubes `□_m` of scale `m` centred at the origin, under the law of t
 (`envCubeNuMean`), are therefore quadratic forms in the slope as well
 (`envCubeNuMean_eq_sum_polarization`). They are bounded by `d |ξ|₁²` and approximately
 nonincreasing in the scale (`exists_integral_envCubeNu_le_of_scale_le`), hence converge as
-`m → ∞` (`exists_tendsto_envCubeNuMean`); the limit is again a quadratic form. This defines the
-homogenized matrix `ā` of Armstrong and Dario, Definition 5.1 (AD18.tex, Section 5), with
-`(1/2) ξ · ā ξ = lim_{m → ∞} E[ν(□_m, ξ)]` and `0 ≤ (1/2) ξ · ā ξ ≤ d |ξ|₁²`
-(`envCubeAhom`, `envCubeNuLimit_eq_envCubeAhom`, `envCubeAhom_bounds`).
+`m → ∞` (`exists_tendsto_envCubeNuMean`); the limit is again a quadratic form. Its polarization
+`envCubeAhom` satisfies `(1/2) ξ · A ξ = lim_{m → ∞} E[ν(□_m, ξ)]` and `0 ≤ (1/2) ξ · A ξ ≤ d |ξ|₁²`
+(`envCubeNuLimit_eq_envCubeAhom`, `envCubeAhom_bounds`). It is the candidate for the homogenized
+matrix `ā` of Armstrong and Dario, Definition 5.1 (AD18.tex:2684–2689), which is `envAhom`; the
+lower bound that makes `ā` positive definite is not proved here.
 -/
 
 open MeasureTheory Filter Topology LatticeProb LatticeProb.Percolation Rigidity.Percolation
@@ -179,20 +180,21 @@ theorem tendsto_envCubeNuLimit [NeZero d] {P₀ : ProbabilityMeasure ℝ}
   rw [envCubeNuLimit, hL.limUnder_eq]
   exact hL
 
-/-- **The homogenized matrix** `ā` (AD18.tex, Definition 5.1) of the weighted model: the
-polarization of the limit of the weighted cube means. -/
+/-- **The matrix of the limit of the weighted cube means**: the polarization of
+`envCubeNuLimit`, the quantity from which Definition 5.1 (AD18.tex:2684–2689) defines `ā`. -/
 noncomputable def envCubeAhom [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) : Matrix (Fin d) (Fin d) ℝ :=
   fun i j => envCubeNuLimit h (Pi.single i 1 + Pi.single j 1) - envCubeNuLimit h (Pi.single i 1) -
     envCubeNuLimit h (Pi.single j 1)
 
-/-- The homogenized matrix is symmetric. -/
+/-- The matrix `envCubeAhom` is symmetric. -/
 theorem envCubeAhom_symm [NeZero d] {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀)
     (i j : Fin d) : envCubeAhom h i j = envCubeAhom h j i := by
   simp only [envCubeAhom, add_comm (Pi.single i 1 : Fin d → ℝ)]
   ring
 
-/-- **Definition of `ā`** (AD18.tex, Definition 5.1): `(1/2) ξ · ā ξ = lim_m E[ν(□_m, ξ)]`. -/
+/-- **`envCubeAhom` represents the limit**: `(1/2) ξ · A ξ = lim_m E[ν(□_m, ξ)]` for
+`A = envCubeAhom h` (the relation of AD18.tex, Definition 5.1). -/
 theorem envCubeNuLimit_eq_envCubeAhom [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (ξ : Fin d → ℝ) :
     envCubeNuLimit h ξ = 1 / 2 * ∑ i, ∑ j, ξ i * envCubeAhom h i j * ξ j := by
@@ -208,7 +210,7 @@ theorem envCubeNuLimit_eq_envCubeAhom [NeZero d] {P₀ : ProbabilityMeasure ℝ}
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   ring
 
-/-- **Bounds on `ā`**: `0 ≤ (1/2) ξ · ā ξ ≤ d |ξ|₁²`. -/
+/-- **Bounds on `envCubeAhom`**: `0 ≤ (1/2) ξ · A ξ ≤ d |ξ|₁²` for `A = envCubeAhom h`. -/
 theorem envCubeAhom_bounds [NeZero d] {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀)
     (ξ : Fin d → ℝ) :
     0 ≤ 1 / 2 * ∑ i, ∑ j, ξ i * envCubeAhom h i j * ξ j ∧
