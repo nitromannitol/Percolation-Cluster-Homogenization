@@ -2537,3 +2537,22 @@ continue the setting of the previous section. Each weighted file is written besi
 The 134 reports for the declarations of this section are in the two groups "Conductances in {0} ∪ [λ, 1]: the
 dual formula, ..." and "Conductances in {0} ∪ [λ, 1]: the cube formulas of Section 4 ..." of
 [`Audit/Axioms.lean`](Audit/Axioms.lean).
+
+## Conductances in {0} ∪ [λ, 1]: the homogenized matrix of Definition 5.1
+
+The modules `CubeMuNuComparison`, `CubeNuLowerBound`, `CubeNuLowerBoundMean`, `NuMeans` and `Ahom` of
+[`PercolationClusterHomogenization/Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/)
+prove part F of the conductance setting except the convergence of the means of `μ`.
+
+| Lean declaration | Statement |
+| --- | --- |
+| `existsUnique_envAhom`, `envAhom`, `eq_envAhom_iff`, `tendsto_envNuMean` | Definition 5.1 (AD18:2684–2689): there is exactly one positive definite matrix `ā` with `½ p · ā p = lim_n E[ν(□_n, p)]`, for the means of `ν` of Definition 4.1 on the closure of `□_n`; `envAhom` is that matrix. |
+| `envAhom_unitLaw` | at `λ = 1` and `P₀ = 𝔭 δ₁ + (1 − 𝔭) δ₀`, `ā` is the matrix `cubeAhom 𝔭` of the unit statements. |
+| `exists_abs_envNuMean_sub_envCubeNuMean_le`, `tendsto_envNuMean_envCubeAhom` | the means of `ν` on the closure and on the cube `□_n` differ by at most `2d |p|₁² C exp(−c 3ⁿ)`, the probability that `□_n` is not resolved, so they have the same limit. |
+| `exists_abs_envCubeNu_sub_envCubeMu_sub_le`, `exists_envCubeMu_le_envCubeNu_sub`, `exists_envCubeMu_le_neg_sum_sq` | Corollary 4.6, (4.29), and Lemma 4.7, (4.30), with conductances on resolved cubes; the lower bound of `−μ` holds with the constant `1/(4d²)` in place of `1/(3^d d)`. |
+| `le_envCubeNu_add_of_resolved`, `exists_le_integral_envCubeNu`, `exists_envCubeAhom_lower_bound` | Lemma 4.7, (4.31), on resolved cubes and in expectation, with constants depending on `λ`, and the lower bound `c |ξ|² ≤ ½ ξ · A ξ` of (5.1) for the matrix of the limits of the cube means. |
+
+The convergence `E[−μ(□_n, q)] → ½ q · ā⁻¹ q` of AD18:2696 (`tendsto_envNegMuMean` in the plan) needs the estimates
+of Section 5 and is not stated. The reports for the declarations of this section are in the two groups
+"Conductances in {0} ∪ [λ, 1]: the comparison of μ and ν, ..." and "Conductances in {0} ∪ [λ, 1]: the homogenized
+matrix of Definition 5.1, ..." of [`Audit/Axioms.lean`](Audit/Axioms.lean).

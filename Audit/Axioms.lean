@@ -88,6 +88,11 @@ import PercolationClusterHomogenization.Proofs.Conductance.CubeNuDirichlet
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuSubadditiveError
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuMonotone
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuLimit
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuNuComparison
+import PercolationClusterHomogenization.Proofs.Conductance.CubeNuLowerBound
+import PercolationClusterHomogenization.Proofs.Conductance.CubeNuLowerBoundMean
+import PercolationClusterHomogenization.Proofs.Conductance.NuMeans
+import PercolationClusterHomogenization.Proofs.Conductance.Ahom
 
 /-!
 # Axiom report
@@ -2272,3 +2277,29 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.envCubeAhom_symm
 #print axioms Rigidity.Conductance.envCubeNuLimit_eq_envCubeAhom
 #print axioms Rigidity.Conductance.envCubeAhom_bounds
+
+-- Conductances in {0} ∪ [λ, 1]: the comparison of μ and ν, the lower bound of ν and the positivity of the limit of the cube means (Armstrong and Dario, Corollary 4.6, Lemma 4.7 and (5.1))
+#print axioms Rigidity.Conductance.exists_abs_envCubeNu_sub_envCubeMu_sub_le
+#print axioms Rigidity.Conductance.exists_envCubeMu_le_envCubeNu_sub
+#print axioms Rigidity.Conductance.exists_envCubeMu_le_neg_sum_sq
+#print axioms Rigidity.Conductance.le_envCubeNu_add_of_resolved
+#print axioms Rigidity.Conductance.le_envCubeNu_add_indicator
+#print axioms Rigidity.Conductance.integrable_comp_openEdges
+#print axioms Rigidity.Conductance.integral_comp_openEdges
+#print axioms Rigidity.Conductance.exists_le_integral_envCubeNu
+#print axioms Rigidity.Conductance.exists_envCubeAhom_lower_bound
+
+-- Conductances in {0} ∪ [λ, 1]: the homogenized matrix of Definition 5.1, the limits of the closure means of ν and the unit conductances (Armstrong and Dario, Definition 5.1)
+#print axioms Rigidity.Conductance.exists_abs_envNuMean_sub_envCubeNuMean_le
+#print axioms Rigidity.Conductance.tendsto_envNuMean_envCubeNuLimit
+#print axioms Rigidity.Conductance.tendsto_envNuMean_envCubeAhom
+#print axioms Rigidity.Conductance.dotProduct_mulVec_eq_sum
+#print axioms Rigidity.Conductance.eq_of_dotProduct_mulVec_eq
+#print axioms Rigidity.Conductance.posDef_of_lower_bound
+#print axioms Rigidity.Conductance.existsUnique_envAhom_of_lower_bound
+#print axioms Rigidity.Conductance.envCubeAhom_unitLaw
+#print axioms Rigidity.Conductance.existsUnique_envAhom
+#print axioms Rigidity.Conductance.envAhom
+#print axioms Rigidity.Conductance.eq_envAhom_iff
+#print axioms Rigidity.Conductance.tendsto_envNuMean
+#print axioms Rigidity.Conductance.envAhom_unitLaw

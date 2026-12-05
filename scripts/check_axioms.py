@@ -2120,6 +2120,30 @@ groups = {
          'Rigidity.Conductance.envCubeAhom_symm',
          'Rigidity.Conductance.envCubeNuLimit_eq_envCubeAhom',
          'Rigidity.Conductance.envCubeAhom_bounds'],
+    'Conductances in {0} ∪ [λ, 1]: the comparison of μ and ν, the lower bound of ν and the positivity of the limit of the cube means (Armstrong and Dario, Corollary 4.6, Lemma 4.7 and (5.1))':
+        ['Rigidity.Conductance.exists_abs_envCubeNu_sub_envCubeMu_sub_le',
+         'Rigidity.Conductance.exists_envCubeMu_le_envCubeNu_sub',
+         'Rigidity.Conductance.exists_envCubeMu_le_neg_sum_sq',
+         'Rigidity.Conductance.le_envCubeNu_add_of_resolved',
+         'Rigidity.Conductance.le_envCubeNu_add_indicator',
+         'Rigidity.Conductance.integrable_comp_openEdges',
+         'Rigidity.Conductance.integral_comp_openEdges',
+         'Rigidity.Conductance.exists_le_integral_envCubeNu',
+         'Rigidity.Conductance.exists_envCubeAhom_lower_bound'],
+    'Conductances in {0} ∪ [λ, 1]: the homogenized matrix of Definition 5.1, the limits of the closure means of ν and the unit conductances (Armstrong and Dario, Definition 5.1)':
+        ['Rigidity.Conductance.exists_abs_envNuMean_sub_envCubeNuMean_le',
+         'Rigidity.Conductance.tendsto_envNuMean_envCubeNuLimit',
+         'Rigidity.Conductance.tendsto_envNuMean_envCubeAhom',
+         'Rigidity.Conductance.dotProduct_mulVec_eq_sum',
+         'Rigidity.Conductance.eq_of_dotProduct_mulVec_eq',
+         'Rigidity.Conductance.posDef_of_lower_bound',
+         'Rigidity.Conductance.existsUnique_envAhom_of_lower_bound',
+         'Rigidity.Conductance.envCubeAhom_unitLaw',
+         'Rigidity.Conductance.existsUnique_envAhom',
+         'Rigidity.Conductance.envAhom',
+         'Rigidity.Conductance.eq_envAhom_iff',
+         'Rigidity.Conductance.tendsto_envNuMean',
+         'Rigidity.Conductance.envAhom_unitLaw'],
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 
