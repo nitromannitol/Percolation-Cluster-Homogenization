@@ -45,24 +45,28 @@ theorem le_envCubeNu_add_of_resolved (hd : 0 < d) {a : Environment d lam}
           U.latticeVolume +
       κ * (∑ i, p i ^ 2) / (3 : ℝ) ^ U.scale +
       κ * (∑ i, |p i|) ^ 2 * ((∑ i : Fin d,
-        (∑ x ∈ U.toIntegerCube.upperFace i, TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) x +
+        (∑ x ∈ U.toIntegerCube.upperFace i,
+            TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) x +
           ∑ x ∈ U.toIntegerCube.lowerFace i,
             TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) x)) / U.latticeVolume +
         3 ^ d * (4 * d * (∑ z ∈ U.toIntegerCube.vertices, ∑ i : Fin d,
           TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z ^ (2 * (d - 1)) *
-            (if (U.margin z i : ℝ) < TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z
+            (if (U.margin z i : ℝ) <
+                TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z
               then 1 else 0)) * √((3 : ℝ) ^ U.scale) / U.latticeVolume) / 2 +
           2 * d * (lam : ℝ)⁻¹ / √((3 : ℝ) ^ U.scale)) := by
   -- the quantities of the statement
   obtain ⟨S₁, hS₁⟩ : ∃ x : ℝ, x = ∑ z ∈ U.toIntegerCube.vertices,
       TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z ^ (2 * (d - 1)) := ⟨_, rfl⟩
   obtain ⟨S₂, hS₂⟩ : ∃ x : ℝ, x = ∑ i : Fin d,
-      (∑ x ∈ U.toIntegerCube.upperFace i, TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) x +
+      (∑ x ∈ U.toIntegerCube.upperFace i,
+          TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) x +
         ∑ x ∈ U.toIntegerCube.lowerFace i,
           TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) x) := ⟨_, rfl⟩
   obtain ⟨S₃, hS₃⟩ : ∃ x : ℝ, x = ∑ z ∈ U.toIntegerCube.vertices, ∑ i : Fin d,
       TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z ^ (2 * (d - 1)) *
-        (if (U.margin z i : ℝ) < TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z
+        (if (U.margin z i : ℝ) <
+            TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z
           then 1 else 0) := ⟨_, rfl⟩
   rw [← hS₁, ← hS₂, ← hS₃]
   obtain ⟨P, hPdef⟩ : ∃ x : ℝ, x = ∑ i, |p i| := ⟨_, rfl⟩
@@ -93,8 +97,8 @@ theorem le_envCubeNu_add_of_resolved (hd : 0 < d) {a : Environment d lam}
   -- the upper bound for `-μ`
   have hmu := neg_envCubeMu_le hd hP hU (κ • p)
   rw [hP'] at hmu
-  have hC1 : ∑ z ∈ crossingClusterVertices (openEdges a) U, ((3 : ℝ) ^ (partitionCube (openEdges a) z).scale) ^
-      (2 * (d - 1)) ≤ S₁ := by
+  have hC1 : ∑ z ∈ crossingClusterVertices (openEdges a) U,
+      ((3 : ℝ) ^ (partitionCube (openEdges a) z).scale) ^ (2 * (d - 1)) ≤ S₁ := by
     rw [hS₁]
     refine (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
       fun z _ _ => by positivity).trans (le_of_eq (Finset.sum_congr rfl fun z _ => ?_))
@@ -109,16 +113,19 @@ theorem le_envCubeNu_add_of_resolved (hd : 0 < d) {a : Environment d lam}
   -- the boundary error
   have hτ0 : 0 < 1 / (P * √L) := by positivity
   have hBE := cubeBoundaryError_le hd hP hU p v hτ0
-  have hW : ∑ z ∈ crossingClusterVertices (openEdges a) U, cubeBoundaryWeight (openEdges a) U z ^ 2 ≤ 4 * d * S₃ := by
+  have hW : ∑ z ∈ crossingClusterVertices (openEdges a) U,
+      cubeBoundaryWeight (openEdges a) U z ^ 2 ≤ 4 * d * S₃ := by
     calc ∑ z ∈ crossingClusterVertices (openEdges a) U, cubeBoundaryWeight (openEdges a) U z ^ 2
         ≤ ∑ z ∈ crossingClusterVertices (openEdges a) U, 4 * d * ∑ i : Fin d,
             TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z ^ (2 * (d - 1)) *
-              (if (U.margin z i : ℝ) < TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z
+              (if (U.margin z i : ℝ) <
+                  TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z
                 then 1 else 0) :=
           Finset.sum_le_sum fun z _ => cubeBoundaryWeight_sq_le hP U z
       _ ≤ ∑ z ∈ U.toIntegerCube.vertices, 4 * d * ∑ i : Fin d,
             TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z ^ (2 * (d - 1)) *
-              (if (U.margin z i : ℝ) < TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z
+              (if (U.margin z i : ℝ) <
+                  TriadicCube.stoppingSize (TriadicCube.goodCubes (openEdges a)) z
                 then 1 else 0) := by
           refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
             fun z _ _ => mul_nonneg (by positivity) (Finset.sum_nonneg fun i _ => ?_)
