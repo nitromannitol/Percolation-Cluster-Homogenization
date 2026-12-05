@@ -194,8 +194,9 @@ nonempty trim, so the statement assumes `n < m`.
 
 - **Conductances.** The main theorems are proved for bond percolation, with conductances `0` and `1`.
   The setting with conductances in `{0} ∪ [λ, 1]` (the environments and their law, the weighted
-  Dirichlet form and operator, and the quantities `μ`, `ν` of Definition 4.1 on the partition closure)
-  is in [`Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/), with bridges to
+  Dirichlet form and operator, the quantities `μ`, `ν` of Definition 4.1 on the partition closure with
+  their measurability, integrability and means, and the weighted cube formulas of Section 4 up to the
+  convergence of the expectations of `ν`) is in [`Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/), with bridges to
   the unit case; the main theorems for it are not proved.
 - **The homogenized problem.** The homogenized matrix is proved to be `σ I` with `σ > 0`. In
   `cubeContinuumHomogenizationError_holds`, `u_hom` is, as in the paper, continuous on the closed cube
@@ -230,7 +231,7 @@ nonempty trim, so the statement assumes `n < m`.
   The **Comparator audit** workflow runs the comparator after each successful CI run on `main`, on
   the commit that CI built, and on manual dispatch.
 
-`PercolationClusterHomogenization/` contains 1562 Lean files with 280,496 lines.
+`PercolationClusterHomogenization/` contains 1575 Lean files with 283,883 lines.
 
 ## Building
 

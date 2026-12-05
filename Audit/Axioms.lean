@@ -75,6 +75,19 @@ import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumAssembly
 import PercolationClusterHomogenization.Proofs.Dirichlet.ContinuumTheoremOne
 import PercolationClusterHomogenization.Proofs.Conductance.Occupation
 import PercolationClusterHomogenization.Proofs.Conductance.UnitBridge
+import PercolationClusterHomogenization.Proofs.Conductance.Duality
+import PercolationClusterHomogenization.Proofs.Conductance.Measurability
+import PercolationClusterHomogenization.Proofs.Conductance.MuBound
+import PercolationClusterHomogenization.Proofs.Conductance.Integrability
+import PercolationClusterHomogenization.Proofs.Conductance.Means
+import PercolationClusterHomogenization.Proofs.Conductance.CubeVariations
+import PercolationClusterHomogenization.Proofs.Conductance.CubeLocal
+import PercolationClusterHomogenization.Proofs.Conductance.CubeSubadditive
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuUpperBound
+import PercolationClusterHomogenization.Proofs.Conductance.CubeNuDirichlet
+import PercolationClusterHomogenization.Proofs.Conductance.CubeNuSubadditiveError
+import PercolationClusterHomogenization.Proofs.Conductance.CubeNuMonotone
+import PercolationClusterHomogenization.Proofs.Conductance.CubeNuLimit
 
 /-!
 # Axiom report
@@ -2121,3 +2134,141 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.unitEnvironmentEquiv
 #print axioms Rigidity.Conductance.unitEnvironmentEquiv_apply
 #print axioms Rigidity.Conductance.sourceAssumptions_unitLaw
+
+-- Conductances in {0} ∪ [λ, 1]: the dual formula, the measurability and integrability of μ and ν of Definition 4.1 and their means (Armstrong and Dario, Sections 3 and 4)
+#print axioms Rigidity.Conductance.constraintMap
+#print axioms Rigidity.Conductance.ker_constraintMap
+#print axioms Rigidity.Conductance.sum_ite_mul_envOperatorAt_le
+#print axioms Rigidity.Conductance.dualObjectiveReal
+#print axioms Rigidity.Conductance.dualObjective
+#print axioms Rigidity.Conductance.dualObjectiveReal_of_mem
+#print axioms Rigidity.Conductance.continuous_dualObjectiveReal
+#print axioms Rigidity.Conductance.exists_dual_bound
+#print axioms Rigidity.Conductance.exists_isGreatest_eq_iInf_iSup
+#print axioms Rigidity.Conductance.iInf_iSup_dualObjective_congr
+#print axioms Rigidity.Conductance.measurable_edgeConductance
+#print axioms Rigidity.Conductance.measurable_envFlux_apply
+#print axioms Rigidity.Conductance.measurable_dualObjective
+#print axioms Rigidity.Conductance.measurable_of_measurable_on_fibres
+#print axioms Rigidity.Conductance.measurableSet_partitionClosure_eq
+#print axioms Rigidity.Conductance.measurableSet_partitionClosure_cluster_eq
+#print axioms Rigidity.Conductance.envNu_eq_iInf_iSup
+#print axioms Rigidity.Conductance.partitionClosureMuPairing_eq_zero_of_envForm_of_partitionEvent
+#print axioms Rigidity.Conductance.envMu_eq_neg_iInf_iSup
+#print axioms Rigidity.Conductance.measurable_envNu_indicator_finset
+#print axioms Rigidity.Conductance.muPairingOfAnchors
+#print axioms Rigidity.Conductance.measurable_envMu_indicator_finset
+#print axioms Rigidity.Conductance.measurable_envNu_indicator
+#print axioms Rigidity.Conductance.measurable_envMu_indicator
+#print axioms Rigidity.Conductance.lam_mul_finiteClusterForm_le_envForm
+#print axioms Rigidity.Conductance.envForm_le_of_eq_muPairing
+#print axioms Rigidity.Conductance.envForm_envMu_minimizer_le
+#print axioms Rigidity.Conductance.card_le_card_envClosure
+#print axioms Rigidity.Conductance.abs_envMu_mul_card_le
+#print axioms Rigidity.Conductance.abs_envMu_le
+#print axioms Rigidity.Conductance.exists_integrable_majorant_envMu
+#print axioms Rigidity.Conductance.integrable_envMu_of_aestronglyMeasurable
+#print axioms Rigidity.Conductance.ae_partitionEvent_environmentLaw
+#print axioms Rigidity.Conductance.integrable_envNu
+#print axioms Rigidity.Conductance.integrable_envMu
+#print axioms Rigidity.Conductance.envNuMean
+#print axioms Rigidity.Conductance.envNegMuMean
+#print axioms Rigidity.Conductance.envNuMean_nonneg
+#print axioms Rigidity.Conductance.envNuMean_le
+#print axioms Rigidity.Conductance.envNegMuMean_nonneg
+
+-- Conductances in {0} ∪ [λ, 1]: the cube formulas of Section 4 (variations, locality and stationarity, subadditivity, the Dirichlet principle, the upper bound of −μ, the approximate monotonicity and the convergence of the expectations of ν) (Armstrong and Dario, Lemmas 4.2, 4.3, 4.4 and 4.8, (4.49), Section 5)
+#print axioms Rigidity.Conductance.envCubeExtend_eq_of_envForm_self_eq_zero
+#print axioms Rigidity.Conductance.cubeCoarsePairing_eq_zero_of_envForm
+#print axioms Rigidity.Conductance.exists_envCubeHarmonic_minimizer
+#print axioms Rigidity.Conductance.exists_envCubeMu_minimizer
+#print axioms Rigidity.Conductance.exists_envCubeNu_maximizer
+#print axioms Rigidity.Conductance.envCubeMu_le
+#print axioms Rigidity.Conductance.le_envCubeNu
+#print axioms Rigidity.Conductance.zero_mem_envCubeHarmonic
+#print axioms Rigidity.Conductance.envCubeMu_nonpos
+#print axioms Rigidity.Conductance.envForm_sub_sub
+#print axioms Rigidity.Conductance.envCubeMu_mul_latticeVolume_add_envForm_sub
+#print axioms Rigidity.Conductance.envCubeMu_mul_latticeVolume_eq
+#print axioms Rigidity.Conductance.envCubeMu_eq_of_forall_envForm_eq
+#print axioms Rigidity.Conductance.envFlux_sub_add_envForm_sub
+#print axioms Rigidity.Conductance.envCubeNu_mul_latticeVolume_eq
+#print axioms Rigidity.Conductance.envCubeNu_eq_of_forall_envForm_eq
+#print axioms Rigidity.Conductance.envCubeNu_sub_envCubeMu_eq
+#print axioms Rigidity.Conductance.envFlux_smul_add_smul
+#print axioms Rigidity.Conductance.envCubeMu_smul_add_smul
+#print axioms Rigidity.Conductance.envCubeNu_smul_add_smul
+#print axioms Rigidity.Conductance.envCubeNuObjective
+#print axioms Rigidity.Conductance.envCubeNu_eq_iSup
+#print axioms Rigidity.Conductance.envCubeNuObjective_le
+#print axioms Rigidity.Conductance.bddAbove_envCubeNuObjective
+#print axioms Rigidity.Conductance.envCubeNuObjective_le_envCubeNu
+#print axioms Rigidity.Conductance.envCubeNu_nonneg
+#print axioms Rigidity.Conductance.envCubeNu_le
+#print axioms Rigidity.Conductance.envCubeNu_le_of_equiv
+#print axioms Rigidity.Conductance.envCubeNu_eq_of_equiv
+#print axioms Rigidity.Conductance.openGraph_openEdges_adj_iff_pos
+#print axioms Rigidity.Conductance.envCubeNu_eq_of_edgeConductance_eq
+#print axioms Rigidity.Conductance.envCubeNu_eq_of_bond_eq
+#print axioms Rigidity.Conductance.measurableSet_of_constant_on_fibres
+#print axioms Rigidity.Conductance.measurableSet_crossingClusterVertices_eq
+#print axioms Rigidity.Conductance.envCubeNu_eq_iInf_iSup
+#print axioms Rigidity.Conductance.measurable_envCubeNu
+#print axioms Rigidity.Conductance.envTranslation
+#print axioms Rigidity.Conductance.envTranslation_apply_translated
+#print axioms Rigidity.Conductance.openEdges_envTranslation
+#print axioms Rigidity.Conductance.edgeConductance_envTranslation_add
+#print axioms Rigidity.Conductance.envTranslationMeasurableEquiv
+#print axioms Rigidity.Conductance.envTranslationMeasurableEquiv_eq_piCongrLeft
+#print axioms Rigidity.Conductance.environmentLaw_map_envTranslation
+#print axioms Rigidity.Conductance.measurePreserving_envTranslation
+#print axioms Rigidity.Conductance.envCubeNu_envTranslation
+#print axioms Rigidity.Conductance.integral_envCubeNu_shift
+#print axioms Rigidity.Conductance.integral_envCubeNu_eq_of_scale_eq
+#print axioms Rigidity.Conductance.integrable_envCubeNu
+#print axioms Rigidity.Conductance.mem_envCubeHarmonic
+#print axioms Rigidity.Conductance.cubeRestrictExt_mem_envCubeHarmonic
+#print axioms Rigidity.Conductance.envForm_self_eq_sum
+#print axioms Rigidity.Conductance.sum_envForm_restrictExt_le
+#print axioms Rigidity.Conductance.sum_envCubeMu_subcubes_le
+#print axioms Rigidity.Conductance.envFlux_eq_sum
+#print axioms Rigidity.Conductance.envFluxTerm
+#print axioms Rigidity.Conductance.envFlux_restrictExt
+#print axioms Rigidity.Conductance.sum_envFlux_restrictExt
+#print axioms Rigidity.Conductance.envCubeNu_le_sum_subcubes
+#print axioms Rigidity.Conductance.lam_mul_cubeForm_le_envForm
+#print axioms Rigidity.Conductance.lam_mul_sum_gradNormIn_sq_le_envForm
+#print axioms Rigidity.Conductance.sq_cubeCoarsePairing_le_envForm
+#print axioms Rigidity.Conductance.neg_envCubeMu_le
+#print axioms Rigidity.Conductance.envForm_envCubeMu_minimizer_le
+#print axioms Rigidity.Conductance.envForm_eq_sum
+#print axioms Rigidity.Conductance.envForm_eq_sum_envOperatorAt
+#print axioms Rigidity.Conductance.edgeConductance_mul_sub_eq_zero_of_envForm
+#print axioms Rigidity.Conductance.envForm_eq_zero_of_self
+#print axioms Rigidity.Conductance.envForm_const_left
+#print axioms Rigidity.Conductance.envCubeZeroBoundary
+#print axioms Rigidity.Conductance.envForm_eq_zero_of_mem_envCubeZeroBoundary
+#print axioms Rigidity.Conductance.mem_envCubeHarmonic_of_orthogonal
+#print axioms Rigidity.Conductance.exists_envCubeHarmonic_eq_on_boundary
+#print axioms Rigidity.Conductance.envFlux_eq_envForm_cubeClusterAffine
+#print axioms Rigidity.Conductance.exists_affine_boundary_of_envCubeNu_variation
+#print axioms Rigidity.Conductance.exists_envCubeNu_maximizer_affine
+#print axioms Rigidity.Conductance.envForm_le_of_envCubeNu_variation
+#print axioms Rigidity.Conductance.envCubeNu_le_of_affine_boundary
+#print axioms Rigidity.Conductance.exists_envCubeNu_eq_of_affine_boundary
+#print axioms Rigidity.Conductance.envFlux_error_le
+#print axioms Rigidity.Conductance.envCubeNu_mul_latticeVolume_le_sum_add
+#print axioms Rigidity.Conductance.environmentLaw_exceptionalMajorant
+#print axioms Rigidity.Conductance.integral_envCubeNu_le_of_scale_le_aux
+#print axioms Rigidity.Conductance.exists_integral_envCubeNu_le_of_scale_le
+#print axioms Rigidity.Conductance.envFlux_eq_sum_single
+#print axioms Rigidity.Conductance.envCubeNu_eq_sum_polarization
+#print axioms Rigidity.Conductance.envCubeNuMean
+#print axioms Rigidity.Conductance.envCubeNuMean_eq_sum_polarization
+#print axioms Rigidity.Conductance.exists_tendsto_envCubeNuMean
+#print axioms Rigidity.Conductance.envCubeNuLimit
+#print axioms Rigidity.Conductance.tendsto_envCubeNuLimit
+#print axioms Rigidity.Conductance.envCubeAhom
+#print axioms Rigidity.Conductance.envCubeAhom_symm
+#print axioms Rigidity.Conductance.envCubeNuLimit_eq_envCubeAhom
+#print axioms Rigidity.Conductance.envCubeAhom_bounds

@@ -2510,3 +2510,30 @@ Conventions:
 
 The 101 reports for the declarations of this section are in the two groups "Conductances in
 {0} ∪ [λ, 1]" of [`Audit/Axioms.lean`](Audit/Axioms.lean).
+
+## Conductances in {0} ∪ [λ, 1]: measurability, integrability and the cube formulas of Section 4
+
+The modules `Duality`, `Measurability`, `MuBound`, `Integrability`, `Means`, `CubeVariations`, `CubeLocal`,
+`CubeSubadditive`, `CubeMuUpperBound`, `CubeNuDirichlet`, `CubeNuSubadditiveError`, `CubeNuMonotone` and `CubeNuLimit`
+of [`PercolationClusterHomogenization/Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/)
+continue the setting of the previous section. Each weighted file is written beside its unit model in
+`Proofs/Percolation/GeneralDim/`, with the same proof structure; the conductance-free declarations of the unit files
+(partition, closure, exceptional vertices, coarse pairings, affine data) are used as they are, with `ω = openEdges a`.
+
+| Lean declaration | Statement |
+| --- | --- |
+| `measurable_envNu_indicator`, `measurable_envMu_indicator` | `ν(U, p)` and `μ(U, q)` of Definition 4.1 for a triadic cube `U`, set to `0` off the partition event, are measurable functions of the environment (AD18:1733–1752). |
+| `exists_isGreatest_eq_iInf_iSup`, `envNu_eq_iInf_iSup`, `envMu_eq_neg_iInf_iSup`, `measurable_of_measurable_on_fibres` | the dual formula behind the measurability: the value of a finite quadratic problem with positive weights is an infimum over rational multipliers of suprema over rational test functions, a measurable function of the finitely many conductances on each of the countably many fibres of closures and occupied patterns. |
+| `abs_envMu_le`, `exists_integrable_majorant_envMu`, `integrable_envMu_of_aestronglyMeasurable` | `|μ(U, q)|` is at most `λ⁻¹ |q|₁²` times an average of powers of the partition sizes over `cl_𝒫(U)` (the argument of Lemma 3.3, AD18:1214–1227, and Corollary 2.10, AD18:1115–1120, for the weighted minimizer), a majorant integrable under `P`. |
+| `integrable_envNu`, `integrable_envMu`, `envNuMean`, `envNegMuMean` | `ν(U, p)` and `μ(U, q)` are integrable under `P`; the means `E[ν(□_n, p)]` and `E[−μ(□_n, q)]` (AD18:2674–2696). |
+| `exists_envCubeMu_minimizer`, `exists_envCubeNu_maximizer`, `envCubeMu_mul_latticeVolume_eq`, `envCubeNu_mul_latticeVolume_eq`, `envCubeNu_sub_envCubeMu_eq`, `envCubeMu_smul_add_smul`, `envCubeNu_smul_add_smul` | Lemma 4.2 (first and second variations, AD18:1786–1850), (4.7) and the first line of (4.19) for the cube formulas with conductances, and their quadratic dependence on the slope. |
+| `envCubeNu_le`, `envCubeNu_eq_of_edgeConductance_eq`, `measurable_envCubeNu`, `environmentLaw_map_envTranslation`, `integral_envCubeNu_eq_of_scale_eq`, `integrable_envCubeNu` | `0 ≤ ν(U, p) ≤ d |p|₁²`; `ν(U, p)` depends only on the conductances of the edges of `U`, is measurable and integrable; `P` is invariant under the lattice translations, so cubes of equal scale have equal expectations. |
+| `envCubeNu_le_of_affine_boundary`, `exists_envCubeNu_eq_of_affine_boundary` | Lemma 4.3 (AD18:1851–1870): `ν(U, p)` is the energy of the cell problem with the affine boundary data `x ↦ p · x`. |
+| `neg_envCubeMu_le`, `envForm_envCubeMu_minimizer_le` | the weighted form of (4.19)–(4.20) (AD18:1953–1999), with the factor `λ⁻¹`. |
+| `sum_envCubeMu_subcubes_le`, `envCubeNu_le_sum_subcubes`, `envCubeNu_mul_latticeVolume_le_sum_add` | Lemma 4.8, (4.32)–(4.33) (AD18:2227–2240) over the resolved subcubes, with the error of (4.33) carried by the exceptional vertices. |
+| `exists_integral_envCubeNu_le_of_scale_le` | the approximate monotonicity (4.49) of `E[ν(□, p)]` in the scale (AD18:2602), with the rate `3^{-n/2}`. |
+| `envCubeNu_eq_sum_polarization`, `envCubeNuMean`, `exists_tendsto_envCubeNuMean`, `envCubeAhom`, `envCubeNuLimit_eq_envCubeAhom`, `envCubeAhom_bounds` | `ν(U, ·)` is a quadratic form; the expectations on the cubes `□_m` converge to `½ ξ · Aξ` for a symmetric matrix `A` with `0 ≤ ½ ξ · Aξ ≤ d |ξ|₁²` (AD18:2672–2689). The lower bound and the identification with `ā` of Definition 5.1 are not part of this section. |
+
+The 134 reports for the declarations of this section are in the two groups "Conductances in {0} ∪ [λ, 1]: the
+dual formula, ..." and "Conductances in {0} ∪ [λ, 1]: the cube formulas of Section 4 ..." of
+[`Audit/Axioms.lean`](Audit/Axioms.lean).
