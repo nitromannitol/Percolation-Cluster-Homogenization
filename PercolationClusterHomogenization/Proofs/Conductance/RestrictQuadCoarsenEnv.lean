@@ -43,20 +43,20 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **Lemma 5.5 of Armstrong and Dario for `μ` with conductances** (display (5.12), first term,
-every dimension `d ≥ 2`): for `2d ≤ n < m ≤ 2n`,
-`E[envCubeMuRestrictError(□_m, n, q)] ≤ C |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`. -/
-theorem exists_lintegral_envCubeMuRestrictError_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ) (q : Fin d → ℝ), 2 * d ≤ n → n < m → m ≤ 2 * n →
+/-- **Lemma 5.5 for `μ`, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_lintegral_envCubeMuRestrictError_le_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (n m : ℕ) (q : Fin d → ℝ), 2 * d ≤ n → n < m → m ≤ 2 * n →
       ∫⁻ a, ENNReal.ofReal (envCubeMuRestrictError a ⟨m, 0⟩ n q)
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (C * (∑ i, q i ^ 2) *
           (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n)))) := by
-  have hd0 : 0 < d := by have := h.two_le; omega
+  have hd0 : 0 < d := by omega
   have hlam : (0 : ℝ) ≤ (lam : ℝ)⁻¹ := inv_nonneg.2 lam.2.1.le
-  set μ := environmentLaw d lam P₀ h.carried with hμ
-  obtain ⟨A₀, s, has, hpack⟩ := exists_environmentLaw_cubeRestrictBad_le h
+  obtain ⟨A₀, s, has, hpack⟩ := exists_environmentLaw_cubeRestrictBad_le_unif hd hpc
   obtain ⟨ε, hε, t, ht, hMU⟩ := meyers_rh_uniform_env hd0 lam A₀
   have hp1 : 1 < 1 + ε / 2 := by linarith
   have hpq : (1 + ε / 2).HolderConjugate (1 + ε / 2).conjExponent :=
@@ -68,15 +68,20 @@ theorem exists_lintegral_envCubeMuRestrictError_le [NeZero d] {P₀ : Probabilit
   obtain ⟨K, hK, hMβ⟩ := htK t ht
   obtain ⟨CM, hCM, hMey⟩ := hMU K hK
   obtain ⟨Cb, hCb, hbad⟩ := hMβ 2 (4 * d + 1)
-  obtain ⟨CD, hCD, hdef⟩ := exists_lintegral_envCubeMuDefect_le_tau h
-  obtain ⟨Cmj, hCmj, hmaj⟩ := exists_envCubeMuRestrictError_majorant h
+  obtain ⟨CD, hCD, hdef⟩ := exists_lintegral_envCubeMuDefect_le_tau_unif hd hpc
+  obtain ⟨Cmj, hCmj, hmaj⟩ := exists_envCubeMuRestrictError_majorant_unif hd hpc
   set Λ₀ := (lam : ℝ)⁻¹ * restrictOffBadConst d (Aτ ^ (1 / r)) CM (1 + ε / 2) with hΛ₀def
   have hΛ₀ : 0 ≤ Λ₀ :=
     mul_nonneg hlam (restrictOffBadConst_nonneg (Real.rpow_nonneg hAτ _) hCM)
   set Ccs : ℝ := ((Cmj * Cb) ^ (1 / 2 : ℝ)).toReal with hCcs
   have hCcs0 : 0 ≤ Ccs := ENNReal.toReal_nonneg
-  have hae := (ae_partitionEvent_environmentLaw h).and has
-  refine ⟨Λ₀ * CD + Ccs, by positivity, fun n m q hn hnm hmn => ?_⟩
+  refine ⟨Λ₀ * CD + Ccs, by positivity, fun P₀ h hp n m q hn hnm hmn => ?_⟩
+  subst hp
+  set μ := environmentLaw d lam P₀ h.carried with hμ
+  have hae := (ae_partitionEvent_environmentLaw h).and (has P₀ h rfl)
+  have hdef := hdef P₀ h rfl
+  have hmaj := hmaj P₀ h rfl
+  have hbad := hbad P₀ h rfl
   set U : TriadicCube d := ⟨m, 0⟩ with hU
   have hUs : U.scale = m := rfl
   obtain ⟨M, hMm, hMle, hM2⟩ := hmaj U n hnm.le q
@@ -134,20 +139,35 @@ theorem exists_lintegral_envCubeMuRestrictError_le [NeZero d] {P₀ : Probabilit
           mul_le_mul_of_nonneg_left hT1 (by positivity)
         nlinarith
 
-/-- **Lemma 5.5 of Armstrong and Dario for `ν` with conductances** (display (5.12), second term,
-every dimension `d ≥ 2`, at the slopes `ā⁻¹ q`, `ā = envCubeAhom h`): for `2d ≤ n < m ≤ 2n`,
-`E[envCubeNuRestrictError(□_m, n, ā⁻¹ q)] ≤ C |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`. -/
-theorem exists_lintegral_envCubeNuRestrictError_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+/-- **Lemma 5.5 of Armstrong and Dario for `μ` with conductances** (display (5.12), first term,
+every dimension `d ≥ 2`): for `2d ≤ n < m ≤ 2n`,
+`E[envCubeMuRestrictError(□_m, n, q)] ≤ C |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`. -/
+theorem exists_lintegral_envCubeMuRestrictError_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ) (q : Fin d → ℝ), 2 * d ≤ n → n < m → m ≤ 2 * n →
+      ∫⁻ a, ENNReal.ofReal (envCubeMuRestrictError a ⟨m, 0⟩ n q)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * (∑ i, q i ^ 2) *
+          (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n)))) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_envCubeMuRestrictError_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
+
+/-- **Lemma 5.5 for `ν`, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_lintegral_envCubeNuRestrictError_le_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (n m : ℕ) (q : Fin d → ℝ), 2 * d ≤ n → n < m → m ≤ 2 * n →
       ∫⁻ a, ENNReal.ofReal (envCubeNuRestrictError a ⟨m, 0⟩ n ((envCubeAhom h)⁻¹ *ᵥ q))
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (C * (∑ i, q i ^ 2) *
           (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n)))) := by
-  have hd0 : 0 < d := by have := h.two_le; omega
+  have hd0 : 0 < d := by omega
   have hlam : (0 : ℝ) ≤ (lam : ℝ)⁻¹ := inv_nonneg.2 lam.2.1.le
-  set μ := environmentLaw d lam P₀ h.carried with hμ
-  obtain ⟨A₀, s, has, hpack⟩ := exists_environmentLaw_cubeRestrictBad_le h
+  obtain ⟨A₀, s, has, hpack⟩ := exists_environmentLaw_cubeRestrictBad_le_unif hd hpc
   obtain ⟨ε, hε, t, ht, hMU⟩ := meyers_rh_uniform_env hd0 lam A₀
   have hp1 : 1 < 1 + ε / 2 := by linarith
   have hpq : (1 + ε / 2).HolderConjugate (1 + ε / 2).conjExponent :=
@@ -159,18 +179,26 @@ theorem exists_lintegral_envCubeNuRestrictError_le [NeZero d] {P₀ : Probabilit
   obtain ⟨K, hK, hMβ⟩ := htK t ht
   obtain ⟨CM, hCM, hMey⟩ := hMU K hK
   obtain ⟨Cb, hCb, hbad⟩ := hMβ 2 (4 * d + 1)
-  obtain ⟨CD, hCD, hdef⟩ := exists_lintegral_envCubeNuDefect_le_tau h
-  obtain ⟨Cmj, hCmj, hmaj⟩ := exists_envCubeNuRestrictError_majorant h
-  set B := (envCubeAhom h)⁻¹ with hB
-  set SB := ∑ i, ∑ j, |B i j| with hSB
-  have hSB0 : 0 ≤ SB := by positivity
+  obtain ⟨CD, hCD, hdef⟩ := exists_lintegral_envCubeNuDefect_le_tau_unif hd hpc
+  obtain ⟨Cmj, hCmj, hmaj⟩ := exists_envCubeNuRestrictError_majorant_unif hd hpc
+  obtain ⟨σlo, σhi, hσlo, hσb⟩ := envCubeAhom_bounds_unif (lam := lam) hd hpc
   set Λ₀ := (lam : ℝ)⁻¹ * restrictOffBadConst d (Aτ ^ (1 / r)) CM (1 + ε / 2) with hΛ₀def
   have hΛ₀ : 0 ≤ Λ₀ :=
     mul_nonneg hlam (restrictOffBadConst_nonneg (Real.rpow_nonneg hAτ _) hCM)
   set Ccs : ℝ := ((Cmj * Cb) ^ (1 / 2 : ℝ)).toReal with hCcs
   have hCcs0 : 0 ≤ Ccs := ENNReal.toReal_nonneg
-  have hae := (ae_partitionEvent_environmentLaw h).and has
-  refine ⟨Λ₀ * CD + Ccs * (SB ^ 2 * d), by positivity, fun n m q hn hnm hmn => ?_⟩
+  refine ⟨Λ₀ * CD + Ccs * ((d / σlo) ^ 2 * d), by positivity, fun P₀ h hp n m q hn hnm hmn => ?_⟩
+  subst hp
+  set μ := environmentLaw d lam P₀ h.carried with hμ
+  set B := (envCubeAhom h)⁻¹ with hB
+  set SB := ∑ i, ∑ j, |B i j| with hSB
+  have hSB0 : 0 ≤ SB := by positivity
+  have hSBle : SB ≤ d / σlo :=
+    sum_sum_abs_envCubeAhom_inv_le h hσlo (fun σ hσ => (hσb P₀ h rfl σ hσ).1)
+  have hae := (ae_partitionEvent_environmentLaw h).and (has P₀ h rfl)
+  have hdef := hdef P₀ h rfl
+  have hmaj := hmaj P₀ h rfl
+  have hbad := hbad P₀ h rfl
   set U : TriadicCube d := ⟨m, 0⟩ with hU
   have hUs : U.scale = m := rfl
   set ξ := B *ᵥ q with hξ
@@ -189,6 +217,10 @@ theorem exists_lintegral_envCubeNuRestrictError_le [NeZero d] {P₀ : Probabilit
       _ = SB ^ 2 * (∑ i, |q i|) ^ 2 := by ring
       _ ≤ SB ^ 2 * (d * P) := mul_le_mul_of_nonneg_left h2 (sq_nonneg _)
       _ = SB ^ 2 * d * P := by ring
+  have hQP' : Q ≤ (d / σlo) ^ 2 * d * P := by
+    have hs : SB ^ 2 ≤ (d / σlo) ^ 2 := pow_le_pow_left₀ hSB0 hSBle 2
+    have : 0 ≤ (d : ℝ) * P := by positivity
+    nlinarith
   have hT1 : (3 : ℝ) ^ (-(n : ℝ) / 4) ≤ T := by
     rw [three_rpow_neg_div_four_eq]
     exact le_add_of_nonneg_left (Finset.sum_nonneg fun k _ => envCubeTau_nonneg h k)
@@ -234,10 +266,25 @@ theorem exists_lintegral_envCubeNuRestrictError_le [NeZero d] {P₀ : Probabilit
         add_le_add h1 h2
     _ = ENNReal.ofReal (Λ₀ * CD * P * T + Ccs * Q * (3 : ℝ) ^ (-(n : ℝ) / 4)) :=
         (ENNReal.ofReal_add (by positivity) (by positivity)).symm
-    _ ≤ ENNReal.ofReal ((Λ₀ * CD + Ccs * (SB ^ 2 * d)) * P * T) := by
+    _ ≤ ENNReal.ofReal ((Λ₀ * CD + Ccs * ((d / σlo) ^ 2 * d)) * P * T) := by
         refine ENNReal.ofReal_le_ofReal ?_
-        have h3 : Ccs * Q * (3 : ℝ) ^ (-(n : ℝ) / 4) ≤ Ccs * (SB ^ 2 * d * P) * T :=
-          mul_le_mul (mul_le_mul_of_nonneg_left hQP hCcs0) hT1 (by positivity) (by positivity)
+        have h3 : Ccs * Q * (3 : ℝ) ^ (-(n : ℝ) / 4) ≤ Ccs * ((d / σlo) ^ 2 * d * P) * T :=
+          mul_le_mul (mul_le_mul_of_nonneg_left hQP' hCcs0) hT1 (by positivity) (by positivity)
         nlinarith
+
+/-- **Lemma 5.5 of Armstrong and Dario for `ν` with conductances** (display (5.12), second term,
+every dimension `d ≥ 2`, at the slopes `ā⁻¹ q`, `ā = envCubeAhom h`): for `2d ≤ n < m ≤ 2n`,
+`E[envCubeNuRestrictError(□_m, n, ā⁻¹ q)] ≤ C |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`. -/
+theorem exists_lintegral_envCubeNuRestrictError_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ) (q : Fin d → ℝ), 2 * d ≤ n → n < m → m ≤ 2 * n →
+      ∫⁻ a, ENNReal.ofReal (envCubeNuRestrictError a ⟨m, 0⟩ n ((envCubeAhom h)⁻¹ *ᵥ q))
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * (∑ i, q i ^ 2) *
+          (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n)))) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_envCubeNuRestrictError_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance
