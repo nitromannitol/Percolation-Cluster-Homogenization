@@ -22,8 +22,8 @@ weak convergence `GeneralWeakConvHolds` (Lemma 5.7). With `u = envCubeMuMinimize
 The statements are the unit ones at `ω = openEdges a` with the weighted minimizers, `τ_k` is
 `envCubeTau h k` and the matrices are the weighted ones; no constant changes are made here (the
 constants of the weighted inputs are those of `FiniteVolumeMatrix.lean`). The spatial average
-`envCubeMuGradAvg` is defined here; the final expectation theorem needs Lemma 5.7 with conductances
-(the weighted `exists_lintegral_cubeMuGradAvg_sub_le`), which is not yet available.
+`envCubeMuGradAvg` is defined here; the final expectation theorem, which also uses Lemma 5.7 with
+conductances (`exists_lintegral_envCubeMuGradAvg_sub_le`), is in `FlatnessMuExpectEnv.lean`.
 -/
 
 open MeasureTheory LatticeProb LatticeProb.Percolation Rigidity.Percolation Rigidity.External
