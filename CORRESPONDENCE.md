@@ -2587,7 +2587,9 @@ The modules `Symmetry`, `AhomIsotropic`, `CubeNuEnergyDefect`, `MuQuadratic`, `M
 `OmegaDecayIteration`, `Identification`, `FieldPairingEnv`, `CaccioppoliEnv`, `ReverseHolderEnv`, `MeyersClusterEnv`,
 `MeyersUniformEnv`, `RHEventEnv` and `RHScalesEnv` of
 [`PercolationClusterHomogenization/Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/)
-state the results of the section "Section 5 in every dimension" above and of Section 3 with conductances. Each statement
+state with conductances the results of the sections "The subadditive quantities of Armstrong and Dario in every
+dimension: ...", "Section 3 and the isotropy of the homogenized matrix in every dimension" and "Propositions 5.2
+and 5.13, ... from the bound of Lemma 5.9" above. Each statement
 is the one of the unit case with `h : SourceAssumptions d lam P₀` in place of the occupation probability, the
 weighted `μ`, `ν`, energies and means in place of the unit ones, and constants depending on `λ` where noted.
 
@@ -2596,11 +2598,11 @@ weighted `μ`, `ν`, energies and means in place of the unit ones, and constants
 | `envMap`, `environmentLaw_map_envMap`, `envCubeNu_signedPerm` | the lattice automorphisms act on environments through their action on bonds; the law of the environment is invariant, and `ν(φ·a, φ(U), φ_* p) = ν(a, U, p)` for the signed permutations of the coordinates. |
 | `exists_envCubeAhom_eq_smul_one`, `envAhom_eq_envCubeAhom`, `exists_envAhom_eq_smul_one` | `ā = σ I` with `σ > 0` (isotropy), and `ā` of Definition 5.1 is the matrix of the limits of the cube means. |
 | `envCubeNuDefect_add_le`, `exists_lintegral_envCubeNuDefect_le`, `exists_lintegral_envCubeMuDefect_le` | Lemma 5.4, (5.10), before summing the increments, with the constant `3^d/2` in place of `3^d/4` for `ν` and the constant `8d²C₃²λ⁻² + d² 9^d` of the subadditivity error for `μ`. |
-| `envCubeMuMean_smul_add_smul`, `envCubeMuLimit_smul_add_smul`, `exists_envCubeMuLimit_bounds`, `exists_envCubeMuLimit_two_sided` | the means of `−μ` and their limit are quadratic in the slope, with two-sided bounds; the error of the duality inequality is `2dλ⁻¹ \|q\|₁ \|ξ\|₁² / √L` in place of `3^d \|q\|₁ \|ξ\|₁² / (2√L)`. |
+| `envCubeMuMean_smul_add_smul`, `envCubeMuLimit_smul_add_smul`, `exists_envCubeMuLimit_bounds`, `exists_sum_mul_le_envCubeMuMean_add_envCubeNuMean`, `exists_envCubeMuLimit_two_sided` | the means of `−μ` and their limit are quadratic in the slope, with two-sided bounds; the error of the duality inequality is `2dλ⁻¹ \|q\|₁ \|ξ\|₁² / √L` in place of `3^d \|q\|₁ \|ξ\|₁² / (2√L)`. |
 | `env_cube_minimalset` | Lemma 5.3, (5.6), on resolved cubes, with `Λ = λ⁻¹ · cubeMuBound` and the last term of `Y` equal to `4d √(3^d λ⁻¹ M / \|U\|)`. |
 | `envCubeTau`, `exists_envCubeMuIncrement_le`, `exists_envCubeNuIncrement_le`, `exists_lintegral_envCubeMuDefect_le_tau`, `exists_lintegral_envCubeNuDefect_le_tau` | Lemma 5.4, (5.10), with the increments `τ_n`. |
 | `envCubeAhomInvFinite`, `exists_envCubeAhomInvFinite_bounds`, `envCubeAhomInvLimit`, `envCubeOmegaD`, `envCubeOmegaD_succ_le`, `exists_envCubeOmegaD_succ_le` | the matrices `ā_n^{−1}` of (5.21) with the bounds (5.22), their limit, the quantity `D_n` and Step 1 of Lemma 5.10. |
-| `exists_envCubeOmegaD_le_pow_of_decay`, `exists_envCubeTau_le_pow_of_decay`, `envCubeMuLimit_eq_of_decay`, `envCubeMuLimit_eq_envAhom_of_decay` | Lemma 5.10, Steps 2–4, and Proposition 5.2, qualitative part, given the bound `h59` of Lemma 5.9: the limit of the means of `−μ(□_n, q)` is `½ q · ā⁻¹ q`. In the lower bound `exists_neg_le_envCubeOmegaD` of `D_n` the term `3^d R/2` of the duality error becomes `2dλ⁻¹ R`. |
+| `exists_envCubeOmegaD_le_pow_of_decay`, `exists_envCubeTau_le_pow_of_decay`, `envCubeMuLimit_eq_of_decay`, `envCubeMuLimit_eq_envAhom_of_decay` | Lemma 5.10, Steps 2 and 3 and the bound of `τ_n` of Step 4, and Proposition 5.2, qualitative part, given the bound `h59` of Lemma 5.9: the limit of the means of `−μ(□_n, q)` is `½ q · ā⁻¹ q`. In the lower bound `exists_neg_le_envCubeOmegaD` of `D_n` the term `3^d R/2` of the duality error becomes `2dλ⁻¹ R`. |
 | `envCubeMuGen`, `cubeFieldPairing_eq_envCubeMuGen` | the first variation and the polarization of the minimization of the energy against a field. |
 | `envLaplacian`, `caccioppoli_env` | the Laplacian with conductances on the open edges, and the Caccioppoli inequality on clusters with the constant `8d/(λ r²)` (Lemma 3.5). |
 | `reverse_holder_env`, `reverse_holder_env_triadic`, `reverse_holder_env_partition`, `meyers_cluster_env`, `partition_meyers_env`, `meyers_cluster_env_uniform`, `partition_meyers_env_uniform` | the reverse Hölder inequality and the Meyers estimate on clusters and on the partition into good cubes (Lemma 3.6 and Proposition 3.8, deterministic parts), with the reverse Hölder constant divided by `λ`; in the uniform forms `ε` and `t` are chosen before the moment bound. |
