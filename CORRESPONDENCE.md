@@ -2579,3 +2579,34 @@ The limit is not yet identified with `½ q · ā⁻¹ q` (AD18:2696, `tendsto_en
 needs Proposition 5.2 and Lemma 5.9 with conductances. The reports for the declarations of this section are in the two
 groups "Conductances in {0} ∪ [λ, 1]: measurability, moments, ..." and "Conductances in {0} ∪ [λ, 1]: independence of
 the conductances ..." of [`Audit/Axioms.lean`](Audit/Axioms.lean).
+
+## Conductances in {0} ∪ [λ, 1]: isotropy, regularity on clusters and the identification of the limit given Lemma 5.9
+
+The modules `Symmetry`, `AhomIsotropic`, `CubeNuEnergyDefect`, `MuQuadratic`, `MuEnergyDefect`, `MuDuality`, `MinimalSet`,
+`MinimalSetBounds`, `TauIncrements`, `TauDefects`, `FiniteVolumeMatrix`, `FiniteVolumeOmega`, `OmegaStepOne`,
+`OmegaDecayIteration`, `Identification`, `FieldPairingEnv`, `CaccioppoliEnv`, `ReverseHolderEnv`, `MeyersClusterEnv`,
+`MeyersUniformEnv`, `RHEventEnv` and `RHScalesEnv` of
+[`PercolationClusterHomogenization/Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/)
+state the results of the section "Section 5 in every dimension" above and of Section 3 with conductances. Each statement
+is the one of the unit case with `h : SourceAssumptions d lam P₀` in place of the occupation probability, the
+weighted `μ`, `ν`, energies and means in place of the unit ones, and constants depending on `λ` where noted.
+
+| Lean declaration | Statement |
+| --- | --- |
+| `envMap`, `environmentLaw_map_envMap`, `envCubeNu_signedPerm` | the lattice automorphisms act on environments through their action on bonds; the law of the environment is invariant, and `ν(φ·a, φ(U), φ_* p) = ν(a, U, p)` for the signed permutations of the coordinates. |
+| `exists_envCubeAhom_eq_smul_one`, `envAhom_eq_envCubeAhom`, `exists_envAhom_eq_smul_one` | `ā = σ I` with `σ > 0` (isotropy), and `ā` of Definition 5.1 is the matrix of the limits of the cube means. |
+| `envCubeNuDefect_add_le`, `exists_lintegral_envCubeNuDefect_le`, `exists_lintegral_envCubeMuDefect_le` | Lemma 5.4, (5.10), before summing the increments, with the constant `3^d/2` in place of `3^d/4` for `ν` and the constant `8d²C₃²λ⁻² + d² 9^d` of the subadditivity error for `μ`. |
+| `envCubeMuMean_smul_add_smul`, `envCubeMuLimit_smul_add_smul`, `exists_envCubeMuLimit_bounds`, `exists_envCubeMuLimit_two_sided` | the means of `−μ` and their limit are quadratic in the slope, with two-sided bounds; the error of the duality inequality is `2dλ⁻¹ \|q\|₁ \|ξ\|₁² / √L` in place of `3^d \|q\|₁ \|ξ\|₁² / (2√L)`. |
+| `env_cube_minimalset` | Lemma 5.3, (5.6), on resolved cubes, with `Λ = λ⁻¹ · cubeMuBound` and the last term of `Y` equal to `4d √(3^d λ⁻¹ M / \|U\|)`. |
+| `envCubeTau`, `exists_envCubeMuIncrement_le`, `exists_envCubeNuIncrement_le`, `exists_lintegral_envCubeMuDefect_le_tau`, `exists_lintegral_envCubeNuDefect_le_tau` | Lemma 5.4, (5.10), with the increments `τ_n`. |
+| `envCubeAhomInvFinite`, `exists_envCubeAhomInvFinite_bounds`, `envCubeAhomInvLimit`, `envCubeOmegaD`, `envCubeOmegaD_succ_le`, `exists_envCubeOmegaD_succ_le` | the matrices `ā_n^{−1}` of (5.21) with the bounds (5.22), their limit, the quantity `D_n` and Step 1 of Lemma 5.10. |
+| `exists_envCubeOmegaD_le_pow_of_decay`, `exists_envCubeTau_le_pow_of_decay`, `envCubeMuLimit_eq_of_decay`, `envCubeMuLimit_eq_envAhom_of_decay` | Lemma 5.10, Steps 2–4, and Proposition 5.2, qualitative part, given the bound `h59` of Lemma 5.9: the limit of the means of `−μ(□_n, q)` is `½ q · ā⁻¹ q`. In the lower bound `exists_neg_le_envCubeOmegaD` of `D_n` the term `3^d R/2` of the duality error becomes `2dλ⁻¹ R`. |
+| `envCubeMuGen`, `cubeFieldPairing_eq_envCubeMuGen` | the first variation and the polarization of the minimization of the energy against a field. |
+| `envLaplacian`, `caccioppoli_env` | the Laplacian with conductances on the open edges, and the Caccioppoli inequality on clusters with the constant `8d/(λ r²)` (Lemma 3.5). |
+| `reverse_holder_env`, `reverse_holder_env_triadic`, `reverse_holder_env_partition`, `meyers_cluster_env`, `partition_meyers_env`, `meyers_cluster_env_uniform`, `partition_meyers_env_uniform` | the reverse Hölder inequality and the Meyers estimate on clusters and on the partition into good cubes (Lemma 3.6 and Proposition 3.8, deterministic parts), with the reverse Hölder constant divided by `λ`; in the uniform forms `ε` and `t` are chosen before the moment bound. |
+| `RHCubeLam`, `rhGoodLam`, `RHCubeLam.env`, `rhCubeLam_of_scales`, `measurableSet_mem_rhGoodLam` | the reverse Hölder event, required of every environment with the given open edges, so that it is an event of the open edges; it gives the inequality for the environment itself, holds on cubes whose partition cubes are small (Lemma 3.6, deterministic part, constant `rhConst/λ`) and is local and measurable. |
+
+The bound `h59` of Lemma 5.9 is not yet proved with conductances, so the limit of the means of `−μ` is identified with
+`½ q · ā⁻¹ q` only under it; `tendsto_envNegMuMean` of the plan is not stated. The reports for the declarations of this
+section are in the three groups "Conductances in {0} ∪ [λ, 1]: the signed permutations ...", "... the energy defects,
+..." and "... the Caccioppoli, reverse Hölder and Meyers inequalities ..." of [`Audit/Axioms.lean`](Audit/Axioms.lean).
