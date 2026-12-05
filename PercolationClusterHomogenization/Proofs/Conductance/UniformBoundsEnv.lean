@@ -27,47 +27,6 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **Uniform increments of `E[-μ]`** (display (4.48)), constants before `P₀`. -/
-theorem exists_neg_le_envCubeMuIncrement_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
-    (hpc : criticalProbability d < (prob : ℝ)) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧
-      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
-      openProbability P₀ = prob → ∀ (k : ℕ) (q : Fin d → ℝ),
-      -(C * ((∑ i, |q i|) ^ 2 *
-        (1 / √(√((3 : ℝ) ^ k)) + Real.exp (-c * (3 : ℝ) ^ k)))) ≤ envCubeMuIncrement h k q := by
-  obtain ⟨C, hC, c, hc, hmono⟩ := exists_lintegral_neg_envCubeMu_le_of_scale_le_unif hd hpc
-  obtain ⟨C₀, -, hup⟩ := exists_lintegral_neg_envCubeMu_le_unif hd hpc
-  refine ⟨C.toReal, ENNReal.toReal_nonneg, c, hc, fun P₀ h hp k q => ?_⟩
-  subst hp
-  have hmono := hmono P₀ h rfl
-  have hup := hup P₀ h rfl
-  have hfin : ∫⁻ a, (if PartitionEvent (openEdges a) ∧
-      PartitionResolved (openEdges a) (⟨k, 0⟩ : TriadicCube d) then
-        ENNReal.ofReal (-envCubeMu a ⟨k, 0⟩ q) else 0) ∂(environmentLaw d lam P₀ h.carried) ≠ ∞ :=
-    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hup _ q)
-  have h1 := hmono ⟨k + 1, 0⟩ ⟨k, 0⟩ (Nat.le_succ k) q
-  have h' := ENNReal.toReal_mono
-    (ENNReal.add_ne_top.2 ⟨hfin, ENNReal.mul_ne_top hC ENNReal.ofReal_ne_top⟩) h1
-  rw [ENNReal.toReal_add hfin (ENNReal.mul_ne_top hC ENNReal.ofReal_ne_top),
-    ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)] at h'
-  unfold envCubeMuIncrement envCubeMuMean
-  linarith
-
-/-- **Uniform increments of `E[ν]`**, constants before `P₀`. -/
-theorem exists_neg_le_envCubeNuIncrement_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
-    (hpc : criticalProbability d < (prob : ℝ)) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
-      openProbability P₀ = prob → ∀ (k : ℕ) (ξ : Fin d → ℝ),
-      -(C * (∑ i, |ξ i|) ^ 2 / √3 ^ k) ≤ envCubeNuIncrement h k ξ := by
-  obtain ⟨C, hC, h1⟩ := exists_integral_envCubeNu_le_of_scale_le_unif hd hpc
-  refine ⟨C, hC, fun P₀ h hp k ξ => ?_⟩
-  subst hp
-  have h1 := h1 P₀ h rfl
-  have h2 := h1 ⟨k + 1, 0⟩ ⟨k, 0⟩ ξ (Nat.le_succ k)
-  unfold envCubeNuIncrement envCubeNuMean
-  linarith
-
 /-- **Uniform bound on `E[ν]`**: `E[ν(□_m, ξ)] ≤ d |ξ|₁²`. -/
 theorem envCubeNuMean_le [NeZero d] {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀)
     (m : ℕ) (ξ : Fin d → ℝ) : envCubeNuMean h m ξ ≤ d * (∑ i, |ξ i|) ^ 2 := by

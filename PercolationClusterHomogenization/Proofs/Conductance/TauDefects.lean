@@ -29,24 +29,27 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **Lemma 5.4 of Armstrong and Dario for `μ`** (display (5.10), first term, with
-conductances): for `n ≤ m`,
-`E[|□_m|⁻¹ D^μ_n(□_m, q)] ≤ C |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`. -/
-theorem exists_lintegral_envCubeMuDefect_le_tau [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ) (q : Fin d → ℝ), n ≤ m →
+/-- **Lemma 5.4 for `μ`, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_lintegral_envCubeMuDefect_le_tau_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (n m : ℕ) (q : Fin d → ℝ), n ≤ m →
       ∫⁻ a, ENNReal.ofReal (envCubeMuDefect a ⟨m, 0⟩ n q)
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal ((⟨m, 0⟩ : TriadicCube d).latticeVolume * (C * (∑ i, q i ^ 2) *
           (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n))))) := by
-  obtain ⟨C₁, hC₁, c₁, hc₁, hdef⟩ := exists_lintegral_envCubeMuDefect_le h
-  obtain ⟨C₂, hC₂, c₂, hc₂, hinc⟩ := exists_envCubeMuIncrement_le h
+  obtain ⟨C₁, hC₁, c₁, hc₁, hdef⟩ := exists_lintegral_envCubeMuDefect_le_unif hd hpc
+  obtain ⟨C₂, hC₂, c₂, hc₂, hinc⟩ := exists_envCubeMuIncrement_le_unif hd hpc
   set r := 1 / √(√(3 : ℝ)) with hr
   have hr1 : r < 1 := one_div_sqrt_sqrt_three_lt_one
   have hr0 : 0 < 1 - r := by linarith
   set K := d * (C₂ * (1 + 1 / c₂)) * (1 / (1 - r)) + C₁ * d * (1 + 1 / c₁) with hK
   have hK0 : 0 ≤ K := by positivity
-  refine ⟨d + K, by positivity, fun n m q hnm => ?_⟩
+  refine ⟨d + K, by positivity, fun P₀ h hp n m q hnm => ?_⟩
+  subst hp
+  have hdef := hdef P₀ h rfl
+  have hinc := hinc P₀ h rfl
   set V := (⟨m, 0⟩ : TriadicCube d).latticeVolume with hV
   have hV0 : 0 < V := TriadicCube.latticeVolume_pos _
   have hD := hdef ⟨m, 0⟩ ⟨n, 0⟩ q hnm
@@ -104,28 +107,49 @@ theorem exists_lintegral_envCubeMuDefect_le_tau [NeZero d] {P₀ : ProbabilityMe
   have k2 : 0 ≤ d * N * ρn := by positivity
   nlinarith
 
-
-/-- **Lemma 5.4 of Armstrong and Dario for `ν`** (display (5.10), second term, with conductances,
-at the slope `ā⁻¹ q`): for `n ≤ m`,
-`E[|□_m|⁻¹ D^ν_n(□_m, ā⁻¹ q)] ≤ C |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`. -/
-theorem exists_lintegral_envCubeNuDefect_le_tau [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+/-- **Lemma 5.4 of Armstrong and Dario for `μ`** (display (5.10), first term, with
+conductances): for `n ≤ m`,
+`E[|□_m|⁻¹ D^μ_n(□_m, q)] ≤ C |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`. -/
+theorem exists_lintegral_envCubeMuDefect_le_tau [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ) (q : Fin d → ℝ), n ≤ m →
+      ∫⁻ a, ENNReal.ofReal (envCubeMuDefect a ⟨m, 0⟩ n q)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal ((⟨m, 0⟩ : TriadicCube d).latticeVolume * (C * (∑ i, q i ^ 2) *
+          (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n))))) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_envCubeMuDefect_le_tau_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
+
+/-- **Lemma 5.4 for `ν`, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_lintegral_envCubeNuDefect_le_tau_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (n m : ℕ) (q : Fin d → ℝ), n ≤ m →
       ∫⁻ a, ENNReal.ofReal (envCubeNuDefect a ⟨m, 0⟩ n ((envCubeAhom h)⁻¹ *ᵥ q))
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal ((⟨m, 0⟩ : TriadicCube d).latticeVolume * (C * (∑ i, q i ^ 2) *
           (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n))))) := by
-  obtain ⟨C₁, hC₁, hdef⟩ := exists_lintegral_envCubeNuDefect_le h
-  obtain ⟨C₂, hC₂, hinc⟩ := exists_envCubeNuIncrement_le h
-  set B := (envCubeAhom h)⁻¹ with hB
-  set S := ∑ i, ∑ j, |B i j| with hS
-  have hS0 : 0 ≤ S := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
+  obtain ⟨C₁, hC₁, hdef⟩ := exists_lintegral_envCubeNuDefect_le_unif hd hpc
+  obtain ⟨C₂, hC₂, hinc⟩ := exists_envCubeNuIncrement_le_unif hd hpc
+  obtain ⟨σlo, σhi, hσlo, hσb⟩ := envCubeAhom_bounds_unif (lam := lam) hd hpc
+  set Sb : ℝ := d / σlo with hSb
   set r := 1 / √(√(3 : ℝ)) with hr
   have hr1 : r < 1 := one_div_sqrt_sqrt_three_lt_one
   have hr0 : 0 < 1 - r := by linarith
-  set K := d * C₂ * (1 / (1 - r)) + C₁ * S ^ 2 * d with hK
+  set K := d * C₂ * (1 / (1 - r)) + C₁ * Sb ^ 2 * d with hK
   have hK0 : 0 ≤ K := by positivity
-  refine ⟨d + K, by positivity, fun n m q hnm => ?_⟩
+  refine ⟨d + K, by positivity, fun P₀ h hp n m q hnm => ?_⟩
+  subst hp
+  have hdef := hdef P₀ h rfl
+  have hinc := hinc P₀ h rfl
+  set B := (envCubeAhom h)⁻¹ with hB
+  set S := ∑ i, ∑ j, |B i j| with hS
+  have hS0 : 0 ≤ S := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
+  have hSle : S ≤ Sb :=
+    sum_sum_abs_envCubeAhom_inv_le h hσlo (fun σ hσ => (hσb P₀ h rfl σ hσ).1)
   set V := (⟨m, 0⟩ : TriadicCube d).latticeVolume with hV
   have hV0 : 0 < V := TriadicCube.latticeVolume_pos _
   have hD := hdef ⟨m, 0⟩ ⟨n, 0⟩ (B *ᵥ q) hnm
@@ -167,18 +191,35 @@ theorem exists_lintegral_envCubeNuDefect_le_tau [NeZero d] {P₀ : ProbabilityMe
     calc (∑ i, |(B *ᵥ q) i|) ^ 2 ≤ (S * ∑ i, |q i|) ^ 2 := pow_le_pow_left₀ h0 h1 2
       _ = S ^ 2 * (∑ i, |q i|) ^ 2 := by ring
       _ ≤ S ^ 2 * (d * N) := mul_le_mul_of_nonneg_left h2 (sq_nonneg S)
-  have herr : C₁ * (∑ i, |(B *ᵥ q) i|) ^ 2 / √3 ^ n ≤ C₁ * S ^ 2 * d * N * ρn := by
+  have herr : C₁ * (∑ i, |(B *ᵥ q) i|) ^ 2 / √3 ^ n ≤ C₁ * Sb ^ 2 * d * N * ρn := by
     have h1 := one_div_sqrt_three_pow_le n
     rw [div_eq_mul_one_div]
     calc C₁ * (∑ i, |(B *ᵥ q) i|) ^ 2 * (1 / √3 ^ n) ≤ C₁ * (S ^ 2 * (d * N)) * ρn := by
           gcongr
-      _ = C₁ * S ^ 2 * d * N * ρn := by ring
-  have hfin : d * N * (C₂ * (1 / (1 - r) * ρn)) + C₁ * S ^ 2 * d * N * ρn = K * N * ρn := by
+      _ ≤ C₁ * Sb ^ 2 * d * N * ρn := by
+          have hS2 : S ^ 2 ≤ Sb ^ 2 := pow_le_pow_left₀ hS0 hSle 2
+          have : 0 ≤ C₁ * d * N * ρn := by positivity
+          nlinarith
+  have hfin : d * N * (C₂ * (1 / (1 - r) * ρn)) + C₁ * Sb ^ 2 * d * N * ρn = K * N * ρn := by
     rw [hK]
     ring
   have k1 : 0 ≤ K * N * (∑ k ∈ Finset.Ico n m, envCubeTau h k) := by positivity
   have k2 : 0 ≤ d * N * ρn := by positivity
   nlinarith
+
+/-- **Lemma 5.4 of Armstrong and Dario for `ν`** (display (5.10), second term, with conductances,
+at the slope `ā⁻¹ q`): for `n ≤ m`,
+`E[|□_m|⁻¹ D^ν_n(□_m, ā⁻¹ q)] ≤ C |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`. -/
+theorem exists_lintegral_envCubeNuDefect_le_tau [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ) (q : Fin d → ℝ), n ≤ m →
+      ∫⁻ a, ENNReal.ofReal (envCubeNuDefect a ⟨m, 0⟩ n ((envCubeAhom h)⁻¹ *ᵥ q))
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal ((⟨m, 0⟩ : TriadicCube d).latticeVolume * (C * (∑ i, q i ^ 2) *
+          (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n))))) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_envCubeNuDefect_le_tau_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
 
 
 end Rigidity.Conductance

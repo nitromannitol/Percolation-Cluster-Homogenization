@@ -3,6 +3,8 @@ import PercolationClusterHomogenization.Proofs.Conductance.CubeNuMonotone
 import PercolationClusterHomogenization.Proofs.Conductance.CubeMuConvergence
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuLimit
 import PercolationClusterHomogenization.Proofs.Conductance.MuQuadratic
+import PercolationClusterHomogenization.Proofs.Conductance.UniformMonotoneEnv
+import PercolationClusterHomogenization.Proofs.Conductance.UniformNuLowerEnv
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralTauIncrements
 
 /-!
@@ -99,15 +101,20 @@ theorem envCubeTau_nonneg [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (k : ℕ) : 0 ≤ envCubeTau h k :=
   add_nonneg (envCubeMuTau_nonneg h k) (envCubeNuTau_nonneg h k)
 
-/-- The increments of `E[-μ]` are almost nonnegative ((4.48)), with conductances. -/
-theorem exists_neg_le_envCubeMuIncrement [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ ∀ (k : ℕ) (q : Fin d → ℝ),
+/-- **Uniform increments of `E[-μ]`** (display (4.48)), constants before `P₀`. -/
+theorem exists_neg_le_envCubeMuIncrement_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (k : ℕ) (q : Fin d → ℝ),
       -(C * ((∑ i, |q i|) ^ 2 *
         (1 / √(√((3 : ℝ) ^ k)) + Real.exp (-c * (3 : ℝ) ^ k)))) ≤ envCubeMuIncrement h k q := by
-  obtain ⟨C, hC, c, hc, hmono⟩ := exists_lintegral_neg_envCubeMu_le_of_scale_le h
-  obtain ⟨C₀, -, hup⟩ := exists_lintegral_neg_envCubeMu_le h
-  refine ⟨C.toReal, ENNReal.toReal_nonneg, c, hc, fun k q => ?_⟩
+  obtain ⟨C, hC, c, hc, hmono⟩ := exists_lintegral_neg_envCubeMu_le_of_scale_le_unif hd hpc
+  obtain ⟨C₀, -, hup⟩ := exists_lintegral_neg_envCubeMu_le_unif hd hpc
+  refine ⟨C.toReal, ENNReal.toReal_nonneg, c, hc, fun P₀ h hp k q => ?_⟩
+  subst hp
+  have hmono := hmono P₀ h rfl
+  have hup := hup P₀ h rfl
   have hfin : ∫⁻ a, (if PartitionEvent (openEdges a) ∧
       PartitionResolved (openEdges a) (⟨k, 0⟩ : TriadicCube d) then
         ENNReal.ofReal (-envCubeMu a ⟨k, 0⟩ q) else 0) ∂(environmentLaw d lam P₀ h.carried) ≠ ∞ :=
@@ -120,26 +127,51 @@ theorem exists_neg_le_envCubeMuIncrement [NeZero d] {P₀ : ProbabilityMeasure �
   unfold envCubeMuIncrement envCubeMuMean
   linarith
 
+/-- **Uniform increments of `E[ν]`**, constants before `P₀`. -/
+theorem exists_neg_le_envCubeNuIncrement_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (k : ℕ) (ξ : Fin d → ℝ),
+      -(C * (∑ i, |ξ i|) ^ 2 / √3 ^ k) ≤ envCubeNuIncrement h k ξ := by
+  obtain ⟨C, hC, h1⟩ := exists_integral_envCubeNu_le_of_scale_le_unif hd hpc
+  refine ⟨C, hC, fun P₀ h hp k ξ => ?_⟩
+  subst hp
+  have h1 := h1 P₀ h rfl
+  have h2 := h1 ⟨k + 1, 0⟩ ⟨k, 0⟩ ξ (Nat.le_succ k)
+  unfold envCubeNuIncrement envCubeNuMean
+  linarith
+
+/-- The increments of `E[-μ]` are almost nonnegative ((4.48)), with conductances. -/
+theorem exists_neg_le_envCubeMuIncrement [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ ∀ (k : ℕ) (q : Fin d → ℝ),
+      -(C * ((∑ i, |q i|) ^ 2 *
+        (1 / √(√((3 : ℝ) ^ k)) + Real.exp (-c * (3 : ℝ) ^ k)))) ≤ envCubeMuIncrement h k q := by
+  obtain ⟨C, hC, c, hc, H⟩ := exists_neg_le_envCubeMuIncrement_unif (lam := lam) h.two_le
+    h.supercritical
+  exact ⟨C, hC, c, hc, H P₀ h rfl⟩
+
 /-- The increments of `E[ν]` are almost nonnegative, with conductances. -/
 theorem exists_neg_le_envCubeNuIncrement [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (ξ : Fin d → ℝ),
       -(C * (∑ i, |ξ i|) ^ 2 / √3 ^ k) ≤ envCubeNuIncrement h k ξ := by
-  obtain ⟨C, hC, h1⟩ := exists_integral_envCubeNu_le_of_scale_le h
-  refine ⟨C, hC, fun k ξ => ?_⟩
-  have h2 := h1 ⟨k + 1, 0⟩ ⟨k, 0⟩ ξ (Nat.le_succ k)
-  unfold envCubeNuIncrement envCubeNuMean
-  linarith
+  obtain ⟨C, hC, H⟩ := exists_neg_le_envCubeNuIncrement_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
 
-/-- **Display (5.9) for `μ`** (with conductances):
-`E[μ(□_{k+1}, q)] - E[μ(□_k, q)] ≤ d |q|² (τ^μ_k + C (3^{-k/4} + exp(-c 3ᵏ)))`. -/
-theorem exists_envCubeMuIncrement_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ ∀ (k : ℕ) (q : Fin d → ℝ),
+/-- **Display (5.9) for `μ`, uniformly**: `C` and `c` are chosen before `P₀`. -/
+theorem exists_envCubeMuIncrement_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ 
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (k : ℕ) (q : Fin d → ℝ),
       envCubeMuIncrement h k q ≤ d * (∑ i, q i ^ 2) *
         (envCubeMuTau h k + C * (1 / √(√((3 : ℝ) ^ k)) + Real.exp (-c * (3 : ℝ) ^ k))) := by
-  obtain ⟨C, hC, c, hc, hlow⟩ := exists_neg_le_envCubeMuIncrement h
-  refine ⟨d * d * C, by positivity, c, hc, fun k q => ?_⟩
+  obtain ⟨C, hC, c, hc, hlow⟩ := exists_neg_le_envCubeMuIncrement_unif hd hpc
+  refine ⟨d * d * C, by positivity, c, hc, fun P₀ h hp k q => ?_⟩
+  subst hp
+  have hlow := hlow P₀ h rfl
   set ε := 1 / √(√((3 : ℝ) ^ k)) + Real.exp (-c * (3 : ℝ) ^ k) with hε
   have hε0 : 0 ≤ ε := by positivity
   set G : (Fin d → ℝ) → ℝ := fun x => envCubeMuIncrement h k x + C * ε * d * ∑ i, x i ^ 2
@@ -176,18 +208,78 @@ theorem exists_envCubeMuIncrement_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     _ ≤ d * (∑ i, q i ^ 2) * (envCubeMuTau h k + d * d * C * ε) :=
         mul_le_mul_of_nonneg_left hsum hq0
 
-/-- **Display (5.9) for `ν`** (with conductances):
-`E[ν(□_k, ā⁻¹ q)] - E[ν(□_{k+1}, ā⁻¹ q)] ≤ d |q|² (τ^ν_k + C 3^{-k/2})`. -/
-theorem exists_envCubeNuIncrement_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+/-- **Display (5.9) for `μ`** (with conductances):
+`E[μ(□_{k+1}, q)] - E[μ(□_k, q)] ≤ d |q|² (τ^μ_k + C (3^{-k/4} + exp(-c 3ᵏ)))`. -/
+theorem exists_envCubeMuIncrement_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (q : Fin d → ℝ),
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ ∀ (k : ℕ) (q : Fin d → ℝ),
+      envCubeMuIncrement h k q ≤ d * (∑ i, q i ^ 2) *
+        (envCubeMuTau h k + C * (1 / √(√((3 : ℝ) ^ k)) + Real.exp (-c * (3 : ℝ) ^ k))) := by
+  obtain ⟨C, hC, c, hc, H⟩ :=
+    exists_envCubeMuIncrement_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, c, hc, H P₀ h rfl⟩
+
+/-- Under a lower bound `σ_lo` on the scalar `σ` with `ā = σ I`, the inverse is `σ⁻¹ I`. -/
+theorem envCubeAhom_inv_eq_smul_one [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) {σlo : ℝ}
+    (hb : ∀ σ : ℝ, envCubeAhom h = σ • (1 : Matrix (Fin d) (Fin d) ℝ) → σlo ≤ σ) :
+    ∃ σ : ℝ, 0 < σ ∧ σlo ≤ σ ∧ (envCubeAhom h)⁻¹ = σ⁻¹ • (1 : Matrix (Fin d) (Fin d) ℝ) := by
+  obtain ⟨σ, hσ, hA⟩ := exists_envCubeAhom_eq_smul_one h
+  refine ⟨σ, hσ, hb σ hA, ?_⟩
+  rw [hA]
+  refine Matrix.inv_eq_right_inv ?_
+  rw [smul_mul_assoc, one_mul, smul_smul, mul_inv_cancel₀ hσ.ne', one_smul]
+
+/-- `∑ᵢ |ā⁻¹ eᵢ|² ≤ d / σ_lo²`, from the lower bound `σ_lo > 0` on the scalar `σ` of `ā = σ I`. -/
+theorem sum_sq_envCubeAhom_inv_mulVec_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) {σlo : ℝ} (hσlo : 0 < σlo)
+    (hb : ∀ σ : ℝ, envCubeAhom h = σ • (1 : Matrix (Fin d) (Fin d) ℝ) → σlo ≤ σ) :
+    ∑ i : Fin d, ∑ j, ((envCubeAhom h)⁻¹ *ᵥ (Pi.single i 1 : Fin d → ℝ)) j ^ 2 ≤
+      d / σlo ^ 2 := by
+  obtain ⟨σ, hσ, hlo, hinv⟩ := envCubeAhom_inv_eq_smul_one h hb
+  rw [hinv]
+  have e : ∀ i : Fin d, ∑ j, ((σ⁻¹ • (1 : Matrix (Fin d) (Fin d) ℝ)) *ᵥ
+      (Pi.single i 1 : Fin d → ℝ)) j ^ 2 = σ⁻¹ ^ 2 := fun i => by
+    simp only [Matrix.smul_mulVec, Matrix.one_mulVec, Pi.smul_apply, smul_eq_mul, mul_pow]
+    rw [← Finset.mul_sum, sum_sq_single_eq, mul_one]
+  simp only [e, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [inv_pow, div_eq_mul_inv]
+  gcongr
+
+/-- `∑ᵢ ∑ⱼ |(ā⁻¹)ᵢⱼ| ≤ d / σ_lo`, from the lower bound `σ_lo > 0` on the scalar of `ā = σ I`. -/
+theorem sum_sum_abs_envCubeAhom_inv_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) {σlo : ℝ} (hσlo : 0 < σlo)
+    (hb : ∀ σ : ℝ, envCubeAhom h = σ • (1 : Matrix (Fin d) (Fin d) ℝ) → σlo ≤ σ) :
+    ∑ i, ∑ j, |(envCubeAhom h)⁻¹ i j| ≤ d / σlo := by
+  obtain ⟨σ, hσ, hlo, hinv⟩ := envCubeAhom_inv_eq_smul_one h hb
+  rw [hinv]
+  have e : ∀ i : Fin d, ∑ j, |(σ⁻¹ • (1 : Matrix (Fin d) (Fin d) ℝ)) i j| = σ⁻¹ := fun i => by
+    rw [Finset.sum_eq_single i]
+    · simp [abs_of_pos (inv_pos.2 hσ)]
+    · intro j _ hj
+      simp [Matrix.one_apply_ne (Ne.symm hj)]
+    · simp
+  simp only [e, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [div_eq_mul_inv]
+  gcongr
+
+/-- **Display (5.9) for `ν`, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_envCubeNuIncrement_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (k : ℕ) (q : Fin d → ℝ),
       envCubeNuIncrement h k ((envCubeAhom h)⁻¹ *ᵥ q) ≤ d * (∑ i, q i ^ 2) *
         (envCubeNuTau h k + C / √3 ^ k) := by
-  obtain ⟨C, hC, hlow⟩ := exists_neg_le_envCubeNuIncrement h
+  obtain ⟨C, hC, hlow⟩ := exists_neg_le_envCubeNuIncrement_unif hd hpc
+  obtain ⟨σlo, σhi, hσlo, hσb⟩ := envCubeAhom_bounds_unif (lam := lam) hd hpc
+  refine ⟨C * d * (d / σlo ^ 2), by positivity, fun P₀ h hp k q => ?_⟩
+  subst hp
+  have hlow := hlow P₀ h rfl
+  have hS₂le := sum_sq_envCubeAhom_inv_mulVec_le h hσlo (fun σ hσ => (hσb P₀ h rfl σ hσ).1)
   set B := (envCubeAhom h)⁻¹ with hB
   set S₂ := ∑ i : Fin d, ∑ j, (B *ᵥ Pi.single i 1) j ^ 2 with hS₂
   have hS₂0 : 0 ≤ S₂ := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
-  refine ⟨C * d * S₂, by positivity, fun k q => ?_⟩
   set ε := 1 / √3 ^ k with hε
   have hε0 : 0 ≤ ε := by positivity
   set G : (Fin d → ℝ) → ℝ := fun x => envCubeNuIncrement h k x + C * ε * d * ∑ i, x i ^ 2
@@ -223,9 +315,23 @@ theorem exists_envCubeNuIncrement_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     _ ≤ d * (∑ i, q i ^ 2) * ∑ i, G (B *ᵥ Pi.single i 1) := hle
     _ ≤ d * (∑ i, q i ^ 2) * (envCubeNuTau h k + C * ε * d * S₂) :=
         mul_le_mul_of_nonneg_left hsum hq0
-    _ = d * (∑ i, q i ^ 2) * (envCubeNuTau h k + C * d * S₂ / √3 ^ k) := by
-        rw [hε]
-        ring
+    _ ≤ d * (∑ i, q i ^ 2) * (envCubeNuTau h k + C * d * (d / σlo ^ 2) / √3 ^ k) := by
+        refine mul_le_mul_of_nonneg_left ?_ hq0
+        have e : C * ε * d * S₂ = C * d * S₂ / √3 ^ k := by
+          rw [hε]
+          ring
+        have : C * d * S₂ / √3 ^ k ≤ C * d * (d / σlo ^ 2) / √3 ^ k := by gcongr
+        linarith
+
+/-- **Display (5.9) for `ν`** (with conductances):
+`E[ν(□_k, ā⁻¹ q)] - E[ν(□_{k+1}, ā⁻¹ q)] ≤ d |q|² (τ^ν_k + C 3^{-k/2})`. -/
+theorem exists_envCubeNuIncrement_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (q : Fin d → ℝ),
+      envCubeNuIncrement h k ((envCubeAhom h)⁻¹ *ᵥ q) ≤ d * (∑ i, q i ^ 2) *
+        (envCubeNuTau h k + C / √3 ^ k) := by
+  obtain ⟨C, hC, H⟩ := exists_envCubeNuIncrement_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
 
 theorem envCubeMuMean_sub_eq_sum [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) {n m : ℕ} (hnm : n ≤ m) (q : Fin d → ℝ) :
