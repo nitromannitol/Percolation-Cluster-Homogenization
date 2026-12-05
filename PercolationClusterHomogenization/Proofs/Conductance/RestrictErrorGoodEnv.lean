@@ -2,6 +2,7 @@ import PercolationClusterHomogenization.Proofs.Conductance.RestrictQuadEnv
 import PercolationClusterHomogenization.Proofs.Conductance.CaccioppoliEnv
 import PercolationClusterHomogenization.Proofs.Conductance.CubeSubadditive
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.CoarseEnergyMomentsEnv
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralRestrictErrorGood
 
 /-!
@@ -90,18 +91,6 @@ noncomputable def envCubeMuRestrictError (a : Environment d lam) (U : TriadicCub
     (q : Fin d → ℝ) : ℝ :=
   cubeRestrictError (openEdges a) U n (envCubeMuMinimizer a U q)
     fun V => envCubeMuMinimizer a V q
-
-/-- The maximizer of `ν(U, p)` with conductances on the partition event and for a resolved cube,
-and zero otherwise. -/
-noncomputable def envCubeNuSolution (a : Environment d lam) (U : TriadicCube d)
-    (p : Fin d → ℝ) : CubeFun (openEdges a) U :=
-  if PartitionEvent (openEdges a) ∧ PartitionResolved (openEdges a) U then
-    envCubeNuMaximizer a U p else 0
-
-theorem envCubeNuSolution_eq {a : Environment d lam} (hP : PartitionEvent (openEdges a))
-    {U : TriadicCube d} (hU : PartitionResolved (openEdges a) U) (p : Fin d → ℝ) :
-    envCubeNuSolution a U p = envCubeNuMaximizer a U p := by
-  rw [envCubeNuSolution, if_pos ⟨hP, hU⟩]
 
 /-- **The quantity of display (5.12) for `ν` with conductances** (Lemma 5.5 of Armstrong and
 Dario, second term). -/
