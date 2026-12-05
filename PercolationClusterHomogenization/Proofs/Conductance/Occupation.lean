@@ -58,8 +58,8 @@ theorem IsOs.of_map {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] 
   rw [integral_map hf.aemeasurable hF.aestronglyMeasurable] at hle
   exact hle
 
-/-- AD18.tex:254: the values `{0} ∪ [λ, 1]` of a conductance. -/
-def conductanceValues (lam : ℝ) : Set ℝ := {0} ∪ Set.Icc lam 1
+/-- AD18.tex:254: the values `{0} ∪ [λ, 1]` of a conductance, for `λ ∈ (0, 1]`. -/
+def conductanceValues (lam : Set.Ioc (0 : ℝ) 1) : Set ℝ := {0} ∪ Set.Icc (lam : ℝ) 1
 
 /-- AD18.tex:259–262: the probability `𝔭 = P₀[a(e) ≠ 0]` that an edge is occupied, for the law `P₀`
 of one conductance. -/
@@ -84,9 +84,10 @@ theorem measurable_occupation :
   measurable_pi_lambda _ fun e => measurable_occupied.comp (measurable_pi_apply e)
 
 /-- Under the source assumptions, `P₀[a(e) > 0] = P₀[a(e) ≠ 0]`. -/
-theorem measure_pos_eq_measure_ne_zero {lam : ℝ} (hlam : 0 < lam) {P₀ : ProbabilityMeasure ℝ}
+theorem measure_pos_eq_measure_ne_zero {lam : Set.Ioc (0 : ℝ) 1} {P₀ : ProbabilityMeasure ℝ}
     (hP₀ : (P₀ : Measure ℝ) (conductanceValues lam)ᶜ = 0) :
     (P₀ : Measure ℝ) {x | 0 < x} = (P₀ : Measure ℝ) {x | x ≠ 0} := by
+  have hlam : (0 : ℝ) < lam := lam.2.1
   have hneg : (P₀ : Measure ℝ) {x : ℝ | x < 0} = 0 := by
     refine measure_mono_null (fun x (hx : x < 0) => ?_) hP₀
     simp only [conductanceValues, Set.mem_compl_iff, Set.mem_union, Set.mem_singleton_iff,
@@ -104,7 +105,7 @@ theorem measure_pos_eq_measure_ne_zero {lam : ℝ} (hlam : 0 < lam) {P₀ : Prob
       _ = (P₀ : Measure ℝ) {x | 0 < x} := by rw [hneg, add_zero]
 
 /-- The occupation of one edge has the Bernoulli law of parameter `𝔭`. -/
-theorem map_occupied_eq_bernoulliMeasure {lam : ℝ} (hlam : 0 < lam) {P₀ : ProbabilityMeasure ℝ}
+theorem map_occupied_eq_bernoulliMeasure {lam : Set.Ioc (0 : ℝ) 1} {P₀ : ProbabilityMeasure ℝ}
     (hP₀ : (P₀ : Measure ℝ) (conductanceValues lam)ᶜ = 0) :
     (P₀ : Measure ℝ).map (fun x : ℝ => decide (0 < x)) =
       bernoulliMeasure true false (openProbability P₀) := by
@@ -118,7 +119,7 @@ theorem map_occupied_eq_bernoulliMeasure {lam : ℝ} (hlam : 0 < lam) {P₀ : Pr
     have hpre : (fun x : ℝ => decide (0 < x)) ⁻¹' {true} = {x | 0 < x} := by
       ext x
       simp
-    rw [hpre, measure_pos_eq_measure_ne_zero hlam hP₀,
+    rw [hpre, measure_pos_eq_measure_ne_zero hP₀,
       ← ProbabilityMeasure.ennreal_coeFn_eq_coeFn_toMeasure]
     rfl
   refine Measure.ext_iff_singleton.2 fun b => ?_
@@ -132,7 +133,7 @@ theorem map_occupied_eq_bernoulliMeasure {lam : ℝ} (hlam : 0 < lam) {P₀ : Pr
 
 /-- **The occupied edges.** Under `P₀^{𝔹_d}` the occupied edges have the Bernoulli bond law of
 parameter `𝔭 = P₀[a(e) ≠ 0]`. -/
-theorem infinitePi_map_occupation {lam : ℝ} (hlam : 0 < lam) {P₀ : ProbabilityMeasure ℝ}
+theorem infinitePi_map_occupation {lam : Set.Ioc (0 : ℝ) 1} {P₀ : ProbabilityMeasure ℝ}
     (hP₀ : (P₀ : Measure ℝ) (conductanceValues lam)ᶜ = 0) :
     (Measure.infinitePi fun _ : Bond d => (P₀ : Measure ℝ)).map
         (fun (a : Bond d → ℝ) (e : Bond d) => decide (0 < a e)) =
@@ -143,33 +144,33 @@ theorem infinitePi_map_occupation {lam : ℝ} (hlam : 0 < lam) {P₀ : Probabili
   unfold latticeBondLaw
   congr 1
   funext e
-  exact map_occupied_eq_bernoulliMeasure hlam hP₀
+  exact map_occupied_eq_bernoulliMeasure hP₀
 
 /-- Bounds `O_s` for functions of the occupied edges transfer from the Bernoulli bond law to
 `P₀^{𝔹_d}`. -/
-theorem IsOsBond.comp_occupation {lam : ℝ} (hlam : 0 < lam) {P₀ : ProbabilityMeasure ℝ}
+theorem IsOsBond.comp_occupation {lam : Set.Ioc (0 : ℝ) 1} {P₀ : ProbabilityMeasure ℝ}
     (hP₀ : (P₀ : Measure ℝ) (conductanceValues lam)ᶜ = 0) {X : Configuration d → ℝ}
     (hX : Measurable X) {s θ : ℝ} (h : IsOsBond d (openProbability P₀) X s θ) :
     IsOs (Measure.infinitePi fun _ : Bond d => (P₀ : Measure ℝ))
       (fun a => X (fun e => decide (0 < a e))) s θ := by
   refine IsOs.of_map (f := fun (a : Bond d → ℝ) (e : Bond d) => decide (0 < a e)) (X := X)
     measurable_occupation hX ?_
-  rw [infinitePi_map_occupation hlam hP₀]
+  rw [infinitePi_map_occupation hP₀]
   exact (isOs_latticeBondLaw_iff _ _ _ _).2 h
 
 /-- Almost sure statements about the occupied edges transfer from the Bernoulli bond law to
 `P₀^{𝔹_d}`. -/
-theorem ae_comp_occupation {lam : ℝ} (hlam : 0 < lam) {P₀ : ProbabilityMeasure ℝ}
+theorem ae_comp_occupation {lam : Set.Ioc (0 : ℝ) 1} {P₀ : ProbabilityMeasure ℝ}
     (hP₀ : (P₀ : Measure ℝ) (conductanceValues lam)ᶜ = 0) {p : Configuration d → Prop}
     (h : ∀ᵐ ω ∂latticeBondLaw d (openProbability P₀), p ω) :
     ∀ᵐ a ∂(Measure.infinitePi fun _ : Bond d => (P₀ : Measure ℝ)),
       p (fun e => decide (0 < a e)) := by
-  rw [← infinitePi_map_occupation (d := d) hlam hP₀] at h
+  rw [← infinitePi_map_occupation (d := d) hP₀] at h
   exact ae_of_ae_map measurable_occupation.aemeasurable h
 
 /-- **Admissibility.** Under `P₀^{𝔹_d}`, almost surely every conductance lies in `{0} ∪ [λ, 1]`: the
 edges are countable and each coordinate has the law `P₀`. -/
-theorem ae_forall_mem_conductanceValues {lam : ℝ} {P₀ : ProbabilityMeasure ℝ}
+theorem ae_forall_mem_conductanceValues {lam : Set.Ioc (0 : ℝ) 1} {P₀ : ProbabilityMeasure ℝ}
     (hP₀ : (P₀ : Measure ℝ) (conductanceValues lam)ᶜ = 0) :
     ∀ᵐ a ∂(Measure.infinitePi fun _ : Bond d => (P₀ : Measure ℝ)),
       ∀ e, a e ∈ conductanceValues lam := by
