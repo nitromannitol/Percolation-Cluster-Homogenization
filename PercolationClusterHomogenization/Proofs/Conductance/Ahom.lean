@@ -8,8 +8,9 @@ import PercolationClusterHomogenization.Proofs.Percolation.GeneralDim.CubeNuLowe
 
 Armstrong and Dario, Definition 5.1 (AD18.tex:2684–2689): `ā` is the unique positive definite
 matrix with `(1/2) p · ā p = lim_n E[ν(□_n, p)]`. The limits exist and form a quadratic form with
-the polarization matrix `envCubeAhom` (`tendsto_envNuMean_envCubeAhom`); a lower bound on that
-matrix makes it positive definite, and a symmetric matrix is determined by its quadratic form.
+the polarization matrix `envCubeAhom` (`tendsto_envNuMean_envCubeAhom`); the lower bound
+`exists_envCubeAhom_lower_bound` (Lemma 4.7, (4.31), in expectation) makes it positive definite, and
+a symmetric matrix is determined by its quadratic form.
 At `λ = 1` and `P₀ = unitLaw p` the weighted objects are the unit objects of the library
 (`Conductance/UnitBridge.lean`), so `envCubeAhom` is `cubeAhom p`.
 -/
@@ -66,7 +67,9 @@ theorem posDef_of_lower_bound {A : Matrix (Fin d) (Fin d) ℝ} (hA : ∀ i j, A 
     simp only [star_trivial]
     nlinarith [mul_pos hc hpos]
 
-/-- Part F from a lower bound on the polarization matrix of the cube means. -/
+/-- Existence and uniqueness of the matrix of Definition 5.1, given a lower bound
+`c |ξ|² ≤ ½ ξ · A ξ` on the polarization matrix `A = envCubeAhom h` of the limits of the cube
+means. -/
 theorem existsUnique_envAhom_of_lower_bound [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀)
     (hlow : ∃ c : ℝ, 0 < c ∧ ∀ ξ : Fin d → ℝ,
@@ -107,7 +110,7 @@ theorem envCubeAhom_unitLaw [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
   unfold envCubeAhom cubeAhom
   simp only [hlim]
 
-/-! ## The homogenized matrix (AD18.tex:2684–2696, Definition 5.1) -/
+/-! ## The homogenized matrix (AD18.tex:2684–2689, Definition 5.1) -/
 
 /-- AD18.tex:2674–2689: under the standing assumptions there is exactly one symmetric positive
 definite matrix `ā` with `½ p·āp = lim_n E[ν(□_n, p)]` for every `p`. -/
