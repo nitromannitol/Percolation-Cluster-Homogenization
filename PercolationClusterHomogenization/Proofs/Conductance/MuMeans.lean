@@ -1,3 +1,4 @@
+import PercolationClusterHomogenization.Proofs.Conductance.CubeMuConvergence
 import PercolationClusterHomogenization.Proofs.Conductance.CubeMuMeasurable
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuLowerBoundMean
 import PercolationClusterHomogenization.Proofs.Conductance.Integrability
@@ -14,14 +15,18 @@ event of resolution). There `μ` has no deterministic bound uniform in the envir
 the pointwise majorant `|μ(□_n, q)| ≤ (Σ|q_i|)² G` with
 `G = (d/λ) C₃² |□_n|⁻¹ ∑_{z ∈ □_n} size(𝒫(z))^{3d-2}` (`abs_envMu_le`). By the Cauchy–Schwarz
 inequality for sums and the moments of the partition sizes,
-`E[G²] ≤ (d/λ)² C₃⁴ · 2 (6d-4)! θ^{6d-4}` uniformly in `n`; Young's inequality `G 1_E ≤ (ε G² + 1_E / ε) / 2` with
+`E[G²] ≤ (d/λ)² C₃⁴ · 2 (6d-4)! θ^{6d-4}` uniformly in `n`; Young's inequality
+`G 1_E ≤ (ε G² + 1_E / ε) / 2` with
 `ε = exp(-(c/2) 3ⁿ)` and the bound `P(E) ≤ C exp(-c 3ⁿ)` of `exists_measure_not_resolved_le`
-give the difference at most `(Σ|q_i|)² C' exp(-(c/2) 3ⁿ)`; the rate is `c/2`.
+give the difference at most `(Σ|q_i|)² C' exp(-(c/2) 3ⁿ)`; the rate is `c/2`. The integral is
+`envCubeMuMean` (`envCubeMuMean_eq_integral`), so the closure means of `-μ` converge to
+`envCubeMuLimit` (`tendsto_envNegMuMean_envCubeMuLimit`).
 No unit comparison exists: in the unit-conductance files the cube means are defined directly from
 the resolved cube.
 -/
 
-open MeasureTheory LatticeProb LatticeProb.Percolation Rigidity.Percolation Rigidity.External
+open MeasureTheory Filter Topology LatticeProb LatticeProb.Percolation Rigidity.Percolation
+  Rigidity.External
 open scoped Classical
 
 namespace Rigidity.Conductance
@@ -207,5 +212,56 @@ theorem exists_abs_envNegMuMean_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ
       ≤ Q / 2 * (ε * (k0 ^ 2 / N) * (M * N) + ε⁻¹ * (C₁ * (ε * ε))) := by gcongr
     _ = Q * ((k0 ^ 2 * M + C₁) / 2 * ε) := by field_simp
     _ = _ := by rw [hε]
+
+/-- `envCubeMuMean` is the integral of `1{P, □_n res} (-μ(□_n, q))`, a nonnegative function. -/
+theorem envCubeMuMean_eq_integral [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) (n : ℕ) (q : Fin d → ℝ) :
+    envCubeMuMean h n q = ∫ a, (if PartitionEvent (openEdges a) ∧
+        PartitionResolved (openEdges a) (⟨n, 0⟩ : TriadicCube d) then
+        -envCubeMu a (⟨n, 0⟩ : TriadicCube d) q else 0) ∂(environmentLaw d lam P₀ h.carried) := by
+  have hd : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
+  have heq : (fun a : Environment d lam => if PartitionEvent (openEdges a) ∧
+      PartitionResolved (openEdges a) (⟨n, 0⟩ : TriadicCube d) then
+        -envCubeMu a (⟨n, 0⟩ : TriadicCube d) q else 0) = fun a =>
+      (if PartitionEvent (openEdges a) ∧
+        PartitionResolved (openEdges a) (⟨n, 0⟩ : TriadicCube d) then
+        ENNReal.ofReal (-envCubeMu a (⟨n, 0⟩ : TriadicCube d) q) else 0).toReal := by
+    funext a
+    split_ifs with ha
+    · exact (ENNReal.toReal_ofReal (neg_nonneg.2 (envCubeMu_nonpos hd ha.1 ha.2 q))).symm
+    · rfl
+  rw [heq, integral_toReal (measurable_envCubeMu_indicator (lam := lam)
+    (⟨n, 0⟩ : TriadicCube d) q).aemeasurable
+    (Filter.Eventually.of_forall fun a => by split_ifs <;> simp)]
+  rfl
+
+/-- The closure mean of `-μ` and `envCubeMuMean` differ by at most
+`(Σ|q_i|)² C exp(-(c/2) 3ⁿ)`. -/
+theorem exists_abs_envNegMuMean_sub_envCubeMuMean_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C c : ℝ, 0 ≤ C ∧ 0 < c ∧ ∀ (n : ℕ) (q : Fin d → ℝ),
+      |envNegMuMean h n q - envCubeMuMean h n q| ≤
+        (∑ i, |q i|) ^ 2 * (C * Real.exp (-c * (3 : ℝ) ^ n)) := by
+  obtain ⟨C, c, hC, hc, hbd⟩ := exists_abs_envNegMuMean_sub_le h
+  refine ⟨C, c, hC, hc, fun n q => ?_⟩
+  rw [envCubeMuMean_eq_integral]
+  exact hbd n q
+
+/-- The closure means `E[-μ(□_n, q)]` converge to `envCubeMuLimit`. -/
+theorem tendsto_envNegMuMean_envCubeMuLimit [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) (q : Fin d → ℝ) :
+    Tendsto (fun n => envNegMuMean h n q) atTop (𝓝 (envCubeMuLimit h q)) := by
+  obtain ⟨C, c, hC, hc, hbd⟩ := exists_abs_envNegMuMean_sub_envCubeMuMean_le h
+  have hexp : Tendsto (fun n : ℕ => Real.exp (-c * (3 : ℝ) ^ n)) atTop (𝓝 0) :=
+    Real.tendsto_exp_atBot.comp
+      ((tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 3)).const_mul_atTop_of_neg
+        (neg_neg_of_pos hc))
+  have hzero : Tendsto (fun n => envNegMuMean h n q - envCubeMuMean h n q) atTop (𝓝 0) := by
+    refine squeeze_zero_norm (fun n => ?_) (by
+      simpa only [mul_zero] using (hexp.const_mul C).const_mul ((∑ i, |q i|) ^ 2))
+    rw [Real.norm_eq_abs]
+    exact hbd n q
+  have := hzero.add (tendsto_envCubeMuLimit h q)
+  simpa only [sub_add_cancel, zero_add] using this
 
 end Rigidity.Conductance

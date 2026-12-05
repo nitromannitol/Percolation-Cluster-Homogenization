@@ -18,7 +18,8 @@ with `t = 3^{-n/4}` the expected error is at most
 `C |q|₁² |U| 3^{-n/4}` (Armstrong and Dario, Lemma 4.8, (4.32), in expectation;
 `exists_lintegral_sum_envCubeMu_subcubes_sub_le`). Only the constant changes with respect to the
 unit statement: `K = envMuSubaddConst d lam` carries the factor `λ⁻²` of
-`sum_envCubeMu_subcubes_sub_le`.
+`sum_envCubeMu_subcubes_sub_le`, so the constant `C` of the conclusion depends on `λ` through
+`envMuSubaddConst d lam`.
 -/
 
 open MeasureTheory LatticeProb LatticeProb.Percolation Rigidity.Percolation Rigidity.External

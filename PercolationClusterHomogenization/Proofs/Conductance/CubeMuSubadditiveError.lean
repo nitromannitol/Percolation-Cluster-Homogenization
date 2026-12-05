@@ -17,9 +17,9 @@ parameter `t > 0`, the error is at most
 
 (`sum_envCubeMu_subcubes_sub_le`). The conductances change the constant `K` only: the open
 gradient is controlled by the weighted energy with the factor `λ⁻¹`
-(`lam_mul_sum_gradNormIn_sq_le_envForm`), and the energy of the minimizer carries a second factor
-`λ⁻¹` (`envForm_envCubeMu_minimizer_le`), so the term `8 d² C₃²` of the unit constant
-`muSubaddConst` becomes `8 d² C₃² λ⁻²` in `envMuSubaddConst`.
+(`lam_mul_cubeForm_le_envForm` with `sum_gradNormIn_sq_eq_cubeForm`), and the energy of the
+minimizer carries a second factor `λ⁻¹` (`envForm_envCubeMu_minimizer_le`), so the term
+`8 d² C₃²` of the unit constant `muSubaddConst` becomes `8 d² C₃² λ⁻²` in `envMuSubaddConst`.
 -/
 
 open MeasureTheory LatticeProb LatticeProb.Percolation Rigidity.Percolation Rigidity.External
