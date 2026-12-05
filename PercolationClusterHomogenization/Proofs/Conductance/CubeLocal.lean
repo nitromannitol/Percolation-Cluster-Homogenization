@@ -62,13 +62,13 @@ theorem bddAbove_envCubeNuObjective (a : Environment d lam) (U : TriadicCube d)
   ⟨_, by rintro _ ⟨v, rfl⟩; exact envCubeNuObjective_le a U p v⟩
 
 /-- `ν(U, p)` is at least the value of any competitor. -/
-theorem le_envCubeNu (a : Environment d lam) (U : TriadicCube d) (p : Fin d → ℝ)
+theorem envCubeNuObjective_le_envCubeNu (a : Environment d lam) (U : TriadicCube d) (p : Fin d → ℝ)
     (v : envCubeHarmonic a U) : envCubeNuObjective a U p v ≤ envCubeNu a U p :=
   le_ciSup (bddAbove_envCubeNuObjective a U p) v
 
 theorem envCubeNu_nonneg (a : Environment d lam) (U : TriadicCube d) (p : Fin d → ℝ) :
     0 ≤ envCubeNu a U p := by
-  have h := le_envCubeNu a U p 0
+  have h := envCubeNuObjective_le_envCubeNu a U p 0
   simpa [envCubeNuObjective] using h
 
 /-- The bound of `envNu_le` for the cube formula: `ν(U, p) ≤ d (Σ_i |p_i|)²`. -/
@@ -124,7 +124,7 @@ theorem envCubeNu_le_of_equiv {a a' : Environment d lam} {U U' : TriadicCube d} 
     rw [← e.sum_comp]
     simp only [hge, hcond]
     exact h0
-  have h := le_envCubeNu a' U' p ⟨g, hgA⟩
+  have h := envCubeNuObjective_le_envCubeNu a' U' p ⟨g, hgA⟩
   have hobj : envCubeNuObjective a U p v = envCubeNuObjective a' U' p ⟨g, hgA⟩ := by
     unfold envCubeNuObjective
     show _ = (-(envForm a' (crossingClusterVertices (openEdges a') U') g g / 2) +
