@@ -196,4 +196,140 @@ theorem envMu_eq_neg_iInf_iSup {a : Environment d lam}
       linarith [hmax u.1 u.2]
   exact hls.csInf_eq
 
+open scoped Classical in
+/-- `1_P ν(U, p)` is measurable, for any finite set `U`. -/
+theorem measurable_envNu_indicator_finset (U : Finset (Vertex d)) (p : Fin d → ℝ) :
+    Measurable fun a : Environment d lam =>
+      if PartitionEvent (openEdges a) then envNu a U p else 0 := by
+  let φ : Environment d lam → Option (Finset (Vertex d) × Finset (Vertex d)) := fun a =>
+    if PartitionEvent (openEdges a) then some (envClosure a U, envCluster a U) else none
+  let F : Option (Finset (Vertex d) × Finset (Vertex d)) → Environment d lam → ℝ
+    | none => fun _ => 0
+    | some (cl, S) => fun a =>
+        (⨅ l : ↥S → ℚ, ⨆ r : ↥S → ℚ, dualObjective a S {x | x ∉ latticeBoundary cl}
+          (envFlux a S p) l r) / (cl.card : ℝ)
+  refine measurable_of_measurable_on_fibres φ ?_ F ?_ ?_
+  · rintro (_ | ⟨cl, S⟩)
+    · have heq : φ ⁻¹' {none} = openEdges ⁻¹' {ω : Configuration d | PartitionEvent ω}ᶜ := by
+        ext a
+        simp only [φ, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_compl_iff,
+          Set.mem_setOf_eq]
+        split_ifs with hP <;> simp [hP]
+      rw [heq]
+      exact measurable_openEdges measurableSet_partitionEvent.compl
+    · have heq : φ ⁻¹' {some (cl, S)} = openEdges ⁻¹' {ω : Configuration d | PartitionEvent ω ∧
+          partitionClosure ω U = cl ∧ partitionClosureClusterVertices ω U = S} := by
+        ext a
+        simp only [φ, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
+        split_ifs with hP <;> simp [hP]
+      rw [heq]
+      exact measurable_openEdges (measurableSet_partitionClosure_cluster_eq U cl S)
+  · rintro (_ | ⟨cl, S⟩)
+    · exact measurable_const
+    · refine Measurable.div_const (Measurable.iInf fun l => Measurable.iSup fun r => ?_) _
+      exact measurable_dualObjective S _ (measurable_envFlux_apply S p) l r
+  · intro a
+    by_cases hP : PartitionEvent (openEdges a)
+    · simp only [hP, if_true, φ, F]
+      exact envNu_eq_iInf_iSup a U p
+    · simp only [hP, if_false, φ, F]
+
+open scoped Classical in
+/-- The fixed linear form on `C = S` given by the closure `cl`, and the anchor values `g` on `cl`:
+on the partition event, `partitionClosureMuPairing` is this form for `cl = cl_𝒫(U)`,
+`S = C_*(U)` and `g = anchor` on `cl`. -/
+noncomputable def muPairingOfAnchors (cl S : Finset (Vertex d)) (g : Vertex d →₀ Vertex d)
+    (q : Fin d → ℝ) : Module.Dual ℝ (FiniteClusterFun S) :=
+  ∑ x ∈ cl, ∑ i : Fin d,
+    if x + unit i ∈ cl then
+      q i • (finiteClusterEval S (g (x + unit i)) - finiteClusterEval S (g x))
+    else 0
+
+open scoped Classical in
+/-- `1_P μ(U, q)` is measurable, for any finite set `U`. -/
+theorem measurable_envMu_indicator_finset (U : Finset (Vertex d)) (q : Fin d → ℝ) :
+    Measurable fun a : Environment d lam =>
+      if PartitionEvent (openEdges a) then envMu a U q else 0 := by
+  let ψ : Environment d lam → Vertex d →₀ Vertex d := fun a =>
+    Finsupp.onFinset (envClosure a U)
+      (fun x => if x ∈ envClosure a U then partitionAnchor (openEdges a) x else 0)
+      (fun x hx => by
+        by_contra h
+        exact hx (if_neg h))
+  let φ : Environment d lam →
+      Option (Finset (Vertex d) × Finset (Vertex d) × (Vertex d →₀ Vertex d)) := fun a =>
+    if PartitionEvent (openEdges a) then some (envClosure a U, envCluster a U, ψ a) else none
+  let F : Option (Finset (Vertex d) × Finset (Vertex d) × (Vertex d →₀ Vertex d)) →
+      Environment d lam → ℝ
+    | none => fun _ => 0
+    | some (cl, S, g) => fun a =>
+        -(⨅ l : ↥S → ℚ, ⨆ r : ↥S → ℚ, dualObjective a S {x | x ∉ latticeBoundary cl}
+          (muPairingOfAnchors cl S g q) l r) / (cl.card : ℝ)
+  refine measurable_of_measurable_on_fibres φ ?_ F ?_ ?_
+  · rintro (_ | ⟨cl, S, g⟩)
+    · have heq : φ ⁻¹' {none} = openEdges ⁻¹' {ω : Configuration d | PartitionEvent ω}ᶜ := by
+        ext a
+        simp only [φ, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_compl_iff,
+          Set.mem_setOf_eq]
+        split_ifs with hP <;> simp [hP]
+      rw [heq]
+      exact measurable_openEdges measurableSet_partitionEvent.compl
+    · have heq : φ ⁻¹' {some (cl, S, g)} = openEdges ⁻¹' ({ω : Configuration d | PartitionEvent ω ∧
+          partitionClosure ω U = cl ∧ partitionClosureClusterVertices ω U = S} ∩
+          ⋂ x : Vertex d, {ω : Configuration d | PartitionEvent ω ∧
+            (if x ∈ cl then partitionAnchor ω x else 0) = g x}) := by
+        ext a
+        simp only [φ, ψ, Set.mem_preimage, Set.mem_singleton_iff, Set.mem_inter_iff,
+          Set.mem_setOf_eq, Set.mem_iInter]
+        split_ifs with hP
+        · simp only [Option.some.injEq, Prod.mk.injEq, DFunLike.ext_iff, Finsupp.onFinset_apply]
+          constructor
+          · rintro ⟨rfl, h2, h3⟩
+            exact ⟨⟨hP, rfl, h2⟩, fun x => ⟨hP, h3 x⟩⟩
+          · rintro ⟨⟨-, rfl, h2⟩, h3⟩
+            exact ⟨rfl, h2, fun x => (h3 x).2⟩
+        · exact iff_of_false (fun h => h.elim) (fun h => hP h.1.1)
+      rw [heq]
+      refine measurable_openEdges (MeasurableSet.inter
+        (measurableSet_partitionClosure_cluster_eq U cl S) (MeasurableSet.iInter fun x => ?_))
+      by_cases hx : x ∈ cl
+      · simp only [hx, if_true]
+        exact measurableSet_partitionAnchor_eq x (g x)
+      · simp only [hx, if_false]
+        have : {ω : Configuration d | PartitionEvent ω ∧ (0 : Vertex d) = g x} =
+            {ω | PartitionEvent ω} ∩ {_ω | (0 : Vertex d) = g x} := rfl
+        rw [this]
+        exact measurableSet_partitionEvent.inter (MeasurableSet.const _)
+  · rintro (_ | ⟨cl, S, g⟩)
+    · exact measurable_const
+    · refine Measurable.div_const (Measurable.iInf fun l => Measurable.iSup fun r => ?_).neg _
+      exact measurable_dualObjective S _ (fun v => measurable_const) l r
+  · intro a
+    by_cases hP : PartitionEvent (openEdges a)
+    · simp only [hP, if_true, φ, F]
+      have hG : muPairingOfAnchors (envClosure a U) (envCluster a U) (ψ a) q =
+          partitionClosureMuPairing (openEdges a) U q := by
+        unfold muPairingOfAnchors partitionClosureMuPairing
+        refine Finset.sum_congr rfl fun x hx => Finset.sum_congr rfl fun i _ => ?_
+        split_ifs with h
+        · simp only [ψ, Finsupp.onFinset_apply, h, hx, if_true]
+        · rfl
+      rw [hG]
+      exact envMu_eq_neg_iInf_iSup hP U q
+    · simp only [hP, if_false, φ, F]
+
+open scoped Classical in
+/-- `1_P ν(U, p)` for the vertices of a triadic cube is measurable. -/
+theorem measurable_envNu_indicator (U : TriadicCube d) (p : Fin d → ℝ) :
+    Measurable fun a : Environment d lam =>
+      if PartitionEvent (openEdges a) then envNu a U.toIntegerCube.vertices p else 0 :=
+  measurable_envNu_indicator_finset _ p
+
+open scoped Classical in
+/-- `1_P μ(U, q)` for the vertices of a triadic cube is measurable. -/
+theorem measurable_envMu_indicator (U : TriadicCube d) (q : Fin d → ℝ) :
+    Measurable fun a : Environment d lam =>
+      if PartitionEvent (openEdges a) then envMu a U.toIntegerCube.vertices q else 0 :=
+  measurable_envMu_indicator_finset _ q
+
 end Rigidity.Conductance
