@@ -31,16 +31,22 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **Display (5.33) of Armstrong and Dario** (Lemma 5.8 for `ν`), in every dimension `d ≥ 2`, at
-the slopes `ā⁻¹ q`, with conductances: the expected mean square deviation of
-`[v(·, □_{n+1}, ā⁻¹ q)]_𝒫` from the affine function of slope `ā⁻¹ q` under the environment law is at
-most `C |q|² 9^n (3^{-n/4} + 3^{-n} ∑_{k ≤ n} 3^k τ_k)`, with `ā = envCubeAhom h` and
-`τ_k = envCubeTau h k`. The statement and the shape of the constant are those of the unit
-statement; the constant depends on `λ` through the three inputs (the energy of the coarsened
-maximizer, Lemma 5.5 and display (4.26)) and the bound `K = d (∑ |ā⁻¹ᵢⱼ|)²` of the slopes. -/
-theorem exists_lintegral_envCubeNuFlatness_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (q : Fin d → ℝ),
+/-- **The scale `n₀` of the multiscale decomposition** in the proof of Lemma 5.8 (`n₀ = n + 1`
+below `4d`, `n₀ = ⌈(n + 1)/2⌉` above). -/
+theorem exists_flatness_scales (d n : ℕ) :
+    ∃ n₀ : ℕ, n + 1 ≤ 2 * n₀ ∧ n₀ ≤ n + 1 ∧
+      (∀ k, n₀ ≤ k → k < n + 1 → 2 * d ≤ k ∧ n + 1 ≤ 2 * k) ∧
+      4 * (2 * n₀) + 2 * (n + 1) ≤ 12 + 12 * d + 7 * n := by
+  by_cases h : n + 1 < 4 * d
+  · exact ⟨n + 1, by omega, le_rfl, fun k h1 h2 => by omega, by omega⟩
+  · exact ⟨(n + 2) / 2, by omega, by omega, fun k h1 h2 => by omega, by omega⟩
+
+/-- **Display (5.33), uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_lintegral_envCubeNuFlatness_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (n : ℕ) (q : Fin d → ℝ),
       ∫⁻ a, ENNReal.ofReal (cubeFlatnessError ⟨n + 1, 0⟩
           (fun x => cubeExtend (openEdges a) ⟨n + 1, 0⟩
             (envCubeNuSolution a ⟨n + 1, 0⟩ ((envCubeAhom h)⁻¹ *ᵥ q))
@@ -49,22 +55,28 @@ theorem exists_lintegral_envCubeNuFlatness_le [NeZero d] {P₀ : ProbabilityMeas
         ENNReal.ofReal (C * (∑ i, q i ^ 2) * (9 : ℝ) ^ n *
           ((3 : ℝ) ^ (-(n : ℝ) / 4) +
             ((3 : ℝ) ^ n)⁻¹ * ∑ k ∈ Finset.range (n + 1), (3 : ℝ) ^ k * envCubeTau h k)) := by
-  have hd := h.two_le
   have hd0 : 0 < d := by omega
-  obtain ⟨CE, hCE, hEn⟩ := exists_lintegral_coarse_envCubeNuSolution_le h (a := 2 * d)
+  obtain ⟨CE, hCE, hEn⟩ := exists_lintegral_coarse_envCubeNuSolution_le_unif hd hpc (a := 2 * d)
     (by omega)
-  obtain ⟨C55, hC55, h55⟩ := exists_lintegral_envCubeNuRestrictError_le h
-  obtain ⟨CB, hCB, hB⟩ := exists_lintegral_envCubeNuGradAvg_sub_le h
+  obtain ⟨C55, hC55, h55⟩ := exists_lintegral_envCubeNuRestrictError_le_unif hd hpc
+  obtain ⟨CB, hCB, hB⟩ := exists_lintegral_envCubeNuGradAvg_sub_le_unif hd hpc
   obtain ⟨CM, hCM, hpw⟩ := exists_envCubeNuFlatness_le_pointwise (d := d) (lam := lam)
-  set B := (envCubeAhom h)⁻¹ with hBdef
-  set SB := ∑ i, ∑ j, |B i j| with hSB
-  have hSB0 : 0 ≤ SB := by positivity
-  set K : ℝ := SB ^ 2 * d with hK
+  obtain ⟨σlo, σhi, hσlo, hσb⟩ := envCubeAhom_bounds_unif (lam := lam) hd hpc
+  set K : ℝ := (d / σlo) ^ 2 * d with hK
   have hK0 : 0 ≤ K := by positivity
   set L : ℝ := 27 * 3 ^ (3 * d) with hL
   have hL0 : 0 ≤ L := by positivity
   refine ⟨CM * (CE + 1) * K * L + 9 * (3 * CM * (C55 + CB * K) + CM * K), by positivity,
-    fun n q => ?_⟩
+    fun P₀ h hp n q => ?_⟩
+  subst hp
+  have hEn := hEn P₀ h rfl
+  have h55 := h55 P₀ h rfl
+  have hB := hB P₀ h rfl
+  set B := (envCubeAhom h)⁻¹ with hBdef
+  set SB := ∑ i, ∑ j, |B i j| with hSB
+  have hSB0 : 0 ≤ SB := by positivity
+  have hSBle : SB ≤ d / σlo :=
+    sum_sum_abs_envCubeAhom_inv_le h hσlo (fun σ hσ => (hσb P₀ h rfl σ hσ).1)
   set μ := environmentLaw d lam P₀ h.carried with hμ
   set U : TriadicCube d := ⟨n + 1, 0⟩ with hU
   set ξ := B *ᵥ q with hξ
@@ -82,13 +94,12 @@ theorem exists_lintegral_envCubeNuFlatness_le [NeZero d] {P₀ : ProbabilityMeas
     calc Ξ₁ ≤ (SB * ∑ i, |q i|) ^ 2 := pow_le_pow_left₀ h3 h1 2
       _ = SB ^ 2 * (∑ i, |q i|) ^ 2 := by ring
       _ ≤ SB ^ 2 * (d * Q) := mul_le_mul_of_nonneg_left h2 (sq_nonneg _)
-      _ = K * Q := by rw [hK]; ring
-  obtain ⟨n₀, hn₀a, hn₀m, hks, hn₀E⟩ : ∃ n₀ : ℕ, n + 1 ≤ 2 * n₀ ∧ n₀ ≤ n + 1 ∧
-      (∀ k, n₀ ≤ k → k < n + 1 → 2 * d ≤ k ∧ n + 1 ≤ 2 * k) ∧
-      4 * (2 * n₀) + 2 * (n + 1) ≤ 12 + 12 * d + 7 * n := by
-    by_cases h : n + 1 < 4 * d
-    · exact ⟨n + 1, by omega, le_rfl, fun k h1 h2 => by omega, by omega⟩
-    · exact ⟨(n + 2) / 2, by omega, by omega, fun k h1 h2 => by omega, by omega⟩
+      _ ≤ K * Q := by
+          rw [hK]
+          have hs2 : SB ^ 2 ≤ (d / σlo) ^ 2 := pow_le_pow_left₀ hSB0 hSBle 2
+          have h0 : 0 ≤ (d : ℝ) * Q := by positivity
+          nlinarith [mul_nonneg (sub_nonneg.2 hs2) h0]
+  obtain ⟨n₀, hn₀a, hn₀m, hks, hn₀E⟩ := exists_flatness_scales d n
   have hn₀2 : ((n + 1 : ℕ) : ℝ) / 2 ≤ n₀ := by
     have : ((n + 1 : ℕ) : ℝ) ≤ ((2 * n₀ : ℕ) : ℝ) := by exact_mod_cast hn₀a
     push_cast at this ⊢
@@ -189,5 +200,28 @@ theorem exists_lintegral_envCubeNuFlatness_le [NeZero d] {P₀ : ProbabilityMeas
   exact cubeNuFlatness_arith (τ := envCubeTau h) (envCubeTau_nonneg h) hCM hCE hC55 hCB hK0
     hL0 hQ0 hΞ₂0 hΞ₂₁ hΞ₁K (three_pow_mul_rpow_le_of_le hn₀E)
     (Zc := fun _ => ∑ j : Fin d, (ξ j - ξ j) ^ 2) fun k => by simp
+
+/-- **Display (5.33) of Armstrong and Dario** (Lemma 5.8 for `ν`), in every dimension `d ≥ 2`, at
+the slopes `ā⁻¹ q`, with conductances: the expected mean square deviation of
+`[v(·, □_{n+1}, ā⁻¹ q)]_𝒫` from the affine function of slope `ā⁻¹ q` under the environment law is at
+most `C |q|² 9^n (3^{-n/4} + 3^{-n} ∑_{k ≤ n} 3^k τ_k)`, with `ā = envCubeAhom h` and
+`τ_k = envCubeTau h k`. The statement and the shape of the constant are those of the unit
+statement; the constant depends on `λ` through the three inputs (the energy of the coarsened
+maximizer, Lemma 5.5 and display (4.26)) and the bound `K = d (∑ |ā⁻¹ᵢⱼ|)²` of the slopes. -/
+theorem exists_lintegral_envCubeNuFlatness_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (q : Fin d → ℝ),
+      ∫⁻ a, ENNReal.ofReal (cubeFlatnessError ⟨n + 1, 0⟩
+          (fun x => cubeExtend (openEdges a) ⟨n + 1, 0⟩
+            (envCubeNuSolution a ⟨n + 1, 0⟩ ((envCubeAhom h)⁻¹ *ᵥ q))
+              (partitionAnchor (openEdges a) x))
+          ((envCubeAhom h)⁻¹ *ᵥ q)) ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * (∑ i, q i ^ 2) * (9 : ℝ) ^ n *
+          ((3 : ℝ) ^ (-(n : ℝ) / 4) +
+            ((3 : ℝ) ^ n)⁻¹ * ∑ k ∈ Finset.range (n + 1), (3 : ℝ) ^ k * envCubeTau h k)) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_envCubeNuFlatness_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance

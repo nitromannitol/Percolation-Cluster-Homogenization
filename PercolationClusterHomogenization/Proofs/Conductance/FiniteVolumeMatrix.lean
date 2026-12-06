@@ -56,23 +56,27 @@ theorem half_sum_mul_envCubeAhomInvFinite_eq [NeZero d] {P₀ : ProbabilityMeasu
   simp only [Matrix.mulVec, dotProduct, envCubeAhomInvFinite, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
-/-- **The change of `E[-μ]` between two scales**:
-`|E[-μ(□_n, q)] - E[-μ(□_m, q)]| ≤ C |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})` for `n ≤ m`. -/
-theorem exists_abs_envCubeMuMean_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ) (q : Fin d → ℝ), n ≤ m →
+/-- **The change of `E[-μ]` between two scales, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_abs_envCubeMuMean_sub_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (n m : ℕ) (q : Fin d → ℝ), n ≤ m →
       |envCubeMuMean h n q - envCubeMuMean h m q| ≤
         C * (∑ i, q i ^ 2) * (∑ k ∈ Finset.Ico n m, envCubeTau h k +
           1 / √(√((3 : ℝ) ^ n))) := by
-  obtain ⟨C₂, hC₂, c₂, hc₂, hinc⟩ := exists_envCubeMuIncrement_le h
-  obtain ⟨C₀, hC₀, c₀, hc₀, hlow⟩ := exists_neg_le_envCubeMuIncrement h
+  obtain ⟨C₂, hC₂, c₂, hc₂, hinc⟩ := exists_envCubeMuIncrement_le_unif hd hpc
+  obtain ⟨C₀, hC₀, c₀, hc₀, hlow⟩ := exists_neg_le_envCubeMuIncrement_unif hd hpc
   set r := 1 / √(√(3 : ℝ)) with hr
   have hr1 : r < 1 := one_div_sqrt_sqrt_three_lt_one
   have hr0 : 0 < 1 - r := by linarith
   set K := d * (C₂ * (1 + 1 / c₂)) * (1 / (1 - r)) + d * (C₀ * (1 + 1 / c₀)) * (1 / (1 - r))
     with hK
   have hK0 : 0 ≤ K := by positivity
-  refine ⟨d + K, by positivity, fun n m q hnm => ?_⟩
+  refine ⟨d + K, by positivity, fun P₀ h hp n m q hnm => ?_⟩
+  subst hp
+  have hinc := hinc P₀ h rfl
+  have hlow := hlow P₀ h rfl
   set N := ∑ i, q i ^ 2 with hN
   have hN0 : 0 ≤ N := Finset.sum_nonneg fun _ _ => sq_nonneg _
   set ρn := 1 / √(√((3 : ℝ) ^ n)) with hρn
@@ -130,15 +134,31 @@ theorem exists_abs_envCubeMuMean_sub_le [NeZero d] {P₀ : ProbabilityMeasure �
         d * (C₂ * (1 + 1 / c₂)) * (1 / (1 - r)) * N * ρn := by ring
     nlinarith
 
-/-- **Display (5.24)**: every entry of `ā_{□_m}⁻¹ - ā_{□_n}⁻¹` is at
-most `C (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`, `n ≤ m`. -/
-theorem exists_abs_envCubeAhomInvFinite_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+/-- **The change of `E[-μ]` between two scales**:
+`|E[-μ(□_n, q)] - E[-μ(□_m, q)]| ≤ C |q|² (∑_{k=n}^{m-1} τ_k + 3^{-n/4})` for `n ≤ m`. -/
+theorem exists_abs_envCubeMuMean_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ), n ≤ m → ∀ i j : Fin d,
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ) (q : Fin d → ℝ), n ≤ m →
+      |envCubeMuMean h n q - envCubeMuMean h m q| ≤
+        C * (∑ i, q i ^ 2) * (∑ k ∈ Finset.Ico n m, envCubeTau h k +
+          1 / √(√((3 : ℝ) ^ n))) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_abs_envCubeMuMean_sub_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
+
+/-- **Display (5.24), uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_abs_envCubeAhomInvFinite_sub_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (n m : ℕ), n ≤ m → ∀ i j : Fin d,
       |envCubeAhomInvFinite h m i j - envCubeAhomInvFinite h n i j| ≤
         C * (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n))) := by
-  obtain ⟨C, hC, hh⟩ := exists_abs_envCubeMuMean_sub_le h
-  refine ⟨6 * C, by positivity, fun n m hnm i j => ?_⟩
+  obtain ⟨C, hC, hh⟩ := exists_abs_envCubeMuMean_sub_le_unif hd hpc
+  refine ⟨6 * C, by positivity, fun P₀ h hp n m hnm i j => ?_⟩
+  subst hp
+  have hh := hh P₀ h rfl
   set T := ∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n)) with hT
   have hT0 : 0 ≤ T := add_nonneg (Finset.sum_nonneg fun k _ => envCubeTau_nonneg h k)
     (by positivity)
@@ -163,6 +183,18 @@ theorem exists_abs_envCubeAhomInvFinite_sub_le [NeZero d] {P₀ : ProbabilityMea
   rw [e, abs_neg]
   rw [abs_le] at h1' h2 h3 ⊢
   constructor <;> linarith [h1'.1, h1'.2, h2.1, h2.2, h3.1, h3.2]
+
+/-- **Display (5.24)**: every entry of `ā_{□_m}⁻¹ - ā_{□_n}⁻¹` is at
+most `C (∑_{k=n}^{m-1} τ_k + 3^{-n/4})`, `n ≤ m`. -/
+theorem exists_abs_envCubeAhomInvFinite_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n m : ℕ), n ≤ m → ∀ i j : Fin d,
+      |envCubeAhomInvFinite h m i j - envCubeAhomInvFinite h n i j| ≤
+        C * (∑ k ∈ Finset.Ico n m, envCubeTau h k + 1 / √(√((3 : ℝ) ^ n))) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_abs_envCubeAhomInvFinite_sub_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 /-- **`τ_k` is summable**: the increments of `E[-μ]` and `E[ν]`
 telescope, and their negative parts are summable by the approximate monotonicity. -/

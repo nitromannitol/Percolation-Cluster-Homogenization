@@ -2,6 +2,7 @@ import PercolationClusterHomogenization.Proofs.Conductance.FlatnessNuExpectEnv
 import PercolationClusterHomogenization.Proofs.Conductance.RestrictQuadCoarsenEnv
 import PercolationClusterHomogenization.Proofs.Conductance.FiniteVolumeMatrix
 import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.UniformBoundsEnv
 
 /-!
 # Lemma 5.8 of Armstrong and Dario for `mu` with conductances: the part independent of the weak
@@ -208,28 +209,30 @@ theorem exists_envCubeMuFlatness_le_pointwise :
     rw [Finset.mul_sum]
   linarith
 
-/-- **The matrices `ā_{□_n}⁻¹` are uniformly bounded.** -/
-theorem exists_abs_envCubeAhomInvFinite_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ KA : ℝ, 0 ≤ KA ∧ ∀ (m : ℕ) (i j : Fin d), |envCubeAhomInvFinite h m i j| ≤ KA := by
-  obtain ⟨C, hC, hsub⟩ := exists_abs_envCubeAhomInvFinite_sub_le h
-  have hs := summable_envCubeTau h
-  set T := ∑' k, envCubeTau h k with hT
-  have hT0 : 0 ≤ T := tsum_nonneg fun k => envCubeTau_nonneg h k
-  set A0 := ∑ i : Fin d, ∑ j : Fin d, |envCubeAhomInvFinite h 0 i j| with hA0
-  refine ⟨A0 + C * (T + 1), by positivity, fun m i j => ?_⟩
+/-- **The matrices `ā_{□_n}⁻¹` are uniformly bounded, uniformly in the law**:
+`K_A` is chosen before `P₀`. -/
+theorem exists_abs_envCubeAhomInvFinite_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ KA : ℝ, 0 ≤ KA ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (m : ℕ) (i j : Fin d), |envCubeAhomInvFinite h m i j| ≤ KA := by
+  obtain ⟨C, hC, hsub⟩ := exists_abs_envCubeAhomInvFinite_sub_le_unif hd hpc
+  obtain ⟨A₀, hA₀⟩ := abs_envCubeAhomInvFinite_zero_le_unif hd hpc
+  obtain ⟨T₀, hT₀⟩ := envCubeTau_sum_le_unif hd hpc
+  set T : ℝ := max T₀ 0 with hT
+  have hT0 : 0 ≤ T := le_max_right _ _
+  set A0 : ℝ := max A₀ 0 with hA0
+  have hA00 : 0 ≤ A0 := le_max_right _ _
+  refine ⟨A0 + C * (T + 1), by positivity, fun P₀ h hp m i j => ?_⟩
+  subst hp
+  have hsub := hsub P₀ h rfl
   have h1 := hsub 0 m (Nat.zero_le m) i j
-  have hsum : ∑ k ∈ Finset.Ico 0 m, envCubeTau h k ≤ T :=
-    hs.sum_le_tsum _ fun k _ => envCubeTau_nonneg h k
+  have hsum : ∑ k ∈ Finset.Ico 0 m, envCubeTau h k ≤ T := by
+    rw [← Finset.range_eq_Ico]
+    exact (hT₀ P₀ h rfl m).trans (le_max_left _ _)
   have h3 : 1 / √(√((3 : ℝ) ^ 0)) = 1 := by simp
   rw [h3] at h1
-  have hij : |envCubeAhomInvFinite h 0 i j| ≤ A0 := by
-    rw [hA0]
-    refine le_trans ?_ (Finset.single_le_sum (f := fun i => ∑ j : Fin d,
-      |envCubeAhomInvFinite h 0 i j|) (fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _)
-      (Finset.mem_univ i))
-    exact Finset.single_le_sum (f := fun j => |envCubeAhomInvFinite h 0 i j|)
-      (fun _ _ => abs_nonneg _) (Finset.mem_univ j)
+  have hij : |envCubeAhomInvFinite h 0 i j| ≤ A0 := (hA₀ P₀ h rfl i j).trans (le_max_left _ _)
   calc |envCubeAhomInvFinite h m i j|
       ≤ |envCubeAhomInvFinite h m i j - envCubeAhomInvFinite h 0 i j| +
           |envCubeAhomInvFinite h 0 i j| := by
@@ -239,19 +242,32 @@ theorem exists_abs_envCubeAhomInvFinite_le [NeZero d] {P₀ : ProbabilityMeasure
     _ ≤ C * (T + 1) + A0 := add_le_add (h1.trans (mul_le_mul_of_nonneg_left (by linarith) hC)) hij
     _ = A0 + C * (T + 1) := by ring
 
-/-- **The rate of `ā_{□_k}⁻¹ q - ā_{□_n}⁻¹ q`**: for `k ≤ n`,
-`|ā_{□_k}⁻¹ q - ā_{□_n}⁻¹ q|² ≤ C |q|² (∑_{l=k}^{n} τ_l + 3^{-k/4})`. -/
-theorem exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+/-- **The matrices `ā_{□_n}⁻¹` are uniformly bounded.** -/
+theorem exists_abs_envCubeAhomInvFinite_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (k n : ℕ), k ≤ n → ∀ q : Fin d → ℝ,
+    ∃ KA : ℝ, 0 ≤ KA ∧ ∀ (m : ℕ) (i j : Fin d), |envCubeAhomInvFinite h m i j| ≤ KA := by
+  obtain ⟨KA, hKA, H⟩ :=
+    exists_abs_envCubeAhomInvFinite_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨KA, hKA, H P₀ h rfl⟩
+
+
+/-- **The rate of `ā_{□_k}⁻¹ q - ā_{□_n}⁻¹ q`, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (k n : ℕ), k ≤ n → ∀ q : Fin d → ℝ,
       ∑ i, ((envCubeAhomInvFinite h k *ᵥ q) i - (envCubeAhomInvFinite h n *ᵥ q) i) ^ 2 ≤
         C * (∑ i, q i ^ 2) * (∑ l ∈ Finset.Ico k (n + 1), envCubeTau h l +
           (3 : ℝ) ^ (-(k : ℝ) / 4)) := by
-  obtain ⟨CA, hCA, hsub⟩ := exists_abs_envCubeAhomInvFinite_sub_le h
-  have hs := summable_envCubeTau h
-  set T := ∑' k, envCubeTau h k with hT
-  have hT0 : 0 ≤ T := tsum_nonneg fun k => envCubeTau_nonneg h k
-  refine ⟨d ^ 2 * CA ^ 2 * (T + 1), by positivity, fun k n hkn q => ?_⟩
+  obtain ⟨CA, hCA, hsub⟩ := exists_abs_envCubeAhomInvFinite_sub_le_unif hd hpc
+  obtain ⟨T₀, hT₀⟩ := envCubeTau_sum_le_unif hd hpc
+  set T : ℝ := max T₀ 0 with hT
+  have hT0 : 0 ≤ T := le_max_right _ _
+  refine ⟨d ^ 2 * CA ^ 2 * (T + 1), by positivity, fun P₀ h hp k n hkn q => ?_⟩
+  subst hp
+  have hsub := hsub P₀ h rfl
   set R := ∑ l ∈ Finset.Ico k n, envCubeTau h l + 1 / √(√((3 : ℝ) ^ k)) with hR
   set T' := ∑ l ∈ Finset.Ico k (n + 1), envCubeTau h l + (3 : ℝ) ^ (-(k : ℝ) / 4) with hT'
   have hR0 : 0 ≤ R :=
@@ -261,8 +277,13 @@ theorem exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le [NeZero d] {P₀ : Prob
     exact add_le_add (Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.Ico_subset_Ico_right (Nat.le_succ n)) fun l _ _ => envCubeTau_nonneg h l) le_rfl
   have hRT : R ≤ T + 1 := by
-    have h1 : ∑ l ∈ Finset.Ico k n, envCubeTau h l ≤ T :=
-      hs.sum_le_tsum _ fun l _ => envCubeTau_nonneg h l
+    have h1 : ∑ l ∈ Finset.Ico k n, envCubeTau h l ≤ T := by
+      have hsub' : Finset.Ico k n ⊆ Finset.range n := fun l hl => by
+        simp only [Finset.mem_Ico] at hl
+        simp only [Finset.mem_range]
+        omega
+      exact ((Finset.sum_le_sum_of_subset_of_nonneg hsub' fun l _ _ =>
+        envCubeTau_nonneg h l).trans (hT₀ P₀ h rfl n)).trans (le_max_left _ _)
     have h2 : 1 / √(√((3 : ℝ) ^ k)) ≤ 1 := by
       rw [div_le_one (by positivity)]
       have : (1 : ℝ) ≤ √((3 : ℝ) ^ k) := Real.one_le_sqrt.2 (one_le_pow₀ (by norm_num))
@@ -299,5 +320,18 @@ theorem exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le [NeZero d] {P₀ : Prob
         exact mul_le_mul (mul_le_mul_of_nonneg_left hR2 (by positivity)) hQ2 (sq_nonneg _)
           (by positivity)
     _ = d ^ 2 * CA ^ 2 * (T + 1) * (∑ i, q i ^ 2) * T' := by ring
+
+/-- **The rate of `ā_{□_k}⁻¹ q - ā_{□_n}⁻¹ q`**: for `k ≤ n`,
+`|ā_{□_k}⁻¹ q - ā_{□_n}⁻¹ q|² ≤ C |q|² (∑_{l=k}^{n} τ_l + 3^{-k/4})`. -/
+theorem exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (k n : ℕ), k ≤ n → ∀ q : Fin d → ℝ,
+      ∑ i, ((envCubeAhomInvFinite h k *ᵥ q) i - (envCubeAhomInvFinite h n *ᵥ q) i) ^ 2 ≤
+        C * (∑ i, q i ^ 2) * (∑ l ∈ Finset.Ico k (n + 1), envCubeTau h l +
+          (3 : ℝ) ^ (-(k : ℝ) / 4)) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance

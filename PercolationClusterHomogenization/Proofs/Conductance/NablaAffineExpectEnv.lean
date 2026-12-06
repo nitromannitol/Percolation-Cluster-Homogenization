@@ -70,20 +70,16 @@ theorem nablaAffineEnv_arith {Ξ L C₁ C₂ C₃ G : ℝ} {k : ℕ} (hL : 1 ≤
   rw [e]
   nlinarith
 
-/-- **Display (4.26) of Armstrong and Dario in `L²(P)` with conductances** (every dimension
-`d ≥ 2`, supercritical): `E[∑ⱼ (|U|⁻¹ ⟨eⱼ, ∇[v(·, U, ξ)]_𝒫⟩_U - ξⱼ)²] ≤ C |ξ|₁² 3^{-n}` for every
-cube `U` of scale `n`, under the environment law, with `v = envCubeNuSolution`. The constant is
-`C = 3 d (1 + 2 d C₁ + 16 d² 3^d λ⁻¹ C₂) + C₃`; the unit statement has `4 · 9^d d` in place of
-`16 d² 3^d λ⁻¹`. -/
-theorem exists_lintegral_envCubeNuGradAvg_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (U : TriadicCube d) (ξ : Fin d → ℝ),
+/-- **Display (4.26) in `L²(P)`, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_lintegral_envCubeNuGradAvg_sub_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (U : TriadicCube d) (ξ : Fin d → ℝ),
       ∫⁻ a, ENNReal.ofReal (∑ j, (cubeCoarsePairing (openEdges a) U (Pi.single j 1)
           (envCubeNuSolution a U ξ) / U.latticeVolume - ξ j) ^ 2)
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (C * (∑ i, |ξ i|) ^ 2 / 3 ^ U.scale) := by
-  have hd := h.two_le
-  have hpc := h.supercritical
   have hd0 : 0 < d := by omega
   have hlam : 0 < (lam : ℝ) := lam.2.1
   obtain ⟨C₁, hC₁, hFS⟩ := exists_integral_faceSizeSqSum_le hd hpc
@@ -94,7 +90,8 @@ theorem exists_lintegral_envCubeNuGradAvg_sub_le [NeZero d] {P₀ : ProbabilityM
   have hC₃0 : 0 ≤ C₃ := by positivity
   set G : ℝ := 16 * d ^ 2 * 3 ^ d * (lam : ℝ)⁻¹ with hG
   have hG0 : 0 ≤ G := by positivity
-  refine ⟨3 * d * (1 + 2 * d * C₁ + G * C₂) + C₃, by positivity, fun U ξ => ?_⟩
+  refine ⟨3 * d * (1 + 2 * d * C₁ + G * C₂) + C₃, by positivity, fun P₀ h hp U ξ => ?_⟩
+  subst hp
   set μ := environmentLaw d lam P₀ h.carried with hμ
   set Ξ := ∑ i, |ξ i| with hΞ
   set L : ℝ := (3 : ℝ) ^ U.scale with hL
@@ -211,5 +208,22 @@ theorem exists_lintegral_envCubeNuGradAvg_sub_le [NeZero d] {P₀ : ProbabilityM
         refine ENNReal.ofReal_le_ofReal ?_
         rw [hint]
         exact hbound.trans (harith.trans (le_of_eq (by rw [hL])))
+
+/-- **Display (4.26) of Armstrong and Dario in `L²(P)` with conductances** (every dimension
+`d ≥ 2`, supercritical): `E[∑ⱼ (|U|⁻¹ ⟨eⱼ, ∇[v(·, U, ξ)]_𝒫⟩_U - ξⱼ)²] ≤ C |ξ|₁² 3^{-n}` for every
+cube `U` of scale `n`, under the environment law, with `v = envCubeNuSolution`. The constant is
+`C = 3 d (1 + 2 d C₁ + 16 d² 3^d λ⁻¹ C₂) + C₃`; the unit statement has `4 · 9^d d` in place of
+`16 d² 3^d λ⁻¹`. -/
+theorem exists_lintegral_envCubeNuGradAvg_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (U : TriadicCube d) (ξ : Fin d → ℝ),
+      ∫⁻ a, ENNReal.ofReal (∑ j, (cubeCoarsePairing (openEdges a) U (Pi.single j 1)
+          (envCubeNuSolution a U ξ) / U.latticeVolume - ξ j) ^ 2)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * (∑ i, |ξ i|) ^ 2 / 3 ^ U.scale) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_envCubeNuGradAvg_sub_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance

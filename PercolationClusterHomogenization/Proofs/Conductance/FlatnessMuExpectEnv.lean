@@ -38,12 +38,42 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **Display (5.32) of Armstrong and Dario** (Lemma 5.8 for `μ`), in every dimension `d ≥ 2`: the
-expected mean square deviation of `[u(·, □_{n+1}, q)]_𝒫` from the affine function of slope
-`ā_{□_n}⁻¹ q` is at most `C |q|² 9^n (3^{-n/4} + 3^{-n} ∑_{k ≤ n} 3^k τ_k)`. -/
-theorem exists_lintegral_envCubeMuFlatness_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (q : Fin d → ℝ),
+/-- **The slope `ā_{□_n}⁻¹ q` is bounded by the entries**: if all entries of `ā_{□_m}⁻¹` are at most
+`K_A`, then `|ā_{□_n}⁻¹ q|² ≤ (d⁵ K_A² + 1) |q|²`. -/
+theorem sum_sq_envCubeAhomInvFinite_mulVec_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) {KA : ℝ}
+    (hKAb : ∀ (m : ℕ) (i j : Fin d), |envCubeAhomInvFinite h m i j| ≤ KA) (n : ℕ)
+    (q : Fin d → ℝ) :
+    ∑ i, ((envCubeAhomInvFinite h n *ᵥ q) i) ^ 2 ≤ (d ^ 5 * KA ^ 2 + 1) * ∑ i, q i ^ 2 := by
+  set ξ := envCubeAhomInvFinite h n *ᵥ q with hξ
+  set Q := ∑ i, q i ^ 2 with hQdef
+  set K : ℝ := d ^ 5 * KA ^ 2 + 1 with hK
+  have hQ0 : 0 ≤ Q := Finset.sum_nonneg fun i _ => sq_nonneg (q i)
+  show ∑ i, ξ i ^ 2 ≤ K * Q
+  set Ξ₂ := ∑ i, ξ i ^ 2 with hΞ₂def
+  have h1 := sum_abs_mulVec_le (envCubeAhomInvFinite (d := d) h n) q
+  have hsumA : ∑ i, ∑ j, |envCubeAhomInvFinite (d := d) h n i j| ≤ d ^ 2 * KA := by
+    calc _ ≤ ∑ _i : Fin d, ∑ _j : Fin d, KA :=
+          Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hKAb n i j
+      _ = d ^ 2 * KA := by simp [Finset.sum_const, Finset.card_univ]; ring
+  have h2 := sq_sum_abs_le_card_mul q
+  have h3 : (0 : ℝ) ≤ ∑ i, |ξ i| := Finset.sum_nonneg fun i _ => abs_nonneg _
+  have hq1 : (0 : ℝ) ≤ ∑ i, |q i| := Finset.sum_nonneg fun i _ => abs_nonneg _
+  calc Ξ₂ ≤ (∑ i, |ξ i|) ^ 2 := sum_sq_le_sq_sum_abs_vec ξ
+    _ ≤ (d ^ 2 * KA * ∑ i, |q i|) ^ 2 := by
+        refine pow_le_pow_left₀ h3 (h1.trans ?_) 2
+        exact mul_le_mul_of_nonneg_right hsumA hq1
+    _ = d ^ 4 * KA ^ 2 * (∑ i, |q i|) ^ 2 := by ring
+    _ ≤ d ^ 4 * KA ^ 2 * (d * Q) := mul_le_mul_of_nonneg_left h2 (by positivity)
+    _ = d ^ 5 * KA ^ 2 * Q := by ring
+    _ ≤ K * Q := by rw [hK]; nlinarith
+
+/-- **Display (5.32), uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_lintegral_envCubeMuFlatness_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (n : ℕ) (q : Fin d → ℝ),
       ∫⁻ a, ENNReal.ofReal (cubeFlatnessError ⟨n + 1, 0⟩
           (fun x => cubeExtend (openEdges a) ⟨n + 1, 0⟩ (envCubeMuMinimizer a ⟨n + 1,
               0⟩ q) (partitionAnchor (openEdges a) x))
@@ -51,14 +81,13 @@ theorem exists_lintegral_envCubeMuFlatness_le [NeZero d] {P₀ : ProbabilityMeas
         ENNReal.ofReal (C * (∑ i, q i ^ 2) * (9 : ℝ) ^ n *
           ((3 : ℝ) ^ (-(n : ℝ) / 4) +
             ((3 : ℝ) ^ n)⁻¹ * ∑ k ∈ Finset.range (n + 1), (3 : ℝ) ^ k * envCubeTau h k)) := by
-  have hd : 2 ≤ d := h.two_le
   have hd0 : 0 < d := by omega
-  obtain ⟨CE, hCE, hEn⟩ := exists_lintegral_coarse_envCubeMuMinimizer_le h (a := 2 * d)
+  obtain ⟨CE, hCE, hEn⟩ := exists_lintegral_coarse_envCubeMuMinimizer_le_unif hd hpc (a := 2 * d)
     (by omega)
-  obtain ⟨C55, hC55, h55⟩ := exists_lintegral_envCubeMuRestrictError_le h
-  obtain ⟨C57, hC57, h57⟩ := exists_lintegral_envCubeMuGradAvg_sub_le h
-  obtain ⟨CS, hCS, hrate⟩ := exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le h
-  obtain ⟨KA, hKA, hKAb⟩ := exists_abs_envCubeAhomInvFinite_le h
+  obtain ⟨C55, hC55, h55⟩ := exists_lintegral_envCubeMuRestrictError_le_unif hd hpc
+  obtain ⟨C57, hC57, h57⟩ := exists_lintegral_envCubeMuGradAvg_sub_le_unif hd hpc
+  obtain ⟨CS, hCS, hrate⟩ := exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le_unif hd hpc
+  obtain ⟨KA, hKA, hKAb⟩ := exists_abs_envCubeAhomInvFinite_le_unif hd hpc
   obtain ⟨CM, hCM, hpw⟩ := exists_envCubeMuFlatness_le_pointwise (d := d) (lam := lam)
   set K : ℝ := d ^ 5 * KA ^ 2 + 1 with hK
   have hK0 : 0 ≤ K := by positivity
@@ -71,7 +100,13 @@ theorem exists_lintegral_envCubeMuFlatness_le [NeZero d] {P₀ : ProbabilityMeas
   set Cf : ℝ := C55 + 2 * C57 + 2 * CS with hCf
   have hCf0 : 0 ≤ Cf := by positivity
   refine ⟨CM * (CE + 1) * K * L + 9 * (3 * CM * (Cf + 0 * K) + CM * K), by positivity,
-    fun n q => ?_⟩
+    fun P₀ h hp n q => ?_⟩
+  subst hp
+  have hEn := hEn P₀ h rfl
+  have h55 := h55 P₀ h rfl
+  have h57 := h57 P₀ h rfl
+  have hrate := hrate P₀ h rfl
+  have hKAb := hKAb P₀ h rfl
   set μ := environmentLaw d lam P₀ h.carried with hμ
   set U : TriadicCube d := ⟨n + 1, 0⟩ with hU
   set ξ := envCubeAhomInvFinite h n *ᵥ q with hξ
@@ -79,29 +114,8 @@ theorem exists_lintegral_envCubeMuFlatness_le [NeZero d] {P₀ : ProbabilityMeas
   set Ξ₂ := ∑ i, ξ i ^ 2 with hΞ₂def
   have hQ0 : 0 ≤ Q := Finset.sum_nonneg fun i _ => sq_nonneg (q i)
   have hΞ₂0 : 0 ≤ Ξ₂ := Finset.sum_nonneg fun i _ => sq_nonneg (ξ i)
-  have hΞ₂K : Ξ₂ ≤ K * Q := by
-    have h1 := sum_abs_mulVec_le (envCubeAhomInvFinite (d := d) h n) q
-    have hsumA : ∑ i, ∑ j, |envCubeAhomInvFinite (d := d) h n i j| ≤ d ^ 2 * KA := by
-      calc _ ≤ ∑ _i : Fin d, ∑ _j : Fin d, KA :=
-            Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hKAb n i j
-        _ = d ^ 2 * KA := by simp [Finset.sum_const, Finset.card_univ]; ring
-    have h2 := sq_sum_abs_le_card_mul q
-    have h3 : (0 : ℝ) ≤ ∑ i, |ξ i| := Finset.sum_nonneg fun i _ => abs_nonneg _
-    have hq1 : (0 : ℝ) ≤ ∑ i, |q i| := Finset.sum_nonneg fun i _ => abs_nonneg _
-    calc Ξ₂ ≤ (∑ i, |ξ i|) ^ 2 := sum_sq_le_sq_sum_abs_vec ξ
-      _ ≤ (d ^ 2 * KA * ∑ i, |q i|) ^ 2 := by
-          refine pow_le_pow_left₀ h3 (h1.trans ?_) 2
-          exact mul_le_mul_of_nonneg_right hsumA hq1
-      _ = d ^ 4 * KA ^ 2 * (∑ i, |q i|) ^ 2 := by ring
-      _ ≤ d ^ 4 * KA ^ 2 * (d * Q) := mul_le_mul_of_nonneg_left h2 (by positivity)
-      _ = d ^ 5 * KA ^ 2 * Q := by ring
-      _ ≤ K * Q := by rw [hK]; nlinarith
-  obtain ⟨n₀, hn₀a, hn₀m, hks, hn₀E⟩ : ∃ n₀ : ℕ, n + 1 ≤ 2 * n₀ ∧ n₀ ≤ n + 1 ∧
-      (∀ k, n₀ ≤ k → k < n + 1 → 2 * d ≤ k ∧ n + 1 ≤ 2 * k) ∧
-      4 * (2 * n₀) + 2 * (n + 1) ≤ 12 + 12 * d + 7 * n := by
-    by_cases h : n + 1 < 4 * d
-    · exact ⟨n + 1, by omega, le_rfl, fun k h1 h2 => by omega, by omega⟩
-    · exact ⟨(n + 2) / 2, by omega, by omega, fun k h1 h2 => by omega, by omega⟩
+  have hΞ₂K : Ξ₂ ≤ K * Q := sum_sq_envCubeAhomInvFinite_mulVec_le h hKAb n q
+  obtain ⟨n₀, hn₀a, hn₀m, hks, hn₀E⟩ := exists_flatness_scales d n
   have hn₀2 : ((n + 1 : ℕ) : ℝ) / 2 ≤ n₀ := by
     have : ((n + 1 : ℕ) : ℝ) ≤ ((2 * n₀ : ℕ) : ℝ) := by exact_mod_cast hn₀a
     push_cast at this ⊢
@@ -293,5 +307,23 @@ theorem exists_lintegral_envCubeMuFlatness_le [NeZero d] {P₀ : ProbabilityMeas
   exact cubeNuFlatness_arith (τ := envCubeTau h) (envCubeTau_nonneg h) hCM hCE hCf0 le_rfl hK0
     hL0 hQ0 hΞ₂0 hΞ₂K le_rfl (three_pow_mul_rpow_le_of_le hn₀E)
     (Zc := fun _ => ∑ j : Fin d, (ξ j - ξ j) ^ 2) fun k => by simp
+
+/-- **Display (5.32) of Armstrong and Dario** (Lemma 5.8 for `μ`), in every dimension `d ≥ 2`: the
+expected mean square deviation of `[u(·, □_{n+1}, q)]_𝒫` from the affine function of slope
+`ā_{□_n}⁻¹ q` is at most `C |q|² 9^n (3^{-n/4} + 3^{-n} ∑_{k ≤ n} 3^k τ_k)`. -/
+theorem exists_lintegral_envCubeMuFlatness_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (q : Fin d → ℝ),
+      ∫⁻ a, ENNReal.ofReal (cubeFlatnessError ⟨n + 1, 0⟩
+          (fun x => cubeExtend (openEdges a) ⟨n + 1, 0⟩ (envCubeMuMinimizer a ⟨n + 1,
+              0⟩ q) (partitionAnchor (openEdges a) x))
+          (envCubeAhomInvFinite h n *ᵥ q)) ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * (∑ i, q i ^ 2) * (9 : ℝ) ^ n *
+          ((3 : ℝ) ^ (-(n : ℝ) / 4) +
+            ((3 : ℝ) ^ n)⁻¹ * ∑ k ∈ Finset.range (n + 1), (3 : ℝ) ^ k * envCubeTau h k)) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_envCubeMuFlatness_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance
