@@ -18,32 +18,32 @@ open scoped Topology
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- The geometric radii: pos. -/
+/-- The radii `3 X 3^j` are positive for `X > 0` (a copy of a private lemma of the unit file). -/
 theorem correctedLiftRadius_pos {X : ℝ} (hX : 0 < X) (j : ℕ) :
     0 < correctedLiftRadius X j := by
   dsimp [correctedLiftRadius]
   positivity
 
-/-- The geometric radii: succ. -/
+/-- Each radius is three times the previous one. -/
 theorem correctedLiftRadius_succ (X : ℝ) (j : ℕ) :
     correctedLiftRadius X (j + 1) = 3 * correctedLiftRadius X j := by
   simp only [correctedLiftRadius, pow_succ]
   ring
 
-/-- The geometric radii: tendsto. -/
+/-- The radii tend to infinity for `X > 0`. -/
 theorem correctedLiftRadius_tendsto {X : ℝ} (hX : 0 < X) :
     Tendsto (correctedLiftRadius X) atTop atTop := by
   change Tendsto (fun j : ℕ => 3 * X * (3 : ℝ) ^ j) atTop atTop
   exact (tendsto_pow_atTop_atTop_of_one_lt (show (1 : ℝ) < 3 by norm_num)).const_mul_atTop
       (show 0 < 3 * X by positivity)
 
-/-- The geometric radii: le. -/
+/-- The radii increase with the index for `X ≥ 0`. -/
 theorem correctedLiftRadius_le {X : ℝ} (hX : 0 ≤ X) {i j : ℕ} (hij : i ≤ j) :
     correctedLiftRadius X i ≤ correctedLiftRadius X j := by
   dsimp only [correctedLiftRadius]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) hij) (by positivity)
 
-/-- The geometric radii: eq_mul_pow. -/
+/-- For `i ≤ j` the `j`-th radius is the `i`-th radius times `3^{j-i}`. -/
 theorem correctedLiftRadius_eq_mul_pow (X : ℝ) {i j : ℕ} (hij : i ≤ j) :
     correctedLiftRadius X j = correctedLiftRadius X i * 3 ^ (j - i) := by
   have he : (3 : ℝ) ^ j = 3 ^ i * 3 ^ (j - i) := by
@@ -54,7 +54,7 @@ theorem correctedLiftRadius_eq_mul_pow (X : ℝ) {i j : ℕ} (hij : i ≤ j) :
   rw [he]
   ring
 
-/-- The geometric radii: div_rpow. -/
+/-- A real power of the ratio of two radii, as a power of `3`. -/
 theorem correctedLiftRadius_div_rpow {X : ℝ} (hX : 0 < X) {i j : ℕ}
     (hij : i ≤ j) (z : ℝ) :
     (correctedLiftRadius X i / correctedLiftRadius X j) ^ z =
@@ -66,7 +66,7 @@ theorem correctedLiftRadius_div_rpow {X : ℝ} (hX : 0 < X) {i j : ℕ}
   rw [hr, Real.inv_rpow (by positivity), ← Real.rpow_natCast_mul (by norm_num), mul_comm,
     Real.rpow_mul_natCast (by norm_num), inv_pow]
 
-/-- The geometric radii: div_third. -/
+/-- For `i < j` the ratio of the `j`-th radius to a third of the `i`-th one is `9 · 3^{j-1-i}`. -/
 theorem correctedLiftRadius_div_third {X : ℝ} (hX : 0 < X) {i j : ℕ} (hij : i < j) :
     correctedLiftRadius X j / (correctedLiftRadius X i / 3) =
       9 * (3 : ℝ) ^ (j - 1 - i) := by

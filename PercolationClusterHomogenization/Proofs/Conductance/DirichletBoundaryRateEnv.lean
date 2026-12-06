@@ -19,7 +19,8 @@ variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
 /-- With partition cells of side at most S and S raised to the power 2d+1 at most the
 side of U, the boundary error is bounded by a dimension-dependent constant times
-the Lipschitz constant, the volume and the inverse of S. -/
+the Lipschitz constant, the volume and the inverse of S; with conductances the last term of the
+constant carries `d λ⁻¹` in place of `d`. -/
 theorem envCubeBoundaryError_le_of_lipschitz_energy (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : TriadicCube d}
     (hU : PartitionResolved (openEdges a) U) {n : ℕ} (hSize : PartitionSizeLe (openEdges a) U n)

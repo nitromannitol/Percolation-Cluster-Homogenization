@@ -91,6 +91,8 @@ theorem avg_augmented_envDirichlet_energy_le {a : Environment d lam} (m : ℕ) (
   rw [avg, div_le_iff₀ hBpos, ← mul_sum, sum_add_distrib, sum_const, nsmul_eq_mul]
   nlinarith only [hE', hle, hBpos]
 
+/-- The enlarged cubes are nested only if their scales are (a copy of a private lemma of the unit
+file `Dirichlet/DirichletMeyers.lean`). -/
 theorem le_of_enl_subset_enl (hd : 0 < d) {k m : ℕ} {y z : Vertex d}
     (h : enl 1 k y ⊆ enl 1 m z) : k ≤ m := by
   have hCard : ((enl 1 k y).card : ℝ) ≤ (enl 1 m z).card := by exact_mod_cast card_le_card h
