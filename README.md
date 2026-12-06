@@ -204,8 +204,12 @@ nonempty trim, so the statement assumes `n < m`.
   Caccioppoli, reverse Hölder and Meyers inequalities on clusters, Lemmas 5.5 and 5.7 to 5.11,
   Propositions 5.2 and 5.13, and Section 6) is in
   [`Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/), with bridges to the
-  unit case. The other main theorems (Theorem 2 and the planar and lattice forms of Theorem 1) are not
-  proved with conductances.
+  unit case. The lattice form of Theorem 1 is also proved with conductances
+  (`Rigidity.Conductance.envCubeHomogenizationError_holds`). Theorem 2 with conductances is stated
+  (`Rigidity.Conductance.EnvHigherOrderRegularity`) and not yet proved: Lemma 7.1, the order-zero
+  decay and the local lifts of harmonic polynomials are proved with conductances, Lemma 7.3 in every
+  degree and the case `𝔭 = 1` are not. The planar forms of Theorem 1 are not proved with
+  conductances.
 - **The homogenized problem.** The homogenized matrix is proved to be `σ I` with `σ > 0`. In
   `cubeContinuumHomogenizationError_holds`, `u_hom` is, as in the paper, continuous on the closed cube
   `[−(3ᵐ−1)/2, (3ᵐ−1)/2]ᵈ` and a weak solution of the homogenized equation in its interior, with the
@@ -239,7 +243,7 @@ nonempty trim, so the statement assumes `n < m`.
   The **Comparator audit** workflow runs the comparator after each successful CI run on `main`, on
   the commit that CI built, and on manual dispatch.
 
-`PercolationClusterHomogenization/` contains 1699 Lean files with 310,923 lines.
+`PercolationClusterHomogenization/` contains 1738 Lean files with 317,295 lines.
 
 ## Building
 
