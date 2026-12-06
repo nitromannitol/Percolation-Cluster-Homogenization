@@ -12,8 +12,8 @@ The ingredients of `envCanonicalCubeHomogenizationError_of_inputs` (`TheoremOneE
 not specific to its proof:
 
 * the hypothesis forms with constants chosen before the law, `EnvMesoscopicConvergence` (the
-  mesoscopic convergence of `μ` and `ν` to `ā⁻¹` and `ā`, for `ā = σ I` with `c ≤ σ ≤ c⁻¹`; it
-  stays a hypothesis, as in the unit `_of_inputs` theorem) and `EnvMinimalScalesUnif` (the minimal
+  mesoscopic convergence of `μ` and `ν` to `ā⁻¹` and `ā`, for `ā = σ I` with `c ≤ σ ≤ c⁻¹`,
+  proved in `envMesoscopicConvergence_of_unif`) and `EnvMinimalScalesUnif` (the minimal
   scales of the partition, proved from the unit statement in `envMinimalScalesUnif_holds`);
 * the weighted bound of the error chain `envCube_chain_le`: the weighted chain expression, with the
   Poincaré constant `K₀` and the divisions by `λ`, is exactly the unit expression for the Poincaré

@@ -6,8 +6,8 @@ import PercolationClusterHomogenization.Proofs.Dirichlet.GeneralTheoremOne
 
 The weighted version of `canonicalCubeHomogenizationError_of_inputs`
 (`Proofs/Dirichlet/GeneralTheoremOne.lean`): from the mesoscopic convergence of `μ` and `ν`
-(`EnvMesoscopicConvergence`, a hypothesis exactly as in the unit `_of_inputs` theorem, since it is
-the content of Proposition 5.13) and the minimal scales of the partition
+(`EnvMesoscopicConvergence`, taken as a hypothesis as in the unit `_of_inputs` theorem; it is proved
+from Proposition 5.13 in `envMesoscopicConvergence_of_unif`) and the minimal scales of the partition
 (`EnvMinimalScalesUnif`, proved in `envMinimalScalesUnif_holds`), for every environment law with
 occupation probability `prob` and `ā = σ I` with `c ≤ σ ≤ c⁻¹`, the homogenized solution
 `u_hom = dirichletSolution (σ) (interior of □_m) w̃`, `w̃ = cubeDatum`, satisfies the harmonicity,
