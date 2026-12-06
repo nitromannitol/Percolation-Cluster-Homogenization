@@ -26,7 +26,7 @@ namespace Rigidity.Conductance
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
 /-- The coordinate of a unit vector. -/
-theorem unit_apply_eq_ite (i j : Fin d) :
+private theorem unit_apply_eq_ite (i j : Fin d) :
     (LatticeProb.unit i : Vertex d) j = if j = i then 1 else 0 := by
   simp only [LatticeProb.unit, Pi.single_apply]
 
@@ -86,7 +86,7 @@ theorem sum_adj_eq_sum_unit (S : Finset (Vertex d)) (x : Vertex d) (g : Vertex d
     rfl
 
 /-- Shifting the summation variable by a lattice vector. -/
-theorem sum_ite_sub_mem_eq (S : Finset (Vertex d)) (e : Vertex d) (K : Vertex d → ℝ) :
+private theorem sum_ite_sub_mem_eq (S : Finset (Vertex d)) (e : Vertex d) (K : Vertex d → ℝ) :
     ∑ x ∈ S, (if x - e ∈ S then K x else 0) = ∑ z ∈ S, (if z + e ∈ S then K (z + e) else 0) := by
   rw [← Finset.sum_filter, ← Finset.sum_filter]
   symm
