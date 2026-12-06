@@ -149,11 +149,11 @@ theorem TriadicCube.existsUnique_isAnchor {Q : TriadicCube d}
     (Q.finite_vertices.subset (Q.crossingCluster_subset ω)) h
   refine ⟨y, ⟨hy, hmin⟩, fun z hz => Q.anchorKey_injective (le_antisymm (hz.2 y hy) (hmin z hz.1))⟩
 
-/-- The anchor `z̄(Q)` of a cube (Armstrong and Dario, Definition 3.10, AD18.tex:1143–1147): the
+/-- The anchor `z̄(Q)` of a cube (Armstrong and Dario, Definition 3.1, AD18.tex:1143–1147): the
 point of its crossing cluster closest to its centre in the `ℓ∞` norm, ties broken
 lexicographically. The library uses this convention, not the one of AD18.tex:1101 (Manhattan
-distance to the centre of the central successor); the response does not depend on the choice
-once the carrier is identified.
+distance to the centre of the central successor). `ν` does not depend on the anchor once the
+carrier is identified; the coarsening `[u]_𝒫` in `μ` does, and uses this convention.
 
 This is a total extension: it is the centre if the crossing cluster is empty
 (`TriadicCube.anchor_of_crossingCluster_eq_empty`), and otherwise the unique minimizer of the
