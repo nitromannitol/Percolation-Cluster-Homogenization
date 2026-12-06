@@ -3016,6 +3016,9 @@ groups = {
          'Rigidity.Conductance.tendsto_sourceNuMean',
          'Rigidity.Conductance.isSourceAhom_iff',
          'Rigidity.Conductance.isSourceAhom_unitLaw_iff'],
+    'Total extensions: the crossing cluster and the carriers of the weighted quantities on resolved cubes':
+        ['Rigidity.Percolation.crossingCluster_unique_of_resolved',
+         'Rigidity.Conductance.envCluster_unique_of_resolved'],
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 

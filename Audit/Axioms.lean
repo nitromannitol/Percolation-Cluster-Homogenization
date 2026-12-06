@@ -266,6 +266,7 @@ import PercolationClusterHomogenization.Proofs.Partition.SourcePartitionScale
 import PercolationClusterHomogenization.Proofs.Conductance.SourcePartitionNu
 import PercolationClusterHomogenization.Proofs.Conductance.SourcePartitionNuMeasurable
 import PercolationClusterHomogenization.Proofs.Conductance.SourcePartitionAhom
+import PercolationClusterHomogenization.Proofs.Conductance.ResolvedCarriers
 
 /-!
 # Axiom report
@@ -3363,3 +3364,7 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.tendsto_sourceNuMean
 #print axioms Rigidity.Conductance.isSourceAhom_iff
 #print axioms Rigidity.Conductance.isSourceAhom_unitLaw_iff
+
+-- Total extensions: the crossing cluster and the carriers of the weighted quantities on resolved cubes
+#print axioms Rigidity.Percolation.crossingCluster_unique_of_resolved
+#print axioms Rigidity.Conductance.envCluster_unique_of_resolved

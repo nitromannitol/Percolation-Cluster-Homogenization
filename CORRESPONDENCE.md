@@ -543,6 +543,24 @@ The declarations on configurations are in `Rigidity.Percolation`; `sourceHarmoni
 `IsSourceAhom` and the results about them are in `Rigidity.Conductance`. The reports are in the group "The partition of Armstrong and Dario with good cubes from side
 three, and the bridge to the library's partition" of [`Audit/Axioms.lean`](Audit/Axioms.lean).
 
+### Total extensions and their source domains
+
+Lean functions are total, so the library's objects have values where the paper's objects do not exist. Their
+docstrings name them as total extensions and give the source domain and the agreement lemmas; the proofs of
+Theorems 1 and 2 use them only on their source domains.
+
+| Lean declaration | Value off the source domain | Source domain and agreement |
+| --- | --- | --- |
+| `TriadicCube.crossingCluster`, `crossingClusterVertices` | the union of the crossing components, possibly empty or disconnected (erratum E3) | on the partition event and a resolved cube, nonempty, connected, and the component of each crossing root: `crossingCluster_unique_of_resolved` (`ResolvedCarriers.lean`); on a well-connected cube of scale at least `2`, the component of the root: `TriadicCube.IsWellConnectedRoot.crossingCluster_eq` |
+| `partitionCube`, `sourcePartitionCube` | the singleton `⟨0, x⟩` | the maximal stopping cube on the partition event (`partitionCube_spec`); the paper's cell (`isSourceCellAt_sourcePartitionCube`) |
+| `TriadicCube.anchor`, `partitionAnchor` | the centre of the cube if the crossing cluster is empty | the unique minimizer of the `ℓ∞` order of Definition 3.1 (AD18.tex:1143–1147; not the Manhattan convention of AD18.tex:1101): `TriadicCube.anchor_eq_iff`, `partitionAnchor_mem_crossingCluster` |
+| `partitionClosure`, `setCluster`, `partitionClosureClusterVertices`, `envClosure`, `envCluster`, `envHarmonic`, `envNu` | the library's convention (empty carrier: `ν = 0`) | on resolved cubes, `cl_𝒫(U) = U` and `C_*(U)` is the crossing cluster, nonempty and connected: `envCluster_unique_of_resolved`, `envNu_eq_envCubeNu`; on the source domain of AD18.tex:1140, `envCluster_isSourceCluster` |
+| `CubeFun`, `cubeMu`, `cubeNu` | the quantities on the carrier `crossingClusterVertices ω U` | the partition event and a resolved cube: `joinedWithin_crossingClusterVertices` |
+| `cubeNuLimit`, `cubeAhom` | `limUnder`, unspecified where the limit does not exist | `d ≥ 2`, `𝔭_c < 𝔭`: `tendsto_cubeNuLimit`, `cubeNuLimit_eq_cubeAhom`, and `Rigidity.Conductance.envAhom_unitLaw` (`envAhom` at `λ = 1`, whose type carries the hypotheses, is `cubeAhom 𝔭`) |
+
+The reports for `ResolvedCarriers.lean` are in the group "Total extensions: the crossing cluster and the carriers of
+the weighted quantities on resolved cubes" of [`Audit/Axioms.lean`](Audit/Axioms.lean).
+
 ## Localization of the subadditive quantities and the homogenized matrix for d = 2
 
 Continuing the planar steps of the coarse-grained cluster in

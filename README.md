@@ -253,7 +253,7 @@ nonempty trim, so the statement assumes `n < m`.
   The **Comparator audit** workflow runs the comparator after each successful CI run on `main`, on
   the commit that CI built, and on manual dispatch.
 
-`PercolationClusterHomogenization/` contains 1753 Lean files with 319,712 lines.
+`PercolationClusterHomogenization/` contains 1754 Lean files with 319,862 lines.
 
 ## Building
 
