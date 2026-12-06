@@ -73,8 +73,8 @@ def EnvComponentPolynomialRegularityAt (a : Environment d lam)
 (AD18.tex:469–500). The exponents `s`, `δ`, the constant `θ` of `X ≤ O_s(θ)` (AD18.tex:471–475)
 and the constants `K k` of (i)–(iii) (AD18.tex:479, 489, 493) are chosen before the law `P₀`, as
 the source lets them depend on `d, 𝔭, λ` (and `k`) only. The `ā`-harmonic polynomials `Ā_k` of
-(i)–(ii) are `harmonicPolynomials d k`: since `ā = σ I` with `σ > 0` (`exists_envAhom_eq_smul_one`), a
-polynomial is `ā`-harmonic exactly when it is harmonic. -/
+(i)–(ii) are `harmonicPolynomials d k`: since `ā = σ I` with `σ > 0`
+(`exists_envAhom_eq_smul_one`), a polynomial is `ā`-harmonic exactly when it is harmonic. -/
 def EnvHigherOrderRegularity (d : ℕ) [NeZero d] (lam : Set.Ioc (0 : ℝ) 1)
     (prob : unitInterval) : Prop :=
   ∃ s δ θ : ℝ, 0 < s ∧ 0 < δ ∧ 0 < θ ∧
