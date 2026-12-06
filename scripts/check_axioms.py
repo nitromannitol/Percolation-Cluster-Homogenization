@@ -2950,6 +2950,21 @@ groups = {
          'Rigidity.Conductance.exists_envMesoscopicContinuumPolynomialDecay_of_power_inputs',
          'Rigidity.Conductance.envMesoscopicContinuumPolynomialDecay_holds',
          'Rigidity.Conductance.envHigherOrderRegularity_holds'],
+    'Conductances in {0} ∪ [λ, 1]: the flux convention and the homogenized matrix of the fully open lattice':
+        ['Rigidity.Conductance.sum_mul_unit_step',
+         'Rigidity.Conductance.sum_adj_eq_sum_unit',
+         'Rigidity.Conductance.envFlux_eq_sum_edges',
+         'Rigidity.Conductance.crossingClusterVertices_allOpen',
+         'Rigidity.Conductance.sum_mul_add_unit',
+         'Rigidity.Conductance.cubeClusterAffine_mem_cubeHarmonic_allOpen',
+         'Rigidity.Conductance.card_filter_add_unit_mem',
+         'Rigidity.Conductance.cubeForm_cubeClusterAffine_allOpen',
+         'Rigidity.Conductance.cubeNu_eq_of_cubeClusterAffine_mem',
+         'Rigidity.Conductance.cubeNu_allOpen',
+         'Rigidity.Conductance.cubeNuMean_one',
+         'Rigidity.Conductance.cubeNuLimit_one',
+         'Rigidity.Conductance.cubeAhom_one',
+         'Rigidity.Conductance.envAhom_unitLaw_one'],
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 

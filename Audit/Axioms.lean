@@ -258,6 +258,7 @@ import PercolationClusterHomogenization.Proofs.Conductance.MesoscopicContinuumEn
 import PercolationClusterHomogenization.Proofs.Conductance.MesoscopicNewtonEnv
 import PercolationClusterHomogenization.Proofs.Conductance.MesoscopicRegularityEnv
 import PercolationClusterHomogenization.Proofs.Conductance.TheoremTwoHoldsEnv
+import PercolationClusterHomogenization.Proofs.Conductance.FluxConvention
 
 /-!
 # Axiom report
@@ -3287,3 +3288,19 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.exists_envMesoscopicContinuumPolynomialDecay_of_power_inputs
 #print axioms Rigidity.Conductance.envMesoscopicContinuumPolynomialDecay_holds
 #print axioms Rigidity.Conductance.envHigherOrderRegularity_holds
+
+-- Conductances in {0} ∪ [λ, 1]: the flux convention and the homogenized matrix of the fully open lattice
+#print axioms Rigidity.Conductance.sum_mul_unit_step
+#print axioms Rigidity.Conductance.sum_adj_eq_sum_unit
+#print axioms Rigidity.Conductance.envFlux_eq_sum_edges
+#print axioms Rigidity.Conductance.crossingClusterVertices_allOpen
+#print axioms Rigidity.Conductance.sum_mul_add_unit
+#print axioms Rigidity.Conductance.cubeClusterAffine_mem_cubeHarmonic_allOpen
+#print axioms Rigidity.Conductance.card_filter_add_unit_mem
+#print axioms Rigidity.Conductance.cubeForm_cubeClusterAffine_allOpen
+#print axioms Rigidity.Conductance.cubeNu_eq_of_cubeClusterAffine_mem
+#print axioms Rigidity.Conductance.cubeNu_allOpen
+#print axioms Rigidity.Conductance.cubeNuMean_one
+#print axioms Rigidity.Conductance.cubeNuLimit_one
+#print axioms Rigidity.Conductance.cubeAhom_one
+#print axioms Rigidity.Conductance.envAhom_unitLaw_one
