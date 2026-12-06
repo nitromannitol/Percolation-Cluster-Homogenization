@@ -108,11 +108,13 @@ theorem envCubeMu_eq_sum_polarization (hd : 0 < d) {a : Environment d lam}
   rw [e]
   ring
 
+/-- On a resolved cube `μ` is a quadratic form in the slope. -/
 theorem isSlopeQuadratic_envCubeMu (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : TriadicCube d}
     (hU : PartitionResolved (openEdges a) U) : IsSlopeQuadratic (envCubeMu a U) :=
   fun q => envCubeMu_eq_sum_polarization hd hP hU q
 
+/-- `ν` is a quadratic form in the slope. -/
 theorem isSlopeQuadratic_envCubeNu (a : Environment d lam) (U : TriadicCube d) :
     IsSlopeQuadratic (envCubeNu a U) :=
   fun ξ => envCubeNu_eq_sum_polarization a U ξ
@@ -124,6 +126,7 @@ noncomputable def envCubeComparisonError (a : Environment d lam) (U : TriadicCub
   1 / (3 : ℝ) ^ U.scale + faceSizeSum (openEdges a) U / U.latticeVolume +
     4 * d * √(3 ^ d * (lam : ℝ)⁻¹ * marginSizeSum (openEdges a) U / U.latticeVolume)
 
+/-- The comparison error of a cube is nonnegative. -/
 theorem envCubeComparisonError_nonneg (a : Environment d lam) (U : TriadicCube d) :
     0 ≤ envCubeComparisonError a U := by
   have := faceSizeSum_nonneg (openEdges a) U
@@ -243,6 +246,7 @@ theorem sum_mul_le_neg_envCubeMu_add_envCubeNu_add_mul (hd : 0 < d) {a : Environ
 noncomputable def envCubeMuBound (a : Environment d lam) (U : TriadicCube d) : ℝ :=
   (lam : ℝ)⁻¹ * cubeMuBound (openEdges a) U
 
+/-- The bound on `μ` of a cube is nonnegative. -/
 theorem envCubeMuBound_nonneg (a : Environment d lam) (U : TriadicCube d) :
     0 ≤ envCubeMuBound a U :=
   mul_nonneg (inv_nonneg.2 lam.2.1.le) (cubeMuBound_nonneg _ _)

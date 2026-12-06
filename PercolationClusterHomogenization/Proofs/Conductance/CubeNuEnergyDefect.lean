@@ -190,6 +190,7 @@ noncomputable def envCubeNuMaximizer (a : Environment d lam) (U : TriadicCube d)
     (p : Fin d → ℝ) : CubeFun (openEdges a) U :=
   (exists_envCubeNu_maximizer a (U := U) p).choose
 
+/-- The maximizer of `ν` is harmonic on the cube and represents the flux of the slope. -/
 theorem envCubeNuMaximizer_spec (a : Environment d lam) (U : TriadicCube d) (p : Fin d → ℝ) :
     envCubeNuMaximizer a U p ∈ envCubeHarmonic a U ∧ (∀ w ∈ envCubeHarmonic a U,
       envForm a (crossingClusterVertices (openEdges a) U) w (envCubeNuMaximizer a U p) =
@@ -206,6 +207,7 @@ noncomputable def envCubeNuDefect (a : Environment d lam) (U : TriadicCube d) (n
       (cubeRestrictExt V (envCubeNuMaximizer a U p) - envCubeNuMaximizer a V p)
       (cubeRestrictExt V (envCubeNuMaximizer a U p) - envCubeNuMaximizer a V p) / 2
 
+/-- The energy defect of `ν` is nonnegative. -/
 theorem envCubeNuDefect_nonneg (a : Environment d lam) (U : TriadicCube d) (n : ℕ)
     (p : Fin d → ℝ) : 0 ≤ envCubeNuDefect a U n p :=
   Finset.sum_nonneg fun _ _ => div_nonneg (envForm_self_nonneg _ _ _) (by norm_num)

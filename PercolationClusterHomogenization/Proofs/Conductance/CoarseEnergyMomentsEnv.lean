@@ -115,6 +115,7 @@ noncomputable def envCubeNuSolution (a : Environment d lam) (U : TriadicCube d)
   if PartitionEvent (openEdges a) ∧ PartitionResolved (openEdges a) U then
     envCubeNuMaximizer a U p else 0
 
+/-- On the partition event the solution of `ν` is its maximizer. -/
 theorem envCubeNuSolution_eq {a : Environment d lam} (hP : PartitionEvent (openEdges a))
     {U : TriadicCube d} (hU : PartitionResolved (openEdges a) U) (p : Fin d → ℝ) :
     envCubeNuSolution a U p = envCubeNuMaximizer a U p := by

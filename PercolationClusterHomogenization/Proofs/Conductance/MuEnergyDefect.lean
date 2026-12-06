@@ -137,6 +137,7 @@ noncomputable def envCubeMuMinimizer (a : Environment d lam) (U : TriadicCube d)
     (exists_envCubeMu_minimizer h.1 h.2.1 h.2.2 q).choose
   else 0
 
+/-- The minimizer of `μ` is harmonic on the cube and represents the coarse pairing of the slope. -/
 theorem envCubeMuMinimizer_spec (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : TriadicCube d}
     (hU : PartitionResolved (openEdges a) U) (q : Fin d → ℝ) :
@@ -161,6 +162,7 @@ noncomputable def envCubeMuDefect (a : Environment d lam) (U : TriadicCube d) (n
         (cubeRestrictExt V (envCubeMuMinimizer a U q) - envCubeMuMinimizer a V q) / 2
   else 0
 
+/-- The energy defect of `μ` is nonnegative. -/
 theorem envCubeMuDefect_nonneg (a : Environment d lam) (U : TriadicCube d) (n : ℕ)
     (q : Fin d → ℝ) : 0 ≤ envCubeMuDefect a U n q := by
   unfold envCubeMuDefect

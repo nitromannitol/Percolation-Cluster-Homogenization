@@ -58,11 +58,13 @@ theorem isSlopeQuadratic_envCubeOmega [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     rw [e]
     exact (isSlopeQuadratic_zero.add isSlopeQuadratic_zero).sub hdot
 
+/-- The ratios `ω₊(U, q) / |q|²` are bounded above. -/
 theorem bddAbove_envCubeOmega_ratio [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (a : Environment d lam) (U : TriadicCube d) :
     BddAbove (Set.range fun q : Fin d → ℝ => max (envCubeOmega h a U q) 0 / ∑ i, q i ^ 2) :=
   bddAbove_max_div_of_isSlopeQuadratic (isSlopeQuadratic_envCubeOmega h a U)
 
+/-- `ρ` is nonnegative. -/
 theorem envCubeRho_nonneg [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (a : Environment d lam) (U : TriadicCube d) :
     0 ≤ envCubeRho h a U := by

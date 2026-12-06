@@ -43,6 +43,7 @@ noncomputable def envCubeAhomInvFinite [NeZero d] {P₀ : ProbabilityMeasure ℝ
     (h : SourceAssumptions d lam P₀) (n : ℕ) : Matrix (Fin d) (Fin d) ℝ :=
   fun i j => slopePolar (envCubeMuMean h n) i j
 
+/-- The finite-volume matrix is symmetric. -/
 theorem envCubeAhomInvFinite_symm [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (n : ℕ) (i j : Fin d) :
     envCubeAhomInvFinite h n i j = envCubeAhomInvFinite h n j i :=

@@ -34,6 +34,7 @@ variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 noncomputable def envMuSubaddConst (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) : ℝ :=
   8 * (d : ℝ) ^ 2 * coarseGradConstant d ^ 2 * ((lam : ℝ)⁻¹) ^ 2 + (d : ℝ) ^ 2 * 9 ^ d
 
+/-- The subadditivity constant of `μ` is nonnegative. -/
 theorem envMuSubaddConst_nonneg (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) :
     0 ≤ envMuSubaddConst d lam := by
   have hlam : 0 < (lam : ℝ) := lam.2.1

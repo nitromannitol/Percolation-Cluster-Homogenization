@@ -103,6 +103,7 @@ noncomputable def envLocalExtend (V : TriadicCube d) (t : CubeLocalDatum V)
     (a : Environment d lam) : Environment d lam :=
   fun e => if ∀ z ∈ e.val, z ∈ V.vertices then a e else envLocalWitness lam V t e
 
+/-- The witness of a realised local datum is locally good and has that datum. -/
 theorem envLocalWitness_spec (h : EnvLocalRealised lam V t) :
     CubeLocalGood (openEdges (envLocalWitness lam V t)) V ∧
       cubeLocalData (openEdges (envLocalWitness lam V t)) V = t := by
@@ -110,11 +111,13 @@ theorem envLocalWitness_spec (h : EnvLocalRealised lam V t) :
   rw [dif_pos h]
   exact h.choose_spec
 
+/-- The extension of a local datum agrees with the environment on the bonds inside the cube. -/
 theorem envLocalExtend_of_inside (a : Environment d lam) {e : Bond d}
     (he : ∀ z ∈ e.val, z ∈ V.vertices) : envLocalExtend V t a e = a e := by
   unfold envLocalExtend
   rw [if_pos he]
 
+/-- The open edges of the extension of a realised local datum are those of the witness. -/
 theorem openEdges_envLocalExtend (h : EnvLocalRealised lam V t) {a : Environment d lam}
     (ha : cubeLocalData (openEdges a) V = t) :
     openEdges (envLocalExtend V t a) = openEdges (envLocalWitness lam V t) := by
@@ -128,6 +131,7 @@ theorem openEdges_envLocalExtend (h : EnvLocalRealised lam V t) {a : Environment
   · unfold openEdges envLocalExtend
     rw [if_neg he]
 
+/-- The extension of a realised local datum is locally good and has that datum. -/
 theorem cubeLocalGood_envLocalExtend (h : EnvLocalRealised lam V t) {a : Environment d lam}
     (ha : cubeLocalData (openEdges a) V = t) :
     CubeLocalGood (openEdges (envLocalExtend V t a)) V ∧
@@ -135,6 +139,7 @@ theorem cubeLocalGood_envLocalExtend (h : EnvLocalRealised lam V t) {a : Environ
   rw [openEdges_envLocalExtend h ha]
   exact envLocalWitness_spec h
 
+/-- The extension of a local datum is measurable in the environment. -/
 theorem measurable_envLocalExtend (V : TriadicCube d) (t : CubeLocalDatum V) :
     Measurable (envLocalExtend (lam := lam) V t) :=
   measurable_pi_lambda _ fun e => by

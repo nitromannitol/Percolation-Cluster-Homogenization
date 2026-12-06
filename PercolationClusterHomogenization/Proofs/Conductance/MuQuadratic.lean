@@ -40,6 +40,8 @@ theorem neg_envCubeMu_indicator_eq_toReal (hd : 0 < d) (V : TriadicCube d) (q : 
   · exact (ENNReal.toReal_ofReal (neg_nonneg.2 (envCubeMu_nonpos hd ha.1 ha.2 q))).symm
   · rfl
 
+/-- The function `-μ` on the partition event and the resolved cubes, and `0` elsewhere, is
+measurable. -/
 theorem measurable_neg_envCubeMu_indicator_real [NeZero d] (V : TriadicCube d) (q : Fin d → ℝ) :
     Measurable fun a : Environment d lam =>
       if PartitionEvent (openEdges a) ∧ PartitionResolved (openEdges a) V then
