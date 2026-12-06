@@ -179,28 +179,30 @@ theorem lintegral_envCubeWeakConvError_le_atOrigin [NeZero d] {P₀ : Probabilit
     exact (measurePreserving_envTranslation h.carried (-V.center)).lintegral_comp
       ((measurable_envCubeWeakConvError hd0 h _ q).ennreal_ofReal)
 
-/-- **Lemma 5.7 of Armstrong and Dario** (display (5.25), every dimension `d ≥ 2`,
-`p > p_c(d)`), for every triadic cube `V` of scale `n`:
-`E[∑_j (|V|⁻¹ ⟨e_j, ∇[u(·, V, q)]_𝒫⟩_V - (ā_{□_n}⁻¹ q)_j)²] ≤ C |q|² (τ_n + 3^{-n/4})`. -/
-theorem exists_lintegral_envCubeMuGradAvg_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (V : TriadicCube d) (q : Fin d → ℝ),
+/-- **Lemma 5.7 of Armstrong and Dario, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_lintegral_envCubeMuGradAvg_sub_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (V : TriadicCube d) (q : Fin d → ℝ),
       ∫⁻ a, ENNReal.ofReal (∑ j : Fin d,
           (envCubeMuGradAvg a V q j - (envCubeAhomInvFinite h V.scale *ᵥ q) j) ^ 2)
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (C * (∑ i, q i ^ 2) *
           (envCubeTau h V.scale + (3 : ℝ) ^ (-(V.scale : ℝ) / 4))) := by
-  have hd : 2 ≤ d := h.two_le
   have hd0 : 0 < d := by omega
   have hl : 0 < (lam : ℝ) := lam.2.1
-  obtain ⟨C₀, hC₀, horig⟩ := exists_lintegral_envCubeMuGradAvg_origin_le h
-  obtain ⟨Cs, hCs, cs, hcs, hstat⟩ := exists_measure_not_envCubeStatGood_le h
+  obtain ⟨C₀, hC₀, horig⟩ := exists_lintegral_envCubeMuGradAvg_origin_le_unif hd hpc
+  obtain ⟨Cs, hCs, cs, hcs, hstat⟩ := exists_measure_not_envCubeStatGood_le_unif hd hpc
   obtain ⟨KB, hKB, hKBk⟩ := exists_exp_neg_rpow_le_inv_pow hcs one_pos (4 * d + 1)
   set K₄ := (lam : ℝ)⁻¹ ^ 2 * coarseGradConstant d ^ 4 with hK₄
   set A : ℝ := 16 * d ^ 3 * K₄ * d with hA
   set C₁ : ℝ := A * (2 * Cs.toReal) * KB with hC₁
   set C₂ : ℝ := A * 3 ^ (32 * d ^ 2) * 3 ^ (2 * d) with hC₂
-  refine ⟨C₀ + C₁ + C₂, by positivity, fun V q => ?_⟩
+  refine ⟨C₀ + C₁ + C₂, by positivity, fun P₀ h hp V q => ?_⟩
+  subst hp
+  have horig := horig P₀ h rfl
+  have hstat := hstat P₀ h rfl
   set n := V.scale with hn
   set P := ∑ i, q i ^ 2 with hP
   set Q := ∑ i, |q i| with hQ
@@ -295,5 +297,21 @@ theorem exists_lintegral_envCubeMuGradAvg_sub_le [NeZero d] {P₀ : ProbabilityM
       _ ≤ (C₀ + C₁ + C₂) * P * τx := by
           have : 0 ≤ (C₀ + C₁) * P * τx := by positivity
           nlinarith
+
+/-- **Lemma 5.7 of Armstrong and Dario** (display (5.25), every dimension `d ≥ 2`,
+`p > p_c(d)`), for every triadic cube `V` of scale `n`:
+`E[∑_j (|V|⁻¹ ⟨e_j, ∇[u(·, V, q)]_𝒫⟩_V - (ā_{□_n}⁻¹ q)_j)²] ≤ C |q|² (τ_n + 3^{-n/4})`. -/
+theorem exists_lintegral_envCubeMuGradAvg_sub_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (V : TriadicCube d) (q : Fin d → ℝ),
+      ∫⁻ a, ENNReal.ofReal (∑ j : Fin d,
+          (envCubeMuGradAvg a V q j - (envCubeAhomInvFinite h V.scale *ᵥ q) j) ^ 2)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * (∑ i, q i ^ 2) *
+          (envCubeTau h V.scale + (3 : ℝ) ^ (-(V.scale : ℝ) / 4))) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_envCubeMuGradAvg_sub_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance

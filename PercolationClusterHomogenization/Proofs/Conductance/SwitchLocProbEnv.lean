@@ -27,6 +27,27 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
+/-- **Localization of the partition at the cap `k`, uniformly**:
+`C` and `c` are chosen before `P₀`. -/
+theorem exists_measure_not_envCubeCapGood_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (V : TriadicCube d) (k : ℕ),
+      ∃ S : Set (Environment d lam), MeasurableSet S ∧
+        (∀ a, a ∉ S → CubeCapGood k V (openEdges a)) ∧
+        environmentLaw d lam P₀ h.carried S ≤ ENNReal.ofReal (C * (2 * 3 ^ (V.scale - k) + 29) ^ d *
+          Real.exp (-c * (3 : ℝ) ^ k)) := by
+  obtain ⟨C, hC, c, hc, hS⟩ := exists_measure_not_cubeCapGood_le hd hpc
+  refine ⟨C, hC, c, hc, fun P₀ h hp V k => ?_⟩
+  subst hp
+  obtain ⟨S, hSm, hSg, hSμ⟩ := hS V k
+  refine ⟨openEdges ⁻¹' S, measurable_openEdges hSm, fun a ha => hSg _ ha, le_trans ?_ hSμ⟩
+  calc environmentLaw d lam P₀ h.carried (openEdges ⁻¹' S)
+      ≤ (environmentLaw d lam P₀ h.carried).map openEdges S :=
+        Measure.le_map_apply measurable_openEdges.aemeasurable _
+    _ = _ := by rw [environmentLaw_map_openEdges h.carried]
+
 /-- **Localization of the partition at the cap `k`** under the environment law (Armstrong and
 Dario, Proposition 4.9). -/
 theorem exists_measure_not_envCubeCapGood_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
@@ -36,21 +57,17 @@ theorem exists_measure_not_envCubeCapGood_le [NeZero d] {P₀ : ProbabilityMeasu
         (∀ a, a ∉ S → CubeCapGood k V (openEdges a)) ∧
         environmentLaw d lam P₀ h.carried S ≤ ENNReal.ofReal (C * (2 * 3 ^ (V.scale - k) + 29) ^ d *
           Real.exp (-c * (3 : ℝ) ^ k)) := by
-  obtain ⟨C, hC, c, hc, hS⟩ := exists_measure_not_cubeCapGood_le h.two_le h.supercritical
-  refine ⟨C, hC, c, hc, fun V k => ?_⟩
-  obtain ⟨S, hSm, hSg, hSμ⟩ := hS V k
-  refine ⟨openEdges ⁻¹' S, measurable_openEdges hSm, fun a ha => hSg _ ha, le_trans ?_ hSμ⟩
-  calc environmentLaw d lam P₀ h.carried (openEdges ⁻¹' S)
-      ≤ (environmentLaw d lam P₀ h.carried).map openEdges S :=
-        Measure.le_map_apply measurable_openEdges.aemeasurable _
-    _ = _ := by rw [environmentLaw_map_openEdges h.carried]
+  obtain ⟨C, hC, c, hc, H⟩ :=
+    exists_measure_not_envCubeCapGood_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, c, hc, H P₀ h rfl⟩
 
-/-- **Display (5.31) of Armstrong and Dario** (every dimension `d ≥ 2`, `p > p_c(d)`). For
-`n ≥ 8d` and `k = ⌊n/(8d)⌋`, the subcube pairing and its local version differ in mean square by at
-most `C G² |q|₁² 3^{-n/4}`. -/
-theorem exists_lintegral_sq_sub_envSwitchLoc_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ V : TriadicCube d, 8 * d ≤ V.scale → ∀ (q : Fin d → ℝ)
+
+/-- **Display (5.31), uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_lintegral_sq_sub_envSwitchLoc_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ V : TriadicCube d, 8 * d ≤ V.scale → ∀ (q : Fin d → ℝ)
       (g : Vertex d → Fin d → ℝ) (G : ℝ), (∀ x i, |g x i| ≤ G) →
       ∫⁻ a, ENNReal.ofReal ((latticeEdgePairing V.toIntegerCube.vertices g
           (fun x => cubeExtend (openEdges a) V (envCubeMuMinimizer a V q) (partitionAnchor
@@ -62,16 +79,16 @@ theorem exists_lintegral_sq_sub_envSwitchLoc_le [NeZero d] {P₀ : ProbabilityMe
               ∑ i, |q i|) a) ^ 2)
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (C * G ^ 2 * (∑ i, |q i|) ^ 2 * (3 : ℝ) ^ (-(V.scale : ℝ) / 4)) := by
-  have hd : 2 ≤ d := h.two_le
   have hd0 : 0 < d := by omega
   have hl : 0 < (lam : ℝ) := lam.2.1
-  obtain ⟨Cp, hCp, c, hc, hS⟩ := exists_measure_not_envCubeCapGood_le h
+  obtain ⟨Cp, hCp, c, hc, hS⟩ := exists_measure_not_envCubeCapGood_le_unif hd hpc
   set B : ℕ := 40 * d ^ 2 with hB
   obtain ⟨KB, hKB, hKBk⟩ := exists_exp_neg_rpow_le_inv_pow hc one_pos B
   set K₄ := coarseGradConstant d ^ 4 with hK₄
   set C₁ : ℝ := 576 * d ^ 3 * (lam : ℝ)⁻¹ ^ 2 * K₄ with hC₁
   set C₂ : ℝ := 16 * d ^ 2 * (lam : ℝ)⁻¹ ^ 2 * K₄ * Cp * 31 ^ d * KB * 3 ^ B with hC₂
-  refine ⟨C₁ + C₂, by positivity, fun V hn q g G hg => ?_⟩
+  refine ⟨C₁ + C₂, by positivity, fun P₀ h hp V hn q g G hg => ?_⟩
+  subst hp
   set n := V.scale with hndef
   set k := n / (8 * d) with hkdef
   set Q := ∑ i, |q i| with hQdef
@@ -80,7 +97,7 @@ theorem exists_lintegral_sq_sub_envSwitchLoc_le [NeZero d] {P₀ : ProbabilityMe
   set M := 2 * d * (lam : ℝ)⁻¹ * coarseGradConstant d ^ 2 * ((3 : ℝ) ^ n) ^ (2 * d - 1) * G *
       Q with hMdef
   have hM0 : 0 ≤ M := by positivity
-  obtain ⟨S, hSm, hSgood, hSμ⟩ := hS V k
+  obtain ⟨S, hSm, hSgood, hSμ⟩ := hS P₀ h rfl V k
   have hk1 : 1 ≤ k := (Nat.le_div_iff_mul_le (by omega)).2 (by omega)
   have h8 : 8 * d * k ≤ n := Nat.mul_div_le n (8 * d)
   have hnk : n < 8 * d * (k + 1) := by
@@ -198,6 +215,27 @@ theorem exists_lintegral_sq_sub_envSwitchLoc_le [NeZero d] {P₀ : ProbabilityMe
         C₂ * G ^ 2 * Q ^ 2 * (3 : ℝ) ^ (-(n : ℝ) / 4) := by ring
   rw [e]
   exact add_le_add hgoodb hbad
+
+/-- **Display (5.31) of Armstrong and Dario** (every dimension `d ≥ 2`, `p > p_c(d)`). For
+`n ≥ 8d` and `k = ⌊n/(8d)⌋`, the subcube pairing and its local version differ in mean square by at
+most `C G² |q|₁² 3^{-n/4}`. -/
+theorem exists_lintegral_sq_sub_envSwitchLoc_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ V : TriadicCube d, 8 * d ≤ V.scale → ∀ (q : Fin d → ℝ)
+      (g : Vertex d → Fin d → ℝ) (G : ℝ), (∀ x i, |g x i| ≤ G) →
+      ∫⁻ a, ENNReal.ofReal ((latticeEdgePairing V.toIntegerCube.vertices g
+          (fun x => cubeExtend (openEdges a) V (envCubeMuMinimizer a V q) (partitionAnchor
+              (openEdges a) x)) /
+            V.latticeVolume -
+          envSwitchLoc (V.scale / (8 * d)) V g q
+            (2 * d * (lam : ℝ)⁻¹ * coarseGradConstant d ^ 2 * ((3 : ℝ) ^ V.scale) ^ (2 * d - 1) *
+                G *
+              ∑ i, |q i|) a) ^ 2)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * G ^ 2 * (∑ i, |q i|) ^ 2 * (3 : ℝ) ^ (-(V.scale : ℝ) / 4)) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_sq_sub_envSwitchLoc_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
 
 
 end Rigidity.Conductance

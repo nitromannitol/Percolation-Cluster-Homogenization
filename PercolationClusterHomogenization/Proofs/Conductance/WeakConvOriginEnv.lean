@@ -88,20 +88,24 @@ theorem integral_envCubeMuGradAvg_origin [NeZero d] {P₀ : ProbabilityMeasure �
   rw [hfun, h5]
   simp [Pi.single_apply]
 
-/-- **The variance of the spatial average on `□_n`** (proof of Lemma 5.7, conclusion, every
-dimension `d ≥ 2`), for `n ≥ 8d`. -/
-theorem exists_variance_envCubeMuGradAvg_origin_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 8 * d ≤ n → ∀ (q : Fin d → ℝ) (j : Fin d),
+/-- **The variance of the spatial average on `□_n`, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_variance_envCubeMuGradAvg_origin_le_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ n : ℕ, 8 * d ≤ n → ∀ (q : Fin d → ℝ) (j : Fin d),
       variance (fun a => envCubeMuGradAvg a ⟨n, 0⟩ q j) (environmentLaw d lam P₀ h.carried) ≤
         C * (∑ i, q i ^ 2) * (envCubeTau h n + (3 : ℝ) ^ (-(n : ℝ) / 4)) := by
-  have hd : 2 ≤ d := h.two_le
   have hd0 : 0 < d := by omega
   have hl : 0 < (lam : ℝ) := lam.2.1
-  obtain ⟨C₃, hC₃, h530⟩ := exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env h
-  obtain ⟨C₄, hC₄, h531⟩ := exists_lintegral_sq_sub_envSwitchLoc_le h
+  obtain ⟨C₃, hC₃, h530⟩ := exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env_unif hd hpc
+  obtain ⟨C₄, hC₄, h531⟩ := exists_lintegral_sq_sub_envSwitchLoc_le_unif hd hpc
   set N : ℝ := (3 : ℝ) ^ d with hN
-  refine ⟨4 * C₃ + (4 * N + 2) * (N * (C₄ * 100 * d)), by positivity, fun n hn q j => ?_⟩
+  refine ⟨4 * C₃ + (4 * N + 2) * (N * (C₄ * 100 * d)), by positivity, fun P₀ h hp n hn q j => ?_⟩
+  subst hp
+  have h530 := h530 P₀ h rfl
+  have h531 := h531 P₀ h rfl
   obtain ⟨l, hjl⟩ := exists_ne_of_two_le hd j
   set μ := environmentLaw d lam P₀ h.carried with hμ
   set g := cubeSolenoidalField n j l with hgdef
@@ -223,19 +227,35 @@ theorem exists_variance_envCubeMuGradAvg_origin_le [NeZero d] {P₀ : Probabilit
   have h38 := mul_le_mul_of_nonneg_left hsum2 (by positivity : (0 : ℝ) ≤ 4 * N + 2)
   linarith
 
-/-- **Display (5.25) for `□_n`** (every dimension `d ≥ 2`), `n ≥ 8d`. -/
-theorem exists_lintegral_envCubeMuGradAvg_origin_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+/-- **The variance of the spatial average on `□_n`** (proof of Lemma 5.7, conclusion, every
+dimension `d ≥ 2`), for `n ≥ 8d`. -/
+theorem exists_variance_envCubeMuGradAvg_origin_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 8 * d ≤ n → ∀ q : Fin d → ℝ,
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 8 * d ≤ n → ∀ (q : Fin d → ℝ) (j : Fin d),
+      variance (fun a => envCubeMuGradAvg a ⟨n, 0⟩ q j) (environmentLaw d lam P₀ h.carried) ≤
+        C * (∑ i, q i ^ 2) * (envCubeTau h n + (3 : ℝ) ^ (-(n : ℝ) / 4)) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_variance_envCubeMuGradAvg_origin_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
+
+/-- **Display (5.25) for `□_n`, uniformly**: `C` is chosen before `P₀`. -/
+theorem exists_lintegral_envCubeMuGradAvg_origin_le_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ n : ℕ, 8 * d ≤ n → ∀ q : Fin d → ℝ,
       ∫⁻ a, ENNReal.ofReal (∑ j : Fin d,
           (envCubeMuGradAvg a ⟨n, 0⟩ q j - (envCubeAhomInvFinite h n *ᵥ q) j) ^ 2)
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (C * (∑ i, q i ^ 2) * (envCubeTau h n + (3 : ℝ) ^ (-(n : ℝ) / 4))) := by
-  have hd : 2 ≤ d := h.two_le
   have hd0 : 0 < d := by omega
   have hl : 0 < (lam : ℝ) := lam.2.1
-  obtain ⟨C, hC, hvar⟩ := exists_variance_envCubeMuGradAvg_origin_le h
-  refine ⟨d * C, by positivity, fun n hn q => ?_⟩
+  obtain ⟨C, hC, hvar⟩ := exists_variance_envCubeMuGradAvg_origin_le_unif hd hpc
+  refine ⟨d * C, by positivity, fun P₀ h hp n hn q => ?_⟩
+  subst hp
+  have hvar := hvar P₀ h rfl
   set μ := environmentLaw d lam P₀ h.carried with hμ
   have hm : ∀ j, Measurable (fun a : Environment d lam => envCubeMuGradAvg a ⟨n, 0⟩ q j) :=
     fun j => measurable_envCubeMuGradAvg hd0 _ q j
@@ -267,5 +287,18 @@ theorem exists_lintegral_envCubeMuGradAvg_origin_le [NeZero d] {P₀ : Probabili
     _ = _ := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
+
+/-- **Display (5.25) for `□_n`** (every dimension `d ≥ 2`), `n ≥ 8d`. -/
+theorem exists_lintegral_envCubeMuGradAvg_origin_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 8 * d ≤ n → ∀ q : Fin d → ℝ,
+      ∫⁻ a, ENNReal.ofReal (∑ j : Fin d,
+          (envCubeMuGradAvg a ⟨n, 0⟩ q j - (envCubeAhomInvFinite h n *ᵥ q) j) ^ 2)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * (∑ i, q i ^ 2) * (envCubeTau h n + (3 : ℝ) ^ (-(n : ℝ) / 4))) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_envCubeMuGradAvg_origin_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance
