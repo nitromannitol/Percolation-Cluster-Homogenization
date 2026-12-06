@@ -25,13 +25,18 @@ In dimension `d ≥ 2`, each edge of `ℤᵈ` is open independently with probabi
 `LatticeProb.Percolation.latticeBondLaw d p`. The range of the bond parameter is specified by
 each Lean declaration. The literature inputs enter as
 explicit hypotheses (see [`PercolationClusterHomogenization/External/`](PercolationClusterHomogenization/External/)).
+
+Where the printed text of AD cannot be formalized as printed, the library proves the corrected reading recorded in
+[ERRATA.md](ERRATA.md): E1, the right side of the energy bound (1.14) of Theorem 1 is `C M²`; E2, the inner product
+`⟨F, G⟩_U` of vector fields carries the factor `1/2` (each edge counted once).
+
 The axiom report for the main results and their ingredients is [`Audit/Axioms.lean`](Audit/Axioms.lean).
 
 ## Numbered results
 
 | AD | Lean declaration | Form |
 | --- | --- | --- |
-| Theorem 1 | `Rigidity.Dirichlet.cubeContinuumHomogenizationError_holds`; `Rigidity.Dirichlet.planarHomogenizationError_holds`; `Rigidity.Dirichlet.cubeHomogenizationError_holds`; `Rigidity.Conductance.envCubeContinuumHomogenizationError_holds` | Every `d ≥ 2` with the continuum homogenized solution of the paper (see [Theorem 1 of Armstrong and Dario with the continuum homogenized solution](#theorem-1-of-armstrong-and-dario-with-the-continuum-homogenized-solution)); `d = 2` for the planar partition and every `d ≥ 2` for the partition into good cubes with the lattice Dirichlet solution as the homogenized solution. The three unit statements cover `𝔭_c(d) < p ≤ 1` and every exponent `p' > 2`. The homogenized matrix is `σ I`. With conductances in `{0} ∪ [λ, 1]` (see [Conductances in {0} ∪ [λ, 1]: Section 6, Lemmas 5.10 and 5.11, Propositions 5.2 and 5.13, and Theorem 1](#conductances-in-0--λ-1-section-6-lemmas-510-and-511-propositions-52-and-513-and-theorem-1)): every `d ≥ 2`, every `λ ∈ (0, 1]`, `𝔭_c(d) < 𝔭 ≤ 1` and `p' > 2`, with the continuum homogenized solution and constants `s, α, C` chosen before the law; `ā = σ I` with `C⁻¹ ≤ σ ≤ C`. |
+| Theorem 1 | `Rigidity.Dirichlet.cubeContinuumHomogenizationError_holds`; `Rigidity.Dirichlet.planarHomogenizationError_holds`; `Rigidity.Dirichlet.cubeHomogenizationError_holds`; `Rigidity.Conductance.envCubeContinuumHomogenizationError_holds`; `Rigidity.Conductance.envCubeHomogenizationError_holds` | The energy bound (1.14) is proved in the corrected form `C M²` of [erratum E1](ERRATA.md#e1-the-energy-bound-114-of-theorem-1). Every `d ≥ 2` with the continuum homogenized solution of the paper (see [Theorem 1 of Armstrong and Dario with the continuum homogenized solution](#theorem-1-of-armstrong-and-dario-with-the-continuum-homogenized-solution)); `d = 2` for the planar partition and every `d ≥ 2` for the partition into good cubes with the lattice Dirichlet solution as the homogenized solution. The three unit statements cover `𝔭_c(d) < p ≤ 1` and every exponent `p' > 2`. The homogenized matrix is `σ I`. With conductances in `{0} ∪ [λ, 1]` (see [Conductances in {0} ∪ [λ, 1]: Section 6, Lemmas 5.10 and 5.11, Propositions 5.2 and 5.13, and Theorem 1](#conductances-in-0--λ-1-section-6-lemmas-510-and-511-propositions-52-and-513-and-theorem-1)): every `d ≥ 2`, every `λ ∈ (0, 1]`, `𝔭_c(d) < 𝔭 ≤ 1` and `p' > 2`, with the continuum homogenized solution (`envCubeContinuumHomogenizationError_holds`) and with the lattice Dirichlet solution (`envCubeHomogenizationError_holds`), and constants `s, α, C` chosen before the law; `ā = σ I` with `C⁻¹ ≤ σ ≤ C`. |
 | Theorem 2 (i), (ii), and (iii), every degree including the fully open law | `Rigidity.Proofs.Regularity.higherOrderRegularity_unitBond_holds` | For a fixed unit-conductance Bernoulli law with `𝔭_c(d) < p ≤ 1`, all three conclusions use one common scale as in the declaration below. |
 | Theorem 2 (i), (ii), and (iii), every degree | `Rigidity.Proofs.Regularity.higherOrderRegularity_holds`, `Rigidity.Proofs.Regularity.ComponentPolynomialRegularityAt` | For `d ≥ 2` and one fixed unit-conductance Bernoulli law with `𝔭_c(d) < p < 1`, the same stretched-exponential random scale and positive approximation exponent work in all degrees. The global comparisons use (1.17) on nonempty origin balls. The local estimate uses one element of the order-`k` growth space on the entire radius interval and has exponent `k+1`. The continuum harmonic polynomials use the coordinate Laplacian. With conductances in `{0} ∪ [λ, 1]`: `Rigidity.Conductance.envHigherOrderRegularity_holds`, for every `d ≥ 2`, `λ ∈ (0, 1]` and `𝔭_c(d) < 𝔭 ≤ 1`, with `s, δ, θ` and `K k` chosen before the law (see [the section on Theorem 2 with conductances](#conductances-in-0--λ-1-lemma-73-the-case-𝔭--1-and-theorem-2)). |
 | Theorem 2 (iii), `k = 0` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZeroTwo_holds`; `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` | `d = 2`; every `d ≥ 2` (the input `LatticeProb.External.ArmstrongDarioOrderZero`); no hypothesis |
@@ -358,8 +363,8 @@ Departures from Armstrong and Dario:
   [Copied code](README.md#copied-code)), and compares the block means with the subcube averages: the boundary
   layer contributes at most `C 3^{m/2}` times the gradient norm, which is at most `C 3^n` times it
   since `n ≥ m/2`.
-- **Normalization.** The gradient sums count each edge once; AD's inner product counts both
-  orientations, which changes only the constant.
+- **Normalization.** The gradient sums count each edge once; AD's inner product as printed at AD18.tex:311
+  counts both orientations, which changes only the constant here (erratum E2, [ERRATA.md](ERRATA.md)).
 - **Affine form.** The averages of `∇u` are compared with `(1 − 3^{−k}) ξ`, the exact average of the
   gradient of `ℓ_ξ` over a subcube, where AD write `ξ`; the difference adds at most `(m − n)|ξ|` to
   the right side.
@@ -827,7 +832,8 @@ Departures from Armstrong and Dario:
 - **Definition 5.1.** The homogenized matrix `ā` is defined by polarization of the limit of
   `E[ν(□_m, ξ)]`, and bounded above and below by (5.1).
 - **Counting convention.** AD write `⟨q, ∇[u]_𝒫⟩` as a sum over ordered pairs; the coarse pairing here
-  counts each lattice edge once, as in the planar modules. The first line of AD (4.19) has a sign
+  counts each lattice edge once, as in the planar modules, and so does the flux pairing `cubeFluxPairing`, which is
+  the corrected inner product of erratum E2 ([ERRATA.md](ERRATA.md)). The first line of AD (4.19) has a sign
   misprint: `μ(U, q) = −(1/2) ⟨∇u, a ∇u⟩_{C_*(U)}/\|U\|`.
 
 ## Lemmas 5.8 and 5.9 and the qualitative part of Proposition 5.2 for d = 2
@@ -1197,12 +1203,14 @@ Departures from Armstrong and Dario:
 - **Triadic mesoscopic cubes.** The cubes are `z + □_k` with `z ∈ 3^k ℤ²` and `k = ⌈m/8⌉`, the triadic subcubes of
   `□_m`, in place of `z + □_n` with `n = ⌈m/4⌉` of Definition 5.12; Lemma 6.2 then averages the triadic tests over all
   translates.
-- **The gradient bound in homogeneous form.** The bound is stated as
-  `|□_m|⁻¹ Σ |∇u_hom|² ≤ C M²`, with `M` the normalized `p'`-norm of the open gradient of `u`, which is what
-  Lemma 6.4 (iii) and the Dirichlet principle give.
 
-Misprint in the source whose meaning is clear: the display (1.14) at AD18.tex:446 (`e.homogbnd`) prints on the right
-side the mean of `|∇u 1_{𝐚≠0}|^p`, which is not homogeneous in `u` while the left side is quadratic.
+Erratum E1 ([ERRATA.md](ERRATA.md#e1-the-energy-bound-114-of-theorem-1)): the display (1.14) at AD18.tex:446
+(`e.homogbnd`) prints on the right side the mean of `|∇u 1_{𝐚≠0}|^{p'}` with coefficient one. As printed it cannot
+hold together with (1.15): applied to `t u` with `t → 0` it forces the homogenized solution to be nearly constant,
+and (1.15) then fails for an affine `u` on the fully open lattice. The bound proved is the corrected
+`|□_m|⁻¹ Σ |∇u_hom|² ≤ C M²`, with `M` the normalized `p'`-norm of the open gradient of `u`, which is what the proof
+of Theorem 1 gives: the datum is controlled by `M` (AD18.tex:4064–4067, Lemma 6.4 (iii) at 4245–4248) and the
+homogenized solution by its datum through the Dirichlet principle (the same bound is used at AD18.tex:5183–5191).
 
 ## Theorem 1 of Armstrong and Dario in every dimension
 
@@ -1264,7 +1272,8 @@ Points of the statement:
   `[−(3^m − 1)/2, (3^m − 1)/2]ᵈ` of the source. Continuity on the closure together with the almost-everywhere
   agreement with `v` pins the boundary values of `u_hom`, so the boundary condition cannot be met by changing `u_hom`
   on the boundary alone.
-- **The energy.** (1.14) is normalized by `3^{dm}`; the source takes the mean over the cube of side `3^m − 1`. The two
+- **The energy.** (1.14), in the corrected form `C M²` of erratum E1, is normalized by `3^{dm}`; the source takes
+  the mean over the cube of side `3^m − 1`. The two
   differ by at most the factor `(3/2)ᵈ`, which is absorbed in `C`.
 - **The error.** The error clause is (1.15) with `|□_m| = 3^{dm}` and the values `u_hom(x)` at the cluster points.
 - **The datum.** The boundary datum of `v` is the lattice datum `cubeDatum` of the discrete proof mollified by a cell
@@ -2495,7 +2504,7 @@ theorems are not. The unit statements above are unchanged.
 | --- | --- |
 | `conductanceValues`, `Environment`, `openEdges`, `openProbability` | the values `{0} ∪ [λ, 1]` for `λ ∈ (0, 1]` (the type of `lam`), the fields `Ω = ({0} ∪ [λ, 1])^{𝔹_d}`, the occupied edges `a(e) > 0` and `𝔭 = P₀[a(e) ≠ 0]` (AD18:254–267). |
 | `conductanceLaw`, `environmentLaw`, `environmentLaw_map_toReal`, `environmentLaw_map_openEdges`, `IsOsBond.comp_openEdges`, `ae_openEdges`, `SourceAssumptions` | `P = P₀^{𝔹_d}` on `Ω` for a law `P₀` on `ℝ` carried by `{0} ∪ [λ, 1]`; its image in `ℝ^{𝔹_d}` is the product, the occupied edges have the Bernoulli bond law of parameter `𝔭`, and bounds `O_s` (`IsOs`) and almost sure statements transfer; the standing assumptions `d ≥ 2`, `P₀` carried, `𝔭 > 𝔭_c(d)`. |
-| `edgeConductance`, `envForm`, `envOperatorAt`, `envFlux` | the coefficient `1_{x∼y} a({x, y})`, `⟨∇u, a∇v⟩_S` with each edge counted once (AD18:320), `−∇·a∇` with the sign of AD18:324, and `⟨p, a∇v⟩_S` with the same normalization. |
+| `edgeConductance`, `envForm`, `envOperatorAt`, `envFlux` | the coefficient `1_{x∼y} a({x, y})`, `⟨∇u, a∇v⟩_S` with each edge counted once (AD18:320), `−∇·a∇` with the sign of AD18:324, and `⟨p, a∇v⟩_S` with the same normalization (erratum E2). |
 | `envClosure`, `envCluster`, `IsSourceCluster`, `envCluster_isSourceCluster`, `eq_envCluster_of_isSourceCluster` | `cl_𝒫(U)` and `C_*(U)`; on the partition event and for lattice-connected `U` the carrier is the printed `C_*(U)` (AD18:1136–1140). |
 | `envHarmonic`, `envMu`, `envNu`, `isLeast_envMu`, `isGreatest_envNu`, `envMu_nonpos`, `envNu_nonneg`, `envNu_le` | `A_*(U)` and `μ(U, q)`, `ν(U, p)` of Definition 4.1 on the closure (AD18:1721–1752); on the partition event the infimum is attained for every finite `U`, the supremum always, and `μ ≤ 0 ≤ ν ≤ d (Σ_i |p_i|)²`. |
 | `envCubeHarmonic`, `envCubeMu`, `envCubeNu`, `envMu_eq_envCubeMu`, `envNu_eq_envCubeNu` | the cube formulas, equal to `μ` and `ν` on resolved cubes on the partition event. |
@@ -2506,8 +2515,13 @@ Conventions:
 - **Domain of Definition 4.1.** `envClosure`, `envCluster`, `envHarmonic`, `envMu` and `envNu` are the
   source's objects on the partition event and for `U` whose clusters `C_*(𝒫(z))` are joined in `cl_𝒫(U)`;
   elsewhere their values are conventions of the library.
-- **Normalization.** The pairings with the constant field count each edge once, as the Dirichlet form of
-  AD18:320; the generic pairing of AD18:311 counts each edge twice.
+- **Normalization (erratum E2, [ERRATA.md](ERRATA.md#e2-the-inner-product-of-vector-fields)).** The pairings with
+  the constant field count each edge once, as the Dirichlet form of AD18:320. AD18:311–313 prints the inner product
+  `⟨F, G⟩_U` as a sum over ordered pairs without the factor `1/2`, which disagrees by a factor `2` with the identity
+  printed at AD18:318–320; the library uses the corrected `⟨F, G⟩_U = (1/2) Σ` over ordered pairs. With the printed
+  flux and the form of line 320, `ν` would be multiplied by `4` and Definition 5.1 would give `4 ā`.
+  [`FluxConvention.lean`](PercolationClusterHomogenization/Proofs/Conductance/FluxConvention.lean) proves that the
+  flux counts each edge once and that the homogenized matrix of the fully open lattice is the identity.
 
 The 101 reports for the declarations of this section are in the two groups "Conductances in
 {0} ∪ [λ, 1]" of [`Audit/Axioms.lean`](Audit/Axioms.lean).
@@ -2549,6 +2563,7 @@ prove part F of the conductance setting except the convergence of the means of `
 | --- | --- |
 | `existsUnique_envAhom`, `envAhom`, `eq_envAhom_iff`, `tendsto_envNuMean` | Definition 5.1 (AD18:2684–2689): there is exactly one positive definite matrix `ā` with `½ p · ā p = lim_n E[ν(□_n, p)]`, for the means of `ν` of Definition 4.1 on the closure of `□_n`; `envAhom` is that matrix. |
 | `envAhom_unitLaw` | at `λ = 1` and `P₀ = 𝔭 δ₁ + (1 − 𝔭) δ₀`, `ā` is the matrix `cubeAhom 𝔭` of the unit statements. |
+| `envFlux_eq_sum_edges`, `cubeNu_allOpen`, `cubeNuLimit_one`, `cubeAhom_one`, `envAhom_unitLaw_one` | the normalization of [erratum E2](ERRATA.md#e2-the-inner-product-of-vector-fields) (`FluxConvention.lean`): the flux counts each edge of `S` once; at the fully open configuration `ν(□_m, ξ) = (1 − 3^{−m}) \|ξ\|² / 2`, attained at the affine function (the cell problem of AD18:1851–1860), so the homogenized matrix of the fully open lattice is `I` in the unit library and in the weighted one at `λ = 1`; with the pairing printed at AD18:311 it would be `4 I`. |
 | `exists_abs_envNuMean_sub_envCubeNuMean_le`, `tendsto_envNuMean_envCubeAhom` | the means of `ν` on the closure and on the cube `□_n` differ by at most `2d |p|₁² C exp(−c 3ⁿ)`, the probability that `□_n` is not resolved, so they have the same limit. |
 | `exists_abs_envCubeNu_sub_envCubeMu_sub_le`, `exists_envCubeMu_le_envCubeNu_sub`, `exists_envCubeMu_le_neg_sum_sq` | Corollary 4.6, (4.29), and Lemma 4.7, (4.30), with conductances on resolved cubes; the lower bound of `−μ` holds with the constant `1/(4d²)` in place of `1/(3^d d)`. |
 | `le_envCubeNu_add_of_resolved`, `exists_le_integral_envCubeNu`, `exists_envCubeAhom_lower_bound` | Lemma 4.7, (4.31), on resolved cubes and in expectation, with constants depending on `λ`, and the lower bound `c |ξ|² ≤ ½ ξ · A ξ` of (5.1) for the matrix of the limits of the cube means. |
@@ -2557,6 +2572,8 @@ The convergence `E[−μ(□_n, q)] → ½ q · ā⁻¹ q` of AD18:2696 (`tendst
 of Section 5 and is not stated. The reports for the declarations of this section are in the two groups
 "Conductances in {0} ∪ [λ, 1]: the comparison of μ and ν, ..." and "Conductances in {0} ∪ [λ, 1]: the homogenized
 matrix of Definition 5.1, ..." of [`Audit/Axioms.lean`](Audit/Axioms.lean).
+The reports for `FluxConvention.lean` are in the group "Conductances in {0} ∪ [λ, 1]: the flux convention and the
+homogenized matrix of the fully open lattice".
 
 ## Conductances in {0} ∪ [λ, 1]: the convergence of the means of μ
 
@@ -2719,9 +2736,11 @@ Departures from Armstrong and Dario:
 - **The partition event.** `PartitionEvent (openEdges a)` and `PartitionResolved (openEdges a) ⟨m, 0⟩` are
   part of the conclusion and hold above an enlarged scale, as in the unit statement.
 - **The discrete form.** The discrete form (the homogenized solution is the lattice Dirichlet solution)
-  is `envCanonicalCubeHomogenizationError_of_inputs`; unlike the continuum form it has no separate
-  statement without hypotheses, but both hypotheses are proved
-  (`envMesoscopicConvergence_of_unif`, `envMinimalScalesUnif_holds`).
+  is `envCubeHomogenizationError_holds` (`DiscreteTheoremOneEnv.lean`), with no hypothesis beyond `d ≥ 2`,
+  `λ ∈ (0, 1]`, `𝔭_c(d) < 𝔭` and `p' > 2`. It is derived from the canonical form
+  `envCanonicalCubeHomogenizationError_holds`, which applies `envCanonicalCubeHomogenizationError_of_inputs` to the
+  proved inputs `envMesoscopicConvergence_of_unif` and `envMinimalScalesUnif_holds` and bounds `σ` uniformly in the
+  law (`exists_envAhom_unif_bounds`).
 - **Constants of `λ`.** The `λ`-dependence enters through the comparison error `4 d √(3^d λ⁻¹ M / \|U\|)`
   of Lemma 5.3, the cap `envCubeRhoCap` of Lemma 5.11, the Caccioppoli and reverse Hölder constants of
   the previous sections, and the factors `λ⁻¹` of the Poincaré inequality on the cluster in Section 6
@@ -2808,7 +2827,7 @@ LaTeX source.
 
 ### Section 1
 
-- Theorem 1 (AD18.tex:428-455): `cubeContinuumHomogenizationError_holds`, `cubeHomogenizationError_holds` (unit); `envCubeContinuumHomogenizationError_holds` (conductances).
+- Theorem 1 (AD18.tex:428-455): `cubeContinuumHomogenizationError_holds`, `cubeHomogenizationError_holds` (unit); `envCubeContinuumHomogenizationError_holds`, `envCubeHomogenizationError_holds` (conductances; the continuum and the lattice homogenized solution).
 - Theorem 2 (AD18.tex:469-500): `higherOrderRegularity_unitBond_holds` (unit); `envHigherOrderRegularity_holds` (conductances).
 - Remark 1.1 (AD18.tex:529-562): not needed in the chains: its only formalised statement, (1.22), is `GeneralDim.correctorOscSublinear_holds` (unit), which no declaration of the Theorem 2 chains uses (the remark is a complement to Theorem 2 (ii), CORRESPONDENCE row Remark 1.1, (1.22)); (1.20), (1.21) are not formalised; conductances: not needed, not part of `envHigherOrderRegularity_holds`.
 - (1.1) (AD18.tex:197): `IsHarmonicInBall` (unit); `IsEnvHarmonicInBall`, `envOperatorAt` (conductances).
@@ -2821,7 +2840,7 @@ LaTeX source.
 - (1.10) (AD18.tex:372): `OsBound.const_mul` and the exponent comparison inside `osBound_of_triadic_tail` (unit; `OsBound.mono_ae` is not consumed); `IsOs.mono_exponent`, `IsOs.exists_max` (conductances).
 - (1.7) (AD18.tex:357) is cited nowhere outside its own text, and (1.2), (1.11) likewise; not listed.
 - (1.12) (AD18.tex:414): `TriadicCube.parent` (predecessor of a triadic cube), both settings (conductance-free).
-- (1.13) (AD18.tex:443), (1.14) (AD18.tex:446), (1.15) (AD18.tex:450): inside Theorem 1; supplied by the conclusion of `cubeContinuumHomogenizationError_holds` (unit) and `envCubeContinuumHomogenizationError_holds` (conductances), with the forms recorded in CORRESPONDENCE (the (1.14) misprint, normalisation by `3^{dm}`).
+- (1.13) (AD18.tex:443), (1.14) (AD18.tex:446), (1.15) (AD18.tex:450): inside Theorem 1; supplied by the conclusion of `cubeContinuumHomogenizationError_holds` (unit) and `envCubeContinuumHomogenizationError_holds` (conductances), with the forms recorded in CORRESPONDENCE (erratum E1 for (1.14), normalisation by `3^{dm}`).
 - (1.16) (AD18.tex:473): `higherOrderRegularity_unitBond_holds` (`X` is `O_s(C)`); `envHigherOrderRegularity_holds` (constants `s, δ, θ` chosen before the law).
 - (1.18) (AD18.tex:512): `higherOrderRegularity_unitBond_holds` (conclusion (ii) of Theorem 2, the corrected planes); the standalone forms `correctorSublinearL2At_holds`, `GeneralDim.correctorSublinearL2Ae_holds` are not consumed by the chain (not needed); conductances: `envHigherOrderRegularity_holds` (ii).
 - (1.19) (AD18.tex:522): `higherOrderRegularity_unitBond_holds` conclusion (iii), cited at AD18.tex:5655 only inside Appendix A; conductances: `envHigherOrderRegularity_holds`.
