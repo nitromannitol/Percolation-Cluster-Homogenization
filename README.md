@@ -12,7 +12,8 @@ A Lean 4 formalization of results of the paper
 
 On large scales, harmonic functions on the infinite percolation cluster are close to solutions of a constant-coefficient equation, with an algebraic rate.
 Lean proves the Dirichlet comparison in Theorem 1 with the continuum homogenized solution of the paper, and also a discrete version with the homogenized problem posed on the lattice.
-It proves all three parts of Theorem 2 for unit-conductance Bernoulli percolation, with a single random scale that works in every degree.
+It proves all three parts of Theorem 2, with a single random scale that works in every degree.
+Both theorems are proved for unit-conductance Bernoulli percolation and for the paper's conductances in `{0} ∪ [λ, 1]`.
 The numbering is that of arXiv v2.
 
 ## The paper
@@ -61,6 +62,9 @@ correctors satisfy `‖χ_q‖_{L̲²(𝒞_∞ ∩ B_r)} ≤ C |q| r^{1−δ}` (
 | Theorem 1, every `d ≥ 2`, every `p' > 2`, with the continuum homogenized solution | `Rigidity.Dirichlet.cubeContinuumHomogenizationError_holds` |
 | Theorem 1, every `d ≥ 2`, every `p' > 2`, with the lattice homogenized solution | `Rigidity.Dirichlet.cubeHomogenizationError_holds` |
 | Theorem 2 (i), (ii), and (iii), every degree for a fixed law with `𝔭_c(d) < p ≤ 1` | `Rigidity.Proofs.Regularity.higherOrderRegularity_unitBond_holds` |
+| Theorem 1 with conductances in `{0} ∪ [λ, 1]`, every `d ≥ 2`, `0 < λ ≤ 1`, `𝔭_c(d) < 𝔭 ≤ 1`, `p' > 2`, with the continuum homogenized solution | `Rigidity.Conductance.envCubeContinuumHomogenizationError_holds` |
+| Theorem 1 with conductances in `{0} ∪ [λ, 1]`, every `d ≥ 2`, `0 < λ ≤ 1`, `𝔭_c(d) < 𝔭 ≤ 1`, `p' > 2`, with the lattice homogenized solution | `Rigidity.Conductance.envCubeHomogenizationError_holds` |
+| Theorem 2 (i), (ii), and (iii) with conductances in `{0} ∪ [λ, 1]`, every degree, every `d ≥ 2`, `0 < λ ≤ 1`, `𝔭_c(d) < 𝔭 ≤ 1` | `Rigidity.Conductance.envHigherOrderRegularity_holds` |
 | Theorem 2 (iii), `k = 0`, and `dim 𝒜₀ = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` |
 | Theorem 2 (iii), `k = 1` | `Rigidity.Proofs.Regularity.armstrongDarioOrderOneOrigin_holds` |
 | Theorem 2 (ii), `k = 1`, in the form (1.18) | `Rigidity.Proofs.Regularity.correctorSublinearL2At_holds` |
