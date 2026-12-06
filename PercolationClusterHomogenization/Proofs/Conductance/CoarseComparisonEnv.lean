@@ -9,10 +9,12 @@ The weighted version of `Proofs/Regularity/GeneralCoarseComparison.lean` (Armstr
 of Lemma 7.1, Step 3) for conductances in `{0} ∪ [λ, 1]`: for `u` harmonic for `∇·a∇` on the
 infinite cluster `C` of the open edges of the environment `a`, with the harmonicity stated as
 `envLaplacian a (extend C u) x = 0` as in `GradNormBoundEnv.lean`,
-`|□_j|^{-1/2} ‖u - [u]_𝒫‖_{L²(C_*(□_j))} ≤ K 3^{-j} inf_c |□_{j+3}|^{-1/2} ‖u - c‖_{L²(C_*(□_{j+3}))}`.
+`|□_j|^{-1/2} ‖u - [u]_𝒫‖_{L²(C_*(□_j))}
+  ≤ K 3^{-j} inf_c |□_{j+3}|^{-1/2} ‖u - c‖_{L²(C_*(□_{j+3}))}`.
 
 The steps that do not involve the conductances are the unit ones at `ω = openEdges a` and are used
-as they are: Lemma 3.2 for the partition into good cubes (`partition_sum_abs_sub_coarseAnchor_rpow_le`),
+as they are: Lemma 3.2 for the partition into good cubes
+(`partition_sum_abs_sub_coarseAnchor_rpow_le`),
 the Hölder step (`holder_meyers_bound_of_factor`), the moments of the reach scales
 (`sum_reachScale_rpow_le_of_reach`), the scales of the partition cubes
 (`cubePartitionSizeScale_holds`), and the Meyers estimate, which is stated for the energy
