@@ -2849,7 +2849,7 @@ groups = {
          'Rigidity.Conductance.exists_envCube_harmonic_lifts',
          'Rigidity.Conductance.envForm_le_card_mul_of_lipschitz_datum',
          'Rigidity.Conductance.envForm_le_of_lipschitz_datum',
-         'Rigidity.Conductance.sum_clusterGradSq_eq_restricted_cubeForm'',
+         'Rigidity.Conductance.sum_clusterGradSq_eq_restricted_cubeForm_env',
          'Rigidity.Conductance.avg_augmented_envDirichlet_energy_le',
          'Rigidity.Conductance.le_of_enl_subset_enl',
          'Rigidity.Conductance.exists_cubeGradNorm_le_of_dirichletMeyersBoxes_env',

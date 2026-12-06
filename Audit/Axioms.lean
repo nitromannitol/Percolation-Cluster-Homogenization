@@ -3178,7 +3178,7 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.exists_envCube_harmonic_lifts
 #print axioms Rigidity.Conductance.envForm_le_card_mul_of_lipschitz_datum
 #print axioms Rigidity.Conductance.envForm_le_of_lipschitz_datum
-#print axioms Rigidity.Conductance.sum_clusterGradSq_eq_restricted_cubeForm'
+#print axioms Rigidity.Conductance.sum_clusterGradSq_eq_restricted_cubeForm_env
 #print axioms Rigidity.Conductance.avg_augmented_envDirichlet_energy_le
 #print axioms Rigidity.Conductance.le_of_enl_subset_enl
 #print axioms Rigidity.Conductance.exists_cubeGradNorm_le_of_dirichletMeyersBoxes_env

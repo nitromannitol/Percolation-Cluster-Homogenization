@@ -30,7 +30,7 @@ variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
 /-- The sum of the gradient squares of a function over the crossing cluster is the unit Dirichlet
 form of its restriction. -/
-theorem sum_clusterGradSq_eq_restricted_cubeForm' {a : Environment d lam} (U : TriadicCube d)
+theorem sum_clusterGradSq_eq_restricted_cubeForm_env {a : Environment d lam} (U : TriadicCube d)
     (v : Vertex d → ℝ) :
     let D := crossingClusterVertices (openEdges a) U
     ∑ x ∈ D, clusterGradSq (openEdges a) D v x =
@@ -76,7 +76,7 @@ theorem avg_augmented_envDirichlet_energy_le {a : Environment d lam} (m : ℕ) (
       have he' : (∑ x ∈ B.filter (· ∈ D), clusterGradSq (openEdges a) D u x) =
           ∑ x ∈ B, clusterEnergy (openEdges a) D u x := by rw [sum_filter]; rfl
       rwa [he, eq_comm] at he']
-    rw [sum_clusterGradSq_eq_restricted_cubeForm' (a := a) U u]
+    rw [sum_clusterGradSq_eq_restricted_cubeForm_env (a := a) U u]
     refine ((cubeForm_le_inv_lam_mul_envForm a U _).trans
       (mul_le_mul_of_nonneg_left
         (envForm_le_card_mul_of_lipschitz_datum m u f hu huf hf) (inv_nonneg.2 hl.le))).trans ?_
