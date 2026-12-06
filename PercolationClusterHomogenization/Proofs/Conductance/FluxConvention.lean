@@ -9,7 +9,8 @@ This file pins the normalization of the flux pairing of Armstrong and Dario unde
 convention (erratum E2): `⟨F, G⟩_U = (1/2) Σ` over ordered pairs, that is, each edge once
 (AD18.tex:311–320, consistent with 1798–1805, 1851–1860 and 2684–2694). The library's
 `envFlux` and `cubeFluxPairing` use this convention. With it the fully open lattice has `ā = I`
-(the literal convention at line 311, without the factor `1/2`, would give `4 I`).
+(the flux pairing of line 311, without the factor `1/2`, with the Dirichlet form of line 320
+would give `4 I`).
 
 * `envFlux_eq_sum_edges`: the weighted flux counts every edge of `S` once.
 * `cubeNu_allOpen`: the exact value of `ν(□_m, ξ)` at the fully open configuration.
@@ -418,8 +419,9 @@ theorem cubeNuLimit_one (ξ : Fin d → ℝ) : cubeNuLimit (d := d) 1 ξ = (∑ 
   exact h.limUnder_eq
 
 /-- **The homogenized matrix at the fully open lattice is the identity** (AD18.tex:2684–2694 and
-1851–1860, with the corrected flux convention of AD18.tex:311–320: with the literal convention,
-without the factor `1/2` in the pairing, the matrix would be `4 I`). -/
+1851–1860, with the corrected flux convention of AD18.tex:311–320: with the flux pairing of
+line 311, without the factor `1/2`, and the Dirichlet form of line 320, the matrix would be
+`4 I`). -/
 theorem cubeAhom_one : cubeAhom (d := d) (1 : unitInterval) = 1 := by
   ext i j
   simp only [cubeAhom, cubeNuLimit_one]

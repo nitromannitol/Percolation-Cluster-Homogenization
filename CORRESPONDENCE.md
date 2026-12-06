@@ -2322,8 +2322,8 @@ Departures from Armstrong and Dario
   scale below `n`.
 - **Other conventions for these estimates.** Lemma 4.11 uses `n < m` so that
   the trim is nonempty, as in Proposition 4.10. The linear pairing counts each
-  edge once. Taking the Lean slope to be twice the paper's slope matches the
-  ordered-pair convention and changes only the uniform constants in the estimates.
+  edge once, which is the paper's pairing under
+  [erratum E2](ERRATA.md#e2-the-inner-product-of-vector-fields).
 
 - **Localization of the energy quantities.** The comparison of `μ` and its local version
   in Proposition 4.10 is proved in expectation. The local version agrees with `μ` exactly off a small
@@ -2563,7 +2563,7 @@ prove part F of the conductance setting except the convergence of the means of `
 | --- | --- |
 | `existsUnique_envAhom`, `envAhom`, `eq_envAhom_iff`, `tendsto_envNuMean` | Definition 5.1 (AD18:2684–2689): there is exactly one positive definite matrix `ā` with `½ p · ā p = lim_n E[ν(□_n, p)]`, for the means of `ν` of Definition 4.1 on the closure of `□_n`; `envAhom` is that matrix. |
 | `envAhom_unitLaw` | at `λ = 1` and `P₀ = 𝔭 δ₁ + (1 − 𝔭) δ₀`, `ā` is the matrix `cubeAhom 𝔭` of the unit statements. |
-| `envFlux_eq_sum_edges`, `cubeNu_allOpen`, `cubeNuLimit_one`, `cubeAhom_one`, `envAhom_unitLaw_one` | the normalization of [erratum E2](ERRATA.md#e2-the-inner-product-of-vector-fields) (`FluxConvention.lean`): the flux counts each edge of `S` once; at the fully open configuration `ν(□_m, ξ) = (1 − 3^{−m}) \|ξ\|² / 2`, attained at the affine function (the cell problem of AD18:1851–1860), so the homogenized matrix of the fully open lattice is `I` in the unit library and in the weighted one at `λ = 1`; with the pairing printed at AD18:311 it would be `4 I`. |
+| `envFlux_eq_sum_edges`, `cubeNu_allOpen`, `cubeNuLimit_one`, `cubeAhom_one`, `envAhom_unitLaw_one` | the normalization of [erratum E2](ERRATA.md#e2-the-inner-product-of-vector-fields) (`FluxConvention.lean`): the flux counts each edge of `S` once; at the fully open configuration `ν(□_m, ξ) = (1 − 3^{−m}) \|ξ\|² / 2`, attained at the affine function (the cell problem of AD18:1851–1860), so the homogenized matrix of the fully open lattice is `I` in the unit library and in the weighted one at `λ = 1`; with the flux pairing printed at AD18:311 and the Dirichlet form of AD18:320 it would be `4 I`. |
 | `exists_abs_envNuMean_sub_envCubeNuMean_le`, `tendsto_envNuMean_envCubeAhom` | the means of `ν` on the closure and on the cube `□_n` differ by at most `2d |p|₁² C exp(−c 3ⁿ)`, the probability that `□_n` is not resolved, so they have the same limit. |
 | `exists_abs_envCubeNu_sub_envCubeMu_sub_le`, `exists_envCubeMu_le_envCubeNu_sub`, `exists_envCubeMu_le_neg_sum_sq` | Corollary 4.6, (4.29), and Lemma 4.7, (4.30), with conductances on resolved cubes; the lower bound of `−μ` holds with the constant `1/(4d²)` in place of `1/(3^d d)`. |
 | `le_envCubeNu_add_of_resolved`, `exists_le_integral_envCubeNu`, `exists_envCubeAhom_lower_bound` | Lemma 4.7, (4.31), on resolved cubes and in expectation, with constants depending on `λ`, and the lower bound `c |ξ|² ≤ ½ ξ · A ξ` of (5.1) for the matrix of the limits of the cube means. |
