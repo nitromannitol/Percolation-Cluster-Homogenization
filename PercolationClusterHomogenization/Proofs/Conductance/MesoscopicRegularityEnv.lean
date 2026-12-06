@@ -126,14 +126,14 @@ theorem exists_envMesoscopicContinuumPolynomialDecay_of_power_inputs [NeZero d]
     (fun hv hvt => hEmono hv hvt) (fun _ _ ht htR => hmain _ ht htR) hr hrR
 
 /-- **Armstrong–Dario, Lemma 7.3, for all degrees, with conductances in `{0} ∪ [λ, 1]`**, for a
-strictly supercritical open edge law with `𝔭 < 1`: above one random scale `𝒳 ≤ O_s(Θ)` the cluster
+strictly supercritical open edge law with `𝔭 ≤ 1`: above one random scale `𝒳 ≤ O_s(Θ)` the cluster
 excess over the continuum harmonic polynomials decays at every degree `k`, for functions
 `a`-harmonic on `C ∩ B_R`. The exponents `s, α`, the constant `Θ` and the constants `K k` are chosen
 before the law `P₀`; the scale is for the law of the environment. This is the input
 `EnvMesoscopicContinuumPolynomialDecayAt` of `envHigherOrderRegularity_of_inputs`. -/
 theorem envMesoscopicContinuumPolynomialDecay_holds [NeZero d] (hd : 2 ≤ d)
     (lam : Set.Ioc (0 : ℝ) 1) {prob : unitInterval}
-    (hpc : criticalProbability d < (prob : ℝ)) (hp1 : (prob : ℝ) < 1) :
+    (hpc : criticalProbability d < (prob : ℝ)) (hp1 : (prob : ℝ) ≤ 1) :
     ∃ s α Θ : ℝ, 0 < s ∧ 0 < α ∧ 0 < Θ ∧ ∃ K : ℕ → ℝ, (∀ k, 0 < K k) ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀), openProbability P₀ = prob →
       ∃ X : Environment d lam → ℝ, Measurable X ∧ (∀ a, 1 ≤ X a) ∧
