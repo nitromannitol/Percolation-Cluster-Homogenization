@@ -259,6 +259,13 @@ import PercolationClusterHomogenization.Proofs.Conductance.MesoscopicNewtonEnv
 import PercolationClusterHomogenization.Proofs.Conductance.MesoscopicRegularityEnv
 import PercolationClusterHomogenization.Proofs.Conductance.TheoremTwoHoldsEnv
 import PercolationClusterHomogenization.Proofs.Conductance.FluxConvention
+import PercolationClusterHomogenization.Proofs.Partition.SourcePartition
+import PercolationClusterHomogenization.Proofs.Partition.SourcePartitionBridge
+import PercolationClusterHomogenization.Proofs.Partition.SourcePartitionMeasurability
+import PercolationClusterHomogenization.Proofs.Partition.SourcePartitionScale
+import PercolationClusterHomogenization.Proofs.Conductance.SourcePartitionNu
+import PercolationClusterHomogenization.Proofs.Conductance.SourcePartitionNuMeasurable
+import PercolationClusterHomogenization.Proofs.Conductance.SourcePartitionAhom
 
 /-!
 # Axiom report
@@ -3304,3 +3311,55 @@ report lists only `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms Rigidity.Conductance.cubeNuLimit_one
 #print axioms Rigidity.Conductance.cubeAhom_one
 #print axioms Rigidity.Conductance.envAhom_unitLaw_one
+
+-- The partition of Armstrong and Dario with good cubes from side three, and the bridge to the library's partition
+#print axioms Rigidity.Percolation.TriadicCube.sourceWellConnectedCubes
+#print axioms Rigidity.Percolation.TriadicCube.sourceGoodCubes
+#print axioms Rigidity.Percolation.IsSourceStoppingAt
+#print axioms Rigidity.Percolation.IsSourceCellAt
+#print axioms Rigidity.Percolation.sourcePartitionCube
+#print axioms Rigidity.Percolation.sourcePartitionClosure
+#print axioms Rigidity.Percolation.sourceClusterVertices
+#print axioms Rigidity.Percolation.TriadicCube.goodCubes_subset_sourceGoodCubes
+#print axioms Rigidity.Percolation.isSourceCellAt_sourcePartitionCube
+#print axioms Rigidity.Percolation.TriadicCube.mem_crossingCluster_of_reachable
+#print axioms Rigidity.Percolation.TriadicCube.reachable_openIn_crossingCluster
+#print axioms Rigidity.Percolation.TriadicCube.crossingCluster_eq_vertices_of_eq_zero
+#print axioms Rigidity.Percolation.sourcePartition_resolved
+#print axioms Rigidity.Percolation.IsSourceCellAt.unique
+#print axioms Rigidity.Percolation.sourcePartitionCube_eq_of_isSourceCellAt
+#print axioms Rigidity.Percolation.sourcePartitionCube_eq_of_not_exists
+#print axioms Rigidity.Percolation.TriadicCube.measurableSet_mem_sourceGoodCubes
+#print axioms Rigidity.Percolation.TriadicCube.measurableSet_mem_stableGood_sourceGoodCubes
+#print axioms Rigidity.Percolation.measurableSet_isSourceStoppingAt
+#print axioms Rigidity.Percolation.measurableSet_isSourceCellAt
+#print axioms Rigidity.Percolation.measurableSet_sourcePartitionCube_eq
+#print axioms Rigidity.Percolation.measurable_sourcePartitionCube_scale
+#print axioms Rigidity.Percolation.measurable_three_pow_sourcePartitionCube_scale
+#print axioms Rigidity.Percolation.sourcePartitionClosure_cluster_eq_iUnion
+#print axioms Rigidity.Percolation.measurableSet_sourcePartitionClosure_cluster_eq
+#print axioms Rigidity.Percolation.sourcePartition_estimates
+#print axioms Rigidity.Percolation.sourcePartitionCube_eq_of_mem
+#print axioms Rigidity.Percolation.exists_sourcePartition_bridge
+#print axioms Rigidity.Conductance.sourceHarmonic
+#print axioms Rigidity.Conductance.sourceNu
+#print axioms Rigidity.Conductance.sourceNuMean
+#print axioms Rigidity.Conductance.IsSourceAhom
+#print axioms Rigidity.Conductance.sourceNuObjective
+#print axioms Rigidity.Conductance.exists_sourceNu_max
+#print axioms Rigidity.Conductance.isGreatest_sourceNu
+#print axioms Rigidity.Conductance.exists_sourceNu_maximizer
+#print axioms Rigidity.Conductance.sourceNu_nonneg
+#print axioms Rigidity.Conductance.sourceNu_le
+#print axioms Rigidity.Conductance.sourceNu_eq_iInf_iSup
+#print axioms Rigidity.Conductance.measurable_sourceNu
+#print axioms Rigidity.Conductance.integrable_sourceNu
+#print axioms Rigidity.Conductance.integrable_sourceNu_cube
+#print axioms Rigidity.Conductance.sourceNu_eq_envCubeNu
+#print axioms Rigidity.Conductance.sourceNu_eq_envNu_of_resolved
+#print axioms Rigidity.Conductance.exists_sourceNu_bridge
+#print axioms Rigidity.Conductance.exists_abs_sourceNuMean_sub_envNuMean_le
+#print axioms Rigidity.Conductance.tendsto_sourceNuMean_sub_envNuMean
+#print axioms Rigidity.Conductance.tendsto_sourceNuMean
+#print axioms Rigidity.Conductance.isSourceAhom_iff
+#print axioms Rigidity.Conductance.isSourceAhom_unitLaw_iff
