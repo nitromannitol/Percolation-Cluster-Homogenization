@@ -50,6 +50,7 @@ sums of the Dirichlet form and of the operator; the factor `1_{x ∼ y}` is the 
 noncomputable def edgeConductance (a : Environment d lam) (x y : Vertex d) : ℝ :=
   if h : (nearestNeighborGraph d).Adj x y then (a (bondOfAdjacent h) : ℝ) else 0
 
+/-- The edge conductance is symmetric. -/
 theorem edgeConductance_symm (a : Environment d lam) (x y : Vertex d) :
     edgeConductance a x y = edgeConductance a y x := by
   classical
@@ -59,6 +60,7 @@ theorem edgeConductance_symm (a : Environment d lam) (x y : Vertex d) :
   · rw [dif_neg h, dif_neg fun h' => h h'.symm]
 
 open scoped Classical in
+/-- The edge conductance vanishes unless the vertices are adjacent in the open graph. -/
 theorem edgeConductance_eq_ite_openGraph (a : Environment d lam) (x y : Vertex d) :
     edgeConductance a x y =
       if (openGraph (openEdges a)).Adj x y then edgeConductance a x y else 0 := by
@@ -72,6 +74,7 @@ theorem edgeConductance_eq_ite_openGraph (a : Environment d lam) (x y : Vertex d
       exact ho ⟨h, decide_eq_true hpos⟩
     · rw [dif_neg h]
 
+/-- The conductance of an open edge is at least `λ`. -/
 theorem lam_le_edgeConductance (a : Environment d lam) {x y : Vertex d}
     (h : (openGraph (openEdges a)).Adj x y) : (lam : ℝ) ≤ edgeConductance a x y := by
   classical
@@ -81,6 +84,7 @@ theorem lam_le_edgeConductance (a : Environment d lam) {x y : Vertex d}
   exact (mem_Icc_of_mem_conductanceValues_of_pos (a (bondOfAdjacent hadj)).2
     (of_decide_eq_true ho)).1
 
+/-- The edge conductance lies in `[0, 1]`. -/
 theorem edgeConductance_mem_Icc (a : Environment d lam) (x y : Vertex d) :
     edgeConductance a x y ∈ Set.Icc 0 1 := by
   classical
@@ -113,6 +117,7 @@ noncomputable def envForm (a : Environment d lam) (S : Finset (Vertex d)) :
     (LinearMap.mul ℝ ℝ).compl₁₂ (finiteClusterEval S x.1 - finiteClusterEval S y.1)
       (finiteClusterEval S x.1 - finiteClusterEval S y.1)
 
+/-- The explicit formula for the weighted Dirichlet form. -/
 theorem envForm_apply (a : Environment d lam) (S : Finset (Vertex d))
     (u v : FiniteClusterFun S) :
     envForm a S u v =
@@ -124,6 +129,7 @@ theorem envForm_apply (a : Environment d lam) (S : Finset (Vertex d))
     finiteClusterEval_coe]
   ring
 
+/-- The weighted Dirichlet form is symmetric. -/
 theorem envForm_symm (a : Environment d lam) (S : Finset (Vertex d)) (u v : FiniteClusterFun S) :
     envForm a S u v = envForm a S v u := by
   rw [envForm_apply, envForm_apply]
@@ -131,6 +137,7 @@ theorem envForm_symm (a : Environment d lam) (S : Finset (Vertex d)) (u v : Fini
   refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
   ring
 
+/-- The weighted Dirichlet form is nonnegative on the diagonal. -/
 theorem envForm_self_nonneg (a : Environment d lam) (S : Finset (Vertex d))
     (u : FiniteClusterFun S) : 0 ≤ envForm a S u u := by
   rw [envForm_apply]
@@ -147,6 +154,7 @@ noncomputable def envOperatorAt (a : Environment d lam) (S : Finset (Vertex d)) 
     Module.Dual ℝ (FiniteClusterFun S) :=
   ∑ y : ↥S, edgeConductance a x.1 y.1 • (finiteClusterEval S x.1 - finiteClusterEval S y.1)
 
+/-- The explicit formula for the weighted operator at a vertex. -/
 theorem envOperatorAt_apply (a : Environment d lam) (S : Finset (Vertex d)) (x : ↥S)
     (u : FiniteClusterFun S) :
     envOperatorAt a S x u = ∑ y : ↥S, edgeConductance a x.1 y.1 * (u x - u y) := by
@@ -162,6 +170,7 @@ noncomputable def envFlux (a : Environment d lam) (S : Finset (Vertex d)) (p : F
     ((∑ i, p i * ((x.1 i : ℝ) - y.1 i)) * edgeConductance a x.1 y.1) •
       (finiteClusterEval S x.1 - finiteClusterEval S y.1)
 
+/-- The explicit formula for the flux of a slope. -/
 theorem envFlux_apply (a : Environment d lam) (S : Finset (Vertex d)) (p : Fin d → ℝ)
     (v : FiniteClusterFun S) :
     envFlux a S p v = (1 / 2 : ℝ) * ∑ x : ↥S, ∑ y : ↥S,

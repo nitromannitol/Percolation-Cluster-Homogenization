@@ -12,9 +12,9 @@ the closure `cl_𝒫(U)` (`envClosure`), the cluster `C_*(U)` (`envCluster`), th
 on the partition event and for `U` whose clusters `C_*(𝒫(z))`, `z ∈ U`, are joined in `cl_𝒫(U)`
 (in particular a lattice-connected `U`); there `envCluster` is the source's `C_*(U)`
 (`envCluster_isSourceCluster`, `eq_envCluster_of_isSourceCluster`). On the partition event the
-infimum defining `μ` is attained for every finite `U`, since the anchors at the two ends of a lattice
-edge of `cl_𝒫(U)` are joined inside the union of their partition cubes (Corollary 2.10); the
-supremum defining `ν` is attained for every environment and every finite `U` (`isLeast_envMu`,
+infimum defining `μ` is attained for every finite `U`, since the anchors at the two ends of a
+lattice edge of `cl_𝒫(U)` are joined inside the union of their partition cubes (Corollary 2.10);
+the supremum defining `ν` is attained for every environment and every finite `U` (`isLeast_envMu`,
 `isGreatest_envNu`). Then `μ ≤ 0 ≤ ν` and `ν(U, p) ≤ d (Σ_i |p_i|)²`.
 -/
 
@@ -70,6 +70,7 @@ theorem reachable_openIn_of_joinedWithin {ω : Configuration d} {S : Set (Vertex
     exact (SimpleGraph.Adj.reachable (G := openIn ω S) ⟨huv, hu, hv⟩).trans
       (ih fun z hz => hW z (List.mem_cons_of_mem _ hz))
 
+/-- On the partition event the cluster of `U` is a source cluster. -/
 theorem envCluster_isSourceCluster (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : Finset (Vertex d)}
     (hU : LatticeConnected (↑U : Set (Vertex d))) :
@@ -89,6 +90,7 @@ theorem envCluster_isSourceCluster (hd : 0 < d) {a : Environment d lam}
     exact Finset.mem_coe.2 ((mem_partitionClosureClusterVertices hP).2
       (mem_setCluster_of_adj hx' hxy))
 
+/-- On the partition event a source cluster of `U` is the cluster of `U`. -/
 theorem eq_envCluster_of_isSourceCluster {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : Finset (Vertex d)} {C : Set (Vertex d)}
     (hC : IsSourceCluster (openEdges a) U C) : C = ↑(envCluster a U) := by
@@ -297,6 +299,7 @@ theorem exists_envNu_max (a : Environment d lam) (U : Finset (Vertex d)) (p : Fi
   refine div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg _)
   linarith [(hmin w.1 w.2).2]
 
+/-- On the partition event `μ` is the least value of its objective. -/
 theorem isLeast_envMu (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) (U : Finset (Vertex d)) (q : Fin d → ℝ) :
     IsLeast (Set.range (envMuObjective a U q)) (envMu a U q) := by
@@ -306,6 +309,7 @@ theorem isLeast_envMu (hd : 0 < d) {a : Environment d lam}
   rw [heq]
   exact ⟨⟨u, rfl⟩, by rintro _ ⟨w, rfl⟩; exact hle w⟩
 
+/-- `ν` is the greatest value of its objective. -/
 theorem isGreatest_envNu (a : Environment d lam) (U : Finset (Vertex d)) (p : Fin d → ℝ) :
     IsGreatest (Set.range (envNuObjective a U p)) (envNu a U p) := by
   obtain ⟨v, -, hle⟩ := exists_envNu_max a U p
@@ -314,6 +318,7 @@ theorem isGreatest_envNu (a : Environment d lam) (U : Finset (Vertex d)) (p : Fi
   rw [heq]
   exact ⟨⟨v, rfl⟩, by rintro _ ⟨w, rfl⟩; exact hle w⟩
 
+/-- On the partition event the infimum defining `μ` is attained by a harmonic function. -/
 theorem exists_envMu_minimizer (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) (U : Finset (Vertex d)) (q : Fin d → ℝ) :
     ∃ u : envHarmonic a U,
@@ -324,6 +329,7 @@ theorem exists_envMu_minimizer (hd : 0 < d) {a : Environment d lam}
   exact ⟨u, hvar,
     le_antisymm (ciInf_le ⟨_, by rintro _ ⟨w, rfl⟩; exact hle w⟩ u) (le_ciInf hle)⟩
 
+/-- The supremum defining `ν` is attained by a harmonic function. -/
 theorem exists_envNu_maximizer (a : Environment d lam) (U : Finset (Vertex d)) (p : Fin d → ℝ) :
     ∃ v : envHarmonic a U,
       (∀ w : envHarmonic a U, envForm a (envCluster a U) w v = envFlux a (envCluster a U) p w) ∧
@@ -332,12 +338,14 @@ theorem exists_envNu_maximizer (a : Environment d lam) (U : Finset (Vertex d)) (
   exact ⟨v, hvar,
     le_antisymm (ciSup_le hle) (le_ciSup ⟨_, by rintro _ ⟨w, rfl⟩; exact hle w⟩ v)⟩
 
+/-- On the partition event `μ` is nonpositive. -/
 theorem envMu_nonpos (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) (U : Finset (Vertex d)) (q : Fin d → ℝ) :
     envMu a U q ≤ 0 := by
   have h := (isLeast_envMu hd hP U q).2 ⟨0, rfl⟩
   simpa [envMuObjective] using h
 
+/-- `ν` is nonnegative. -/
 theorem envNu_nonneg (a : Environment d lam) (U : Finset (Vertex d)) (p : Fin d → ℝ) :
     0 ≤ envNu a U p := by
   have h := (isGreatest_envNu a U p).2 ⟨0, rfl⟩
@@ -412,6 +420,7 @@ theorem neg_envForm_add_envFlux_le (a : Environment d lam) (S : Finset (Vertex d
     Finset.sum_le_sum fun y (_ : y ∈ Finset.univ) => hpoint x y
   linarith
 
+/-- `ν(U, p) ≤ d |p|₁²`. -/
 theorem envNu_le (a : Environment d lam) (U : Finset (Vertex d)) (p : Fin d → ℝ) :
     envNu a U p ≤ d * (∑ i, |p i|) ^ 2 := by
   classical

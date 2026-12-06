@@ -77,6 +77,7 @@ theorem iSup_envObjective_congr (a : Environment d lam) {S₁ S₂ : Finset (Ver
     exact iInf_congr_Prop (hT x.1 x.2) fun _ => rfl
   rw [hA]
 
+/-- On a resolved cube the cluster of the cube vertices is the crossing cluster. -/
 theorem envCluster_eq_crossingClusterVertices (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : TriadicCube d}
     (hU : PartitionResolved (openEdges a) U) :
@@ -131,6 +132,7 @@ theorem not_mem_latticeBoundary_iff_isLatticeInterior {a : Environment d lam}
   · intro h _ y hy
     exact (U.mem_toIntegerCube_vertices y).2 (h y hy)
 
+/-- On a resolved cube `μ` of the cube vertices is the cube formula for `μ`. -/
 theorem envMu_eq_envCubeMu (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : TriadicCube d}
     (hU : PartitionResolved (openEdges a) U) (q : Fin d → ℝ) :
@@ -162,6 +164,7 @@ theorem envMu_eq_envCubeMu (hd : 0 < d) {a : Environment d lam}
       exact hz
     simp [finiteClusterEval, hz1, cubeExtend, hz]
 
+/-- On a resolved cube `ν` of the cube vertices is the cube formula for `ν`. -/
 theorem envNu_eq_envCubeNu (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {U : TriadicCube d}
     (hU : PartitionResolved (openEdges a) U) (p : Fin d → ℝ) :

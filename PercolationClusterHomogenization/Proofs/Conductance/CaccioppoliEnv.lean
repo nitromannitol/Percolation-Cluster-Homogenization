@@ -31,6 +31,7 @@ variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 noncomputable def envLaplacian (a : Environment d lam) (u : Vertex d → ℝ) (x : Vertex d) : ℝ :=
   ∑ y ∈ (openGraph (openEdges a)).neighborFinset x, edgeConductance a x y * (u y - u x)
 
+/-- The weighted Laplacian is the net Laplacian of the open graph with the edge conductances. -/
 theorem envLaplacian_eq_netLaplacian (a : Environment d lam) (u : Vertex d → ℝ) (x : Vertex d) :
     envLaplacian a u x = netLaplacian (openGraph (openEdges a)) (edgeConductance a) u x := rfl
 
@@ -56,6 +57,7 @@ noncomputable def clusterCond (a : Environment d lam) (U : Finset (Vertex d)) :
     Vertex d → Vertex d → ℝ :=
   fun x y => if (clusterGraph (openEdges a) U).Adj x y then edgeConductance a x y else 0
 
+/-- The cluster conductance of a finite set is a conductance on its cluster graph. -/
 theorem isCond_clusterCond (a : Environment d lam) (U : Finset (Vertex d)) :
     IsCond (clusterGraph (openEdges a) U) (clusterCond a U) := by
   refine ⟨fun x y => ?_, fun x y h => ?_, fun x y h => ?_⟩

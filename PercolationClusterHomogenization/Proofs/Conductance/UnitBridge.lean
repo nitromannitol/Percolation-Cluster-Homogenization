@@ -24,12 +24,14 @@ variable {d : ℕ}
 noncomputable def unitLaw (p : unitInterval) : ProbabilityMeasure ℝ :=
   ⟨bernoulliMeasure (1 : ℝ) 0 p, inferInstance⟩
 
+/-- The unit law is carried by the conductance values for `λ = 1`. -/
 theorem unitLaw_carried (p : unitInterval) :
     ((unitLaw p : ProbabilityMeasure ℝ) : Measure ℝ) (conductanceValues 1)ᶜ = 0 := by
   show bernoulliMeasure (1 : ℝ) 0 p (conductanceValues 1)ᶜ = 0
   exact bernoulliMeasure_apply_of_notMem_of_notMem p (measurableSet_conductanceValues 1).compl
     (fun h => h (Or.inr ⟨le_rfl, le_rfl⟩)) (fun h => h (Or.inl rfl))
 
+/-- The occupation probability of the unit law is `p`. -/
 theorem openProbability_unitLaw (p : unitInterval) : openProbability (unitLaw p) = p := by
   apply Subtype.ext
   show (((bernoulliMeasure (1 : ℝ) 0 p {x : ℝ | x ≠ 0}).toNNReal : NNReal) : ℝ) = (p : ℝ)
@@ -37,11 +39,13 @@ theorem openProbability_unitLaw (p : unitInterval) : openProbability (unitLaw p)
     (measurableSet_singleton (0 : ℝ)).compl (by norm_num) (by simp), ENNReal.toNNReal_coe]
   rfl
 
+/-- The open edges of the unit environment are Bernoulli of parameter `p`. -/
 theorem environmentLaw_unitLaw_map_openEdges (p : unitInterval) :
     (environmentLaw d 1 (unitLaw p) (unitLaw_carried p)).map openEdges = latticeBondLaw d p := by
   rw [environmentLaw_map_openEdges (unitLaw_carried p), openProbability_unitLaw]
 
 open scoped Classical in
+/-- For `λ = 1` the edge conductance is the indicator of adjacency in the open graph. -/
 theorem edgeConductance_one (a : Environment d 1) (x y : Vertex d) :
     edgeConductance a x y = if (openGraph (openEdges a)).Adj x y then 1 else 0 := by
   by_cases ho : (openGraph (openEdges a)).Adj x y
@@ -54,6 +58,7 @@ theorem edgeConductance_one (a : Environment d 1) (x y : Vertex d) :
     exact le_antisymm h.2 h.1
   · rw [if_neg ho, edgeConductance_eq_ite_openGraph, if_neg ho]
 
+/-- For `λ = 1` the weighted form is the unit form. -/
 theorem envForm_one (a : Environment d 1) (S : Finset (Vertex d)) :
     envForm a S = finiteClusterForm (openEdges a) S := by
   classical
@@ -64,6 +69,7 @@ theorem envForm_one (a : Environment d 1) (S : Finset (Vertex d)) :
   rw [edgeConductance_one]
   split_ifs <;> ring
 
+/-- For `λ = 1` the weighted operator is minus the unit Laplacian. -/
 theorem envOperatorAt_one (a : Environment d 1) (S : Finset (Vertex d)) (x : ↥S) :
     envOperatorAt a S x = -finiteClusterLaplacianAt (openEdges a) S x := by
   classical
@@ -74,6 +80,7 @@ theorem envOperatorAt_one (a : Environment d 1) (S : Finset (Vertex d)) (x : ↥
   rw [edgeConductance_one]
   split_ifs <;> ring
 
+/-- For `λ = 1` the weighted harmonic space is the unit one. -/
 theorem envHarmonic_one (a : Environment d 1) (U : Finset (Vertex d)) :
     envHarmonic a U = partitionClosureHarmonic (openEdges a) U := by
   classical
@@ -86,6 +93,7 @@ theorem envHarmonic_one (a : Environment d 1) (U : Finset (Vertex d)) :
     exact ⟨fun h => h hx, fun h _ => h⟩
   · rw [envOperatorAt_one, LinearMap.ker_neg]
 
+/-- For `λ = 1` the weighted cube harmonic space is the unit one. -/
 theorem envCubeHarmonic_one (a : Environment d 1) (U : TriadicCube d) :
     envCubeHarmonic a U = cubeHarmonic (openEdges a) U := by
   classical
@@ -115,11 +123,13 @@ theorem envFlux_crossingClusterVertices_one (a : Environment d 1) (U : TriadicCu
     ring
   · ring
 
+/-- For `λ = 1` the weighted `μ` of a cube is the unit `μ`. -/
 theorem envCubeMu_one (a : Environment d 1) (U : TriadicCube d) (q : Fin d → ℝ) :
     envCubeMu a U q = cubeMu (openEdges a) U q := by
   unfold envCubeMu cubeMu
   rw [envCubeHarmonic_one, envForm_one, finiteClusterForm_crossingClusterVertices_eq_cubeForm]
 
+/-- For `λ = 1` the weighted `ν` of a cube is the unit `ν`. -/
 theorem envCubeNu_one (a : Environment d 1) (U : TriadicCube d) (p : Fin d → ℝ) :
     envCubeNu a U p = cubeNu (openEdges a) U p := by
   unfold envCubeNu cubeNu
@@ -155,10 +165,12 @@ noncomputable def unitEnvironmentEquiv (d : ℕ) : Environment d 1 ≃ᵐ Config
       (⟨1, Or.inr ⟨le_rfl, le_rfl⟩⟩ : ↥(conductanceValues 1)) else ⟨0, Or.inl rfl⟩)).comp
       (measurable_pi_apply e)
 
+/-- The equivalence of unit environments with configurations is `openEdges`. -/
 theorem unitEnvironmentEquiv_apply (a : Environment d 1) :
     unitEnvironmentEquiv d a = openEdges a :=
   rfl
 
+/-- The unit law satisfies the source assumptions above the critical point. -/
 theorem sourceAssumptions_unitLaw [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
     (hpc : criticalProbability d < (p : ℝ)) : SourceAssumptions d 1 (unitLaw p) :=
   ⟨hd, unitLaw_carried p, by rw [openProbability_unitLaw]; exact hpc⟩

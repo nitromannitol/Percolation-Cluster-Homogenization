@@ -9,13 +9,14 @@ Armstrong and Dario fix `λ ∈ (0, 1]` and the law `P₀` of one conductance `a
 `{0} ∪ [λ, 1]` (AD18.tex:254, 259); the coefficient field has the product law `P = P₀^{𝔹_d}`, and an
 edge `e` is occupied when `a(e) > 0` (AD18.tex:267). This file records:
 
-* the bound `X ≤ O_s(θ)` (AD18.tex:341–344) under an arbitrary law, `IsOs`; at the Bernoulli bond law
-  it is `IsOsBond` (`isOs_latticeBondLaw_iff`), and for `θ > 0` and `X ≥ 0` it is the printed
+* the bound `X ≤ O_s(θ)` (AD18.tex:341–344) under an arbitrary law, `IsOs`; at the Bernoulli bond
+  law it is `IsOsBond` (`isOs_latticeBondLaw_iff`), and for `θ > 0` and `X ≥ 0` it is the printed
   condition (`isOs_iff_of_nonneg`);
 * the probability `𝔭 = P₀[a(e) ≠ 0]` (AD18.tex:259–262) of an occupied edge, `openProbability`;
 * the image of `P₀^{𝔹_d}` under the occupation map `a ↦ (e ↦ a(e) > 0)`: the Bernoulli bond law of
-  parameter `𝔭` (`infinitePi_map_occupation`); with it, bounds `O_s` and almost sure statements about
-  the occupied edges transfer to `P₀^{𝔹_d}` (`IsOsBond.comp_occupation`, `ae_comp_occupation`);
+  parameter `𝔭` (`infinitePi_map_occupation`); with it, bounds `O_s` and almost sure statements
+  about the occupied edges transfer to `P₀^{𝔹_d}` (`IsOsBond.comp_occupation`,
+  `ae_comp_occupation`);
 * almost surely, every conductance lies in `{0} ∪ [λ, 1]` (`ae_forall_mem_conductanceValues`).
 -/
 
@@ -25,8 +26,8 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ}
 
-/-- `X ≤ O_s(θ)` (AD18.tex:341–344): `E[exp((X/θ)^s)] ≤ 2`, with the integrability of the exponential
-stated. For a signed `X` the positive part `max (X/θ) 0` is taken, as in `IsOsBond`. -/
+/-- `X ≤ O_s(θ)` (AD18.tex:341–344): `E[exp((X/θ)^s)] ≤ 2`, with the integrability of the
+exponential stated. For a signed `X` the positive part `max (X/θ) 0` is taken, as in `IsOsBond`. -/
 def IsOs {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (X : Ω → ℝ) (s θ : ℝ) : Prop :=
   Integrable (fun ω => Real.exp (Real.rpow (max (X ω / θ) 0) s)) μ ∧
   (∫ ω, Real.exp (Real.rpow (max (X ω / θ) 0) s) ∂μ) ≤ 2
@@ -66,7 +67,8 @@ of one conductance. -/
 noncomputable def openProbability (P₀ : ProbabilityMeasure ℝ) : unitInterval :=
   ⟨(P₀ {x | x ≠ 0} : ℝ), NNReal.coe_nonneg _, by exact_mod_cast P₀.apply_le_one _⟩
 
-/-- The occupation `a(e) > 0` of an edge (AD18.tex:267) is a measurable function of its conductance. -/
+/-- The occupation `a(e) > 0` of an edge (AD18.tex:267) is a measurable function of its
+conductance. -/
 theorem measurable_occupied : Measurable (fun x : ℝ => decide (0 < x)) := by
   refine measurable_to_countable' fun b => ?_
   have hm : MeasurableSet {x : ℝ | 0 < x} := measurableSet_lt measurable_const measurable_id
