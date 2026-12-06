@@ -53,3 +53,42 @@ cell problem (AD18.tex:1798–1805, 1851–1860) and with Definition 5.1 (AD18.t
 **In the library.** The Dirichlet forms `cubeForm`, `envForm` and the flux pairings `cubeFluxPairing`, `envFlux` carry
 the factor `1/2` over ordered pairs. The file `Proofs/Conductance/FluxConvention.lean` proves that the flux counts
 each edge once and that, with this convention, the homogenized matrix of the fully open lattice is the identity.
+
+## E3. The crossing cluster of a good cube
+
+**Printed** (AD18.tex:1050): "It follows from Definition 2.6 that, for every good cube `□`, there exists a unique maximal
+crossing cluster for `□` which is contained in `□`. We denote this cluster by `𝒞_*(□)`." The same object is used for
+the cubes of the partition at AD18.tex:1136.
+
+**Problem.** The uniqueness fails for the smallest good cubes when `d ≥ 3`. In a cube of size `3` the conditions (i) and
+(ii) of Definition 2.6 are empty (the only test cubes are single vertices, and no path in them has diameter at least
+`3/10`), and the successors are single vertices, so the cube is good as soon as it has a crossing cluster. In a cube of
+size `3` in `d = 3`, open only the edges of the three edge arms at each of two opposite corners: each set of three arms
+meets all six faces, and the two sets are disjoint and not joined by open edges, so there are two maximal crossing
+clusters.
+
+**Correction.** `𝒞_*(□)` is the union of the crossing clusters of `□`. Where the crossing cluster is unique, this is the
+paper's object; the uniqueness holds for every well-connected cube of size at least `9`, which is the case on the cubes
+used in the proofs.
+
+**In the library.** `TriadicCube.crossingCluster` is the union of the open components in `□` that meet every face.
+`Rigidity.Percolation.sourcePartition_resolved` proves, on each cube resolved by the paper's partition, that the crossing
+cluster is nonempty and connected and that `𝒞_*(U)` of AD18.tex:1140 is the crossing cluster; the random-scale bridge
+`Rigidity.Percolation.exists_sourcePartition_bridge` applies it to every cube `□_m` with `3^m` above a random scale.
+
+## E4. The three-quarter cube
+
+**Printed** (AD18.tex:408): for a cube `□` and `r > 0`, `r□` is "the cube with size `⌊r size(□)⌋` and having the same
+center as `□`". Definition 2.6 (i) uses `3/4 □` (AD18.tex:1032).
+
+**Problem.** For a triadic cube `□_m(z)` with `m ≥ 1`, the center `z` is a lattice point and `⌊3^{m+1}/4⌋` is even, so no
+cube of lattice points of that size has center `z`: the printed definition forces a rounding and does not fix it. The
+same line calls `z` the center of `z + [0, N)^d`, which is its corner; read that way, `3/4 □` is a corner cube, and
+Lemma 2.7 fails for `𝔭 < 1`: a test cube meeting `□` only at a corner vertex of `□` requires that vertex in the crossing
+cluster, and it is isolated with probability at least `(1 − 𝔭)^{2d}`.
+
+**Correction.** `3/4 □` is the cube of size `⌊3 size(□)/4⌋` whose lower corner is obtained by rounding half its size down
+from the center of `□`, that is, the centered cube shifted down by one half.
+
+**In the library.** `TriadicCube.threeQuarterCube` is this cube; both the library's good cubes `TriadicCube.goodCubes` and
+the paper's `TriadicCube.sourceGoodCubes` use it.

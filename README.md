@@ -186,8 +186,12 @@ Theorem 1 with the continuum homogenized solution.
 
 The Lean statements follow arXiv v2 of the paper. [`ERRATA.md`](ERRATA.md) records the places where
 the printed text cannot be formalized as printed and the corrected reading that is proved: the energy
-bound (1.14) of Theorem 1, whose right side is `C M²`, and the inner product of vector fields, which
-carries the factor `1/2`. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) records every place where the Lean
+bound (1.14) of Theorem 1, whose right side is `C M²`; the inner product of vector fields, which
+carries the factor `1/2`; the crossing cluster of a good cube, which need not be unique for the
+smallest cubes; and the rounding of the three-quarter cube. The paper's partition, with good cubes
+from side 3, is defined as printed, and the library proves that above a random scale it gives the
+same clusters, `ν`, limits and homogenized matrix as the partition used in the proofs.
+[`CORRESPONDENCE.md`](CORRESPONDENCE.md) records every place where the Lean
 proofs depart from the paper. Among these are a few misprints whose meaning is clear, and one
 inequality in Step 3 of the proof of Lemma 5.5 that is false as written; the Lean proof repairs that
 step with Hölder's inequality inside each cell.
@@ -249,7 +253,7 @@ nonempty trim, so the statement assumes `n < m`.
   The **Comparator audit** workflow runs the comparator after each successful CI run on `main`, on
   the commit that CI built, and on manual dispatch.
 
-`PercolationClusterHomogenization/` contains 1746 Lean files with 318,681 lines.
+`PercolationClusterHomogenization/` contains 1753 Lean files with 319,712 lines.
 
 ## Building
 

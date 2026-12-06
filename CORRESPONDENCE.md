@@ -28,7 +28,8 @@ explicit hypotheses (see [`PercolationClusterHomogenization/External/`](Percolat
 
 Where the printed text of AD cannot be formalized as printed, the library proves the corrected reading recorded in
 [ERRATA.md](ERRATA.md): E1, the right side of the energy bound (1.14) of Theorem 1 is `C M²`; E2, the inner product
-`⟨F, G⟩_U` of vector fields carries the factor `1/2` (each edge counted once).
+`⟨F, G⟩_U` of vector fields carries the factor `1/2` (each edge counted once); E3, `C_*(□)` is the union of the crossing
+clusters of `□`, unique on the cubes used; E4, `3/4 □` is the rounded cube `threeQuarterCube`.
 
 The axiom report for the main results and their ingredients is [`Audit/Axioms.lean`](Audit/Axioms.lean).
 
@@ -44,15 +45,15 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Theorem 2 (ii), `k = 1` | `Rigidity.Proofs.Regularity.planarCorrectedPlaneExistenceTwo_of_sublinearL2Ae`, `Rigidity.Proofs.Regularity.GeneralDim.correctedPlaneExistence_holds`, `Rigidity.Proofs.Regularity.correctorSublinearL2At_holds`, `Rigidity.Proofs.Regularity.GeneralDim.correctorSublinearL2Ae_holds` | `d = 2`, the corrected planes from the sublinearity (1.18); every `d ≥ 2` with no hypothesis, the corrected planes and (1.18) with a minimal scale of class `O_s` |
 | Remark 1.1, (1.22) | `Rigidity.Proofs.Regularity.GeneralDim.correctorOscSublinear_holds` | every `d ≥ 2` with no hypothesis, in the oscillation form |
 | Theorem 2 (i), `k = 1` | `Rigidity.Proofs.Regularity.orderOneGlobalApproximation_holds`, `Rigidity.Proofs.Regularity.GeneralDim.orderOneDimension_le`, `Rigidity.Proofs.Regularity.GeneralDim.supercriticalBondCorrectorInput_holds` | (1.17) for `d ≥ 2` and a fixed unit-conductance Bernoulli law with `𝔭_c(d) < p < 1`. One affine polynomial works at every radius above the random scale, where the cluster ball is nonempty. The tail exponent may depend on the law. The degree-one dimension bound and qualitative corrected-plane description are also recorded. |
-| Proposition 2.1 | `Rigidity.Percolation.partition_estimates`, `Rigidity.Percolation.partition_estimates_general` | The repository partition and a general construction for measurable families with stretched-exponential failure probabilities. The general result bounds the discrepancy with the restricted construction. |
+| Proposition 2.1 | `Rigidity.Percolation.partition_estimates`, `Rigidity.Percolation.partition_estimates_general`, `Rigidity.Percolation.sourcePartition_estimates` | The repository partition, the paper's partition (`sourcePartition_estimates`, the exponential moment (2.25)) and a general construction for measurable families with stretched-exponential failure probabilities. The general result bounds the discrepancy with the restricted construction. |
 | Lemma 2.2 | `Rigidity.Percolation.partition_estimates_general` | Discrepancy probability for the local partition. The stated moment exponent in (2.8) fails for `1<t′<d` in the general scheme. |
 | Lemma 2.3 | `Rigidity.Percolation.exceptionalScale_exp_moment` | a related event-tail formulation of the exceptional-scale moment bound |
 | Proposition 2.4 | `Rigidity.Percolation.exists_minimalScale`, `Rigidity.Percolation.exists_minimalScale_general`, `Rigidity.Proofs.Cluster.exists_planar_minimalScale`, `Rigidity.Dirichlet.cubeMinimalScales_holds`, `Rigidity.Proofs.Cluster.planarMinimalScales_holds` | The first two declarations use natural moment exponents and a strict threshold. The planar local-family variant has a non-strict threshold. The last two use real moment exponents and a non-strict threshold for the good-cube and planar partitions. They sum over the cube and give some positive stretched-exponential exponent. AD sum over the partition closure and specify a range of exponents. |
 | Definition 2.5 | `Rigidity.Percolation.CrossableRegion`, `Rigidity.Percolation.HasCrossingComponent`, `Rigidity.Percolation.TriadicCube.crossingCluster` | Reachability across prescribed discrete faces and the union of all crossing components. |
-| Definition 2.6 | `Rigidity.Percolation.TriadicCube.wellConnectedCubes`, `Rigidity.Percolation.TriadicCube.goodCubes` | The repository uses a rounded half-open region at the geometric center and good cubes have side at least 27. AD specify side at least 3. Identification of the two families remains open. |
+| Definition 2.6 | `Rigidity.Percolation.TriadicCube.sourceWellConnectedCubes`, `Rigidity.Percolation.TriadicCube.sourceGoodCubes`; `Rigidity.Percolation.TriadicCube.wellConnectedCubes`, `Rigidity.Percolation.TriadicCube.goodCubes` | The first two are the paper's families (good cubes from side 3), with `3/4 □` the rounded cube `threeQuarterCube` ([erratum E4](ERRATA.md#e4-the-three-quarter-cube)). The proofs use the repository's families, whose good cubes have side at least 27; they are good cubes of the paper (`TriadicCube.goodCubes_subset_sourceGoodCubes`), and the [bridge](#the-partition-of-armstrong-and-dario-and-the-bridge-to-the-librarys-partition) identifies the partitions, carriers, `ν`, its means and `ā` built on the two families. |
 | Lemma 2.7 | `Rigidity.Percolation.exists_measure_not_mem_goodCubes_le` | every `d` |
 | Lemma 2.8 | `Rigidity.Percolation.TriadicCube.reachable_of_mem_goodCubes` | every `d` |
-| Definition 2.9 | `Rigidity.Percolation.PartitionEvent`, `Rigidity.Percolation.partitionCube` | The maximal stopping partition almost surely. The cube function uses the singleton cube when no maximal stopping cube contains the vertex. |
+| Definition 2.9 | `Rigidity.Percolation.sourcePartitionCube`, `Rigidity.Percolation.IsSourceCellAt`; `Rigidity.Percolation.PartitionEvent`, `Rigidity.Percolation.partitionCube` | The paper's partition (`sourcePartitionCube`: the largest cube of `Ḡ` containing `x` with a successor outside `Ḡ`, AD18.tex:661) and the repository's maximal stopping partition. Both cube functions are total, with the singleton cube when no cell contains the vertex; on the repository's partition event the paper's cells exist, form a partition and lie inside the repository's cells (`isSourceCellAt_sourcePartitionCube`, `sourcePartitionCube_eq_of_mem`; see the [bridge](#the-partition-of-armstrong-and-dario-and-the-bridge-to-the-librarys-partition)). |
 | Corollary 2.10 | `Rigidity.Percolation.reachable_partitionAnchor_of_walk` | every `d` |
 | Definition 3.1 | `Rigidity.Percolation.CoarseData.coarsen`, `Rigidity.Percolation.partitionAnchor` | Evaluation of a vertex function at the anchor. AD use a function on the crossing cluster and define its coarsening on the partition closure. |
 | Lemma 3.2 | `Rigidity.Percolation.partition_sum_abs_sub_coarseAnchor_rpow_le` | every `d`, on cubes resolved by the partition, with the reach weight |
@@ -62,7 +63,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Lemma 3.6 | `Rigidity.Proofs.Cluster.reverse_holder_partition_cube` | every `d`, deterministic part; the probability bound through the reverse Hölder cubes (Section 3 below) |
 | Definition 3.7, Proposition 3.8 | `Rigidity.Proofs.Cluster.meyers_cluster`, `Rigidity.Proofs.Cluster.planar_meyers_rh_uniform` | deterministic part in every `d`; above the partition `𝓡` in every `d` and in `d = 2` |
 | Definition 3.9 | `Rigidity.Proofs.Cluster.GeneralDim.meyersPartition_holds` | Repository `meyersGood` partition in `d ≥ 2`, with stretched-exponential scale bounds. Identification with the source family remains open. |
-| Definition 4.1 | `Rigidity.Percolation.cubeMu`, `Rigidity.Percolation.cubeNu` | every `d` (`planarMu`, `planarNu` in the planar modules) |
+| Definition 4.1 | `Rigidity.Percolation.cubeMu`, `Rigidity.Percolation.cubeNu`; `Rigidity.Conductance.sourceNu` | every `d` (`planarMu`, `planarNu` in the planar modules); `sourceNu` is `ν` on the paper's partition with conductances, equal to the repository's `envNu` on resolved cubes (`sourceNu_eq_envNu_of_resolved`, [bridge](#the-partition-of-armstrong-and-dario-and-the-bridge-to-the-librarys-partition)) |
 | Lemma 4.2 | `Rigidity.Percolation.exists_cubeMu_minimizer`, `Rigidity.Percolation.exists_cubeNu_maximizer`, `Rigidity.Percolation.cubeMu_mul_latticeVolume_add_cubeForm_sub`, `Rigidity.Percolation.cubeFluxPairing_sub_add_cubeForm_sub` | every `d`, on resolved cubes: first variations at optimizers and second variations for functions satisfying the first variation equations |
 | Lemma 4.3 | `Rigidity.Percolation.exists_cubeNu_maximizer_affine`, `Rigidity.Percolation.exists_cubeNu_eq_of_affine_boundary`, `Rigidity.Percolation.cubeNu_le_of_affine_boundary` | Every `d`, on resolved cubes. A maximizer has affine boundary values up to a constant. The latter two declarations give attainment and the lower bound for the cell problem. |
 | Lemma 4.4 | `Rigidity.Percolation.neg_cubeMu_le`, `Rigidity.Percolation.cubeNu_le` | every `d`, on resolved cubes: deterministic upper bounds |
@@ -73,7 +74,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 | Proposition 4.9 | `Rigidity.Percolation.exists_measure_planarCappedDiscrepancy_le`, `Rigidity.Percolation.exists_measure_cubeCappedDiscrepancy_le`, `Rigidity.Percolation.exists_measure_ne_cappedCube_goodCubes_le` | `d = 2` and every `d`, including comparison with a partition capped at an independently chosen scale |
 | Proposition 4.10 | `Rigidity.Percolation.exists_planarNuLoc_localization`, `Rigidity.Percolation.exists_planarMuLoc_localization`, `Rigidity.Percolation.exists_cubeMuLoc_localization`, `Rigidity.Percolation.exists_osBound_translatedCubeMuEnergyDiscrepancy` | comparison in expectation for the energy quantities and the corrected stochastic optimizer-energy bound (4.44) on all `3ⁿℤᵈ` translates |
 | Lemma 4.11 | `Rigidity.Percolation.exists_osBound_translatedCubeMuGradientDiscrepancy` | corrected coarsened-gradient localization on all `3ⁿℤᵈ` translates with the source rates and an exponent depending only on dimension |
-| Definition 5.1, (5.1) | `Rigidity.Percolation.planarNuLimit_eq_planarAhom`, `Rigidity.Percolation.exists_planarAhom_bounds`, `Rigidity.Percolation.cubeAhom` | `d = 2` and every `d` |
+| Definition 5.1, (5.1) | `Rigidity.Percolation.planarNuLimit_eq_planarAhom`, `Rigidity.Percolation.exists_planarAhom_bounds`, `Rigidity.Percolation.cubeAhom`; `Rigidity.Conductance.IsSourceAhom`, `Rigidity.Conductance.isSourceAhom_iff` | `d = 2` and every `d`; Definition 5.1 on the paper's partition characterizes exactly `envAhom`, and at `λ = 1` exactly `cubeAhom 𝔭` (`isSourceAhom_unitLaw_iff`, [bridge](#the-partition-of-armstrong-and-dario-and-the-bridge-to-the-librarys-partition)) |
 | Proposition 5.2 | `Rigidity.Proofs.Cluster.planarMuLimit_eq`, `Rigidity.Proofs.Regularity.planarNuSubaddOsTwo_holds`; `Rigidity.Percolation.cubeMuLimit_eq`, `Rigidity.Percolation.exists_cubeSubaddErr_isOsBond` | `d = 2`: the qualitative part, the rate, and the `O_s` form; every `d`: the qualitative part, and (5.2) and (5.3) in the `O_s` form with `s = 1/(2d − 1)` |
 | Lemma 5.3 | `Rigidity.Percolation.cube_minimalset` | Deterministic pointwise bounds on resolved cubes in every `d`, assuming an ℓ¹ operator bound for `ā⁻¹`. The estimate for `ν` is at slopes `ā⁻¹q`. AD state a stochastic bound for the supremum over slopes. |
 | Lemma 5.4 | `Rigidity.Percolation.exists_lintegral_planarMuDefect_le`, `Rigidity.Percolation.exists_lintegral_cubeMuDefect_le_tau`, `Rigidity.Percolation.exists_lintegral_cubeNuDefect_le_tau` | Lower-integral bounds on the energy defects in terms of the finite-volume increments, for the planar partition and for the good-cube partition in every `d ≥ 2`; the latter `ν` bound uses slope `ā⁻¹q`. |
@@ -430,7 +431,8 @@ are in [`PercolationClusterHomogenization/Proofs/Partition/`](PercolationCluster
    component of a root. The repository family has exponentially small failure probabilities.
    Applying the stopping construction of AD Proposition 2.1 gives the partition `𝒫` and its
    exponential moments, approximate locality, and measurable cubes and anchors.
-   Identification of this family with AD Definition 2.6 remains open. See the
+   The paper's family (good cubes from side 3) is `TriadicCube.sourceGoodCubes`; it contains the
+   repository family, and the [bridge](#the-partition-of-armstrong-and-dario-and-the-bridge-to-the-librarys-partition) identifies the objects built on the two. See the
    [dilation conventions](#continuum-lemma-64).
 2. **Paths** (`Adjacent.lean`, `Paths.lean`, `Resolved.lean`, `Local.lean`, `SetCluster.lean`).
    The repository-family analogue of AD Lemma 2.8 joins the crossing clusters of two good
@@ -510,6 +512,36 @@ Departures from Armstrong and Dario:
   triadic cubes as hypotheses; the probability bounds of Lemma 3.6 and Proposition 3.8 and the
   partition `ℛ` of AD, Definition 3.7, are not proved in this section; they are proved in
   [Section 3 and the isotropy of the homogenized matrix in every dimension](#section-3-and-the-isotropy-of-the-homogenized-matrix-in-every-dimension).
+
+## The partition of Armstrong and Dario and the bridge to the library's partition
+
+The proofs use the repository's partition, whose good cubes have side at least 27. The modules `SourcePartition`,
+`SourcePartitionBridge`, `SourcePartitionMeasurability` and `SourcePartitionScale` of
+[`PercolationClusterHomogenization/Proofs/Partition/`](PercolationClusterHomogenization/Proofs/Partition/) and
+`SourcePartitionNu`, `SourcePartitionNuMeasurable` and `SourcePartitionAhom` of
+[`PercolationClusterHomogenization/Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/) define
+the paper's partition and the quantities built on it, and prove that above a random scale with an exponential moment
+they are the repository's. The three-quarter cube is `threeQuarterCube`
+([erratum E4](ERRATA.md#e4-the-three-quarter-cube)) and `C_*(□)` is the union of the crossing clusters
+([erratum E3](ERRATA.md#e3-the-crossing-cluster-of-a-good-cube)); the bridge proves that the crossing cluster is
+unique on every cube it uses.
+
+| Lean declaration | Statement |
+| --- | --- |
+| `TriadicCube.sourceWellConnectedCubes`, `TriadicCube.sourceGoodCubes` | Definition 2.6 (AD18.tex:1028–1037): well-connected cubes of any size, and good cubes: size at least `3`, well-connected, with all `3^d` successors well-connected. |
+| `IsSourceStoppingAt`, `IsSourceCellAt`, `sourcePartitionCube` | Definition 2.9 through the construction of Proposition 2.1 (AD18.tex:632–662): with `Ḡ = stableGood (sourceGoodCubes ω)` (the cubes whose set `𝒦(□)` of AD18.tex:634–650 consists of good cubes), `□_𝒫(x)` is the largest cube of `Ḡ` containing `x` with a successor outside `Ḡ`, and `{x}` if there is none (a total extension). |
+| `sourcePartitionClosure`, `sourceClusterVertices` | `cl_𝒫(U)` (AD18.tex:1136–1139) and `C_*(U)` (AD18.tex:1140, erratum E3): the points of `cl_𝒫(U)` joined inside it by open edges to the crossing cluster of `□_𝒫(z)` for some `z ∈ U` (a total extension where these clusters are not joined). |
+| `sourceHarmonic`, `sourceNu`, `sourceNuMean`, `IsSourceAhom` | `A_*(U)` (AD18.tex:1721–1724), `ν(U, p)` of Definition 4.1 (AD18.tex:1743–1751, normalization `\|cl_𝒫(U)\|`, the pairing of erratum E2), `E[ν(□_n, p)]`, and Definition 5.1 (AD18.tex:2684–2689) as a predicate on matrices. |
+| `TriadicCube.goodCubes_subset_sourceGoodCubes`, `isSourceCellAt_sourcePartitionCube`, `sourcePartitionCube_eq_of_mem` | the repository's good cubes are good cubes of the paper; on the repository's partition event the cell `□_𝒫(x)` exists at every point, lies in the repository's partition cube, and the cells form a partition (AD18.tex:661–662). |
+| `sourcePartition_resolved` | on a cube `U` of scale at least `2` containing the cell of each of its points, `cl_𝒫(U) = U`, the crossing cluster of `U` is nonempty and connected, and `C_*(U)` is the crossing cluster. |
+| `sourcePartition_estimates`, `exists_sourcePartition_bridge` | (2.25) for the paper's partition (an exponential moment of `3^{size}` uniform in `x`), and a random scale `X` with an exponential moment such that almost surely, for every `m` with `3^m ≥ X`, `□_m` is resolved by both partitions, its crossing cluster is unique, and the two partitions give the same closure `□_m` and the same carrier. |
+| `IsSourceCellAt.unique`, `measurable_sourcePartitionCube_scale`, `measurableSet_sourcePartitionClosure_cluster_eq`, `isGreatest_sourceNu`, `sourceNu_nonneg`, `sourceNu_le`, `measurable_sourceNu`, `integrable_sourceNu` | uniqueness of the cells; measurability of the cells, scales, closures and clusters; `ν` is attained, `0 ≤ ν(U, p) ≤ d \|p\|₁²` for every finite `U`, measurable and integrable. |
+| `sourceNu_eq_envCubeNu`, `sourceNu_eq_envNu_of_resolved`, `exists_sourceNu_bridge` | on resolved cubes the paper's `ν(U, p)` is the repository's `envCubeNu` and `envNu`; almost surely this holds for every `□_m` with `3^m ≥ X`. |
+| `tendsto_sourceNuMean`, `isSourceAhom_iff`, `isSourceAhom_unitLaw_iff` | `E[ν(□_n, p)] → ½ p · ā p` for the paper's partition, with `ā = envAhom`; a matrix satisfies Definition 5.1 for the paper's partition if and only if it is `envAhom`, and at `λ = 1`, `P₀ = 𝔭 δ₁ + (1 − 𝔭) δ₀`, if and only if it is `cubeAhom 𝔭`. |
+
+The declarations on configurations are in `Rigidity.Percolation`; `sourceHarmonic`, `sourceNu`, `sourceNuMean`,
+`IsSourceAhom` and the results about them are in `Rigidity.Conductance`. The reports are in the group "The partition of Armstrong and Dario with good cubes from side
+three, and the bridge to the library's partition" of [`Audit/Axioms.lean`](Audit/Axioms.lean).
 
 ## Localization of the subadditive quantities and the homogenized matrix for d = 2
 
