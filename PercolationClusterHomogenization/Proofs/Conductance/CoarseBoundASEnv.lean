@@ -87,7 +87,6 @@ theorem meyers_on_cube_env {A₀ ε t K CM : ℝ}
     rw [cube_eq_of_mem hz] at h1
     exact h1
 
-
 /-- Step 2 of the proof of Armstrong–Dario, Lemma 7.1, with `w = c` a constant, in `L²` on the cubes
 `□_j` of `ℤᵈ`, with conductances: the constants `s, θ, K₃` and the minimal scale `𝒳 ≤ O_s(θ)`
 (a function of the open edges) are chosen before the law `P₀` of occupation probability `𝔭`; for
@@ -106,7 +105,6 @@ def EnvCubeCoarseBoundAS (d : ℕ) [NeZero d] (lam : Set.Ioc (0 : ℝ) 1)
             cubeL2 d j (fun y => partitionCoarse (uniqueInfiniteComponent hU) u y - c) ≤
               K₃ * clusterCubeL2 (openEdges a) (j + 3)
                 (fun x => Rigidity.Section3.extend (uniqueInfiniteComponent hU) u x - c)
-
 
 /-- **Step 2 on triadic cubes almost surely, with conductances**, for `𝔭_c(d) < 𝔭 < 1`, `d ≥ 2`.
 The constant is the unit one with `λ⁻¹` in `K₁'` (the bound of `[u]_𝒫` minus its mean, from

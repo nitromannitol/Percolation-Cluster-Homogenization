@@ -12,8 +12,9 @@ The weighted version of `Proofs/Regularity/FixedMeyersOnCubes.lean` and of
 `meyers_rh_fixed_cell_moment` (`Proofs/Cluster/MeyersFixedCellMoment.lean`), used by the harmonic
 approximation (7.7) of `HarmonicDistASEnv.lean`. The fixed cell-moment Meyers estimate for
 `envLaplacian a` follows from the reverse Hölder inequality on the predecessors in
-`rhGoodLam lam A₀` (`avg_clusterEnergy_le_of_rhGoodLam`) and the unit `meyers_triadic_fixed_cell_moment`
-(`meyers_rh_fixed_cell_moment_env`); it transfers to a harmonic function on a component
+`rhGoodLam lam A₀` (`avg_clusterEnergy_le_of_rhGoodLam`) and the unit
+`meyers_triadic_fixed_cell_moment` (`meyers_rh_fixed_cell_moment_env`); it transfers to a harmonic
+function on a component
 (`meyers_on_cube_fixed_cell_moment_env`) and holds above a random scale, a function of the open
 edges, with `A₀, ε, K, CM, θ` chosen before the law `P₀` (`exists_fixed_meyers_cube_scale_env`).
 -/
