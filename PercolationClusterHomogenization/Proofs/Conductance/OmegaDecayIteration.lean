@@ -208,7 +208,8 @@ theorem exists_envCubeOmegaD_le_pow_of_decay [NeZero d] {P₀ : ProbabilityMeasu
   exact ⟨K, l, hl0, hl1, N, hN P₀ h rfl h59⟩
 
 /-- **Geometric decay of `τ_n` from the bound of Lemma 5.9, uniformly in the law** (Armstrong and
-Dario, proof of Lemma 5.10): `c τ_n ≤ D_n - D_{n+1} + C 3^{-n/4}`. -/
+Dario, proof of Lemma 5.10): `K`, `l`, `N` depend on `C₉, σ₉, ρ₉, N₉` and `prob`, not on the law,
+and `τ_n ≤ K lⁿ` for `n ≥ N`. -/
 theorem exists_envCubeTau_le_pow_of_decay_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ))
     {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
@@ -260,7 +261,6 @@ theorem exists_envCubeTau_le_pow_of_decay_unif [NeZero d] (hd : 2 ≤ d) {prob :
     linarith
   rw [div_mul_eq_mul_div, le_div_iff₀ hc]
   linarith
-
 
 /-- **Geometric decay of `τ_n` from the bound of Lemma 5.9** (Armstrong and Dario, proof of
 Lemma 5.10): `c τ_n ≤ D_n - D_{n+1} + C 3^{-n/4}`. -/

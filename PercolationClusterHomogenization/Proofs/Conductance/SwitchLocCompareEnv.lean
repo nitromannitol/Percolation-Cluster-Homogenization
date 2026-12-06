@@ -1,6 +1,7 @@
 import PercolationClusterHomogenization.Proofs.Conductance.SwitchLocLocalEnv
 import PercolationClusterHomogenization.Proofs.Conductance.CubeMuUpperBound
 import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefectUnifEnv
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralSwitchLocCompare
 
 /-!

@@ -29,7 +29,7 @@ variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 /-- **The measurable majorant of Lemma 5.5 for `μ`, uniformly**: `C` is chosen before `P₀`. -/
 theorem exists_envCubeMuRestrictError_majorant_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
-    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ 
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
       openProbability P₀ = prob → ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ q : Fin d → ℝ,
       ∃ M : Environment d lam → ℝ≥0∞, Measurable M ∧
@@ -128,11 +128,10 @@ theorem exists_envCubeMuRestrictError_majorant [NeZero d] {P₀ : ProbabilityMea
     exists_envCubeMuRestrictError_majorant_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
 
-
 /-- **The measurable majorant of Lemma 5.5 for `ν`, uniformly**: `C` is chosen before `P₀`. -/
 theorem exists_envCubeNuRestrictError_majorant_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
-    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ 
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
       openProbability P₀ = prob → ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ ξ : Fin d → ℝ,
       ∃ M : Environment d lam → ℝ≥0∞, Measurable M ∧
@@ -224,6 +223,5 @@ theorem exists_envCubeNuRestrictError_majorant [NeZero d] {P₀ : ProbabilityMea
   obtain ⟨C, hC, H⟩ :=
     exists_envCubeNuRestrictError_majorant_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

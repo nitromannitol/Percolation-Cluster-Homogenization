@@ -193,8 +193,8 @@ theorem exists_measure_cubeRestrictBad_le_lam [NeZero d] (hd : 2 ≤ d) (lam : S
   exact measure_cubeRestrictBad_le hd0 (latticeBondLaw d p) s hCa hCb ENNReal.ofReal_ne_top
     ha hb' hc'
 
-/-- **The bad event of the proof of Lemma 5.5 for the environment law, uniformly**: `A₀`, `s`, `Aτ`, `K`
-and `C` are chosen before `P₀`. -/
+/-- **The bad event of the proof of Lemma 5.5 for the environment law, uniformly**: `A₀`, `s`,
+`Aτ`, `K` and `C` are chosen before `P₀`. -/
 theorem exists_environmentLaw_cubeRestrictBad_le_unif [NeZero d] {lam : Set.Ioc (0 : ℝ) 1}
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
@@ -256,6 +256,5 @@ theorem exists_environmentLaw_cubeRestrictBad_le [NeZero d] {lam : Set.Ioc (0 : 
   refine ⟨K, hK, fun M β => ?_⟩
   obtain ⟨C, hC, H3⟩ := H2 M β
   exact ⟨C, hC, fun U n hn hnm hmn => H3 P₀ h rfl U n hn hnm hmn⟩
-
 
 end Rigidity.Conductance

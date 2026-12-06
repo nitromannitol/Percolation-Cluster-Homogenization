@@ -33,7 +33,7 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **The expectation of the subadditivity majorant of `D^ν_n`, uniformly**:
+/-- **The expectation of the subadditivity majorant of `D^ν_n`, uniformly** (proof of Lemma 5.9):
 `C` is chosen before `P₀`. -/
 theorem exists_integral_envNuDefectMajorant_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
@@ -162,7 +162,6 @@ theorem exists_integral_envNuDefectMajorant_le [NeZero d] {P₀ : ProbabilityMea
   obtain ⟨C, hC, H⟩ :=
     exists_integral_envNuDefectMajorant_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
-
 
 /-- The event that some vertex of `□_{n+1}` has a partition cube of scale larger than
 `⌊n / 4d⌋`, made measurable for the law of the environment. -/

@@ -1,7 +1,9 @@
 import PercolationClusterHomogenization.Proofs.Conductance.OmegaCaccioppoliEnv
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuDirichlet
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.CubeNuEnergyDefectUnifEnv
 import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefectUnifEnv
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralOmegaChain
 
 /-!

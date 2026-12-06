@@ -1,4 +1,5 @@
 import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefectUnifEnv
 import PercolationClusterHomogenization.Proofs.Conductance.CubeMuUpperBound
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralRestrictDefect
 

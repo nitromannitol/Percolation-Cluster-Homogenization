@@ -34,7 +34,8 @@ namespace Rigidity.Conductance
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
 /-- The `μ` part of Step 1: with `g(q) = I_n(q) + d K₁ |q|²` a nonnegative quadratic form, the sum
-of the increments of `E[-μ]` along the columns of `ā_{□_n}` is at most `-τ^μ_n / H` plus an error. -/
+of the increments of `E[-μ]` along the columns of `ā_{□_n}` is at most `-τ^μ_n / H` plus an
+error. -/
 theorem neg_sum_envCubeMuIncrement_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (n : ℕ) {C₁ K₁ G : ℝ} (hK₁0 : 0 ≤ K₁)
     (hI : ∀ q : Fin d → ℝ, -(K₁ * (∑ i, |q i|) ^ 2) ≤ envCubeMuIncrement h n q)
@@ -96,8 +97,8 @@ theorem neg_sum_envCubeMuIncrement_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     linarith
   exact hμpart
 
-/-- The `ν` part of Step 1: with `g(ξ) = J_n(ξ) + d K₂ |ξ|²` a nonnegative quadratic form, the sum of
-the increments of `E[ν]` along the basis is at most `-τ^ν_n / (d F + 1)` plus an error. -/
+/-- The `ν` part of Step 1: with `g(ξ) = J_n(ξ) + d K₂ |ξ|²` a nonnegative quadratic form, the
+sum of the increments of `E[ν]` along the basis is at most `-τ^ν_n / (d F + 1)` plus an error. -/
 theorem neg_sum_envCubeNuIncrement_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (n : ℕ) {K₂ : ℝ} (hK₂0 : 0 ≤ K₂)
     (hJ : ∀ ξ : Fin d → ℝ, -(K₂ * (∑ i, |ξ i|) ^ 2) ≤ envCubeNuIncrement h n ξ) :
@@ -143,7 +144,8 @@ theorem neg_sum_envCubeNuIncrement_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     linarith
   exact hνpart
 
-/-- **Step 1 of the proof of Lemma 5.10, uniformly**: `c`, `C` and `N` are chosen before `P₀`. -/
+/-- **Step 1 of the proof of Lemma 5.10, uniformly** (display (5.45)): `c`, `C` and `N` are chosen
+before `P₀`. -/
 theorem exists_envCubeOmegaD_succ_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
     ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ, 0 ≤ C ∧ ∃ N : ℕ,
@@ -226,7 +228,8 @@ theorem exists_envCubeOmegaD_succ_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unit
   have hτμ0 := envCubeMuTau_nonneg h n
   have hτν0 := envCubeNuTau_nonneg h n
   set c := min (1 / H) (1 / (d * Fu + 1)) with hc
-  have hcF : c ≤ 1 / (d * F + 1) := (min_le_right _ _).trans (one_div_le_one_div_of_le (by positivity)
+  have hcF : c ≤ 1 / (d * F + 1) := (min_le_right _ _).trans
+    (one_div_le_one_div_of_le (by positivity)
     (by have := mul_le_mul_of_nonneg_left hFle (Nat.cast_nonneg (α := ℝ) d); linarith))
   have hcμ' : c * envCubeMuTau h n ≤ envCubeMuTau h n / H :=
     calc c * envCubeMuTau h n ≤ 1 / H * envCubeMuTau h n :=
@@ -254,6 +257,5 @@ theorem exists_envCubeOmegaD_succ_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
   obtain ⟨c, hc, C, hC, N, H⟩ :=
     exists_envCubeOmegaD_succ_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨c, hc, C, hC, N, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

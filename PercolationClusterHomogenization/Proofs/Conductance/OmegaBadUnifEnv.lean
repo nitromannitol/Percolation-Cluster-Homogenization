@@ -48,7 +48,6 @@ theorem exists_measure_envOmegaBad_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     exists_measure_envOmegaBad_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
 
-
 /-- The pointwise bound used for the contribution of the bad event: on the bad event, the integrand
 is at most `c` plus `Q (T |□_n| + S / T)`, and it vanishes outside the bad event. -/
 theorem envOmegaBad_indicator_le {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1} (hd0 : 0 < d) (n : ℕ)
@@ -131,8 +130,8 @@ theorem envOmegaBad_indicator_le {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1} (hd0 : 0 
       positivity
   exact hle
 
-/-- **The contribution of the bad event to a term of `D_n`, uniformly**:
-`C` is chosen before `P₀`. -/
+/-- **The contribution of the bad event to a term of `D_n`, uniformly** (proof of Lemma 5.9): `C` is
+chosen before `P₀`. -/
 theorem exists_integral_envOmegaBad_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -272,6 +271,5 @@ theorem exists_integral_envOmegaBad_le [NeZero d] {P₀ : ProbabilityMeasure ℝ
   obtain ⟨C, hC, H⟩ :=
     exists_integral_envOmegaBad_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

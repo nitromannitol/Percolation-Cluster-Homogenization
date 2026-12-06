@@ -95,7 +95,7 @@ theorem envCubeMuRestrictFieldError_le_sizeSum (hd : 0 < d) {a : Environment d l
 theorem exists_envCubeMuRestrictFieldError_majorant_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
-    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ 
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
       openProbability P₀ = prob → ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ (q : Fin d → ℝ)
       (g : Vertex d → Fin d → ℝ) (G : ℝ), (∀ x i, |g x i| ≤ G) →
@@ -201,12 +201,11 @@ theorem exists_envCubeMuRestrictFieldError_majorant [NeZero d] {P₀ : Probabili
     exists_envCubeMuRestrictFieldError_majorant_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
 
-
 /-- **Lemma 5.5 for the pairings with a bounded field, uniformly**: `C` is chosen before `P₀`. -/
 theorem exists_lintegral_envCubeMuRestrictFieldError_le_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
-    ∃ C : ℝ, 0 ≤ C ∧ 
+    ∃ C : ℝ, 0 ≤ C ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
       openProbability P₀ = prob → ∀ (n m : ℕ) (q : Fin d → ℝ) (g : Vertex d → Fin d → ℝ) (G : ℝ),
       (∀ x i, |g x i| ≤ G) → 2 * d ≤ n → n < m → m ≤ 2 * n →
@@ -316,6 +315,5 @@ theorem exists_lintegral_envCubeMuRestrictFieldError_le [NeZero d] {P₀ : Proba
   obtain ⟨C, hC, H⟩ :=
     exists_lintegral_envCubeMuRestrictFieldError_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

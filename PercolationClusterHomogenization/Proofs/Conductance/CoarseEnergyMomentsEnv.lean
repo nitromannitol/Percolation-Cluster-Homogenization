@@ -1,4 +1,5 @@
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.CubeNuEnergyDefectUnifEnv
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuLowerBoundMean
 import PercolationClusterHomogenization.Proofs.Conductance.CubeMuUpperBound
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralCoarseEnergyMoments
@@ -34,8 +35,8 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **Transfer of an almost sure bound by a power of a moment of the partition sizes, uniformly**:
-`C_τ` is chosen before `P₀`. -/
+/-- **Transfer of an almost sure bound by a power of a moment of the partition sizes, uniformly**
+(display (4.25)): `C_τ` is chosen before `P₀`. -/
 theorem lintegral_ofReal_le_of_ae_le_partitionSizeSum_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) {a : ℕ} (ha : 1 ≤ a) (τ : ℕ) :
@@ -107,7 +108,6 @@ theorem lintegral_ofReal_le_of_ae_le_partitionSizeSum [NeZero d] {P₀ : Probabi
     lintegral_ofReal_le_of_ae_le_partitionSizeSum_unif (lam := lam) h.two_le h.supercritical ha τ
   exact ⟨Cτ, hCτ0, H P₀ h rfl⟩
 
-
 /-- A maximizer `v(·, U, p)` of `ν(U, p)` for the environment `a` on the partition event and for a
 resolved cube, and zero otherwise (the solutions are set to zero for the cubes outside `𝒫_*`). -/
 noncomputable def envCubeNuSolution (a : Environment d lam) (U : TriadicCube d)
@@ -150,7 +150,8 @@ theorem cubeForm_envCubeNuMaximizer_le (a : Environment d lam) (V : TriadicCube 
   rw [e]
   exact h4
 
-/-- **The expected energy of the coarsened maximizer of `ν`, uniformly**: `C` precedes `P₀`. -/
+/-- **The expected energy of the coarsened maximizer of `ν`, uniformly** (display (4.25)): `C`
+precedes `P₀`. -/
 theorem exists_lintegral_coarse_envCubeNuSolution_le_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) {a : ℕ} (ha : 1 ≤ a) :
@@ -227,6 +228,5 @@ theorem exists_lintegral_coarse_envCubeNuSolution_le [NeZero d] {P₀ : Probabil
   obtain ⟨C, hC0, H⟩ :=
     exists_lintegral_coarse_envCubeNuSolution_le_unif (lam := lam) h.two_le h.supercritical ha
   exact ⟨C, hC0, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

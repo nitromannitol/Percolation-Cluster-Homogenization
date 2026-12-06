@@ -325,5 +325,4 @@ theorem exists_lintegral_envCubeMuFlatness_le [NeZero d] {P₀ : ProbabilityMeas
     exists_lintegral_envCubeMuFlatness_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
 
-
 end Rigidity.Conductance

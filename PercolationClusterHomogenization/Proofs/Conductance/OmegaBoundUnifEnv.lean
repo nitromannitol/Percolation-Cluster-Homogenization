@@ -10,8 +10,8 @@ iteration, with the constants chosen from `d`, `λ`, a fixed `prob : unitInterva
 `openProbability P₀ = prob`) is given:
 
 * `abs_envCubeOmegaD_le_unif`: `|D_n| ≤ M₀` for `n ≥ N`. If `y = ā_{□_n} eᵢ` then
-  `ā_{□_n}⁻¹ y = eᵢ`, so the lower bound of (5.22) gives `c |y|² ≤ yᵢ / 2`, hence `0 ≤ yᵢ ≤ 1 / (2 c)` and
-  `|y|² ≤ 1 / (4 c²)`; with `0 ≤ E[ν(□_n, eᵢ)] ≤ d` and `0 ≤ E[-μ(□_n, y)] ≤ C |y|₁²` this bounds
+  `ā_{□_n}⁻¹ y = eᵢ`, so the lower bound of (5.22) gives `c |y|² ≤ yᵢ / 2`, hence
+  `0 ≤ yᵢ ≤ 1 / (2 c)` and `|y|² ≤ 1 / (4 c²)`; with `0 ≤ E[ν(□_n, eᵢ)] ≤ d` and `0 ≤ E[-μ(□_n, y)] ≤ C |y|₁²` this bounds
   every summand of `D_n`.
 * `sum_geom_envCubeTau_le_unif`: `∑_{l<N} ρ^{N-l} τ_l ≤ T₀` for `0 ≤ ρ ≤ 1`.
 -/
@@ -63,7 +63,8 @@ theorem mulVec_single_bounds {A B : Matrix (Fin d) (Fin d) ℝ} {c : ℝ} (hc : 
     _ ≤ 1 / (2 * c) / (2 * c) := div_le_div_of_nonneg_right hyc (by positivity)
     _ = 1 / (4 * c ^ 2) := by field_simp; ring
 
-/-- **A uniform bound on `D_n`.** -/
+/-- **A uniform bound on `D_n`** (proof of Lemma 5.10): `|D_n| ≤ M₀` for `n ≥ N`, with `M₀` and `N`
+chosen before `P₀`. -/
 theorem abs_envCubeOmegaD_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
     ∃ M₀ : ℝ, 0 ≤ M₀ ∧ ∃ N : ℕ,
@@ -102,7 +103,8 @@ theorem abs_envCubeOmegaD_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval
   refine (Finset.sum_le_sum fun i _ => hterm i).trans (le_of_eq ?_)
   simp
 
-/-- The early part of `τ` weighted by `ρ^{N-l}` is bounded. -/
+/-- **The early part of `τ` weighted by `ρ^{N-l}` is bounded, uniformly in the law** (proof of Lemma
+5.10). -/
 theorem sum_geom_envCubeTau_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) :
     ∃ T₀ : ℝ, ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),

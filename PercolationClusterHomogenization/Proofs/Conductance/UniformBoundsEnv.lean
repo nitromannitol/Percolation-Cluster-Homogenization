@@ -2,6 +2,7 @@ import PercolationClusterHomogenization.Proofs.Conductance.UniformNuLowerEnv
 import PercolationClusterHomogenization.Proofs.Conductance.UniformMomentsEnv
 import PercolationClusterHomogenization.Proofs.Conductance.UniformMonotoneEnv
 import PercolationClusterHomogenization.Proofs.Conductance.FiniteVolumeMatrix
+import PercolationClusterHomogenization.Proofs.Conductance.FiniteVolumeMatrixTwo
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralOmegaRate
 
 /-!

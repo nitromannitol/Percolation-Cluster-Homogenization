@@ -288,5 +288,4 @@ theorem exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env [NeZero d]
     exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC0, H P₀ h rfl⟩
 
-
 end Rigidity.Conductance

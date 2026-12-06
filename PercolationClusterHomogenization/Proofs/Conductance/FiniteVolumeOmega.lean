@@ -1,5 +1,7 @@
 import PercolationClusterHomogenization.Proofs.Conductance.FiniteVolumeMatrix
+import PercolationClusterHomogenization.Proofs.Conductance.FiniteVolumeMatrixTwo
 import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefectUnifEnv
 
 /-!
 # The quantity `D_n` of Armstrong and Dario with conductances

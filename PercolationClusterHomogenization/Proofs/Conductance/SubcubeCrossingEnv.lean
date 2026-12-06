@@ -1,5 +1,6 @@
 import PercolationClusterHomogenization.Proofs.Conductance.CoarseEnergyMomentsEnv
 import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefectUnifEnv
 import PercolationClusterHomogenization.Proofs.Conductance.MinimalSet
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralSubcubeCrossing
 
@@ -147,8 +148,8 @@ theorem sum_gradNormIn_coarse_envCubeMuMinimizer_le_rpow (hd : 0 < d) {a : Envir
     simp only [hz, Finset.sum_const_zero]
     exact hR0
 
-/-- **The expected energy of the coarsened minimizers of `μ`, uniformly**:
-`C` is chosen before `P₀`. -/
+/-- **The expected energy of the coarsened minimizers of `μ`, uniformly** (proof of Lemma 5.7): `C`
+is chosen before `P₀`. -/
 theorem exists_lintegral_coarse_envCubeMuMinimizer_le_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) {a : ℕ} (ha : 1 ≤ a) :
@@ -202,9 +203,8 @@ theorem exists_lintegral_coarse_envCubeMuMinimizer_le [NeZero d] {P₀ : Probabi
     exists_lintegral_coarse_envCubeMuMinimizer_le_unif (lam := lam) h.two_le h.supercritical ha
   exact ⟨C, hC0, H P₀ h rfl⟩
 
-
-/-- **Pairings on a cube and on its subcubes, in expectation, uniformly**:
-`C` is chosen before `P₀`. -/
+/-- **Pairings on a cube and on its subcubes, in expectation, uniformly** (proof of Lemma 5.7): `C`
+is chosen before `P₀`. -/
 theorem exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) {a : ℕ} (ha : 1 ≤ a) :
@@ -288,6 +288,5 @@ theorem exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le [NeZero d]
     exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le_unif (lam := lam) h.two_le
       h.supercritical ha
   exact ⟨C, hC, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

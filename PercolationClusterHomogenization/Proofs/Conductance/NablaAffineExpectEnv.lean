@@ -225,5 +225,4 @@ theorem exists_lintegral_envCubeNuGradAvg_sub_le [NeZero d] {P₀ : ProbabilityM
     exists_lintegral_envCubeNuGradAvg_sub_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
 
-
 end Rigidity.Conductance

@@ -47,7 +47,7 @@ variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 theorem exists_lintegral_envCubeMuRestrictError_le_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
-    ∃ C : ℝ, 0 ≤ C ∧ 
+    ∃ C : ℝ, 0 ≤ C ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
       openProbability P₀ = prob → ∀ (n m : ℕ) (q : Fin d → ℝ), 2 * d ≤ n → n < m → m ≤ 2 * n →
       ∫⁻ a, ENNReal.ofReal (envCubeMuRestrictError a ⟨m, 0⟩ n q)
@@ -153,12 +153,11 @@ theorem exists_lintegral_envCubeMuRestrictError_le [NeZero d] {P₀ : Probabilit
     exists_lintegral_envCubeMuRestrictError_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
 
-
 /-- **Lemma 5.5 for `ν`, uniformly**: `C` is chosen before `P₀`. -/
 theorem exists_lintegral_envCubeNuRestrictError_le_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
-    ∃ C : ℝ, 0 ≤ C ∧ 
+    ∃ C : ℝ, 0 ≤ C ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
       openProbability P₀ = prob → ∀ (n m : ℕ) (q : Fin d → ℝ), 2 * d ≤ n → n < m → m ≤ 2 * n →
       ∫⁻ a, ENNReal.ofReal (envCubeNuRestrictError a ⟨m, 0⟩ n ((envCubeAhom h)⁻¹ *ᵥ q))
@@ -285,6 +284,5 @@ theorem exists_lintegral_envCubeNuRestrictError_le [NeZero d] {P₀ : Probabilit
   obtain ⟨C, hC, H⟩ :=
     exists_lintegral_envCubeNuRestrictError_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

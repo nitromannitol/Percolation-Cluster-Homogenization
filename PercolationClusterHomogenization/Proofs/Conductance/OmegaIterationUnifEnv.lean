@@ -24,8 +24,8 @@ namespace Rigidity.Conductance
 
 /-- **The iteration of the decay of `ω` with explicit constants** (Armstrong and Dario, proof of
 Lemma 5.10, Steps 1-3, for real sequences): the constants `K`, `l` are chosen from the parameters
-`c`, `C`, `ρ`, `σ`, `μ` and the bound `M₀` on `|D 0|` before the sequences `D`, `τ`. The proof is that
-of `exists_le_mul_pow_of_omega_iteration`, with `|D 0|` replaced by `M₀`. -/
+`c`, `C`, `ρ`, `σ`, `μ` and the bound `M₀` on `|D 0|` before the sequences `D`, `τ`. The proof is
+that of `exists_le_mul_pow_of_omega_iteration`, with `|D 0|` replaced by `M₀`. -/
 theorem exists_le_mul_pow_of_omega_iteration_unif {c C ρ σ μ M₀ : ℝ} (hc : 0 < c) (hC : 0 ≤ C)
     (hσ0 : 0 ≤ σ) (hσμ : σ < μ) (hμ1 : μ < 1) (hρ0 : 0 ≤ ρ) (hρμ : ρ ≤ μ ^ 2) (hM₀ : 0 ≤ M₀) :
     ∃ K l : ℝ, 0 < l ∧ l < 1 ∧ ∀ D τ : ℕ → ℝ, (∀ n, 0 ≤ τ n) →
@@ -225,7 +225,6 @@ theorem exists_le_mul_pow_of_omega_iteration_unif {c C ρ σ μ M₀ : ℝ} (hc 
       linarith
     rw [f1, add_mul]
     linarith
-
 
 /-- **The iteration of the decay of `ω` from a starting scale, uniformly** (Armstrong and Dario,
 proof of Lemma 5.10, Steps 1-3): `K` and `l` are chosen from the bounds `c_lo ≤ c`, `C ≤ C_hi`,

@@ -1,6 +1,9 @@
 import PercolationClusterHomogenization.Proofs.Conductance.TauIncrements
+import PercolationClusterHomogenization.Proofs.Conductance.TauIncrementsTwo
 import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefectUnifEnv
 import PercolationClusterHomogenization.Proofs.Conductance.CubeNuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.CubeNuEnergyDefectUnifEnv
 
 /-!
 # Lemma 5.4 of Armstrong and Dario: the defects of `μ` and `ν` bounded by `τ`, with conductances
@@ -32,7 +35,7 @@ variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 /-- **Lemma 5.4 for `μ`, uniformly**: `C` is chosen before `P₀`. -/
 theorem exists_lintegral_envCubeMuDefect_le_tau_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
-    ∃ C : ℝ, 0 ≤ C ∧ 
+    ∃ C : ℝ, 0 ≤ C ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
       openProbability P₀ = prob → ∀ (n m : ℕ) (q : Fin d → ℝ), n ≤ m →
       ∫⁻ a, ENNReal.ofReal (envCubeMuDefect a ⟨m, 0⟩ n q)
@@ -121,11 +124,10 @@ theorem exists_lintegral_envCubeMuDefect_le_tau [NeZero d] {P₀ : ProbabilityMe
     exists_lintegral_envCubeMuDefect_le_tau_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
 
-
 /-- **Lemma 5.4 for `ν`, uniformly**: `C` is chosen before `P₀`. -/
 theorem exists_lintegral_envCubeNuDefect_le_tau_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
-    ∃ C : ℝ, 0 ≤ C ∧ 
+    ∃ C : ℝ, 0 ≤ C ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
       openProbability P₀ = prob → ∀ (n m : ℕ) (q : Fin d → ℝ), n ≤ m →
       ∫⁻ a, ENNReal.ofReal (envCubeNuDefect a ⟨m, 0⟩ n ((envCubeAhom h)⁻¹ *ᵥ q))
@@ -220,6 +222,5 @@ theorem exists_lintegral_envCubeNuDefect_le_tau [NeZero d] {P₀ : ProbabilityMe
   obtain ⟨C, hC, H⟩ :=
     exists_lintegral_envCubeNuDefect_le_tau_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

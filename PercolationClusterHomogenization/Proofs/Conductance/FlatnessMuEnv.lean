@@ -1,7 +1,9 @@
 import PercolationClusterHomogenization.Proofs.Conductance.FlatnessNuExpectEnv
 import PercolationClusterHomogenization.Proofs.Conductance.RestrictQuadCoarsenEnv
 import PercolationClusterHomogenization.Proofs.Conductance.FiniteVolumeMatrix
+import PercolationClusterHomogenization.Proofs.Conductance.FiniteVolumeMatrixTwo
 import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefect
+import PercolationClusterHomogenization.Proofs.Conductance.MuEnergyDefectUnifEnv
 import PercolationClusterHomogenization.Proofs.Conductance.UniformBoundsEnv
 
 /-!
@@ -209,8 +211,8 @@ theorem exists_envCubeMuFlatness_le_pointwise :
     rw [Finset.mul_sum]
   linarith
 
-/-- **The matrices `ā_{□_n}⁻¹` are uniformly bounded, uniformly in the law**:
-`K_A` is chosen before `P₀`. -/
+/-- **The matrices `ā_{□_n}⁻¹` are uniformly bounded, uniformly in the law** (Lemma 5.8): `K_A` is
+chosen before `P₀`. -/
 theorem exists_abs_envCubeAhomInvFinite_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
     ∃ KA : ℝ, 0 ≤ KA ∧
@@ -250,8 +252,8 @@ theorem exists_abs_envCubeAhomInvFinite_le [NeZero d] {P₀ : ProbabilityMeasure
     exists_abs_envCubeAhomInvFinite_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨KA, hKA, H P₀ h rfl⟩
 
-
-/-- **The rate of `ā_{□_k}⁻¹ q - ā_{□_n}⁻¹ q`, uniformly**: `C` is chosen before `P₀`. -/
+/-- **The rate of `ā_{□_k}⁻¹ q - ā_{□_n}⁻¹ q`, uniformly** (Lemma 5.8): `C` is chosen before `P₀`.
+-/
 theorem exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
@@ -332,6 +334,5 @@ theorem exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le [NeZero d] {P₀ : Prob
   obtain ⟨C, hC, H⟩ :=
     exists_sum_sq_envCubeAhomInvFinite_mulVec_sub_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

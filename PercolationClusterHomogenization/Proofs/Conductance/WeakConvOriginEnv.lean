@@ -88,7 +88,8 @@ theorem integral_envCubeMuGradAvg_origin [NeZero d] {P₀ : ProbabilityMeasure �
   rw [hfun, h5]
   simp [Pi.single_apply]
 
-/-- **The variance of the spatial average on `□_n`, uniformly**: `C` is chosen before `P₀`. -/
+/-- **The variance of the spatial average on `□_n`, uniformly** (Lemma 5.7): `C` is chosen before
+`P₀`. -/
 theorem exists_variance_envCubeMuGradAvg_origin_le_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
@@ -238,7 +239,6 @@ theorem exists_variance_envCubeMuGradAvg_origin_le [NeZero d] {P₀ : Probabilit
     exists_variance_envCubeMuGradAvg_origin_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
 
-
 /-- **Display (5.25) for `□_n`, uniformly**: `C` is chosen before `P₀`. -/
 theorem exists_lintegral_envCubeMuGradAvg_origin_le_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
@@ -299,6 +299,5 @@ theorem exists_lintegral_envCubeMuGradAvg_origin_le [NeZero d] {P₀ : Probabili
   obtain ⟨C, hC, H⟩ :=
     exists_lintegral_envCubeMuGradAvg_origin_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

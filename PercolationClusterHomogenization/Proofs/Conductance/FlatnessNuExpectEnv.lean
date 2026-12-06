@@ -1,6 +1,7 @@
 import PercolationClusterHomogenization.Proofs.Conductance.FlatnessNuMeasurableEnv
 import PercolationClusterHomogenization.Proofs.Conductance.RestrictQuadCoarsenEnv
 import PercolationClusterHomogenization.Proofs.Conductance.TauIncrements
+import PercolationClusterHomogenization.Proofs.Conductance.TauIncrementsTwo
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralFlatnessNuExpect
 
 /-!
@@ -222,6 +223,5 @@ theorem exists_lintegral_envCubeNuFlatness_le [NeZero d] {P₀ : ProbabilityMeas
   obtain ⟨C, hC, H⟩ :=
     exists_lintegral_envCubeNuFlatness_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

@@ -5,6 +5,7 @@ import PercolationClusterHomogenization.Proofs.Conductance.CubeNuLimit
 import PercolationClusterHomogenization.Proofs.Conductance.MuQuadratic
 import PercolationClusterHomogenization.Proofs.Conductance.UniformMonotoneEnv
 import PercolationClusterHomogenization.Proofs.Conductance.UniformNuLowerEnv
+import PercolationClusterHomogenization.Proofs.Conductance.AhomInvUnifEnv
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralTauIncrements
 
 /-!
@@ -127,7 +128,7 @@ theorem exists_neg_le_envCubeMuIncrement_unif [NeZero d] (hd : 2 ≤ d) {prob : 
   unfold envCubeMuIncrement envCubeMuMean
   linarith
 
-/-- **Uniform increments of `E[ν]`**, constants before `P₀`. -/
+/-- **Uniform increments of `E[ν]`** (analogue of display (4.48)), constants before `P₀`. -/
 theorem exists_neg_le_envCubeNuIncrement_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -163,7 +164,7 @@ theorem exists_neg_le_envCubeNuIncrement [NeZero d] {P₀ : ProbabilityMeasure �
 /-- **Display (5.9) for `μ`, uniformly**: `C` and `c` are chosen before `P₀`. -/
 theorem exists_envCubeMuIncrement_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ 
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
       openProbability P₀ = prob → ∀ (k : ℕ) (q : Fin d → ℝ),
       envCubeMuIncrement h k q ≤ d * (∑ i, q i ^ 2) *
@@ -237,13 +238,7 @@ theorem sum_sq_envCubeAhom_inv_mulVec_le [NeZero d] {P₀ : ProbabilityMeasure �
     ∑ i : Fin d, ∑ j, ((envCubeAhom h)⁻¹ *ᵥ (Pi.single i 1 : Fin d → ℝ)) j ^ 2 ≤
       d / σlo ^ 2 := by
   obtain ⟨σ, hσ, hlo, hinv⟩ := envCubeAhom_inv_eq_smul_one h hb
-  rw [hinv]
-  have e : ∀ i : Fin d, ∑ j, ((σ⁻¹ • (1 : Matrix (Fin d) (Fin d) ℝ)) *ᵥ
-      (Pi.single i 1 : Fin d → ℝ)) j ^ 2 = σ⁻¹ ^ 2 := fun i => by
-    simp only [Matrix.smul_mulVec, Matrix.one_mulVec, Pi.smul_apply, smul_eq_mul, mul_pow]
-    rw [← Finset.mul_sum, sum_sq_single_eq, mul_one]
-  simp only [e, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  rw [inv_pow, div_eq_mul_inv]
+  rw [hinv, sum_sum_sq_mulVec_single_smul_one, inv_pow, div_eq_mul_inv]
   gcongr
 
 /-- `∑ᵢ ∑ⱼ |(ā⁻¹)ᵢⱼ| ≤ d / σ_lo`, from the lower bound `σ_lo > 0` on the scalar of `ā = σ I`. -/
@@ -252,15 +247,7 @@ theorem sum_sum_abs_envCubeAhom_inv_le [NeZero d] {P₀ : ProbabilityMeasure ℝ
     (hb : ∀ σ : ℝ, envCubeAhom h = σ • (1 : Matrix (Fin d) (Fin d) ℝ) → σlo ≤ σ) :
     ∑ i, ∑ j, |(envCubeAhom h)⁻¹ i j| ≤ d / σlo := by
   obtain ⟨σ, hσ, hlo, hinv⟩ := envCubeAhom_inv_eq_smul_one h hb
-  rw [hinv]
-  have e : ∀ i : Fin d, ∑ j, |(σ⁻¹ • (1 : Matrix (Fin d) (Fin d) ℝ)) i j| = σ⁻¹ := fun i => by
-    rw [Finset.sum_eq_single i]
-    · simp [abs_of_pos (inv_pos.2 hσ)]
-    · intro j _ hj
-      simp [Matrix.one_apply_ne (Ne.symm hj)]
-    · simp
-  simp only [e, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  rw [div_eq_mul_inv]
+  rw [hinv, sum_sum_abs_smul_one (inv_pos.2 hσ).le, div_eq_mul_inv]
   gcongr
 
 /-- **Display (5.9) for `ν`, uniformly**: `C` is chosen before `P₀`. -/
@@ -332,27 +319,5 @@ theorem exists_envCubeNuIncrement_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
         (envCubeNuTau h k + C / √3 ^ k) := by
   obtain ⟨C, hC, H⟩ := exists_envCubeNuIncrement_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
-
-theorem envCubeMuMean_sub_eq_sum [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) {n m : ℕ} (hnm : n ≤ m) (q : Fin d → ℝ) :
-    envCubeMuMean h n q - envCubeMuMean h m q =
-      ∑ k ∈ Finset.Ico n m, envCubeMuIncrement h k q := by
-  induction m, hnm using Nat.le_induction with
-  | base => simp
-  | succ m hnm ih =>
-    rw [Finset.sum_Ico_succ_top hnm, ← ih]
-    unfold envCubeMuIncrement
-    ring
-
-theorem envCubeNuMean_sub_eq_sum [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) {n m : ℕ} (hnm : n ≤ m) (ξ : Fin d → ℝ) :
-    envCubeNuMean h n ξ - envCubeNuMean h m ξ =
-      ∑ k ∈ Finset.Ico n m, envCubeNuIncrement h k ξ := by
-  induction m, hnm using Nat.le_induction with
-  | base => simp
-  | succ m hnm ih =>
-    rw [Finset.sum_Ico_succ_top hnm, ← ih]
-    unfold envCubeNuIncrement
-    ring
 
 end Rigidity.Conductance

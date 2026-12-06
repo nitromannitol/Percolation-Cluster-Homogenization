@@ -161,7 +161,8 @@ theorem rhFailureBoundEnv_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 : �
   obtain ⟨A₀, C1, c, hC1, hc, hfail⟩ := rhFailureBoundEnv_holds_with_exponent hd lam hpc
   exact ⟨A₀, C1, c, rhConcExp d, hC1, hc, rhConcExp_pos d, rhConcExp_le_one d, hfail⟩
 
-/-- **The bound (2.2) under the law of the environment, uniformly**: `A₀`, `C₁`, `c` are chosen before `P₀`. -/
+/-- **The bound (2.2) under the law of the environment, uniformly**: `A₀`, `C₁`, `c` are chosen before
+`P₀`. -/
 theorem rhFailureBoundEnv_environmentLaw_unif [NeZero d] {lam : Set.Ioc (0 : ℝ) 1}
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
@@ -194,6 +195,5 @@ theorem rhFailureBoundEnv_environmentLaw [NeZero d] {lam : Set.Ioc (0 : ℝ) 1}
   obtain ⟨A₀, C1, c, hC1, hc, H⟩ :=
     rhFailureBoundEnv_environmentLaw_unif (lam := lam) h.two_le h.supercritical
   exact ⟨A₀, C1, c, hC1, hc, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance

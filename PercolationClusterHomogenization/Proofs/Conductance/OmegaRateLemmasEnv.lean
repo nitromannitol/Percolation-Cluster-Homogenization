@@ -1,5 +1,6 @@
 import PercolationClusterHomogenization.Proofs.Conductance.OmegaTermEnv
 import PercolationClusterHomogenization.Proofs.Conductance.TauIncrements
+import PercolationClusterHomogenization.Proofs.Conductance.TauIncrementsTwo
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralOmegaRate
 
 /-!

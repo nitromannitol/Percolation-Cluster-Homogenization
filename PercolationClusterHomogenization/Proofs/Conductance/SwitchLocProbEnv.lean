@@ -27,8 +27,8 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **Localization of the partition at the cap `k`, uniformly**:
-`C` and `c` are chosen before `P₀`. -/
+/-- **Localization of the partition at the cap `k`, uniformly** (proof of Lemma 5.7): `C` and `c`
+are chosen before `P₀`. -/
 theorem exists_measure_not_envCubeCapGood_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∃ c : ℝ, 0 < c ∧
@@ -60,7 +60,6 @@ theorem exists_measure_not_envCubeCapGood_le [NeZero d] {P₀ : ProbabilityMeasu
   obtain ⟨C, hC, c, hc, H⟩ :=
     exists_measure_not_envCubeCapGood_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, c, hc, H P₀ h rfl⟩
-
 
 /-- **Display (5.31), uniformly**: `C` is chosen before `P₀`. -/
 theorem exists_lintegral_sq_sub_envSwitchLoc_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
@@ -236,6 +235,5 @@ theorem exists_lintegral_sq_sub_envSwitchLoc_le [NeZero d] {P₀ : ProbabilityMe
   obtain ⟨C, hC, H⟩ :=
     exists_lintegral_sq_sub_envSwitchLoc_le_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, H P₀ h rfl⟩
-
 
 end Rigidity.Conductance
