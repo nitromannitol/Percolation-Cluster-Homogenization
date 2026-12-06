@@ -73,19 +73,23 @@ theorem measure_preimage_envTranslation [NeZero d] (h : SourceAssumptions d lam 
     (envTranslationMeasurableEquiv z).measurableEmbedding s
 
 /-- A prescribed origin-cube tail transfers to translated environments and all cubes, with the
-same exponent and the same subadditivity parameters, with conductances. -/
-theorem exists_envCubeSubaddGood_tail_cube_of_origin_tail [NeZero d]
-    (h : SourceAssumptions d lam P₀) {K κ s c K' : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1) (hc : 0 < c)
-    (hK' : 0 ≤ K')
-    (htail : ∀ m : ℕ, (envP h) {a | ¬ envCubeSubaddGood h a ⟨m, 0⟩ K κ} ≤
-      ENNReal.ofReal (K' * Real.exp (-c * ((3 : ℝ) ^ m) ^ s))) :
+same exponent and the same subadditivity parameters, with conductances, uniformly in the law:
+`c'` and `K''` are chosen before the law. -/
+theorem exists_envCubeSubaddGood_tail_cube_of_origin_tail_unif [NeZero d] (hd : 2 ≤ d)
+    {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ))
+    {K κ s c K' : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1) (hc : 0 < c) (hK' : 0 ≤ K') :
     ∃ c' K'' : ℝ, 0 < c' ∧ 0 ≤ K'' ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob →
+      (∀ m : ℕ, (envP h) {a | ¬ envCubeSubaddGood h a ⟨m, 0⟩ K κ} ≤
+        ENNReal.ofReal (K' * Real.exp (-c * ((3 : ℝ) ^ m) ^ s))) →
       (∀ (m : ℕ) (z : Vertex d), (envP h)
         {a | ¬ envCubeSubaddGood h (envTranslation z a) ⟨m, 0⟩ K κ} ≤
           ENNReal.ofReal (K'' * Real.exp (-c' * ((3 : ℝ) ^ m) ^ s))) ∧
       ∀ V : TriadicCube d, (envP h) {a | ¬ envCubeSubaddGood h a V K κ} ≤
         ENNReal.ofReal (2 * K'' * Real.exp (-c' * ((3 : ℝ) ^ V.scale) ^ s)) := by
-  obtain ⟨C₂, hC₂, c₂, hc₂, hgood⟩ := exists_measure_not_envCubeStatGood_le h
+  obtain ⟨C₂, hC₂, c₂, hc₂, hgood⟩ :=
+    exists_measure_not_envCubeStatGood_le_unif (lam := lam) hd hpc
   obtain ⟨c', hc'⟩ : ∃ c' : ℝ, c' = min c c₂ := ⟨_, rfl⟩
   have hc'0 : 0 < c' := by rw [hc']; exact lt_min hc hc₂
   have hc'c : c' ≤ c := by rw [hc']; exact min_le_left _ _
@@ -93,7 +97,7 @@ theorem exists_envCubeSubaddGood_tail_cube_of_origin_tail [NeZero d]
   obtain ⟨K'', hK''⟩ : ∃ K'' : ℝ, K'' = max K' (2 * C₂.toReal) := ⟨_, rfl⟩
   have hK''1 : K' ≤ K'' := by rw [hK'']; exact le_max_left _ _
   have hK''2 : 2 * C₂.toReal ≤ K'' := by rw [hK'']; exact le_max_right _ _
-  refine ⟨c', K'', hc'0, hK'.trans hK''1, fun m z => ?_, fun V => ?_⟩
+  refine ⟨c', K'', hc'0, hK'.trans hK''1, fun P₀ h hp htail => ⟨fun m z => ?_, fun V => ?_⟩⟩
   · have h1 := htail m
     rw [← measure_preimage_envTranslation h z] at h1
     refine h1.trans (ENNReal.ofReal_le_ofReal ?_)
@@ -111,7 +115,7 @@ theorem exists_envCubeSubaddGood_tail_cube_of_origin_tail [NeZero d]
     have hX0 : 0 ≤ ((3 : ℝ) ^ V.scale) ^ s := by positivity
     have h1 : (envP h) {a | ¬ CubeStatGood (openEdges a) V} ≤
         ENNReal.ofReal (K'' * Real.exp (-c' * ((3 : ℝ) ^ V.scale) ^ s)) := by
-      refine (hgood V).trans ?_
+      refine (hgood P₀ h hp V).trans ?_
       rw [show (2 : ℝ≥0∞) * C₂ = ENNReal.ofReal (2 * C₂.toReal) by
         rw [ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_toReal hC₂, ENNReal.ofReal_ofNat],
         ← ENNReal.ofReal_mul (by positivity)]
@@ -139,6 +143,49 @@ theorem exists_envCubeSubaddGood_tail_cube_of_origin_tail [NeZero d]
     refine ENNReal.ofReal_le_ofReal ?_
     linarith
 
+
+/-- A prescribed origin-cube tail transfers to translated environments and all cubes, with the
+same exponent and the same subadditivity parameters, with conductances. -/
+theorem exists_envCubeSubaddGood_tail_cube_of_origin_tail [NeZero d]
+    (h : SourceAssumptions d lam P₀) {K κ s c K' : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1) (hc : 0 < c)
+    (hK' : 0 ≤ K')
+    (htail : ∀ m : ℕ, (envP h) {a | ¬ envCubeSubaddGood h a ⟨m, 0⟩ K κ} ≤
+      ENNReal.ofReal (K' * Real.exp (-c * ((3 : ℝ) ^ m) ^ s))) :
+    ∃ c' K'' : ℝ, 0 < c' ∧ 0 ≤ K'' ∧
+      (∀ (m : ℕ) (z : Vertex d), (envP h)
+        {a | ¬ envCubeSubaddGood h (envTranslation z a) ⟨m, 0⟩ K κ} ≤
+          ENNReal.ofReal (K'' * Real.exp (-c' * ((3 : ℝ) ^ m) ^ s))) ∧
+      ∀ V : TriadicCube d, (envP h) {a | ¬ envCubeSubaddGood h a V K κ} ≤
+        ENNReal.ofReal (2 * K'' * Real.exp (-c' * ((3 : ℝ) ^ V.scale) ^ s)) := by
+  obtain ⟨c', K'', hc', hK'', hN⟩ :=
+    exists_envCubeSubaddGood_tail_cube_of_origin_tail_unif (lam := lam) h.two_le h.supercritical
+      (K := K) (κ := κ) hs0 hs1 hc hK'
+  exact ⟨c', K'', hc', hK'', hN P₀ h rfl htail⟩
+
+/-- **Proposition 5.2 with conductances and stretched-exponential tails on every triadic cube,
+uniformly in the law** (given the decay of Lemma 5.9). -/
+theorem exists_envCubeSubaddGood_tail_cube_of_decay_unif [NeZero d] (hd : 2 ≤ d)
+    {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ))
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
+    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1) :
+    ∃ K κ s c K' : ℝ, 0 ≤ K ∧ 0 < κ ∧ κ < 1 ∧ 0 < s ∧ s ≤ 1 ∧ 0 < c ∧ 0 ≤ K' ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → (∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+        C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) →
+      (∀ (m : ℕ) (z : Vertex d), (envP h)
+        {a | ¬ envCubeSubaddGood h (envTranslation z a) ⟨m, 0⟩ K κ} ≤
+          ENNReal.ofReal (K' * Real.exp (-c * ((3 : ℝ) ^ m) ^ s))) ∧
+      ∀ V : TriadicCube d, (envP h) {a | ¬ envCubeSubaddGood h a V K κ} ≤
+        ENNReal.ofReal (2 * K' * Real.exp (-c * ((3 : ℝ) ^ V.scale) ^ s)) := by
+  obtain ⟨K, κ, s, c, K', hK, hκ0, hκ1, hs0, hs1, hc, hK', htail⟩ :=
+    exists_envCubeSubaddGood_tail_of_decay_unif hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  obtain ⟨c', K'', hc', hK'', hcube⟩ :=
+    exists_envCubeSubaddGood_tail_cube_of_origin_tail_unif (lam := lam) hd hpc (K := K)
+      (κ := κ) hs0 hs1 hc hK'
+  exact ⟨K, κ, s, c', K'', hK, hκ0, hκ1, hs0, hs1, hc', hK'', fun P₀ h hp h59 =>
+    hcube P₀ h hp (htail P₀ h hp h59)⟩
+
+
 /-- **Proposition 5.2 with conductances and stretched-exponential tails on every triadic cube**
 (given the decay of Lemma 5.9). -/
 theorem exists_envCubeSubaddGood_tail_cube_of_decay [NeZero d] (h : SourceAssumptions d lam P₀)
@@ -152,10 +199,9 @@ theorem exists_envCubeSubaddGood_tail_cube_of_decay [NeZero d] (h : SourceAssump
           ENNReal.ofReal (K' * Real.exp (-c * ((3 : ℝ) ^ m) ^ s))) ∧
       ∀ V : TriadicCube d, (envP h) {a | ¬ envCubeSubaddGood h a V K κ} ≤
         ENNReal.ofReal (2 * K' * Real.exp (-c * ((3 : ℝ) ^ V.scale) ^ s)) := by
-  obtain ⟨K, κ, s, c, K', hK, hκ0, hκ1, hs0, hs1, hc, hK', htail⟩ :=
-    exists_envCubeSubaddGood_tail_of_decay h hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
-  obtain ⟨c', K'', hc', hK'', htr, hcube⟩ :=
-    exists_envCubeSubaddGood_tail_cube_of_origin_tail h hs0 hs1 hc hK' htail
-  exact ⟨K, κ, s, c', K'', hK, hκ0, hκ1, hs0, hs1, hc', hK'', htr, hcube⟩
+  obtain ⟨K, κ, s, c, K', hK, hκ0, hκ1, hs0, hs1, hc, hK', hN⟩ :=
+    exists_envCubeSubaddGood_tail_cube_of_decay_unif (lam := lam) h.two_le h.supercritical
+      hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  exact ⟨K, κ, s, c, K', hK, hκ0, hκ1, hs0, hs1, hc, hK', hN P₀ h rfl h59⟩
 
 end Rigidity.Conductance
