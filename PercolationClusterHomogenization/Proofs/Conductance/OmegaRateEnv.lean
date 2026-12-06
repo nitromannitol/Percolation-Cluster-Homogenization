@@ -1,4 +1,5 @@
 import PercolationClusterHomogenization.Proofs.Conductance.OmegaRateLemmasEnv
+import PercolationClusterHomogenization.Proofs.Conductance.OmegaBadUnifEnv
 import PercolationClusterHomogenization.Proofs.Conductance.OmegaStepOne
 import PercolationClusterHomogenization.Proofs.Conductance.OmegaDecayIteration
 import PercolationClusterHomogenization.Proofs.Conductance.FlatnessMuExpectEnv
@@ -41,44 +42,73 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **The term `i` of `D_n`** (proof of Lemma 5.9, every dimension `d ≥ 2`), with conductances:
-`E[ν(□_n, eᵢ)] + E[-μ(□_n, ā_n eᵢ)] - (ā_n eᵢ)ᵢ ≤ K₁ 3^{-n/4} + K₂ ∑_{l ≤ n} 3^{l-n} τ_l`.
-The constants depend on `λ` through the inputs, through `envOmegaRateConst` and through the
-Caccioppoli constant `192 d 3^d λ⁻¹ (C_ν σ² + C_μ R)`. -/
-theorem exists_envCubeOmegaD_term_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ K₁ K₂ : ℝ, 0 ≤ K₁ ∧ 0 ≤ K₂ ∧ ∃ N : ℕ, ∀ n, N ≤ n → ∀ i : Fin d,
+/-- **The term `i` of `D_n`, uniformly**: `K₁`, `K₂` and `N` are chosen before `P₀`. -/
+theorem exists_envCubeOmegaD_term_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ K₁ K₂ : ℝ, 0 ≤ K₁ ∧ 0 ≤ K₂ ∧ ∃ N : ℕ,
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ n, N ≤ n → ∀ i : Fin d,
       envCubeNuMean h n (Pi.single i 1) +
           envCubeMuMean h n (envCubeAhomFinite h n *ᵥ Pi.single i 1) -
           (envCubeAhomFinite h n *ᵥ Pi.single i 1) i ≤
         K₁ * (1 / √(√((3 : ℝ) ^ n))) +
           K₂ * ∑ l ∈ Finset.range (n + 1), (1 / 3 : ℝ) ^ (n - l) * envCubeTau h l := by
-  have hd : 2 ≤ d := h.two_le
   have hd0 : 0 < d := by omega
   have hl : (0 : ℝ) < lam := lam.2.1
-  obtain ⟨c₀, C₀, hc₀, -, N₁, hN₁⟩ := exists_envCubeAhomInvFinite_bounds h
-  obtain ⟨N₂, hN₂⟩ := exists_envCubeAhomInvFinite_mul_envCubeAhomFinite h
-  obtain ⟨σ, hσ, hA⟩ := exists_envCubeAhom_eq_smul_one h
-  obtain ⟨Cv, hCv, hFv⟩ := exists_lintegral_envCubeNuFlatness_le h
-  obtain ⟨Cu, hCu, hFu⟩ := exists_lintegral_envCubeMuFlatness_le h
-  obtain ⟨CD, hCD, hDμ⟩ := exists_lintegral_envCubeMuDefect_le_tau h
-  obtain ⟨CM, hCM, hM⟩ := exists_integral_envNuDefectMajorant_le h
-  obtain ⟨C2, hC2, hinc⟩ := exists_envCubeNuIncrement_le h
-  obtain ⟨CBad, hCBad, hBad⟩ := exists_integral_envOmegaBad_le h
+  obtain ⟨c₀, C₀, hc₀, -, N₁, hN₁⟩ := exists_envCubeAhomInvFinite_bounds_unif hd hpc
+  obtain ⟨N₂, hN₂⟩ := exists_envCubeAhomInvFinite_mul_envCubeAhomFinite_unif hd hpc
+  obtain ⟨σlo, σhi, hσlo, hσb⟩ := envCubeAhom_bounds_unif (lam := lam) hd hpc
+  obtain ⟨Cv, hCv, hFv⟩ := exists_lintegral_envCubeNuFlatness_le_unif hd hpc
+  obtain ⟨Cu, hCu, hFu⟩ := exists_lintegral_envCubeMuFlatness_le_unif hd hpc
+  obtain ⟨CD, hCD, hDμ⟩ := exists_lintegral_envCubeMuDefect_le_tau_unif hd hpc
+  obtain ⟨CM, hCM, hM⟩ := exists_integral_envNuDefectMajorant_le_unif hd hpc
+  obtain ⟨C2, hC2, hinc⟩ := exists_envCubeNuIncrement_le_unif hd hpc
+  obtain ⟨CBad, hCBad, hBad⟩ := exists_integral_envOmegaBad_le_unif hd hpc
   set Rx : ℝ := 1 / (4 * c₀ ^ 2) with hRx
   have hRx0 : 0 ≤ Rx := by positivity
   set R : ℝ := √(d * Rx) with hR
   have hR0 : 0 ≤ R := Real.sqrt_nonneg _
   set W₀ : ℝ := R + R + 1 + Rx with hW₀
+  set Cfu : ℝ := 192 * d * 3 ^ d * (lam : ℝ)⁻¹ * (Cv * σhi ^ 2 + Cu * Rx) with hCfu
+  have hCf0u : 0 ≤ Cfu := mul_nonneg (by positivity)
+    (add_nonneg (mul_nonneg hCv (sq_nonneg σhi)) (mul_nonneg hCu hRx0))
+  set K₁u : ℝ := envOmegaRateConst d lam * W₀ + 3 * 3 ^ d * (d * σhi ^ 2 * C2 + CM) + Cfu +
+    CBad * (2 + R + Rx) + 3 * 3 ^ d * CD * Rx with hK₁u
+  set K₂u : ℝ := 3 * 3 ^ d * (d * σhi ^ 2) + Cfu + 3 * 3 ^ d * CD * Rx with hK₂u
+  have hRC0 : 0 ≤ envOmegaRateConst d lam := envOmegaRateConst_nonneg d lam
+  have hW₀0 : 0 ≤ W₀ := by rw [hW₀]; linarith
+  have hk3 : 0 ≤ 3 * 3 ^ d * CD * Rx := mul_nonneg (mul_nonneg (by positivity) hCD) hRx0
+  have hK₁0u : 0 ≤ K₁u := by
+    have t1 := mul_nonneg hRC0 hW₀0
+    have t2 : 0 ≤ 3 * 3 ^ d * ((d : ℝ) * σhi ^ 2 * C2 + CM) :=
+      mul_nonneg (by positivity) (add_nonneg (mul_nonneg (by positivity) hC2) hCM)
+    have t4 : 0 ≤ CBad * (2 + R + Rx) := mul_nonneg hCBad (by linarith)
+    rw [hK₁u]
+    linarith
+  have hK₂0u : 0 ≤ K₂u := by
+    have t1 : 0 ≤ 3 * 3 ^ d * ((d : ℝ) * σhi ^ 2) := by positivity
+    rw [hK₂u]
+    linarith
+  refine ⟨K₁u, K₂u, hK₁0u, hK₂0u, max (max N₁ N₂) 1, fun P₀ h hp n hn i => ?_⟩
+  subst hp
+  have hN₁ := hN₁ P₀ h rfl
+  have hN₂ := hN₂ P₀ h rfl
+  have hFv := hFv P₀ h rfl
+  have hFu := hFu P₀ h rfl
+  have hDμ := hDμ P₀ h rfl
+  have hM := hM P₀ h rfl
+  have hinc := hinc P₀ h rfl
+  have hBad := hBad P₀ h rfl
+  obtain ⟨σ, hσ, hA⟩ := exists_envCubeAhom_eq_smul_one h
+  have hσ2 : σ ^ 2 ≤ σhi ^ 2 := by
+    have := (hσb P₀ h rfl σ hA).2
+    nlinarith
   set Cf : ℝ := 192 * d * 3 ^ d * (lam : ℝ)⁻¹ * (Cv * σ ^ 2 + Cu * Rx) with hCf
   have hCf0 : 0 ≤ Cf := mul_nonneg (by positivity)
     (add_nonneg (mul_nonneg hCv (sq_nonneg σ)) (mul_nonneg hCu hRx0))
   set K₁ : ℝ := envOmegaRateConst d lam * W₀ + 3 * 3 ^ d * (d * σ ^ 2 * C2 + CM) + Cf +
     CBad * (2 + R + Rx) + 3 * 3 ^ d * CD * Rx with hK₁
   set K₂ : ℝ := 3 * 3 ^ d * (d * σ ^ 2) + Cf + 3 * 3 ^ d * CD * Rx with hK₂
-  have hRC0 : 0 ≤ envOmegaRateConst d lam := envOmegaRateConst_nonneg d lam
-  have hW₀0 : 0 ≤ W₀ := by rw [hW₀]; linarith
-  have hk3 : 0 ≤ 3 * 3 ^ d * CD * Rx := mul_nonneg (mul_nonneg (by positivity) hCD) hRx0
   have hK₁0 : 0 ≤ K₁ := by
     have t1 := mul_nonneg hRC0 hW₀0
     have t2 : 0 ≤ 3 * 3 ^ d * ((d : ℝ) * σ ^ 2 * C2 + CM) :=
@@ -90,7 +120,26 @@ theorem exists_envCubeOmegaD_term_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     have t1 : 0 ≤ 3 * 3 ^ d * ((d : ℝ) * σ ^ 2) := by positivity
     rw [hK₂]
     linarith
-  refine ⟨K₁, K₂, hK₁0, hK₂0, max (max N₁ N₂) 1, fun n hn i => ?_⟩
+  have hK₁le : K₁ ≤ K₁u := by
+    have e : K₁u - K₁ = (3 * 3 ^ d * d * C2 + 192 * d * 3 ^ d * (lam : ℝ)⁻¹ * Cv) *
+        (σhi ^ 2 - σ ^ 2) := by
+      rw [hK₁u, hK₁, hCfu, hCf]
+      ring
+    have : 0 ≤ (3 * 3 ^ d * d * C2 + 192 * d * 3 ^ d * (lam : ℝ)⁻¹ * Cv) *
+        (σhi ^ 2 - σ ^ 2) := mul_nonneg (by positivity) (sub_nonneg.2 hσ2)
+    linarith
+  have hK₂le : K₂ ≤ K₂u := by
+    have e : K₂u - K₂ = (3 * 3 ^ d * d + 192 * d * 3 ^ d * (lam : ℝ)⁻¹ * Cv) *
+        (σhi ^ 2 - σ ^ 2) := by
+      rw [hK₂u, hK₂, hCfu, hCf]
+      ring
+    have : 0 ≤ (3 * 3 ^ d * d + 192 * d * 3 ^ d * (lam : ℝ)⁻¹ * Cv) *
+        (σhi ^ 2 - σ ^ 2) := mul_nonneg (by positivity) (sub_nonneg.2 hσ2)
+    linarith
+  refine le_trans ?_ (add_le_add
+    (mul_le_mul_of_nonneg_right hK₁le (by positivity : (0 : ℝ) ≤ 1 / √(√((3 : ℝ) ^ n))))
+    (mul_le_mul_of_nonneg_right hK₂le (Finset.sum_nonneg fun l _ =>
+      mul_nonneg (by positivity) (envCubeTau_nonneg h l))))
   have hn1 : 1 ≤ n := le_of_max_le_right hn
   obtain ⟨hinv, -⟩ := hN₂ n (le_of_max_le_right (le_of_max_le_left hn))
   have hb := hN₁ n (le_of_max_le_left (le_of_max_le_left hn))
@@ -301,16 +350,36 @@ theorem exists_envCubeOmegaD_term_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
   rw [hK₁, hK₂]
   linarith
 
-/-- **Lemma 5.9 of Armstrong and Dario** (display (5.25), every dimension `d ≥ 2`), with
-conductances: there are `C` and `N` with `D_n ≤ C 3^{-n/4} + C ∑_{l ≤ n} 3^{l-n} τ_l` for `n ≥ N`.
-The printed statement has `3^{-n s}` for some `s(d, 𝔭) > 0`; here `s = 1/4`, written `(1/√√3)ⁿ`. -/
-theorem exists_envCubeOmegaD_le_decay [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+/-- **The term `i` of `D_n`** (proof of Lemma 5.9, every dimension `d ≥ 2`), with conductances:
+`E[ν(□_n, eᵢ)] + E[-μ(□_n, ā_n eᵢ)] - (ā_n eᵢ)ᵢ ≤ K₁ 3^{-n/4} + K₂ ∑_{l ≤ n} 3^{l-n} τ_l`.
+The constants depend on `λ` through the inputs, through `envOmegaRateConst` and through the
+Caccioppoli constant `192 d 3^d λ⁻¹ (C_ν σ² + C_μ R)`. -/
+theorem exists_envCubeOmegaD_term_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∃ N : ℕ, ∀ n, N ≤ n → envCubeOmegaD h n ≤
+    ∃ K₁ K₂ : ℝ, 0 ≤ K₁ ∧ 0 ≤ K₂ ∧ ∃ N : ℕ, ∀ n, N ≤ n → ∀ i : Fin d,
+      envCubeNuMean h n (Pi.single i 1) +
+          envCubeMuMean h n (envCubeAhomFinite h n *ᵥ Pi.single i 1) -
+          (envCubeAhomFinite h n *ᵥ Pi.single i 1) i ≤
+        K₁ * (1 / √(√((3 : ℝ) ^ n))) +
+          K₂ * ∑ l ∈ Finset.range (n + 1), (1 / 3 : ℝ) ^ (n - l) * envCubeTau h l := by
+  obtain ⟨K₁, K₂, hK₁, hK₂, N, H⟩ :=
+    exists_envCubeOmegaD_term_le_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨K₁, K₂, hK₁, hK₂, N, H P₀ h rfl⟩
+
+
+/-- **Lemma 5.9 of Armstrong and Dario, uniformly**: `C` and `N` are chosen before `P₀`. -/
+theorem exists_envCubeOmegaD_le_decay_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ N : ℕ,
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ n, N ≤ n → envCubeOmegaD h n ≤
       C * (1 / √(√(3 : ℝ))) ^ n +
         C * ∑ l ∈ Finset.range (n + 1), (1 / 3 : ℝ) ^ (n - l) * envCubeTau h l := by
-  obtain ⟨K₁, K₂, hK₁, hK₂, N, hT⟩ := exists_envCubeOmegaD_term_le h
-  refine ⟨d * (K₁ + K₂), mul_nonneg (Nat.cast_nonneg d) (add_nonneg hK₁ hK₂), N, fun n hn => ?_⟩
+  obtain ⟨K₁, K₂, hK₁, hK₂, N, hT⟩ := exists_envCubeOmegaD_term_le_unif hd hpc
+  refine ⟨d * (K₁ + K₂), mul_nonneg (Nat.cast_nonneg d) (add_nonneg hK₁ hK₂), N,
+    fun P₀ h hp n hn => ?_⟩
+  subst hp
+  have hT := hT P₀ h rfl
   set r : ℝ := (1 / √(√(3 : ℝ))) ^ n with hr
   set Sτ : ℝ := ∑ l ∈ Finset.range (n + 1), (1 / 3 : ℝ) ^ (n - l) * envCubeTau h l
     with hSτ
@@ -335,6 +404,30 @@ theorem exists_envCubeOmegaD_le_decay [NeZero d] {P₀ : ProbabilityMeasure ℝ}
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
+/-- **Lemma 5.9 of Armstrong and Dario** (display (5.25), every dimension `d ≥ 2`), with
+conductances: there are `C` and `N` with `D_n ≤ C 3^{-n/4} + C ∑_{l ≤ n} 3^{l-n} τ_l` for `n ≥ N`.
+The printed statement has `3^{-n s}` for some `s(d, 𝔭) > 0`; here `s = 1/4`, written `(1/√√3)ⁿ`. -/
+theorem exists_envCubeOmegaD_le_decay [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ N : ℕ, ∀ n, N ≤ n → envCubeOmegaD h n ≤
+      C * (1 / √(√(3 : ℝ))) ^ n +
+        C * ∑ l ∈ Finset.range (n + 1), (1 / 3 : ℝ) ^ (n - l) * envCubeTau h l := by
+  obtain ⟨C, hC, N, H⟩ :=
+    exists_envCubeOmegaD_le_decay_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, N, H P₀ h rfl⟩
+
+
+/-- **Lemma 5.9 of Armstrong and Dario in the form `h59`, uniformly**: the constants `C₉`, `σ₉`, `ρ₉`
+and `N₉` are chosen before `P₀`. -/
+theorem exists_envH59_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C₉ σ₉ ρ₉ : ℝ, ∃ N₉ : ℕ, 0 ≤ C₉ ∧ 0 ≤ σ₉ ∧ σ₉ < 1 ∧ 0 ≤ ρ₉ ∧ ρ₉ < 1 ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+        C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l := by
+  obtain ⟨C, hC, N, hN⟩ := exists_envCubeOmegaD_le_decay_unif (lam := lam) hd hpc
+  exact ⟨C, 1 / √(√(3 : ℝ)), 1 / 3, N, hC, by positivity, one_div_sqrt_sqrt_three_lt_one,
+    by norm_num, by norm_num, hN⟩
 
 /-- **Lemma 5.9 of Armstrong and Dario in the form `h59`, with conductances**: constants `C₉ ≥ 0`,
 `σ₉ = 3^{-1/4}`, `ρ₉ = 1/3` and `N₉` with `D_n ≤ C₉ σ₉ⁿ + C₉ ∑_{l ≤ n} ρ₉^{n-l} τ_l` for
@@ -343,8 +436,8 @@ theorem exists_envH59 [NeZero d] {P₀ : ProbabilityMeasure ℝ} (h : SourceAssu
     ∃ C₉ σ₉ ρ₉ : ℝ, ∃ N₉ : ℕ, 0 ≤ C₉ ∧ 0 ≤ σ₉ ∧ σ₉ < 1 ∧ 0 ≤ ρ₉ ∧ ρ₉ < 1 ∧
       ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
         C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l := by
-  obtain ⟨C, hC, N, hN⟩ := exists_envCubeOmegaD_le_decay h
-  exact ⟨C, 1 / √(√(3 : ℝ)), 1 / 3, N, hC, by positivity, one_div_sqrt_sqrt_three_lt_one,
-    by norm_num, by norm_num, hN⟩
+  obtain ⟨C₉, σ₉, ρ₉, N₉, h1, h2, h3, h4, h5, H⟩ :=
+    exists_envH59_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C₉, σ₉, ρ₉, N₉, h1, h2, h3, h4, h5, H P₀ h rfl⟩
 
 end Rigidity.Conductance
