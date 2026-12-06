@@ -45,22 +45,33 @@ theorem isOs_toReal_of_exp_moment {Ω : Type*} [MeasurableSpace Ω] {μ : Measur
   exact ⟨hint, hle⟩
 
 /-- A prescribed origin-cube tail yields a common mesoscopic scale with exponent `s / L`, for the
-law of the environment. -/
-theorem exists_envCubeBoundN_general_of_tail [NeZero d] (h : SourceAssumptions d lam P₀)
+law of the environment, uniformly in the law: `θ` is chosen before the law. -/
+theorem exists_envCubeBoundN_general_of_tail_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ))
     {K κ s c₀ K₀ : ℝ}
     (hs0 : 0 < s) (hs1 : s ≤ 1) (hc₀ : 0 < c₀) (hK₀ : 0 ≤ K₀)
-    (htail : ∀ m : ℕ, (envP h) {a | ¬ envCubeSubaddGood h a ⟨m, 0⟩ K κ} ≤
-      ENNReal.ofReal (K₀ * Real.exp (-c₀ * ((3 : ℝ) ^ m) ^ s)))
     {L : ℕ} (hL : 0 < L) (nf : ℕ → ℕ) (hnf : ∀ m, nf m ≤ m ∧ m ≤ L * nf m) :
-    ∃ θ : ℝ, 0 < θ ∧ ∃ N : Environment d lam → ℝ,
+    ∃ θ : ℝ, 0 < θ ∧ ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob →
+      (∀ m : ℕ, (envP h) {a | ¬ envCubeSubaddGood h a ⟨m, 0⟩ K κ} ≤
+        ENNReal.ofReal (K₀ * Real.exp (-c₀ * ((3 : ℝ) ^ m) ^ s))) →
+      ∃ N : Environment d lam → ℝ,
       Measurable N ∧ (∀ a, 0 ≤ N a) ∧ IsOs (envP h) N (s / L) θ ∧
         ∀ᵐ a ∂(envP h), ∀ m : ℕ, N a ≤ 3 ^ m →
           (∀ V : TriadicCube d, V.scale = nf m →
             V.vertices ⊆ (⟨m, 0⟩ : TriadicCube d).vertices → envCubeSubaddGood h a V K κ) ∧
           ∀ z ∈ (⟨m, 0⟩ : TriadicCube d).vertices,
             envCubeSubaddGood h (envTranslation (-z) a) ⟨nf m, 0⟩ K κ := by
-  obtain ⟨c, K', hc, hK', htr, hcube⟩ :=
-    exists_envCubeSubaddGood_tail_cube_of_origin_tail h hs0 hs1 hc₀ hK₀ htail
+  obtain ⟨c, K', hc, hK', hcubeu⟩ :=
+    exists_envCubeSubaddGood_tail_cube_of_origin_tail_unif (lam := lam) hd hpc (K := K) (κ := κ)
+      hs0 hs1 hc₀ hK₀
+  have hL0 : (0 : ℝ) < L := by exact_mod_cast hL
+  have hs'0 : 0 < s / L := by positivity
+  obtain ⟨K₁, hK₁0, h₁⟩ := exists_three_pow_mul_exp_rpow_le (d := d) hc hs'0
+  obtain ⟨θ, hθ, hθmom⟩ := uniform_exceptionalScale_exp_moment (Ω := Environment d lam)
+    (ENNReal.ofReal (3 * K' * K₁)) ENNReal.ofReal_ne_top (s / L) (c / 2) hs'0 (by positivity)
+  refine ⟨3 * θ, by positivity, fun P₀ h hp htail => ?_⟩
+  obtain ⟨htr, hcube⟩ := hcubeu P₀ h hp htail
   set μ := envP h with hμ
   obtain ⟨bad, hbad⟩ : ∃ bad : ℕ → Set (Environment d lam), ∀ m, bad m = {a |
       ¬ ((∀ V : TriadicCube d, V.scale = nf m →
@@ -68,9 +79,6 @@ theorem exists_envCubeBoundN_general_of_tail [NeZero d] (h : SourceAssumptions d
         ∀ z ∈ (⟨m, 0⟩ : TriadicCube d).vertices,
           envCubeSubaddGood h (envTranslation (-z) a) ⟨nf m, 0⟩ K κ)} :=
     ⟨_, fun _ => rfl⟩
-  have hL0 : (0 : ℝ) < L := by exact_mod_cast hL
-  have hs'0 : 0 < s / L := by positivity
-  obtain ⟨K₁, hK₁0, h₁⟩ := exists_three_pow_mul_exp_rpow_le (d := d) hc hs'0
   have hsumle : ∀ {ι : Type} (S : Finset ι) (f : ι → ℝ≥0∞) {b : ℝ},
       (∀ i ∈ S, f i ≤ ENNReal.ofReal b) → ∑ i ∈ S, f i ≤ ENNReal.ofReal (S.card * b) := by
     intro ι S f b h
@@ -160,16 +168,14 @@ theorem exists_envCubeBoundN_general_of_tail [NeZero d] (h : SourceAssumptions d
       ENNReal.ofReal (Real.exp (-(c / 2) * ((3 : ℝ) ^ m) ^ (s / L))) := fun m => by
     rw [hE, measure_toMeasurable]
     exact hbadm m
-  obtain ⟨θ, hθ, hint, hle⟩ := exceptionalScale_exp_moment μ E hEm _ ENNReal.ofReal_ne_top
-    (s / L) (c / 2) hs'0 (by positivity) hEμ
+  obtain ⟨hint, hle⟩ := hθmom μ E hEm hEμ
   have hfin : ∀ᵐ a ∂μ, exceptionalScale E a ≠ ∞ :=
     ae_exceptionalScale_ne_top μ E _ ENNReal.ofReal_ne_top ((3 : ℝ) ^ (s / L)) (c / 2)
       (Real.one_lt_rpow (by norm_num) hs'0) (by positivity) (fun m => by
         rw [Real.rpow_pow_comm (show (0 : ℝ) ≤ 3 by norm_num) (s / L) m]
         exact hEμ m)
   have hos := isOs_toReal_of_exp_moment hθ hint hle
-  refine ⟨3 * θ, by positivity,
-    fun a => 3 * (exceptionalScale E a).toReal,
+  refine ⟨fun a => 3 * (exceptionalScale E a).toReal,
     ((measurable_exceptionalScale E hEm).ennreal_toReal).const_mul 3,
     fun a => by positivity, IsOs.const_mul (by norm_num) hos, ?_⟩
   filter_upwards [hfin] with a ha m hm
@@ -192,6 +198,56 @@ theorem exists_envCubeBoundN_general_of_tail [NeZero d] (h : SourceAssumptions d
   by_contra h
   exact hnot (by rw [hbad]; exact h)
 
+
+/-- A prescribed origin-cube tail yields a common mesoscopic scale with exponent `s / L`, for the
+law of the environment. -/
+theorem exists_envCubeBoundN_general_of_tail [NeZero d] (h : SourceAssumptions d lam P₀)
+    {K κ s c₀ K₀ : ℝ}
+    (hs0 : 0 < s) (hs1 : s ≤ 1) (hc₀ : 0 < c₀) (hK₀ : 0 ≤ K₀)
+    (htail : ∀ m : ℕ, (envP h) {a | ¬ envCubeSubaddGood h a ⟨m, 0⟩ K κ} ≤
+      ENNReal.ofReal (K₀ * Real.exp (-c₀ * ((3 : ℝ) ^ m) ^ s)))
+    {L : ℕ} (hL : 0 < L) (nf : ℕ → ℕ) (hnf : ∀ m, nf m ≤ m ∧ m ≤ L * nf m) :
+    ∃ θ : ℝ, 0 < θ ∧ ∃ N : Environment d lam → ℝ,
+      Measurable N ∧ (∀ a, 0 ≤ N a) ∧ IsOs (envP h) N (s / L) θ ∧
+        ∀ᵐ a ∂(envP h), ∀ m : ℕ, N a ≤ 3 ^ m →
+          (∀ V : TriadicCube d, V.scale = nf m →
+            V.vertices ⊆ (⟨m, 0⟩ : TriadicCube d).vertices → envCubeSubaddGood h a V K κ) ∧
+          ∀ z ∈ (⟨m, 0⟩ : TriadicCube d).vertices,
+            envCubeSubaddGood h (envTranslation (-z) a) ⟨nf m, 0⟩ K κ := by
+  obtain ⟨θ, hθ, hN⟩ :=
+    exists_envCubeBoundN_general_of_tail_unif (lam := lam) h.two_le h.supercritical
+      (K := K) (κ := κ) hs0 hs1 hc₀ hK₀ hL nf hnf
+  exact ⟨θ, hθ, hN P₀ h rfl htail⟩
+
+/-- **Definition 5.12 and Proposition 5.13 of Armstrong and Dario for a general mesoscopic scale,
+with conductances, uniformly in the law** (given the decay `h59` of Lemma 5.9): the constants
+`K, κ, r, θ` are chosen before the law. -/
+theorem exists_envCubeBoundN_general_of_decay_unif [NeZero d] (hd : 2 ≤ d)
+    {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ))
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
+    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
+    {L : ℕ} (hL : 0 < L) (nf : ℕ → ℕ) (hnf : ∀ m, nf m ≤ m ∧ m ≤ L * nf m) :
+    ∃ K κ r θ : ℝ, 0 ≤ K ∧ 0 < κ ∧ κ < 1 ∧ 0 < r ∧ 0 < θ ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → (∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+        C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) →
+      ∃ N : Environment d lam → ℝ, Measurable N ∧ (∀ a, 0 ≤ N a) ∧ IsOs (envP h) N r θ ∧
+        ∀ᵐ a ∂(envP h), ∀ m : ℕ, N a ≤ 3 ^ m →
+          (∀ V : TriadicCube d, V.scale = nf m →
+            V.vertices ⊆ (⟨m, 0⟩ : TriadicCube d).vertices → envCubeSubaddGood h a V K κ) ∧
+          ∀ z ∈ (⟨m, 0⟩ : TriadicCube d).vertices,
+            envCubeSubaddGood h (envTranslation (-z) a) ⟨nf m, 0⟩ K κ := by
+  obtain ⟨K, κ, s, c, K', hK, hκ0, hκ1, hs0, hs1, hc, hK', htail⟩ :=
+    exists_envCubeSubaddGood_tail_of_decay_unif hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  obtain ⟨θ, hθ, hN⟩ :=
+    exists_envCubeBoundN_general_of_tail_unif (lam := lam) hd hpc (K := K) (κ := κ) hs0 hs1 hc
+      hK' hL nf hnf
+  refine ⟨K, κ, s / L, θ, hK, hκ0, hκ1, ?_, hθ, fun P₀ h hp h59 =>
+    hN P₀ h hp (htail P₀ h hp h59)⟩
+  have hL0 : (0 : ℝ) < L := by exact_mod_cast hL
+  positivity
+
+
 /-- **Definition 5.12 and Proposition 5.13 of Armstrong and Dario for a general mesoscopic scale,
 with conductances** (given the decay `h59` of Lemma 5.9): a random scale `𝒩 ≤ O_r(θ)` for the law
 of the environment above which `envCubeSubaddGood` holds on every triadic cube of scale `nf m`
@@ -210,13 +266,10 @@ theorem exists_envCubeBoundN_general_of_decay [NeZero d] (h : SourceAssumptions 
             V.vertices ⊆ (⟨m, 0⟩ : TriadicCube d).vertices → envCubeSubaddGood h a V K κ) ∧
           ∀ z ∈ (⟨m, 0⟩ : TriadicCube d).vertices,
             envCubeSubaddGood h (envTranslation (-z) a) ⟨nf m, 0⟩ K κ := by
-  obtain ⟨K, κ, s, c, K', hK, hκ0, hκ1, hs0, hs1, hc, hK', htail⟩ :=
-    exists_envCubeSubaddGood_tail_of_decay h hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
-  obtain ⟨θ, hθ, N, hNm, hN0, hNos, hN⟩ :=
-    exists_envCubeBoundN_general_of_tail h hs0 hs1 hc hK' htail hL nf hnf
-  refine ⟨K, κ, s / L, θ, hK, hκ0, hκ1, ?_, hθ, N, hNm, hN0, hNos, hN⟩
-  have hL0 : (0 : ℝ) < L := by exact_mod_cast hL
-  positivity
+  obtain ⟨K, κ, r, θ, hK, hκ0, hκ1, hr, hθ, hN⟩ :=
+    exists_envCubeBoundN_general_of_decay_unif (lam := lam) h.two_le h.supercritical
+      hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉) hL nf hnf
+  exact ⟨K, κ, r, θ, hK, hκ0, hκ1, hr, hθ, hN P₀ h rfl h59⟩
 
 /-- **Definition 5.12 and Proposition 5.13 of Armstrong and Dario, with conductances**
 (given the decay `h59` of Lemma 5.9), with `n = ⌈m/4⌉`. -/
