@@ -1,5 +1,6 @@
 import PercolationClusterHomogenization.Proofs.Conductance.OmegaStepOne
 import PercolationClusterHomogenization.Proofs.Conductance.UniformMatrixEnv
+import PercolationClusterHomogenization.Proofs.Conductance.OmegaBoundUnifEnv
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralOmegaDecayIteration
 
 /-!
@@ -112,17 +113,22 @@ theorem exists_neg_le_envCubeOmegaD [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     exists_neg_le_envCubeOmegaD_unif (lam := lam) h.two_le h.supercritical
   exact ⟨C, hC, N, H P₀ h rfl⟩
 
-
-/-- **Geometric decay of `D_n` from the bound of Lemma 5.9** (Armstrong and Dario, Steps 2 and 3
-of the proof of Lemma 5.10). -/
-theorem exists_envCubeOmegaD_le_pow_of_decay [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
-    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
-    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
-      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
-    ∃ K l : ℝ, 0 < l ∧ l < 1 ∧ ∃ N : ℕ, ∀ n, N ≤ n → envCubeOmegaD h n ≤ K * l ^ n := by
-  obtain ⟨c, hc, C₁, hC₁, N₁, h1⟩ := exists_envCubeOmegaD_succ_le h
-  obtain ⟨C₂, hC₂, N₂, h2⟩ := exists_neg_le_envCubeOmegaD h
+/-- **Geometric decay of `D_n` from the bound of Lemma 5.9, uniformly in the law** (Armstrong and
+Dario, Steps 2 and 3 of the proof of Lemma 5.10): the constants `K`, `l` and the scale `N` depend
+on `C₉, σ₉, ρ₉, N₉` and `prob`, not on the law. -/
+theorem exists_envCubeOmegaD_le_pow_of_decay_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ))
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
+    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1) :
+    ∃ K l : ℝ, 0 < l ∧ l < 1 ∧ ∃ N : ℕ,
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → (∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+        C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) →
+      ∀ n, N ≤ n → envCubeOmegaD h n ≤ K * l ^ n := by
+  obtain ⟨c, hc, C₁, hC₁, N₁, h1⟩ := exists_envCubeOmegaD_succ_le_unif hd hpc
+  obtain ⟨C₂, hC₂, N₂, h2⟩ := exists_neg_le_envCubeOmegaD_unif hd hpc
+  obtain ⟨M₀, hM₀, N₃, hM⟩ := abs_envCubeOmegaD_le_unif (lam := lam) hd hpc
+  obtain ⟨T₀, hT⟩ := sum_geom_envCubeTau_le_unif (lam := lam) hd hpc hρ₉ hρ₉1.le
   set r := 1 / √(√(3 : ℝ)) with hrdef
   have hr0 : 0 ≤ r := by positivity
   have hr1 : r < 1 := one_div_sqrt_sqrt_three_lt_one
@@ -143,7 +149,7 @@ theorem exists_envCubeOmegaD_le_pow_of_decay [NeZero d] {P₀ : ProbabilityMeasu
     exact pow_le_pow_left₀ (Real.sqrt_nonneg _) (hρσ.trans hσμ.le) 2
   set C := C₁ + C₂ + C₉ with hCdef
   have hC : 0 ≤ C := by positivity
-  set N := max N₁ (max N₂ N₉) with hNdef
+  set N := max N₁ (max N₂ (max N₉ N₃)) with hNdef
   have hσn : ∀ n, 0 ≤ σ ^ n := fun n => pow_nonneg hσ0 n
   have hq : ∀ n, 1 / √(√((3 : ℝ) ^ n)) ≤ σ ^ n := fun n => by
     rw [one_div_sqrt_sqrt_three_pow]
@@ -151,16 +157,20 @@ theorem exists_envCubeOmegaD_le_pow_of_decay [NeZero d] {P₀ : ProbabilityMeasu
   have hhq : ∀ n, 1 / √((3 : ℝ) ^ n) ≤ σ ^ n := fun n =>
     (le_of_eq_of_le (by rw [sqrt_pow_eq_pow_sqrt (by norm_num)])
       (one_div_sqrt_three_pow_le n)).trans (hq n)
+  have hT00 : 0 ≤ max T₀ 0 := le_max_right _ _
+  obtain ⟨K, l, hl0, hl1, hK⟩ := exists_le_mul_pow_of_omega_iteration_of_ge_unif N hc hC hM₀
+    hT00 hσ0 hσμ hμ1 hρ₉ hρμ
+  refine ⟨K, l, hl0, hl1, N, fun P₀ h hp h59 => ?_⟩
   have h1' : ∀ n, N ≤ n → envCubeOmegaD h (n + 1) ≤
       envCubeOmegaD h n - c * envCubeTau h n + C * σ ^ n := fun n hn => by
-    have hh := h1 n (le_trans (le_max_left _ _) hn)
+    have hh := h1 P₀ h hp n (le_trans (le_max_left _ _) hn)
     have := mul_le_mul_of_nonneg_left (hq n) hC₁
     have : C₁ * σ ^ n ≤ C * σ ^ n := by
       rw [hCdef]
       nlinarith [hσn n]
     linarith
   have h2' : ∀ n, N ≤ n → -(C * σ ^ n) ≤ envCubeOmegaD h n := fun n hn => by
-    have hh := h2 n (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hn)
+    have hh := h2 P₀ h hp n (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hn)
     have := mul_le_mul_of_nonneg_left (hhq n) hC₂
     have : C₂ * σ ^ n ≤ C * σ ^ n := by
       rw [hCdef]
@@ -168,7 +178,8 @@ theorem exists_envCubeOmegaD_le_pow_of_decay [NeZero d] {P₀ : ProbabilityMeasu
     linarith
   have h3' : ∀ n, N ≤ n → envCubeOmegaD h n ≤ C * σ ^ n +
       C * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l := fun n hn => by
-    have hh := h59 n (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hn)
+    have hh := h59 n ((le_max_left N₉ N₃).trans ((le_max_right N₂ _).trans
+      ((le_max_right N₁ _).trans hn)))
     have hS : 0 ≤ ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l :=
       Finset.sum_nonneg fun l _ => mul_nonneg (pow_nonneg hρ₉ _) (envCubeTau_nonneg h l)
     have a1 : σ₉ ^ n ≤ σ ^ n := pow_le_pow_left₀ hσ₉ hσ₉σ n
@@ -180,22 +191,37 @@ theorem exists_envCubeOmegaD_le_pow_of_decay [NeZero d] {P₀ : ProbabilityMeasu
         C * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l :=
       mul_le_mul_of_nonneg_right (by rw [hCdef]; linarith) hS
     linarith
-  obtain ⟨K, l, hl0, hl1, hK⟩ := exists_le_mul_pow_of_omega_iteration_of_ge N hc hC hσ0 hσμ hμ1
-    hρ₉ hρμ (envCubeTau_nonneg h) h1' h2' h3'
-  exact ⟨K, l, hl0, hl1, N, hK⟩
+  have hN3 : N₃ ≤ N := (le_max_right N₉ N₃).trans ((le_max_right N₂ _).trans (le_max_right N₁ _))
+  exact hK (envCubeOmegaD h) (envCubeTau h) c C le_rfl hC le_rfl (envCubeTau_nonneg h) h1' h2' h3'
+    ((hM P₀ h hp N hN3)) ((hT P₀ h hp N).trans (le_max_left _ _))
 
-/-- **Geometric decay of `τ_n` from the bound of Lemma 5.9** (Armstrong and Dario, proof of
-Lemma 5.10): `c τ_n ≤ D_n - D_{n+1} + C 3^{-n/4}`. -/
-theorem exists_envCubeTau_le_pow_of_decay [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+/-- **Geometric decay of `D_n` from the bound of Lemma 5.9** (Armstrong and Dario, Steps 2 and 3
+of the proof of Lemma 5.10). -/
+theorem exists_envCubeOmegaD_le_pow_of_decay [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
     (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
     (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
       C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
-    ∃ K l : ℝ, 0 < l ∧ l < 1 ∧ ∃ N : ℕ, ∀ n, N ≤ n → envCubeTau h n ≤ K * l ^ n := by
+    ∃ K l : ℝ, 0 < l ∧ l < 1 ∧ ∃ N : ℕ, ∀ n, N ≤ n → envCubeOmegaD h n ≤ K * l ^ n := by
+  obtain ⟨K, l, hl0, hl1, N, hN⟩ := exists_envCubeOmegaD_le_pow_of_decay_unif (lam := lam)
+    h.two_le h.supercritical hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  exact ⟨K, l, hl0, hl1, N, hN P₀ h rfl h59⟩
+
+/-- **Geometric decay of `τ_n` from the bound of Lemma 5.9, uniformly in the law** (Armstrong and
+Dario, proof of Lemma 5.10): `c τ_n ≤ D_n - D_{n+1} + C 3^{-n/4}`. -/
+theorem exists_envCubeTau_le_pow_of_decay_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ))
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
+    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1) :
+    ∃ K l : ℝ, 0 < l ∧ l < 1 ∧ ∃ N : ℕ,
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → (∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+        C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) →
+      ∀ n, N ≤ n → envCubeTau h n ≤ K * l ^ n := by
   obtain ⟨K₁, l₁, hl₁0, hl₁1, N₁, hD⟩ :=
-    exists_envCubeOmegaD_le_pow_of_decay h hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
-  obtain ⟨c, hc, C₁, hC₁, N₂, h1⟩ := exists_envCubeOmegaD_succ_le h
-  obtain ⟨C₂, hC₂, N₃, h2⟩ := exists_neg_le_envCubeOmegaD h
+    exists_envCubeOmegaD_le_pow_of_decay_unif hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  obtain ⟨c, hc, C₁, hC₁, N₂, h1⟩ := exists_envCubeOmegaD_succ_le_unif hd hpc
+  obtain ⟨C₂, hC₂, N₃, h2⟩ := exists_neg_le_envCubeOmegaD_unif hd hpc
   set r := 1 / √(√(3 : ℝ)) with hrdef
   have hr0 : 0 ≤ r := by positivity
   have hr1 : r < 1 := one_div_sqrt_sqrt_three_lt_one
@@ -210,13 +236,14 @@ theorem exists_envCubeTau_le_pow_of_decay [NeZero d] {P₀ : ProbabilityMeasure 
   have hhq : ∀ n, 1 / √((3 : ℝ) ^ n) ≤ σ ^ n := fun n =>
     (le_of_eq_of_le (by rw [sqrt_pow_eq_pow_sqrt (by norm_num)])
       (one_div_sqrt_three_pow_le n)).trans (hq n)
-  refine ⟨(max K₁ 0 + C₂ + C₁) / c, σ, hσ0, hσ1, max N₁ (max N₂ N₃), fun n hn => ?_⟩
+  refine ⟨(max K₁ 0 + C₂ + C₁) / c, σ, hσ0, hσ1, max N₁ (max N₂ N₃),
+    fun P₀ h hp h59 n hn => ?_⟩
   have hn1 : N₁ ≤ n := le_trans (le_max_left _ _) hn
   have hn2 : N₂ ≤ n := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hn
   have hn3 : N₃ ≤ n := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hn
-  have a1 := h1 n hn2
-  have a2 := hD n hn1
-  have a3 := h2 (n + 1) (by omega)
+  have a1 := h1 P₀ h hp n hn2
+  have a2 := hD P₀ h hp h59 n hn1
+  have a3 := h2 P₀ h hp (n + 1) (by omega)
   have hσn : 0 ≤ σ ^ n := pow_nonneg hσ0.le n
   have b1 : K₁ * l₁ ^ n ≤ max K₁ 0 * σ ^ n := by
     have : l₁ ^ n ≤ σ ^ n := pow_le_pow_left₀ hl₁0.le hlσ n
@@ -233,5 +260,18 @@ theorem exists_envCubeTau_le_pow_of_decay [NeZero d] {P₀ : ProbabilityMeasure 
     linarith
   rw [div_mul_eq_mul_div, le_div_iff₀ hc]
   linarith
+
+
+/-- **Geometric decay of `τ_n` from the bound of Lemma 5.9** (Armstrong and Dario, proof of
+Lemma 5.10): `c τ_n ≤ D_n - D_{n+1} + C 3^{-n/4}`. -/
+theorem exists_envCubeTau_le_pow_of_decay [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
+    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
+    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
+    ∃ K l : ℝ, 0 < l ∧ l < 1 ∧ ∃ N : ℕ, ∀ n, N ≤ n → envCubeTau h n ≤ K * l ^ n := by
+  obtain ⟨K, l, hl0, hl1, N, hN⟩ := exists_envCubeTau_le_pow_of_decay_unif (lam := lam)
+    h.two_le h.supercritical hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  exact ⟨K, l, hl0, hl1, N, hN P₀ h rfl h59⟩
 
 end Rigidity.Conductance
