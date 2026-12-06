@@ -31,7 +31,7 @@ The axiom report for the main results and their ingredients is [`Audit/Axioms.le
 
 | AD | Lean declaration | Form |
 | --- | --- | --- |
-| Theorem 1 | `Rigidity.Dirichlet.cubeContinuumHomogenizationError_holds`; `Rigidity.Dirichlet.planarHomogenizationError_holds`; `Rigidity.Dirichlet.cubeHomogenizationError_holds` | Every `d ≥ 2` with the continuum homogenized solution of the paper (see [Theorem 1 of Armstrong and Dario with the continuum homogenized solution](#theorem-1-of-armstrong-and-dario-with-the-continuum-homogenized-solution)); `d = 2` for the planar partition and every `d ≥ 2` for the partition into good cubes with the lattice Dirichlet solution as the homogenized solution. All cover `𝔭_c(d) < p ≤ 1` and every exponent `p' > 2`. The homogenized matrix is `σ I`. |
+| Theorem 1 | `Rigidity.Dirichlet.cubeContinuumHomogenizationError_holds`; `Rigidity.Dirichlet.planarHomogenizationError_holds`; `Rigidity.Dirichlet.cubeHomogenizationError_holds`; `Rigidity.Conductance.envCubeContinuumHomogenizationError_holds` | Every `d ≥ 2` with the continuum homogenized solution of the paper (see [Theorem 1 of Armstrong and Dario with the continuum homogenized solution](#theorem-1-of-armstrong-and-dario-with-the-continuum-homogenized-solution)); `d = 2` for the planar partition and every `d ≥ 2` for the partition into good cubes with the lattice Dirichlet solution as the homogenized solution. The three unit statements cover `𝔭_c(d) < p ≤ 1` and every exponent `p' > 2`. The homogenized matrix is `σ I`. With conductances in `{0} ∪ [λ, 1]` (see [Conductances in {0} ∪ [λ, 1]: Section 6, Lemmas 5.10 and 5.11, Propositions 5.2 and 5.13, and Theorem 1](#conductances-in-0--λ-1-section-6-lemmas-510-and-511-propositions-52-and-513-and-theorem-1)): every `d ≥ 2`, every `λ ∈ (0, 1]`, `𝔭_c(d) < 𝔭 ≤ 1` and `p' > 2`, with the continuum homogenized solution and constants `s, α, C` chosen before the law; `ā = σ I` with `C⁻¹ ≤ σ ≤ C`. |
 | Theorem 2 (i), (ii), and (iii), every degree including the fully open law | `Rigidity.Proofs.Regularity.higherOrderRegularity_unitBond_holds` | For a fixed unit-conductance Bernoulli law with `𝔭_c(d) < p ≤ 1`, all three conclusions use one common scale as in the declaration below. |
 | Theorem 2 (i), (ii), and (iii), every degree | `Rigidity.Proofs.Regularity.higherOrderRegularity_holds`, `Rigidity.Proofs.Regularity.ComponentPolynomialRegularityAt` | For `d ≥ 2` and one fixed unit-conductance Bernoulli law with `𝔭_c(d) < p < 1`, the same stretched-exponential random scale and positive approximation exponent work in all degrees. The global comparisons use (1.17) on nonempty origin balls. The local estimate uses one element of the order-`k` growth space on the entire radius interval and has exponent `k+1`. The continuum harmonic polynomials use the coordinate Laplacian. |
 | Theorem 2 (iii), `k = 0` | `Rigidity.Proofs.Regularity.armstrongDarioOrderZeroTwo_holds`; `Rigidity.Proofs.Regularity.armstrongDarioOrderZero_holds` | `d = 2`; every `d ≥ 2` (the input `LatticeProb.External.ArmstrongDarioOrderZero`); no hypothesis |
@@ -2487,8 +2487,9 @@ Departures from Dario:
 The modules `Occupation`, `Environment`, `Form`, `Quantities`, `CubeTools` and `UnitBridge` of
 [`PercolationClusterHomogenization/Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/)
 (namespace `Rigidity.Conductance`) formalize the setting of Section 1.2 with conductances in
-`{0} ∪ [λ, 1]` and the quantities of Definition 4.1. The main theorems of the paper are not proved for
-this setting; the unit statements above are unchanged.
+`{0} ∪ [λ, 1]` and the quantities of Definition 4.1. Theorem 1 is proved for this setting (section "Conductances in
+{0} ∪ [λ, 1]: Section 6, Lemmas 5.10 and 5.11, Propositions 5.2 and 5.13, and Theorem 1" below); the other main
+theorems are not. The unit statements above are unchanged.
 
 | Lean declaration | Statement |
 | --- | --- |
@@ -2575,8 +2576,8 @@ prove that the means of `−μ` converge with conductances, and the locality and
 | `indep_envBondSigma_of_disjoint`, `indep_envLocalBondSigma`, `indepFun_envCubeMuLoc`, `indepFun_envCubeNu` | under the environment law the conductances on disjoint sets of bonds are independent, and so are the local versions of `μ` on cubes with disjoint local regions and the values of `ν` on cubes with disjoint sets of vertices. |
 | `envCubeMuLoc`, `envCubeMuLoc_eq_of_good`, `exists_envCubeMuLoc_localization` | the local version of `μ` equals `μ` on the event that the partition near the cube is good, and the two means differ by a small error. |
 
-The limit is not yet identified with `½ q · ā⁻¹ q` (AD18:2696, `tendsto_envNegMuMean` in the plan); the identification
-needs Proposition 5.2 and Lemma 5.9 with conductances. The reports for the declarations of this section are in the two
+The limit is identified with `½ q · ā⁻¹ q` (AD18:2696) by `tendsto_envNegMuMean` in the section "Conductances in
+{0} ∪ [λ, 1]: Lemmas 5.5, 5.7, 5.8 and 5.9 and the limit of the means of μ" below. The reports for the declarations of this section are in the two
 groups "Conductances in {0} ∪ [λ, 1]: measurability, moments, ..." and "Conductances in {0} ∪ [λ, 1]: independence of
 the conductances ..." of [`Audit/Axioms.lean`](Audit/Axioms.lean).
 
@@ -2644,3 +2645,89 @@ where noted, and the conductance-free unit lemmas are used at the open edges `op
 The reports for the declarations of this section are in the three groups "Conductances in {0} ∪ [λ, 1]: the reverse
 Hölder event at every scale, ...", "... the pairings on subcubes, ..." and "... Lemma 5.9 and the limit of the means of
 μ, ..." of [`Audit/Axioms.lean`](Audit/Axioms.lean).
+
+## Conductances in {0} ∪ [λ, 1]: Section 6, Lemmas 5.10 and 5.11, Propositions 5.2 and 5.13, and Theorem 1
+
+The modules `UniformNuLowerEnv`, `UniformMomentsEnv`, `UniformMonotoneEnv`, `UniformSubaddEnv`, `UniformBoundsEnv`,
+`UniformMatrixEnv`, `AhomInvUnifEnv`, `OmegaBadUnifEnv`, `OmegaBoundUnifEnv`, `OmegaIterationUnifEnv`,
+`OmegaDecayUnifEnv`, `ConvergenceRateEnv`, `OmegaSupRateEnv`, `OmegaSupRateTailEnv`, `RhoMeasurableEnv`, `RhoLocalEnv`,
+`RhoSubadditiveEnv`, `SIStepTwoEnv`, `SIUpgradeEnv`, `SubaddGoodEnv`, `SubaddTailMainEnv`, `SubaddCubeEnv`, `BoundNEnv`,
+`BoundNFromH59Env`, `IsOsEnv`, `ClusterEdgesEnv`, `MuTestEnv`, `LemmaSixTwoEnv`, `TilePatchEnv`, `TilePatchL2Env`,
+`TileSumsEnv`, `PropSixOneEnv`, `ErrorChainEnv`, `ErrorChainUnifEnv`, `CubeMinimalScalesEnv`, `HomogenizedBridgeEnv`,
+`MesoscopicConvergenceEnv`, `TheoremOneInputsEnv`, `TheoremOneEnv`, `TheoremOneStatement`, `ContinuumTheoremOneEnv`,
+`TheoremOneHoldsEnv`, `OmegaRateUnifEnv`, `MuEnergyDefectUnifEnv`, `CubeNuEnergyDefectUnifEnv`, `FiniteVolumeMatrixTwo`,
+`ConvergenceRateTwo` and `TauIncrementsTwo` of
+[`PercolationClusterHomogenization/Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/) prove
+Theorem 1 of Armstrong and Dario with conductances in `{0} ∪ [λ, 1]`, with the continuum homogenized solution, for every
+`d ≥ 2`, every `𝔭_c(d) < 𝔭 ≤ 1` and every exponent `p' > 2`, with no further hypothesis. Besides these modules,
+`CoarseEnergyMomentsEnv`, `FiniteVolumeMatrix`, `FlatnessMuEnv`, `FlatnessMuExpectEnv`, `FlatnessNuExpectEnv`,
+`MuEnergyDefect`, `NablaAffineExpectEnv`, `OmegaDecayIteration`, `OmegaRateEnv`, `OmegaStepOne`, `OmegaTermEnv`,
+`OneVarEstEnv`, `RHPartitionEnv`, `RHProbEnv`, `RestrictFieldBoundsEnv`, `RestrictMomentsEnv`, `RestrictQuadCoarsenEnv`,
+`SubcubeCrossingEnv`, `SwitchLocProbEnv`, `TauDefects`, `TauIncrements`, `WeakConvHoldsEnv` and `WeakConvOriginEnv` of
+the same directory now also contain, next to each statement of the previous sections, its uniform form (name ending in
+`_unif`); the statement of the previous sections is a corollary with the same text.
+
+Theorem 1 asks for constants that do not depend on the law of the conductances, so every estimate of Section 5 that
+enters its proof is restated with constants chosen before the law. This is the reason for the `_unif` forms: they are
+the same estimates, with the quantifiers in another order. The results of the section "Lemmas 5.8 and 5.9 in every
+dimension, and Section 5 without hypothesis" above and of the previous conductance sections are used at the open edges
+`openEdges a` of the environment `a`, as before.
+
+| Lean declaration | Statement |
+| --- | --- |
+| `exists_envCubeAhom_lower_bound_unif`, `envCubeAhom_bounds_unif`, `exists_envAhom_unif_bounds`, `exists_envCubeAhom_inv_scalar_unif` | the bounds on the homogenized matrix `ā = σ I` of Definition 5.1 with constants depending only on `d`, `λ` and `𝔭`: `c \|ξ\|² ≤ ½ ξ · ā ξ`, `σ_lo ≤ σ ≤ σ_hi` with `σ_lo = 2c` and `σ_hi = 2d`, and `c ≤ σ ≤ c⁻¹` with `0 < c ≤ 1`; the inverse is `ā⁻¹ = t I` with `0 < t ≤ σ_lo⁻¹`. |
+| `exists_le_integral_envCubeNu_unif`, `exists_envCubeAhomInvFinite_bounds_unif`, `exists_envCubeAhomInvFinite_mul_envCubeAhomFinite_unif`, `exists_sum_mul_le_envCubeMuMean_add_envCubeNuMean_unif` | the lower bound of (4.31) for `E[ν]`, the duality inequality, and display (5.22) with `c = 1 / (8 d²)`, a constant `C` and a scale `N` chosen before the law, from the duality inequality at the slope `ξ = q / (2 d²)` and `E[ν(□_n, ξ)] ≤ d \|ξ\|₁²` (`envCubeNuMean_le`); for `n ≥ N` the matrices `ā_{□_n}⁻¹` are invertible. |
+| any theorem whose name ends in `_unif` | uniformly in the law: for fixed `d ≥ 2`, `λ` and `𝔭` with `𝔭_c(d) < 𝔭 ≤ 1`, the statement is `∃ constants, ∀ P₀ h, openProbability P₀ = 𝔭 → ...` with `h : SourceAssumptions d lam P₀`; the constants and the scales `N` do not depend on `P₀`, and the quantities `envCubeMuMean h`, `envCubeNuMean h`, `envCubeTau h`, `envCubeAhom h` are those of the law. The hypotheses are `2 ≤ d`, `criticalProbability d < 𝔭` and the inputs of the statement without `_unif`. |
+| `exists_neg_le_envCubeMuIncrement_unif`, `exists_neg_le_envCubeNuIncrement_unif`, `exists_envCubeMuIncrement_le_unif`, `exists_envCubeNuIncrement_le_unif`, `envCubeTau_sum_le_unif`, `exists_abs_envCubeAhomInvFinite_sub_le_unif`, `exists_abs_envCubeMuMean_sub_le_unif` | the almost monotonicity (4.48) of `E[−μ]` and `E[ν]`, display (5.9), the bound `Σ_{k<K} τ_k ≤ T₀` for every `K`, with `T₀` explicit in the constants above and in `σ_lo⁻¹`, the change of `E[−μ]` between two scales and display (5.24), all with constants before the law. |
+| `exists_measure_not_envCubeStatGood_le_unif`, `exists_lintegral_neg_envCubeMu_le_unif`, `exists_envCubeMuStat_localization_unif`, `exists_lintegral_neg_envCubeMu_le_of_scale_le_unif`, `exists_integral_envCubeNu_le_of_scale_le_unif`, `exists_lintegral_sum_envCubeMu_subcubes_sub_le_unif` | the localization, the moments, the almost monotonicity in the scale and the subadditivity error of `μ` and `ν` of the previous sections, with constants before the law. |
+| `exists_lintegral_envCubeMuDefect_le_unif`, `exists_lintegral_envCubeNuDefect_le_unif`, `exists_lintegral_envCubeMuDefect_le_tau_unif`, `exists_lintegral_envCubeNuDefect_le_tau_unif`, `exists_lintegral_envCubeMuRestrictError_le_unif`, `exists_lintegral_envCubeNuRestrictError_le_unif`, `exists_lintegral_envCubeMuRestrictFieldError_le_unif`, `exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env_unif`, `exists_lintegral_sq_sub_envSwitchLoc_le_unif`, `exists_lintegral_envCubeMuGradAvg_origin_le_unif`, `exists_lintegral_envCubeMuGradAvg_sub_le_unif`, `exists_lintegral_envCubeNuFlatness_le_unif`, `exists_lintegral_envCubeMuFlatness_le_unif` | Lemma 5.4, Lemma 5.5, (5.30), (5.31), Lemma 5.7 and Lemma 5.8 with constants before the law; the remaining `_unif` forms of the modules of the previous sections (majorants, localization events, the failure bound of the reverse Hölder event, the restriction and flatness estimates) are listed by the same suffix. |
+| `exists_envCubeOmegaD_term_le_unif`, `exists_envCubeOmegaD_le_decay_unif`, `exists_envH59_unif`, `exists_measure_envOmegaBad_le_unif`, `exists_integral_envOmegaBad_le_unif` | Lemma 5.9 uniformly: there are `C₉`, `σ₉`, `ρ₉ ∈ [0, 1)` and `N₉`, depending only on `d`, `λ` and `𝔭`, with `D_n ≤ C₉ σ₉ⁿ + C₉ Σ_{l ≤ n} ρ₉^{n−l} τ_l` for `n ≥ N₉` and every law; the bad event of its proof has probability at most `C 9^{−n}`. |
+| `exists_envCubeOmegaD_succ_le_unif`, `exists_neg_le_envCubeOmegaD_unif`, `abs_envCubeOmegaD_le_unif`, `sum_geom_envCubeTau_le_unif`, `exists_le_mul_pow_of_omega_iteration_unif`, `exists_le_mul_pow_of_omega_iteration_of_ge_unif`, `exists_envCubeOmegaD_le_pow_unif`, `exists_envCubeTau_le_pow_unif`, `exists_envCubeOmegaD_le_pow_of_decay_unif`, `exists_envCubeTau_le_pow_of_decay_unif` | Lemma 5.10, Steps 1 to 3, uniformly: `D_{n+1} ≤ D_n − c τ_n + C 3^{−n/4}` and `−C 3^{−n/2} ≤ D_n` for `n ≥ N`; the bounds `\|D_n\| ≤ M₀` for `n ≥ N` and `Σ_{l<N} ρ^{N−l} τ_l ≤ T₀`; the iteration of the proof of Lemma 5.10 for real sequences with `K` and `l` chosen from bounds on the constants before the sequences; and `D_n ≤ K lⁿ` and `τ_n ≤ K lⁿ` for `n ≥ N`, both with no hypothesis (using `exists_envH59_unif`) and given `h59` with `C₉, σ₉, ρ₉, N₉` as inputs. |
+| `envCubeAhomInvLimit_eq_of_decay`, `exists_abs_envCubeAhomInvLimit_sub_le_of_decay_unif`, `exists_abs_envCubeMuMean_sub_le_of_decay_unif`, `exists_abs_envCubeNuIncrement_le_of_decay_unif`, `exists_abs_envCubeNuMean_sub_le_of_decay_unif` | the rate of Proposition 5.2 in expectation, given `h59`: `ā_{□_n}⁻¹ → ā⁻¹`, `\|E[−μ(□_n, q)] − ½ q · ā⁻¹ q\| ≤ K \|q\|² lⁿ`, `\|E[ν(□_n, ξ)] − ½ ξ · ā ξ\| ≤ K \|ξ\|² lⁿ` and the geometric bound of the increments of `ν`. |
+| `envCubeRho_le_of_resolved`, `exists_sum_integral_envCubeOmega_single_le_of_decay_unif`, `exists_envCubeRho_majorant_of_decay_unif`, `exists_envCubeRho_majorant_of_decay` | Step 4 of Lemma 5.10 and display (5.42), given `h59`: `ρ(V) = sup_q \|q\|⁻² ω₊(V, q)` is controlled by `d Σ_j ω(V, e_j)` and the comparison error on resolved cubes, `Σ_j E[ω(□_n, e_j)] ≤ K lⁿ`, and `ρ(□_n)` has an almost surely integrable majorant with expectation at most `C rⁿ`; the constant of the comparison error carries `λ⁻¹`. |
+| `measurable_envCubeRho`, `envCubeRho_le_of_sizeLe`, `envCubeRho_le_avg_add_of_sizeLe`, `envCubeRhoLoc`, `envCubeRhoStat`, `indepFun_envCubeRhoLoc`, `indepFun_comp_envCubeRhoStat_sum` | measurability of `ρ`, its subadditivity (5.56) on the event of small partition cubes with the cap `envCubeRhoCap` (carrying `λ⁻¹`), and the local and stationary versions of `ρ`, which are independent over cubes with disjoint local regions for the product law of the environment ((4.39), (4.40)). |
+| `exists_integral_min_envCubeRhoStat_le_of_decay_unif`, `measureReal_sum_min_envCubeRhoStat_gt_le_of_decay_unif`, `measure_not_envPartitionSizeLe_le_unif`, `exists_envCubeRho_tail_of_decay_unif`, `exists_envCubeRho_tail_of_decay` | Lemma 5.11, Steps 1 to 3, given `h59`, uniformly in the law: `E[ρ_stat(□_n) ∧ C₁] ≤ C (1 + C₁) rⁿ`, the Chernoff bound for the average over the subcubes, and the tail of `ρ(□_{n+3+j})` off the event that the partition cubes have scale at most `ℓ`, with `C`, `r`, `a`, `C₂`, `c` chosen before the law. |
+| `envCubeSubaddGood`, `envCubeSubaddGood_of_sizeLe`, `exists_envCubeSubaddGood_tail_of_decay_unif`, `exists_envCubeSubaddGood_tail_cube_of_origin_tail_unif`, `exists_envCubeSubaddGood_tail_cube_of_decay_unif` | Proposition 5.2, tail form, given `h59`, uniformly: the event `envCubeSubaddGood h a V K κ` that the partition resolves `V` and `\|μ(V, q) + ½ q · ā⁻¹ q\|`, `\|ν(V, ā⁻¹ q) − ½ q · ā⁻¹ q\|` are at most `K \|q\|² κ^{scale V}` fails with probability at most `K' exp(−c (3ᵐ)ˢ)` for `□_m`, and at most `2 K' exp(−c (3^{scale V})ˢ)` for every triadic cube and for the translated cubes, with `K, κ, s, c, K'` before the law. |
+| `exists_envCubeBoundN_general_of_tail_unif`, `exists_envCubeBoundN_general_of_decay_unif`, `EnvH59Unif`, `EnvBoundNUnif`, `envBoundNUnif_of_h59` | Definition 5.12 and Proposition 5.13, uniformly: a random scale `𝒩 ≤ O_{s/L}(θ)`, with `θ` chosen before the law, above which `envCubeSubaddGood` holds on every triadic cube of scale `nf m` contained in `□_m` and on `□_{nf m}` translated by `−z` for `z ∈ □_m`; `EnvH59Unif` is the uniform form of Lemma 5.9, and `envBoundNUnif_of_h59` is the case `L = 8`, `nf m = ⌈m/8⌉` from it. |
+| `exists_envCubeBoundN_general_of_decay`, `exists_envCubeBoundN_of_decay` | the same for one law, given `h59`, for a general mesoscopic scale and for `n = ⌈m/4⌉`. |
+| `EnvMesoscopicConvergence`, `envMesoscopicConvergence_of_unif`, `EnvMinimalScalesUnif`, `envMinimalScalesUnif_holds` | the mesoscopic convergence of `μ` and `ν` ((6.4) and (6.5), from Proposition 5.13): for `ā = σ I` with `c ≤ σ ≤ c⁻¹` a scale `𝒩 ≤ O_s(C)` such that for `3ᵐ ≥ 𝒩` and every triadic cube `T` of scale `⌈m/8⌉` in `□_m`, `\|μ(T, q) + ½ q · ā⁻¹ q\| ≤ C \|q\|² 3^{−mα}` and `\|ν(T, ξ) − ½ ξ · ā ξ\| ≤ C \|ξ\|² 3^{−mα}`, with `α = −log₃ κ / 8`, proved from `EnvBoundNUnif`; and the minimal scales of the partition for the laws of the environment with occupation probability `𝔭`. |
+| `IsOs.const_mul`, `IsOs.max`, `IsOs.mono_exponent`, `IsOs.mono_scale`, `IsOs.max_explicit`, `isOsMaxScale`, `IsOs.exists_max` | the calculus of the bounds `O_s` for the law of the environment (and any probability measure), with the scales of the unit statements; `IsOs.max_explicit` and `isOsMaxScale` give the scale of a maximum explicitly in the data. |
+| `EnvCubeMinimalScales`, `envCubeMinimalScales_with_exponent`, `envCubeMinimalScales_holds` | Proposition 2.4, both bounds of (2.13), for the law of the environment: the partition into good cubes depends on `a` only through `openEdges a`, whose law is Bernoulli with parameter `𝔭`, so the unit scales are scales for the environment; no constant depends on `λ`. |
+| `envCubeCond`, `condLaplacian_envCubeCond_eq_zero`, `envForm_le_sum_envCubeEnergy`, `restrict_mem_envCubeHarmonic`, `envCubeMu_le_test` | the cluster of a triadic cube as a conductance on the lattice edges, with value `0` or in `[λ, 1]`; a function harmonic on the cluster is harmonic for it at the interior vertices; and the test (6.9) of Step 1 of the proof of Lemma 6.2 for the weighted `μ`, with no constant. |
+| `exists_envCube_mu_test`, `envCube_lemmaSixTwo` | Lemma 6.2 with conductances: the energy of the homogenized solution for `σ I` is at most the weighted energy `innerEdgeEnergy (envCubeCond a ⟨m, 0⟩) u` plus the error of the `μ` tests; the constants are those of the unit statement. |
+| `envCubeTilePatch`, `envCubeNuMax`, `innerEdgeEnergy_envCubeTilePatch_div_le`, `envCube_lemmaSixThree`, `envCube_sum_tileError_le`, `sum_sq_envCubeTilePatch_sub_le_of_poincare`, `sum_sq_envCubeTilePatch_tiles_le_of_poincare` | Lemma 6.3 with conductances: the patch of the maximizers of the weighted `ν` on the tiles, its energy on the edges inside `□_m`, the sum of the tile errors, and its `L²` distance to the affine approximations, in which the constant `4` of the unit estimate becomes `4 λ⁻¹`. |
+| `envCube_sum_sq_sub_comparison_le_of_poincare`, `envCube_sum_sq_sub_uhom_le_of_poincare` | Proposition 6.1 with conductances: `Σ_{C_*(□_m)} (u − u_h)² ≤ 2 P (δ₁ + δ₂) / λ + 2 δ₃`; the only change is the division by `λ`. |
+| `envCube_error_chain_of_poincare`, `envCube_error_chain`, `envCube_error_chain_of_poincare_unif`, `envCube_error_chain_unif`, `dirichletSolution_constCond_eq`, `envCube_chain_le` | the error chain of Section 6 with explicit errors, with the two factors `λ⁻¹` of the weights; in the `_unif` forms the constants `K₀`, `C₃`, `C_A` are chosen before the homogenized conductance `σ` (the homogenized solution does not depend on `σ`), and the bound of the chain is the unit bound for the Poincaré constant `λ⁻¹ K₀`. |
+| `IsEnvHomogenizedHarmonic`, `integral_homogenized_scalar`, `isEnvHomogenizedHarmonic_iff`, `isEnvHomogenizedHarmonic_iff_of_eq` | the weak equation for `ā = envAhom h` on a weak Sobolev graph, and the bridge to the unit equation: for `A = σ I` the integral is `σ ∫_U Σ_i w_i ∂_i v`, so if `envAhom h = σ I` and the unit matrix is `σ' I` with `σ, σ' ≠ 0` then `IsEnvHomogenizedHarmonic h v` holds if and only if `IsHomogenizedHarmonic` does. |
+| `EnvCanonicalCubeHomogenizationError`, `envCanonicalCubeHomogenizationError_of_inputs` | the discrete form of Theorem 1 with conductances (the homogenized solution is the lattice Dirichlet solution for `σ I` with the datum `cubeDatum`), for `ā = σ I` with `c ≤ σ ≤ c⁻¹`, from `EnvMesoscopicConvergence` and `EnvMinimalScalesUnif`; the constants depend on `d`, `λ`, `𝔭`, `p'`, `c` and on the constants of these two hypotheses. |
+| `envCubeContinuumHomogenizationError_of_mesoscopic`, `envCubeContinuumHomogenizationError_of_mesoscopic_all` | Theorem 1 with the continuum homogenized solution from the mesoscopic convergence at `c` and the bounds `c ≤ σ ≤ c⁻¹`, and from the mesoscopic convergence at every `c ∈ (0, 1]`: the continuum chain of the unit theorem does not involve the conductances and is used at `openEdges a`. |
+| `EnvCubeContinuumHomogenizationError`, `envCubeContinuumHomogenizationError_holds` | **Theorem 1 with conductances** (AD18.tex:428–455): for `d ≥ 2`, `λ ∈ (0, 1]`, `𝔭_c(d) < 𝔭 ≤ 1` and `p' > 2` there are `s, α, C > 0`, depending only on `d`, `λ`, `𝔭` and `p'`, such that for every law `P₀` of conductances in `{0} ∪ [λ, 1]` with `P₀[a(e) ≠ 0] = 𝔭`: `ā = σ I` with `C⁻¹ ≤ σ ≤ C`; there is a random scale `𝒳 ≤ O_s(C)` for the law of the environment, and almost surely, for `3ᵐ ≥ 𝒳`, the partition event and its resolution hold on `□_m` and for every `u` with `−∇·a∇u = 0` on `C_*(□_m)` at the vertices whose lattice neighbours lie in `□_m` there are `u_hom` continuous on the closed cube and a weak Sobolev graph `v` equal to `u_hom` almost everywhere on the open cube `Q`, with `IsEnvHomogenizedHarmonic h v`, `u_hom = u` at the points of `C_*(□_m)` outside the lattice interior of `□_m` (1.13), `3^{−dm} ∫_Q \|∇v\|² ≤ C M²` (1.14) and `3^{−m} (3^{−dm} Σ_{x ∈ C_*(□_m)} (u(x) − u_hom(x))²)^{1/2} ≤ C 3^{−αm} M` (1.15), with `M = cubeGradNorm (openEdges a) m p' u`. |
+
+Departures from Armstrong and Dario:
+
+- **Uniform constants.** AD choose the constants of Theorem 1 as depending only on `d`, `λ`, `𝔭` and `p'`
+  (AD18.tex:430) and the quantities of Section 5 for each law. The proofs here need the estimates of
+  Sections 4 and 5 with constants independent of the law, because `s, α, C` are chosen before `P₀`; this is
+  what the `_unif` forms and `EnvH59Unif` record. In particular the bound `Σ_{k<K} τ_k ≤ T₀` and the
+  bounds `c ≤ σ ≤ c⁻¹` of `ā` are proved with explicit constants (`envCubeTau_sum_le_unif`,
+  `envCubeAhom_bounds_unif`), which AD do not need.
+- **The matrix.** `C⁻¹ I ≤ ā ≤ C I` (AD18.tex:432) is stated as `ā = σ I` with `C⁻¹ ≤ σ ≤ C`, which is
+  equivalent since `ā` is invariant under the permutations and reflections of the axes
+  (`exists_envCubeAhom_eq_smul_one`).
+- **The norm of the gradient.** `M = cubeGradNorm (openEdges a) m p' u` is the norm of `∇u 1_{a ≠ 0}`
+  (AD18.tex:447): the gradient is taken on the open edges and does not carry the conductances.
+- **The partition event.** `PartitionEvent (openEdges a)` and `PartitionResolved (openEdges a) ⟨m, 0⟩` are
+  part of the conclusion and hold above an enlarged scale, as in the unit statement.
+- **The discrete form.** The discrete form (the homogenized solution is the lattice Dirichlet solution)
+  is `envCanonicalCubeHomogenizationError_of_inputs`; unlike the continuum form it has no separate
+  statement without hypotheses, but both hypotheses are proved
+  (`envMesoscopicConvergence_of_unif`, `envMinimalScalesUnif_holds`).
+- **Constants of `λ`.** The `λ`-dependence enters through the comparison error `4 d √(3^d λ⁻¹ M / \|U\|)`
+  of Lemma 5.3, the cap `envCubeRhoCap` of Lemma 5.11, the Caccioppoli and reverse Hölder constants of
+  the previous sections, and the factors `λ⁻¹` of the Poincaré inequality on the cluster in Section 6
+  (`4 λ⁻¹` in Lemma 6.3, `1/λ` in Proposition 6.1); the constants of Lemma 6.2, of the minimal scales and of
+  the continuum chain do not involve `λ`.
+
+The reports for the declarations of this section are in the three groups "Conductances in {0} ∪ [λ, 1]: the estimates of
+Sections 4 and 5 uniformly in the law", "... Lemmas 5.10 and 5.11 and Propositions 5.2 and 5.13" and "... Section 6 and
+Theorem 1" of [`Audit/Axioms.lean`](Audit/Axioms.lean).
