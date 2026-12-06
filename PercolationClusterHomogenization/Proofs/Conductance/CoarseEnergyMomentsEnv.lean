@@ -34,23 +34,25 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **Transfer of an almost sure bound by a power of a moment of the partition sizes.** For
-`τ` and `a ≥ 1` there is `C_τ` such that, if `Φ ≤ M X^{1/a}` almost surely under the environment
-law, with `X = ∑_{z ∈ S} size(z)^τ`, then `E[Φ] ≤ M C_τ^{1/a} |S|^{1/a}` (Jensen's inequality for
-the concave power `1/a`, and the moments of the partition sizes under the bond law). -/
-theorem lintegral_ofReal_le_of_ae_le_partitionSizeSum [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) {a : ℕ} (ha : 1 ≤ a) (τ : ℕ) :
-    ∃ Cτ : ℝ, 0 ≤ Cτ ∧ ∀ (S : Finset (Vertex d)) (M : ℝ), 0 ≤ M →
+/-- **Transfer of an almost sure bound by a power of a moment of the partition sizes, uniformly**:
+`C_τ` is chosen before `P₀`. -/
+theorem lintegral_ofReal_le_of_ae_le_partitionSizeSum_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) {a : ℕ} (ha : 1 ≤ a) (τ : ℕ) :
+    ∃ Cτ : ℝ, 0 ≤ Cτ ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (S : Finset (Vertex d)) (M : ℝ), 0 ≤ M →
       ∀ Φ : Environment d lam → ℝ,
       (∀ᵐ x ∂(environmentLaw d lam P₀ h.carried),
         Φ x ≤ M * partitionSizeSum (openEdges x) S τ ^ (1 / (a : ℝ))) →
       ∫⁻ x, ENNReal.ofReal (Φ x) ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (M * Cτ ^ (1 / (a : ℝ)) * (S.card : ℝ) ^ (1 / (a : ℝ))) := by
-  obtain ⟨θ, hθ, hmom⟩ := exists_integral_sum_stoppingSize_pow_le h.two_le h.supercritical
+  obtain ⟨θ, hθ, hmom⟩ := exists_integral_sum_stoppingSize_pow_le hd hpc
   set Cτ : ℝ := 2 * (τ.factorial : ℝ) * θ ^ τ with hCτ
   have hCτ0 : 0 ≤ Cτ := by positivity
   have ha0 : (0 : ℝ) < a := by exact_mod_cast ha
-  refine ⟨Cτ, hCτ0, fun S M hM Φ hΦ => ?_⟩
+  refine ⟨Cτ, hCτ0, fun P₀ h hp S M hM Φ hΦ => ?_⟩
+  subst hp
   set μ := environmentLaw d lam P₀ h.carried with hμ
   set X : Environment d lam → ℝ := fun x => partitionSizeSum (openEdges x) S τ with hXdef
   have hXm : Measurable X := (measurable_partitionSizeSum S τ).comp measurable_openEdges
@@ -88,6 +90,23 @@ theorem lintegral_ofReal_le_of_ae_le_partitionSizeSum [NeZero d] {P₀ : Probabi
     _ = ENNReal.ofReal (M * Cτ ^ (1 / (a : ℝ)) * (S.card : ℝ) ^ (1 / (a : ℝ))) := by
         rw [ENNReal.ofReal_rpow_of_nonneg (by positivity) (by positivity),
           ← ENNReal.ofReal_mul hM, Real.mul_rpow hCτ0 hCard, mul_assoc]
+
+/-- **Transfer of an almost sure bound by a power of a moment of the partition sizes.** For
+`τ` and `a ≥ 1` there is `C_τ` such that, if `Φ ≤ M X^{1/a}` almost surely under the environment
+law, with `X = ∑_{z ∈ S} size(z)^τ`, then `E[Φ] ≤ M C_τ^{1/a} |S|^{1/a}` (Jensen's inequality for
+the concave power `1/a`, and the moments of the partition sizes under the bond law). -/
+theorem lintegral_ofReal_le_of_ae_le_partitionSizeSum [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) {a : ℕ} (ha : 1 ≤ a) (τ : ℕ) :
+    ∃ Cτ : ℝ, 0 ≤ Cτ ∧ ∀ (S : Finset (Vertex d)) (M : ℝ), 0 ≤ M →
+      ∀ Φ : Environment d lam → ℝ,
+      (∀ᵐ x ∂(environmentLaw d lam P₀ h.carried),
+        Φ x ≤ M * partitionSizeSum (openEdges x) S τ ^ (1 / (a : ℝ))) →
+      ∫⁻ x, ENNReal.ofReal (Φ x) ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (M * Cτ ^ (1 / (a : ℝ)) * (S.card : ℝ) ^ (1 / (a : ℝ))) := by
+  obtain ⟨Cτ, hCτ0, H⟩ :=
+    lintegral_ofReal_le_of_ae_le_partitionSizeSum_unif (lam := lam) h.two_le h.supercritical ha τ
+  exact ⟨Cτ, hCτ0, H P₀ h rfl⟩
+
 
 /-- A maximizer `v(·, U, p)` of `ν(U, p)` for the environment `a` on the partition event and for a
 resolved cube, and zero otherwise (the solutions are set to zero for the cubes outside `𝒫_*`). -/
@@ -131,13 +150,13 @@ theorem cubeForm_envCubeNuMaximizer_le (a : Environment d lam) (V : TriadicCube 
   rw [e]
   exact h4
 
-/-- **The expected energy of the coarsened maximizer of `ν` with conductances** (Armstrong and
-Dario, (4.25), in expectation, every dimension `d ≥ 2`): for every `a ≥ 1`,
-`E[∑_{x ∈ V} |∇[v(·, V, ξ)]_𝒫|²(x)] ≤ C |ξ|₁² |V| |V|^{1/a}`; the constant is that of the unit
-statement with `3^d/2` replaced by `2 d λ⁻¹`. -/
-theorem exists_lintegral_coarse_envCubeNuSolution_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) {a : ℕ} (ha : 1 ≤ a) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (V : TriadicCube d) (ξ : Fin d → ℝ),
+/-- **The expected energy of the coarsened maximizer of `ν`, uniformly**: `C` precedes `P₀`. -/
+theorem exists_lintegral_coarse_envCubeNuSolution_le_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) {a : ℕ} (ha : 1 ≤ a) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (V : TriadicCube d) (ξ : Fin d → ℝ),
       ∫⁻ x, ENNReal.ofReal (∑ z ∈ V.toIntegerCube.vertices,
           gradNormIn (nearestNeighborGraph d) V.toIntegerCube.vertices
             (fun y => cubeExtend (openEdges x) V (envCubeNuSolution x V ξ)
@@ -145,12 +164,15 @@ theorem exists_lintegral_coarse_envCubeNuSolution_le [NeZero d] {P₀ : Probabil
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (C * (∑ i, |ξ i|) ^ 2 * V.latticeVolume *
           V.latticeVolume ^ (1 / (a : ℝ))) := by
-  have hd0 : 0 < d := by have := h.two_le; omega
+  have hd0 : 0 < d := by omega
   have hlam : 0 < (lam : ℝ) := lam.2.1
-  obtain ⟨Cτ, hCτ0, hgen⟩ := lintegral_ofReal_le_of_ae_le_partitionSizeSum h ha ((2 * d - 1) * a)
+  obtain ⟨Cτ, hCτ0, hgen⟩ :=
+    lintegral_ofReal_le_of_ae_le_partitionSizeSum_unif hd hpc ha ((2 * d - 1) * a)
   set K : ℝ := coarseGradConstant d ^ 2 * (2 * d * (lam : ℝ)⁻¹) with hK
   have hK0 : 0 ≤ K := by positivity
-  refine ⟨K * Cτ ^ (1 / (a : ℝ)), by positivity, fun V ξ => ?_⟩
+  refine ⟨K * Cτ ^ (1 / (a : ℝ)), by positivity, fun P₀ h hp V ξ => ?_⟩
+  subst hp
+  have hgen := hgen P₀ h rfl
   set P : ℝ := (∑ i, |ξ i|) ^ 2 with hP
   have hP0 : 0 ≤ P := sq_nonneg _
   have hvol := V.latticeVolume_pos
@@ -187,5 +209,24 @@ theorem exists_lintegral_coarse_envCubeNuSolution_le [NeZero d] {P₀ : Probabil
   · rw [V.card_toIntegerCube_vertices]
     congr 1
     ring
+
+/-- **The expected energy of the coarsened maximizer of `ν` with conductances** (Armstrong and
+Dario, (4.25), in expectation, every dimension `d ≥ 2`): for every `a ≥ 1`,
+`E[∑_{x ∈ V} |∇[v(·, V, ξ)]_𝒫|²(x)] ≤ C |ξ|₁² |V| |V|^{1/a}`; the constant is that of the unit
+statement with `3^d/2` replaced by `2 d λ⁻¹`. -/
+theorem exists_lintegral_coarse_envCubeNuSolution_le [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) {a : ℕ} (ha : 1 ≤ a) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (V : TriadicCube d) (ξ : Fin d → ℝ),
+      ∫⁻ x, ENNReal.ofReal (∑ z ∈ V.toIntegerCube.vertices,
+          gradNormIn (nearestNeighborGraph d) V.toIntegerCube.vertices
+            (fun y => cubeExtend (openEdges x) V (envCubeNuSolution x V ξ)
+              (partitionAnchor (openEdges x) y)) z ^ 2)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * (∑ i, |ξ i|) ^ 2 * V.latticeVolume *
+          V.latticeVolume ^ (1 / (a : ℝ))) := by
+  obtain ⟨C, hC0, H⟩ :=
+    exists_lintegral_coarse_envCubeNuSolution_le_unif (lam := lam) h.two_le h.supercritical ha
+  exact ⟨C, hC0, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance
