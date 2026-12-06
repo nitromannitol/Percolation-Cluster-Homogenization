@@ -21,8 +21,8 @@ Open each edge of the lattice `ℤᵈ`, `d ≥ 2`, independently with probabilit
 value `𝔭_c(d)` there is exactly one infinite cluster `𝒞_∞` of open edges. A function on the cluster
 is *harmonic* if its value at each vertex is the average of its values at the neighbours joined to it
 by open edges. The paper allows general conductances in `{0} ∪ [λ, 1]`; this formalization proves
-its main theorems for conductances `0` and `1`, simple random walk on the cluster, and Theorem 1
-also for conductances in `{0} ∪ [λ, 1]` (see Scope).
+its main theorems for conductances `0` and `1`, simple random walk on the cluster, and Theorems 1
+and 2 also for conductances in `{0} ∪ [λ, 1]` (see Scope).
 
 On large scales the cluster behaves like `ℝᵈ`. The paper makes this quantitative:
 
@@ -205,11 +205,11 @@ nonempty trim, so the statement assumes `n < m`.
   Propositions 5.2 and 5.13, and Section 6) is in
   [`Proofs/Conductance/`](PercolationClusterHomogenization/Proofs/Conductance/), with bridges to the
   unit case. The lattice form of Theorem 1 is also proved with conductances
-  (`Rigidity.Conductance.envCubeHomogenizationError_holds`). Theorem 2 with conductances is stated
-  (`Rigidity.Conductance.EnvHigherOrderRegularity`) and not yet proved: Lemma 7.1, the order-zero
-  decay and the local lifts of harmonic polynomials are proved with conductances, Lemma 7.3 in every
-  degree and the case `𝔭 = 1` are not. The planar forms of Theorem 1 are not proved with
-  conductances.
+  (`Rigidity.Conductance.envCubeHomogenizationError_holds`). Theorem 2 is also proved with
+  conductances in `{0} ∪ [λ, 1]`, for every `d ≥ 2`, `0 < λ ≤ 1` and `𝔭_c(d) < 𝔭 ≤ 1`, in every
+  degree, with `s, δ, θ` and `K k` that do not depend on the law of the conductances
+  (`Rigidity.Conductance.envHigherOrderRegularity_holds`), through Lemmas 7.1 and 7.3 with
+  conductances. The planar forms of Theorem 1 are not proved with conductances.
 - **The homogenized problem.** The homogenized matrix is proved to be `σ I` with `σ > 0`. In
   `cubeContinuumHomogenizationError_holds`, `u_hom` is, as in the paper, continuous on the closed cube
   `[−(3ᵐ−1)/2, (3ᵐ−1)/2]ᵈ` and a weak solution of the homogenized equation in its interior, with the
@@ -243,7 +243,7 @@ nonempty trim, so the statement assumes `n < m`.
   The **Comparator audit** workflow runs the comparator after each successful CI run on `main`, on
   the commit that CI built, and on manual dispatch.
 
-`PercolationClusterHomogenization/` contains 1738 Lean files with 317,295 lines.
+`PercolationClusterHomogenization/` contains 1745 Lean files with 318,221 lines.
 
 ## Building
 

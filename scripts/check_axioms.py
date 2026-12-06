@@ -2938,6 +2938,18 @@ groups = {
          'Rigidity.Conductance.envHarmonicGrowthSpace_one',
          'Rigidity.Conductance.const_mem_envHarmonicGrowthSpace',
          'Rigidity.Conductance.envComponentPolynomialRegularityAt_one_iff'],
+    'Conductances in {0} ∪ [λ, 1]: Lemma 7.3 and Theorem 2':
+        ['Rigidity.Conductance.EnvCubeHarmonicApproximationAtPower',
+         'Rigidity.Conductance.EnvCubeHarmonicApproximationAt.power_one',
+         'Rigidity.Conductance.envCoarsening_le_of_orderZeroDecay_of_power',
+         'Rigidity.Conductance.cluster_density_concentration_le_one',
+         'Rigidity.Conductance.supercritical_bond_uniqueness_le_one',
+         'Rigidity.Conductance.exists_envHigherRegularityInputs',
+         'Rigidity.Conductance.exists_envMesoscopicContinuumPolynomialDecay_of_power',
+         'Rigidity.Conductance.exists_envMesoscopicLatticeNewtonDecay_of_power',
+         'Rigidity.Conductance.exists_envMesoscopicContinuumPolynomialDecay_of_power_inputs',
+         'Rigidity.Conductance.envMesoscopicContinuumPolynomialDecay_holds',
+         'Rigidity.Conductance.envHigherOrderRegularity_holds'],
 }
 standard = {'propext', 'Classical.choice', 'Quot.sound'}
 
