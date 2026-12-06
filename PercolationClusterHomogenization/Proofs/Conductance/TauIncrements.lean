@@ -128,7 +128,8 @@ theorem exists_neg_le_envCubeMuIncrement_unif [NeZero d] (hd : 2 ≤ d) {prob : 
   unfold envCubeMuIncrement envCubeMuMean
   linarith
 
-/-- **Uniform increments of `E[ν]`** (analogue of display (4.48)), constants before `P₀`. -/
+/-- **Uniform increments of `E[ν]`** (analogue of display (4.49), with the rate `3^{-k/2}`),
+constants before `P₀`. -/
 theorem exists_neg_le_envCubeNuIncrement_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
     ∃ C : ℝ, 0 ≤ C ∧

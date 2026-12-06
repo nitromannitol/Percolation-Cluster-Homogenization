@@ -56,8 +56,8 @@ theorem half_sum_mul_envCubeAhomInvFinite_eq [NeZero d] {P₀ : ProbabilityMeasu
   simp only [Matrix.mulVec, dotProduct, envCubeAhomInvFinite, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
-/-- **The change of `E[-μ]` between two scales, uniformly** (display (5.21)): `C` is chosen before
-`P₀`. -/
+/-- **The change of `E[-μ]` between two scales, uniformly** (first part of the proof of display
+(5.24)): `C` is chosen before `P₀`. -/
 theorem exists_abs_envCubeMuMean_sub_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) :
     ∃ C : ℝ, 0 ≤ C ∧

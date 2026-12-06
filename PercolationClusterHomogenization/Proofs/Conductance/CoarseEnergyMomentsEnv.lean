@@ -36,7 +36,7 @@ namespace Rigidity.Conductance
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
 /-- **Transfer of an almost sure bound by a power of a moment of the partition sizes, uniformly**
-(display (4.25)): `C_τ` is chosen before `P₀`. -/
+(used for displays (4.24) and (4.25)): `C_τ` is chosen before `P₀`. -/
 theorem lintegral_ofReal_le_of_ae_le_partitionSizeSum_unif [NeZero d]
     (hd : 2 ≤ d) {prob : unitInterval}
     (hpc : criticalProbability d < (prob : ℝ)) {a : ℕ} (ha : 1 ≤ a) (τ : ℕ) :
