@@ -40,8 +40,16 @@ theorem TriadicCube.wellConnectedIn_threeQuarter_iff (ω : Configuration d) (Q :
     Q.wellConnectedIn Q.threeQuarterCube.vertices ω ↔ ∃ root, Q.IsWellConnectedRoot ω root :=
   Q.wellConnectedIn_iff _ ω
 
-/-- The crossing cluster `C_*(Q)` of a triadic cube: the vertices joined inside `Q` to a vertex
-whose open component in `Q` meets every face of `Q`. -/
+/-- The crossing cluster `C_*(□)` of a triadic cube (AD18.tex:1050, 1140), under erratum E3: the
+union of the open components in `Q` that meet every face of `Q`, that is, the vertices joined
+inside `Q` to a vertex whose open component in `Q` meets every face.
+
+This is a total extension of the source object. It may be empty, or have several components (in
+`d = 3`, open only the three edge arms at each of two opposite corners). It is the source
+cluster where the source cluster exists: on a well-connected cube of scale at least `2` it is the
+open component of the root (`TriadicCube.IsWellConnectedRoot.crossingCluster_eq`); on the
+partition event and for a resolved cube it is nonempty, connected, and the component of every
+crossing root (`crossingCluster_unique_of_resolved`). -/
 def TriadicCube.crossingCluster (ω : Configuration d) (Q : TriadicCube d) : Set (Vertex d) :=
   {y | ∃ root, IsCrossingRoot ω Q.vertices (fun i => ↑(Q.toIntegerCube.lowerFace i))
       (fun i => ↑(Q.toIntegerCube.upperFace i)) root ∧ (openIn ω Q.vertices).Reachable root y}

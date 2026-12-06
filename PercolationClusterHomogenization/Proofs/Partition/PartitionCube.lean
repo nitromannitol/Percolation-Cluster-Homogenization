@@ -22,12 +22,17 @@ open scoped Classical
 
 variable {d : ℕ}
 
-/-- Every vertex lies in a unique maximal stopping cube of the good cubes. -/
+/-- Every vertex lies in a unique maximal stopping cube of the good cubes
+`TriadicCube.goodCubes`, which have scale at least `3`, that is, side at least `27`. This is the
+library's partition event. The partition of the paper (AD18.tex:1075–1082), whose good cubes
+start at side `3`, is `sourcePartitionCube` (`Proofs/Partition/SourcePartition.lean`). -/
 def PartitionEvent (ω : Configuration d) : Prop :=
   ∀ x : Vertex d, ∃! Q : TriadicCube d,
     x ∈ Q.vertices ∧ Q.IsMaximalStopping (TriadicCube.goodCubes ω)
 
-/-- The cube of the partition containing a vertex. -/
+/-- The cube of the library's partition containing a vertex (see `PartitionEvent`). It is a total
+extension: it has the value `⟨0, x⟩` off `PartitionEvent`, and on `PartitionEvent` it is the
+maximal stopping cube containing `x` (`partitionCube_spec`, `partitionCube_eq`). -/
 noncomputable def partitionCube (ω : Configuration d) (x : Vertex d) : TriadicCube d :=
   if h : ∃ Q : TriadicCube d, x ∈ Q.vertices ∧ Q.IsMaximalStopping (TriadicCube.goodCubes ω) then
     Classical.choose h
@@ -144,9 +149,15 @@ theorem TriadicCube.existsUnique_isAnchor {Q : TriadicCube d}
     (Q.finite_vertices.subset (Q.crossingCluster_subset ω)) h
   refine ⟨y, ⟨hy, hmin⟩, fun z hz => Q.anchorKey_injective (le_antisymm (hz.2 y hy) (hmin z hz.1))⟩
 
-/-- The anchor `z̄(Q)` of a cube (Armstrong and Dario, Definition 3.1): the point of its
-crossing cluster closest to its centre in the `ℓ∞` norm, ties broken lexicographically, and the
-centre when the crossing cluster is empty. -/
+/-- The anchor `z̄(Q)` of a cube (Armstrong and Dario, Definition 3.10, AD18.tex:1143–1147): the
+point of its crossing cluster closest to its centre in the `ℓ∞` norm, ties broken
+lexicographically. The library uses this convention, not the one of AD18.tex:1101 (Manhattan
+distance to the centre of the central successor); the response does not depend on the choice
+once the carrier is identified.
+
+This is a total extension: it is the centre if the crossing cluster is empty
+(`TriadicCube.anchor_of_crossingCluster_eq_empty`), and otherwise the unique minimizer of the
+anchor order (`TriadicCube.anchor_eq_iff`). -/
 noncomputable def TriadicCube.anchor (ω : Configuration d) (Q : TriadicCube d) : Vertex d :=
   if h : ∃ y, Q.IsAnchor ω y then Classical.choose h else Q.center
 
@@ -180,7 +191,10 @@ theorem TriadicCube.anchor_mem_crossingCluster {Q : TriadicCube d}
   obtain ⟨root, hroot⟩ := (Q.wellConnectedIn_threeQuarter_iff ω).1 hQ.2
   exact (TriadicCube.isAnchor_anchor ⟨root, hroot.mem_crossingCluster⟩).1
 
-/-- The anchor `z̄(𝒫(x))` of the partition cube of a vertex. -/
+/-- The anchor `z̄(𝒫(x))` of the partition cube of a vertex, with the `ℓ∞` convention of
+`TriadicCube.anchor` (AD18.tex:1143–1147, not 1101). It is a total extension: off
+`PartitionEvent` it is the anchor of the singleton `⟨0, x⟩`, and on it the anchor of the
+partition cube, a point of its crossing cluster (`partitionAnchor_mem_crossingCluster`). -/
 noncomputable def partitionAnchor (ω : Configuration d) (x : Vertex d) : Vertex d :=
   (partitionCube ω x).anchor ω
 

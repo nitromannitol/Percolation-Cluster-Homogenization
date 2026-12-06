@@ -31,7 +31,8 @@ def latticeBoundary (V : Finset (Vertex d)) : Set (Vertex d) :=
 /-- AD18.tex:1136–1139: the closure `cl_𝒫(U) = ⋃_{z ∈ U} 𝒫(z)` (`partitionClosure`). It is the
 source's closure on the partition event `PartitionEvent (openEdges a)`, where the partition `𝒫`
 exists (AD18.tex:1075–1082); off that event the value is the library's convention
-(`partitionCube ω x = ⟨0, x⟩`), without source meaning. -/
+(`partitionCube ω x = ⟨0, x⟩`), without source meaning. It is a total extension; for a resolved
+cube it is the cube (`partitionClosure_toIntegerCube_vertices_eq`). -/
 noncomputable abbrev envClosure (a : Environment d lam) (U : Finset (Vertex d)) :
     Finset (Vertex d) :=
   partitionClosure (openEdges a) U
@@ -42,7 +43,9 @@ inside `cl_𝒫(U)` by occupied edges to the anchor of the partition cube of a p
 clusters `C_*(𝒫(z))`, `z ∈ U`, joined in `cl_𝒫(U)`, in particular `U` lattice-connected; there it
 is the source's `C_*(U)` (`envCluster_isSourceCluster`, `eq_envCluster_of_isSourceCluster`).
 Elsewhere (several clusters, or no partition) the value is a library convention without source
-meaning. -/
+meaning, so it is a total extension. For a resolved cube it is the crossing cluster of the cube
+(`envCluster_eq_crossingClusterVertices`), nonempty and connected
+(`envCluster_unique_of_resolved`). -/
 noncomputable abbrev envCluster (a : Environment d lam) (U : Finset (Vertex d)) :
     Finset (Vertex d) :=
   partitionClosureClusterVertices (openEdges a) U
@@ -118,7 +121,10 @@ theorem eq_envCluster_of_isSourceCluster {a : Environment d lam}
     exact hreach hr (hcross z hz (partitionAnchor_mem_crossingCluster hP z))
 
 /-- AD18.tex:1721–1724: `A_*(U) = {u : C_*(U) → ℝ : −∇·a∇u(x) = 0 for x ∈ C_*(U) \ ∂cl_𝒫(U)}`,
-on the source domain of `envCluster` (elsewhere a library convention without source meaning). -/
+on the source domain of `envCluster` (elsewhere a library convention without source meaning, so
+a total extension, with the trivial function space on an empty carrier). For a resolved cube
+its carrier is the crossing cluster of the cube (`envCluster_eq_crossingClusterVertices`,
+`envCluster_unique_of_resolved`). -/
 noncomputable def envHarmonic (a : Environment d lam) (U : Finset (Vertex d)) :
     Submodule ℝ (FiniteClusterFun (envCluster a U)) :=
   ⨅ (x : ↥(envCluster a U)) (_ : x.1 ∉ latticeBoundary (envClosure a U)),
@@ -151,8 +157,11 @@ noncomputable def envMu (a : Environment d lam) (U : Finset (Vertex d)) (q : Fin
 
 /-- AD18.tex:1743–1751, Definition 4.1:
 `ν(U, p) = sup_{v ∈ A_*(U)} |cl_𝒫(U)|⁻¹ (−½ ⟨∇v, a∇v⟩_{C_*(U)} + ⟨p, a∇v⟩_{C_*(U)})`. Source
-domain: that of `envCluster`; elsewhere the value is a library convention without source meaning.
-The supremum is attained for every environment and every finite `U` (`isGreatest_envNu`). -/
+domain: that of `envCluster`; elsewhere the value is a library convention without source meaning,
+so `envNu` is a total extension (it is `0` on an empty carrier). On the partition event and for
+a resolved cube it is the cube formula (`envNu_eq_envCubeNu`), on the carriers of
+`envCluster_unique_of_resolved`. The supremum is attained for every environment and every finite
+`U` (`isGreatest_envNu`). -/
 noncomputable def envNu (a : Environment d lam) (U : Finset (Vertex d)) (p : Fin d → ℝ) : ℝ :=
   ⨆ v : envHarmonic a U, envNuObjective a U p v
 

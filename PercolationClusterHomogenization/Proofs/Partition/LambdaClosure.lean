@@ -34,8 +34,11 @@ theorem sum_biUnion_le_sum_of_nonneg {α β : Type*} [DecidableEq β] (s : Finse
     linarith
 
 open scoped Classical in
-/-- The closure `cl(U)` of a finite set of vertices: the union of the partition cubes of its
-points. -/
+/-- The closure `cl_𝒫(U) = ⋃_{z ∈ U} 𝒫(z)` of a finite set of vertices (AD18.tex:1136–1139): the
+union of the partition cubes of its points, for the library's partition `partitionCube`. It is a
+total extension (off `PartitionEvent` it uses the singletons `⟨0, z⟩`); for a resolved cube `U`
+on `PartitionEvent` it is the cube (`partitionClosure_eq_of_resolved`,
+`Rigidity.Conductance.partitionClosure_toIntegerCube_vertices_eq`). -/
 noncomputable def partitionClosure (ω : Configuration d) (U : Finset (Vertex d)) :
     Finset (Vertex d) :=
   U.biUnion fun z => (partitionCube ω z).toIntegerCube.vertices

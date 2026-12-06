@@ -50,7 +50,11 @@ vertices. -/
 def PartitionResolved (ω : Configuration d) (U : TriadicCube d) : Prop :=
   ∀ z ∈ U.vertices, (partitionCube ω z).scale ≤ U.scale
 
-/-- The vertices of the crossing cluster `C_*(U)` of a triadic cube, as a finite set. -/
+/-- The vertices of the crossing cluster `C_*(U)` of a triadic cube (AD18.tex:1140), as a finite
+set: the finite carrier of `TriadicCube.crossingCluster`, so also a total extension. Off the
+source domain it may be empty or disconnected; on the partition event and for a resolved cube
+it is the nonempty connected component of every crossing root
+(`crossingCluster_unique_of_resolved`, `joinedWithin_crossingClusterVertices`). -/
 noncomputable def crossingClusterVertices (ω : Configuration d) (U : TriadicCube d) :
     Finset (Vertex d) :=
   U.toIntegerCube.vertices.filter (· ∈ U.crossingCluster ω)

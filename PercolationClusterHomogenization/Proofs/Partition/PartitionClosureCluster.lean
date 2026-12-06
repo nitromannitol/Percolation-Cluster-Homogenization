@@ -15,7 +15,11 @@ open scoped Classical
 
 variable {d : ℕ} {ω : Configuration d}
 
-/-- The finite carrier of the cluster in the partition closure of `U`. -/
+/-- The finite carrier of the cluster `C_*(U)` (AD18.tex:1140) in the partition closure `cl_𝒫(U)`
+of `U`: `setCluster` filtered to the finite set `partitionClosure`. It is a total extension, with
+the remarks of `setCluster`; on `PartitionEvent` and for a resolved cube `U` it is the crossing
+cluster of `U` (`Rigidity.Conductance.envCluster_eq_crossingClusterVertices`,
+`Rigidity.Conductance.envCluster_unique_of_resolved`). -/
 noncomputable def partitionClosureClusterVertices (ω : Configuration d)
     (U : Finset (Vertex d)) : Finset (Vertex d) :=
   (partitionClosure ω U).filter (· ∈ setCluster ω U)

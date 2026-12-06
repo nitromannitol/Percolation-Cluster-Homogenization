@@ -129,7 +129,10 @@ theorem cubeNu_eq_sum_polarization (ω : Configuration d) (U : TriadicCube d) (�
   refine Finset.sum_congr rfl fun j _ => ?_
   field_simp
 
-/-- The expectation `E[ν(□_m, ξ)]` on the triadic cube `□_m` of scale `m` centred at the origin. -/
+/-- The expectation `E[ν(□_m, ξ)]` on the triadic cube `□_m` of scale `m` centred at the origin,
+for every dimension and every `𝔭`: the expectation of the total extension `cubeNu`. It is the
+expectation of AD18.tex:2684–2694 where that source object exists (`d ≥ 2`, `𝔭 > 𝔭_c`,
+`tendsto_cubeNuLimit`). -/
 noncomputable def cubeNuMean (prob : unitInterval) (m : ℕ) (ξ : Fin d → ℝ) : ℝ :=
   ∫ ω, cubeNu ω (⟨m, 0⟩ : TriadicCube d) ξ ∂(latticeBondLaw d prob)
 
@@ -186,7 +189,9 @@ theorem exists_tendsto_cubeNuMean [NeZero d] (hd : 2 ≤ d) {prob : unitInterval
   obtain ⟨L, hL⟩ := exists_tendsto_of_le_add_of_bounded hbound hε hstep
   exact ⟨L, hL, ge_of_tendsto' hL fun m => (hbound m).1, le_of_tendsto' hL fun m => (hbound m).2⟩
 
-/-- The limit `lim_m E[ν(□_m, ξ)]`. -/
+/-- The limit `lim_m E[ν(□_m, ξ)]` (AD18.tex:2684–2694), defined by `limUnder`. This is a total
+extension: it is the limit for `d ≥ 2` and `𝔭 > 𝔭_c` (`tendsto_cubeNuLimit`), and has an
+unspecified value otherwise, when the limit may fail to exist. -/
 noncomputable def cubeNuLimit (prob : unitInterval) (ξ : Fin d → ℝ) : ℝ :=
   limUnder atTop fun m => cubeNuMean prob m ξ
 
@@ -198,7 +203,11 @@ theorem tendsto_cubeNuLimit [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
   exact hL
 
 /-- **The homogenized matrix** `ā` (Armstrong and Dario, Definition 5.1): the polarization of the
-limit of `E[ν(□_m, ·)]`. -/
+limit of `E[ν(□_m, ·)]`. It is total in `𝔭` and `d`, as a polarization of `cubeNuLimit`. On its
+carrier `d ≥ 2`, `𝔭_c < 𝔭` it is the matrix of Definition 5.1 (`cubeNuLimit_eq_cubeAhom`), and
+it equals the weighted `Rigidity.Conductance.envAhom` at `λ = 1` and `P₀ = unitLaw 𝔭`
+(`Rigidity.Conductance.envAhom_unitLaw`, Proofs/Conductance/Ahom.lean), whose type carries
+these hypotheses. Outside that carrier the value has no source meaning. -/
 noncomputable def cubeAhom (prob : unitInterval) : Matrix (Fin d) (Fin d) ℝ :=
   fun i j => cubeNuLimit prob (Pi.single i 1 + Pi.single j 1) - cubeNuLimit prob (Pi.single i 1) -
     cubeNuLimit prob (Pi.single j 1)

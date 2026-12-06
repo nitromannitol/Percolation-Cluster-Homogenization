@@ -103,8 +103,13 @@ theorem TriadicCube.latticeConnected (Q : TriadicCube d) : LatticeConnected Q.ve
     · exact hx
     · exact hp w hw
 
-/-- The cluster `C_*(U)` of a finite set: the vertices joined inside the closure `cl(U)` to the
-anchor of the partition cube of a point of `U`. -/
+/-- The cluster `C_*(U)` of a finite set (AD18.tex:1140): the vertices joined inside the closure
+`cl_𝒫(U)` to the anchor of the partition cube of a point of `U`, for the library's partition.
+It is a total extension: for a nonempty `U` which is not lattice-connected it may be a union of
+several clusters, and off `PartitionEvent` it has no source meaning. On `PartitionEvent` and for
+a resolved cube `U` it is the crossing cluster of `U`
+(`Rigidity.Conductance.envCluster_eq_crossingClusterVertices`,
+`Rigidity.Conductance.envCluster_unique_of_resolved`). -/
 def setCluster (ω : Configuration d) (U : Finset (Vertex d)) : Set (Vertex d) :=
   {y | ∃ z ∈ U, (openIn ω ↑(partitionClosure ω U)).Reachable (partitionAnchor ω z) y}
 

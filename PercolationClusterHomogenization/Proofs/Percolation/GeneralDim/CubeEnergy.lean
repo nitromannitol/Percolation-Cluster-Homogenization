@@ -66,7 +66,11 @@ theorem partitionAnchor_mem_crossingCluster_of_resolved (hd : 0 < d) (hP : Parti
     partitionAnchor ω x ∈ U.crossingCluster ω :=
   crossingCluster_partitionCube_subset hd hP hx (hU x hx) (partitionAnchor_mem_crossingCluster hP x)
 
-/-- Functions on the cluster `C_*(U)` of a triadic cube. -/
+/-- Functions on the cluster `C_*(U)` of a triadic cube, on the carrier
+`crossingClusterVertices ω U`. This is the unit library's function space; it is total in `U`
+(the carrier may be empty or disconnected). The source domain is the partition event and a
+resolved cube, where the carrier is the connected cluster `C_*(U)`
+(`joinedWithin_crossingClusterVertices`). -/
 abbrev CubeFun (ω : Configuration d) (U : TriadicCube d) : Type :=
   ↥(crossingClusterVertices ω U) → ℝ
 
@@ -276,7 +280,9 @@ theorem cubeLaplacianAt_apply {U : TriadicCube d} (x : ↥(crossingClusterVertic
   · simp only [LinearMap.sub_apply, cubeClusterProj_apply]
   · simp
 
-/-- The space `A_*(U)` of functions on the cluster harmonic at its vertices in `int(U)`. -/
+/-- The space `A_*(U)` of functions on the cluster harmonic at its vertices in `int(U)`, on the
+carrier `crossingClusterVertices ω U`. It is total in `U`; the source domain is the partition
+event and a resolved cube (`joinedWithin_crossingClusterVertices`). -/
 noncomputable def cubeHarmonic (ω : Configuration d) (U : TriadicCube d) :
     Submodule ℝ (CubeFun ω U) :=
   ⨅ (x : ↥(crossingClusterVertices ω U)) (_ : U.IsLatticeInterior x.1),
@@ -362,11 +368,16 @@ theorem TriadicCube.card_toIntegerCube_vertices (U : TriadicCube d) :
   push_cast
   rfl
 
-/-- The quantity `μ(U, q)` of Armstrong and Dario (Definition 4.1). -/
+/-- The quantity `μ(U, q)` of Armstrong and Dario (Definition 4.1), on the carrier
+`crossingClusterVertices ω U` of the unit library. It is a total extension in `U`; the source
+domain is the partition event and a resolved cube (`joinedWithin_crossingClusterVertices`). -/
 noncomputable def cubeMu (ω : Configuration d) (U : TriadicCube d) (q : Fin d → ℝ) : ℝ :=
   ⨅ u : cubeHarmonic ω U, (cubeForm ω U u u / 2 - cubeCoarsePairing ω U q u) / U.latticeVolume
 
-/-- The quantity `ν(U, p)` of Armstrong and Dario (Definition 4.1). -/
+/-- The quantity `ν(U, p)` of Armstrong and Dario (Definition 4.1), on the carrier
+`crossingClusterVertices ω U` of the unit library. It is a total extension in `U` (it is `0` on
+an empty carrier); the source domain is the partition event and a resolved cube
+(`joinedWithin_crossingClusterVertices`). -/
 noncomputable def cubeNu (ω : Configuration d) (U : TriadicCube d) (p : Fin d → ℝ) : ℝ :=
   ⨆ v : cubeHarmonic ω U, (cubeFluxPairing ω U p v - cubeForm ω U v v / 2) / U.latticeVolume
 
