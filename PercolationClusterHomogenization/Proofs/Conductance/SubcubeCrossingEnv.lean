@@ -147,6 +147,43 @@ theorem sum_gradNormIn_coarse_envCubeMuMinimizer_le_rpow (hd : 0 < d) {a : Envir
     simp only [hz, Finset.sum_const_zero]
     exact hR0
 
+/-- **The expected energy of the coarsened minimizers of `μ`, uniformly**:
+`C` is chosen before `P₀`. -/
+theorem exists_lintegral_coarse_envCubeMuMinimizer_le_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) {a : ℕ} (ha : 1 ≤ a) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (V : TriadicCube d) (q : Fin d → ℝ),
+      ∫⁻ x, ENNReal.ofReal (∑ z ∈ V.toIntegerCube.vertices,
+          gradNormIn (nearestNeighborGraph d) V.toIntegerCube.vertices
+            (fun y => cubeExtend (openEdges x) V (envCubeMuMinimizer x V q)
+              (partitionAnchor (openEdges x) y)) z ^ 2)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * (∑ i, q i ^ 2) * V.latticeVolume *
+          V.latticeVolume ^ (1 / (a : ℝ))) := by
+  have hd0 : 0 < d := by omega
+  have hlam : 0 < (lam : ℝ) := lam.2.1
+  obtain ⟨Cτ, hCτ0, hgen⟩ := lintegral_ofReal_le_of_ae_le_partitionSizeSum_unif hd hpc ha
+    ((2 * d - 1) * (2 * a))
+  set K : ℝ := 2 * (d * d * coarseGradConstant d ^ 2) * coarseGradConstant d ^ 2 *
+    ((lam : ℝ)⁻¹) ^ 2 with hK
+  have hK0 : 0 ≤ K := by positivity
+  refine ⟨K * Cτ ^ (1 / (a : ℝ)), by positivity, fun P₀ h hp V q => ?_⟩
+  subst hp
+  have hgen := hgen P₀ h rfl
+  set P : ℝ := ∑ i, q i ^ 2 with hP
+  have hP0 : 0 ≤ P := Finset.sum_nonneg fun i _ => sq_nonneg (q i)
+  have hvol := V.latticeVolume_pos
+  have hM : 0 ≤ K * P * V.latticeVolume := by positivity
+  refine (hgen V.toIntegerCube.vertices (K * P * V.latticeVolume) hM _ ?_).trans (le_of_eq ?_)
+  · filter_upwards [ae_partitionEvent_environmentLaw h] with x hPx
+    refine (sum_gradNormIn_coarse_envCubeMuMinimizer_le_rpow hd0 hPx V q ha).trans (le_of_eq ?_)
+    rw [hK]
+  · rw [V.card_toIntegerCube_vertices]
+    congr 1
+    ring
+
 /-- **The expected energy of the coarsened minimizers of `μ` with conductances** (Armstrong and
 Dario, display (4.24), in expectation, every dimension `d ≥ 2`): for every `a ≥ 1`,
 `E[∑_{x ∈ V} |∇[u(·, V, q)]_𝒫|²(x)] ≤ C |q|² |V| |V|^{1/a}`; the constant of the unit statement
@@ -161,34 +198,19 @@ theorem exists_lintegral_coarse_envCubeMuMinimizer_le [NeZero d] {P₀ : Probabi
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (C * (∑ i, q i ^ 2) * V.latticeVolume *
           V.latticeVolume ^ (1 / (a : ℝ))) := by
-  have hd0 : 0 < d := by have := h.two_le; omega
-  have hlam : 0 < (lam : ℝ) := lam.2.1
-  obtain ⟨Cτ, hCτ0, hgen⟩ := lintegral_ofReal_le_of_ae_le_partitionSizeSum h ha
-    ((2 * d - 1) * (2 * a))
-  set K : ℝ := 2 * (d * d * coarseGradConstant d ^ 2) * coarseGradConstant d ^ 2 *
-    ((lam : ℝ)⁻¹) ^ 2 with hK
-  have hK0 : 0 ≤ K := by positivity
-  refine ⟨K * Cτ ^ (1 / (a : ℝ)), by positivity, fun V q => ?_⟩
-  set P : ℝ := ∑ i, q i ^ 2 with hP
-  have hP0 : 0 ≤ P := Finset.sum_nonneg fun i _ => sq_nonneg (q i)
-  have hvol := V.latticeVolume_pos
-  have hM : 0 ≤ K * P * V.latticeVolume := by positivity
-  refine (hgen V.toIntegerCube.vertices (K * P * V.latticeVolume) hM _ ?_).trans (le_of_eq ?_)
-  · filter_upwards [ae_partitionEvent_environmentLaw h] with x hPx
-    refine (sum_gradNormIn_coarse_envCubeMuMinimizer_le_rpow hd0 hPx V q ha).trans (le_of_eq ?_)
-    rw [hK]
-  · rw [V.card_toIntegerCube_vertices]
-    congr 1
-    ring
+  obtain ⟨C, hC0, H⟩ :=
+    exists_lintegral_coarse_envCubeMuMinimizer_le_unif (lam := lam) h.two_le h.supercritical ha
+  exact ⟨C, hC0, H P₀ h rfl⟩
 
-/-- **Pairings on a cube and on its subcubes, in expectation, with conductances** (Armstrong and
-Dario, proof of Lemma 5.7, Step 2, every dimension `d ≥ 2`): for a field `g` with `|g| ≤ G` and
-every `a ≥ 1`,
-`E[(⟨∇[u(·, U, q)]_𝒫, g⟩_U - ∑_V ⟨∇[u(·, U, q)]_𝒫, g⟩_V)²] ≤
-  C G² |q|² (|U| / 3ⁿ) |U| |U|^{1/a}`. -/
-theorem exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le [NeZero d]
-    {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀) {a : ℕ} (ha : 1 ≤ a) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ (q : Fin d → ℝ)
+
+/-- **Pairings on a cube and on its subcubes, in expectation, uniformly**:
+`C` is chosen before `P₀`. -/
+theorem exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) {a : ℕ} (ha : 1 ≤ a) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ (q : Fin d → ℝ)
       (g : Vertex d → Fin d → ℝ) (G : ℝ), (∀ x i, |g x i| ≤ G) →
       ∫⁻ x, ENNReal.ofReal ((latticeEdgePairing U.toIntegerCube.vertices g
             (fun y => cubeExtend (openEdges x) U (envCubeMuMinimizer x U q)
@@ -199,8 +221,10 @@ theorem exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le [NeZero d]
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (C * G ^ 2 * (∑ i, q i ^ 2) * (U.latticeVolume / 3 ^ n) *
           U.latticeVolume * U.latticeVolume ^ (1 / (a : ℝ))) := by
-  obtain ⟨C, hC, hE⟩ := exists_lintegral_coarse_envCubeMuMinimizer_le h ha
-  refine ⟨2 * d * C, by positivity, fun U n hn q g G hg => ?_⟩
+  obtain ⟨C, hC, hE⟩ := exists_lintegral_coarse_envCubeMuMinimizer_le_unif hd hpc ha
+  refine ⟨2 * d * C, by positivity, fun P₀ h hp U n hn q g G hg => ?_⟩
+  subst hp
+  have hE := hE P₀ h rfl
   set μ := environmentLaw d lam P₀ h.carried with hμ
   have hv : 0 ≤ U.latticeVolume / 3 ^ n := div_nonneg U.latticeVolume_pos.le (by positivity)
   have hpoint : ∀ x : Environment d lam, ENNReal.ofReal ((latticeEdgePairing
@@ -241,5 +265,29 @@ theorem exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le [NeZero d]
         rw [← ENNReal.ofReal_mul (by positivity)]
         congr 1
         ring
+
+/-- **Pairings on a cube and on its subcubes, in expectation, with conductances** (Armstrong and
+Dario, proof of Lemma 5.7, Step 2, every dimension `d ≥ 2`): for a field `g` with `|g| ≤ G` and
+every `a ≥ 1`,
+`E[(⟨∇[u(·, U, q)]_𝒫, g⟩_U - ∑_V ⟨∇[u(·, U, q)]_𝒫, g⟩_V)²] ≤
+  C G² |q|² (|U| / 3ⁿ) |U| |U|^{1/a}`. -/
+theorem exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le [NeZero d]
+    {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀) {a : ℕ} (ha : 1 ≤ a) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (U : TriadicCube d) (n : ℕ), n ≤ U.scale → ∀ (q : Fin d → ℝ)
+      (g : Vertex d → Fin d → ℝ) (G : ℝ), (∀ x i, |g x i| ≤ G) →
+      ∫⁻ x, ENNReal.ofReal ((latticeEdgePairing U.toIntegerCube.vertices g
+            (fun y => cubeExtend (openEdges x) U (envCubeMuMinimizer x U q)
+              (partitionAnchor (openEdges x) y)) -
+          ∑ V ∈ U.subcubesAt n, latticeEdgePairing V.toIntegerCube.vertices g
+            (fun y => cubeExtend (openEdges x) U (envCubeMuMinimizer x U q)
+              (partitionAnchor (openEdges x) y))) ^ 2)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * G ^ 2 * (∑ i, q i ^ 2) * (U.latticeVolume / 3 ^ n) *
+          U.latticeVolume * U.latticeVolume ^ (1 / (a : ℝ))) := by
+  obtain ⟨C, hC, H⟩ :=
+    exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le_unif (lam := lam) h.two_le
+      h.supercritical ha
+  exact ⟨C, hC, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance

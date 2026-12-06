@@ -169,26 +169,27 @@ theorem ofReal_sum_subcube_cubeSolenoidal_sq_le_env (a : Environment d lam) {n :
   rw [ENNReal.ofReal_add (by positivity) (by positivity), ENNReal.ofReal_mul (by positivity),
     ENNReal.ofReal_mul (by positivity)]
 
-/-- **Display (5.30) of Armstrong and Dario with conductances** (proof of Lemma 5.7, Step 3, every
-dimension `d ≥ 2`): for `n ≥ 2d` and the solenoidal field `g` of scale `n` in a coordinate
-direction, `E[|∑_V |□_n|⁻¹ ⟨∇[u(·, V, q)]_𝒫, g⟩_V|²] ≤ C |q|² (τ_n + 3^{-n/4})`, the sum running
-over the subcubes `V` of scale `n` of `□_{n+1}`, `u` the minimizers of the weighted `μ`. -/
-theorem exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env [NeZero d]
-    {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 2 * d ≤ n → ∀ (q : Fin d → ℝ) (k l : Fin d), k ≠ l →
+/-- **Display (5.30), uniformly** (proof of Lemma 5.7, Step 3): `C` is chosen before `P₀`. -/
+theorem exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ n : ℕ, 2 * d ≤ n → ∀ (q : Fin d → ℝ) (k l : Fin d), k ≠ l →
       ∫⁻ a, ENNReal.ofReal ((∑ V ∈ (⟨n + 1, 0⟩ : TriadicCube d).subcubesAt n,
           latticeEdgePairing V.toIntegerCube.vertices (cubeSolenoidalField n k l)
             (fun x => cubeExtend (openEdges a) V (envCubeMuMinimizer a V q)
               (partitionAnchor (openEdges a) x)) / ((3 : ℝ) ^ n) ^ d) ^ 2)
           ∂(environmentLaw d lam P₀ h.carried) ≤
         ENNReal.ofReal (C * (∑ i, q i ^ 2) * (envCubeTau h n + (3 : ℝ) ^ (-(n : ℝ) / 4))) := by
-  have hd0 : 0 < d := by have := h.two_le; omega
-  obtain ⟨C₁, hC₁, hfield⟩ := exists_lintegral_envCubeMuRestrictFieldError_le h
-  obtain ⟨C₂, hC₂, hcross⟩ := exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le h
+  have hd0 : 0 < d := by omega
+  obtain ⟨C₁, hC₁, hfield⟩ := exists_lintegral_envCubeMuRestrictFieldError_le_unif hd hpc
+  obtain ⟨C₂, hC₂, hcross⟩ := exists_lintegral_latticeEdgePairing_sub_sum_subcubesAt_le_unif hd hpc
     (a := 4 * d) (by omega)
   set N : ℝ := (3 : ℝ) ^ d with hNdef
   refine ⟨100 * (2 * C₂ * (2 * 3 ^ (2 * d + 1)) + 2 * N ^ 2 * C₁), by positivity,
-    fun n hn q k l hkl => ?_⟩
+    fun P₀ h hp n hn q k l hkl => ?_⟩
+  subst hp
   set U : TriadicCube d := ⟨n + 1, 0⟩ with hU
   have hUs : U.scale = n + 1 := rfl
   have hnU : n ≤ U.scale := by omega
@@ -197,6 +198,8 @@ theorem exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env [NeZero d]
   set P := ∑ i, q i ^ 2 with hP
   have hP0 : 0 ≤ P := Finset.sum_nonneg fun i _ => sq_nonneg (q i)
   set μ := environmentLaw d lam P₀ h.carried with hμ
+  have hfield := hfield P₀ h rfl
+  have hcross := hcross P₀ h rfl
   have hcard : ((U.subcubesAt n).card : ℝ) = N := by
     have h := card_subcubesAt_mul_general U hnU
     rw [TriadicCube.latticeVolume, hUs, pow_succ, mul_pow] at h
@@ -267,5 +270,23 @@ theorem exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env [NeZero d]
           gcongr
           linarith
   nlinarith
+
+/-- **Display (5.30) of Armstrong and Dario with conductances** (proof of Lemma 5.7, Step 3, every
+dimension `d ≥ 2`): for `n ≥ 2d` and the solenoidal field `g` of scale `n` in a coordinate
+direction, `E[|∑_V |□_n|⁻¹ ⟨∇[u(·, V, q)]_𝒫, g⟩_V|²] ≤ C |q|² (τ_n + 3^{-n/4})`, the sum running
+over the subcubes `V` of scale `n` of `□_{n+1}`, `u` the minimizers of the weighted `μ`. -/
+theorem exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env [NeZero d]
+    {P₀ : ProbabilityMeasure ℝ} (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 2 * d ≤ n → ∀ (q : Fin d → ℝ) (k l : Fin d), k ≠ l →
+      ∫⁻ a, ENNReal.ofReal ((∑ V ∈ (⟨n + 1, 0⟩ : TriadicCube d).subcubesAt n,
+          latticeEdgePairing V.toIntegerCube.vertices (cubeSolenoidalField n k l)
+            (fun x => cubeExtend (openEdges a) V (envCubeMuMinimizer a V q)
+              (partitionAnchor (openEdges a) x)) / ((3 : ℝ) ^ n) ^ d) ^ 2)
+          ∂(environmentLaw d lam P₀ h.carried) ≤
+        ENNReal.ofReal (C * (∑ i, q i ^ 2) * (envCubeTau h n + (3 : ℝ) ^ (-(n : ℝ) / 4))) := by
+  obtain ⟨C, hC0, H⟩ :=
+    exists_lintegral_sum_subcube_cubeSolenoidal_sq_le_env_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC0, H P₀ h rfl⟩
+
 
 end Rigidity.Conductance
