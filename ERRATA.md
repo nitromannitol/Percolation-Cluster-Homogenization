@@ -28,6 +28,11 @@ the quantity defined in the proof (AD18.tex:4064–4067), homogeneous of degree 
 proof of Theorem 1 gives: it controls the datum by `C M` (Lemma 6.4 (iii), AD18.tex:4245–4248) and the homogenized
 solution by its datum through the Dirichlet principle (the same bound is used at AD18.tex:5183–5191).
 
+The sentence after the theorem (AD18.tex:457), "The first estimate (1.14) just says that the gradient of `u_hom` in
+`L^p` is no larger than that of `u` itself", refers to an `L^p` bound on the gradient of `u_hom`, while the left side
+of (1.14) is its `L²` mean. With the correction it reads: the first estimate (1.14) says that the gradient of `u_hom` in
+`L²` is at most a constant times that of `u` in `L^p`, `(⨍_{□_m} |∇u_hom|²)^{1/2} ≤ C^{1/2} M`.
+
 **In the library.** The continuum exports `Rigidity.Dirichlet.cubeContinuumHomogenizationError_holds` and
 `Rigidity.Conductance.envCubeContinuumHomogenizationError_holds`, and the lattice exports
 `Rigidity.Dirichlet.cubeHomogenizationError_holds` and `Rigidity.Conductance.envCubeHomogenizationError_holds`, prove
@@ -58,7 +63,10 @@ each edge once and that, with this convention, the homogenized matrix of the ful
 
 **Printed** (AD18.tex:1050): "It follows from Definition 2.6 that, for every good cube `□`, there exists a unique maximal
 crossing cluster for `□` which is contained in `□`. We denote this cluster by `𝒞_*(□)`." The same object is used for
-the cubes of the partition at AD18.tex:1136.
+the cubes of the partition at AD18.tex:1136. For `U ⊆ ℤᵈ`, with the closure `cl_𝒫(U) := ⋃_{z ∈ U} □_𝒫(z)`
+(AD18.tex:1136–1139), `𝒞_*(U)` is "the maximal cluster contained in `cl_𝒫(U)` which contains each of the clusters
+`𝒞_*(□_𝒫(z))` for every `z ∈ U`" (AD18.tex:1140). Lemma 2.8 (AD18.tex:1058–1060) gives, for two good cubes `□`, `□'` of
+comparable sizes at distance at most `1`, a cluster `𝒞` with `𝒞_*(□) ∪ 𝒞_*(□') ⊆ 𝒞 ⊆ □ ∪ □'`.
 
 **Problem.** The uniqueness fails for the smallest good cubes when `d ≥ 3`. In a cube of size `3` the conditions (i) and
 (ii) of Definition 2.6 are empty (the only test cubes are single vertices, and no path in them has diameter at least
@@ -67,14 +75,45 @@ size `3` in `d = 3`, open only the edges of the three edge arms at each of two o
 meets all six faces, and the two sets are disjoint and not joined by open edges, so there are two maximal crossing
 clusters.
 
-**Correction.** `𝒞_*(□)` is the union of the crossing clusters of `□`. Where the crossing cluster is unique, this is the
-paper's object; the uniqueness holds for every well-connected cube of size at least `9`, which is the case on the cubes
-used in the proofs.
+The cluster `𝒞_*(U)` of AD18.tex:1136–1140 then need not exist, even for a connected `U` and with both the paper's
+partition and the library's partition defined. In `d = 3`, let `C = [−1, 1]³ ∩ ℤ³` and let `A` be the seven vertices of
+`C` with at least two coordinates equal to `−1` (the three edge arms at `(−1, −1, −1)`). Close the edges of `C` between
+`A` and `C ∖ A` and the edge between `(1, −1, −1)` and `(2, −1, −1)`, and open all other edges. Then `A` and `C ∖ A` are
+the two crossing clusters of `C`. Every triadic cube of size at least `3` is good: every cube of size `3` has a crossing
+cluster; a test cube of Definition 2.6 of size at least `2` is crossed along the coordinate lines on which no other
+coordinate equals `−1`, which contain no closed edge; a triadic cube of size at least `9` containing `C` is a cluster
+(`A` and `C ∖ A` both have open edges leaving `C`) and contains each of its test cubes that contains a closed edge; the
+other triadic cubes of size at least `9` and their test cubes contain no closed edge. So every cube of size at least `3`
+is also in `Ḡ`, the cells of the paper's partition are the cubes of size `3`, `C` among them, and those of the
+library's partition are the cubes of size `27`.
+For `U = {(1, 0, 0), (2, 0, 0)}`, `cl_𝒫(U) = C ∪ C'` with `C' = ([2, 4] × [−1, 1]²) ∩ ℤ³`, and `A` has no open edge to
+the rest of `cl_𝒫(U)`, so no cluster contains the crossing clusters of the cells `C` and `C'`; the same holds for the
+union `U = C ∪ C'` of the two cells, and for the cluster of Lemma 2.8 for the good cubes `C` and `C'`.
 
-**In the library.** `TriadicCube.crossingCluster` is the union of the open components in `□` that meet every face.
-`Rigidity.Percolation.sourcePartition_resolved` proves, on each cube resolved by the paper's partition, that the crossing
-cluster is nonempty and connected and that `𝒞_*(U)` of AD18.tex:1140 is the crossing cluster; the random-scale bridge
-`Rigidity.Percolation.exists_sourcePartition_bridge` applies it to every cube `□_m` with `3^m` above a random scale.
+**Correction.** (a) `𝒞_*(□)` is the union of the crossing clusters of `□`. It is the paper's unique maximal crossing
+cluster for every well-connected cube of size at least `9`, with the three-quarter cube of erratum E4.
+
+(b) At AD18.tex:1140, `𝒞_*(U)` is the union of the components of `cl_𝒫(U)` (the maximal clusters contained in
+`cl_𝒫(U)`) that meet the crossing clusters `𝒞_*(□_𝒫(z))`, `z ∈ U`, of the cells of `U`. Where this union is one
+component, it is the paper's cluster, and the single-cluster and uniqueness statements of AD18.tex:1058–1060 and 1140
+are claimed only there.
+
+**In the library.** `TriadicCube.crossingCluster` is (a): the union of the open components in `□` that meet every face.
+On a well-connected cube of scale at least `2` (size at least `9`) it is the open component of the root
+(`TriadicCube.IsWellConnectedRoot.crossingCluster_eq`). `Rigidity.Percolation.sourceClusterVertices` is (b) for the
+paper's partition and a finite `U`: the points of `cl_𝒫(U)` joined inside `cl_𝒫(U)` by open edges to a point of the
+crossing cluster of `□_𝒫(z)` for some `z ∈ U` (`Proofs/Partition/SourcePartition.lean:72–82`).
+`Rigidity.Percolation.sourcePartition_resolved` has the hypotheses `(hU : 2 ≤ U.scale)`,
+`(hcell : ∀ z ∈ U.vertices, IsSourceCellAt ω z (sourcePartitionCube ω z))` and
+`(hres : ∀ z ∈ U.vertices, (sourcePartitionCube ω z).scale ≤ U.scale)`: `U` is a triadic cube of size at least `9`
+containing the cell of the paper's partition at each of its points. It proves that `cl_𝒫(U) = U`, that the crossing
+cluster of `U` is nonempty and any two of its points are joined by open edges inside it, and that
+`sourceClusterVertices` of `U` is the crossing cluster of `U` (`crossingClusterVertices ω U`). The hypothesis
+`2 ≤ U.scale` cannot be dropped: the cube `C` above contains the cell of each of its points, and its crossing cluster is
+not connected. The random-scale bridge `Rigidity.Percolation.exists_sourcePartition_bridge` applies
+`sourcePartition_resolved` to the cubes `□_m`: there is a random scale `X` with an exponential moment such that almost
+surely, for every `m` with `X ≤ 3^m`, `□_m` is resolved by both partitions, `cl_𝒫(□_m) = □_m`, and `𝒞_*(□_m)` is one
+component, the crossing cluster of `□_m`.
 
 ## E4. The three-quarter cube
 
@@ -92,3 +131,23 @@ from the center of `□`, that is, the centered cube shifted down by one half.
 
 **In the library.** `TriadicCube.threeQuarterCube` is this cube; both the library's good cubes `TriadicCube.goodCubes` and
 the paper's `TriadicCube.sourceGoodCubes` use it.
+
+## E5. The test functions of `A_*(U)`
+
+**Printed** (AD18.tex:1721–1732): `A_*(U) := {u : 𝒞_*(U) → ℝ : −∇·a∇u(x) = 0 for every x ∈ 𝒞_*(U) ∖ ∂cl_𝒫(U)}`
+(line 1723), and `u ∈ A_*(U) ⟺ ⟨∇w, a∇u⟩_U = 0 for every w ∈ 𝒞_0(U)` (display `e.Avarchar`, lines 1726–1731), "where
+`𝒞_0(U)` denotes the set of functions `w : 𝒞_*(U) → ℝ` equal to `0` on `𝒞_*(U) ∩ cl_𝒫(U)`" (line 1732).
+
+**Problem.** Since `𝒞_*(U) ⊆ cl_𝒫(U)`, a function of `𝒞_0(U)` vanishes on all of `𝒞_*(U)`, so `𝒞_0(U) = {0}` and the
+displayed characterization holds for every function `u : 𝒞_*(U) → ℝ`.
+
+**Correction.** The boundary symbol is missing before `cl_𝒫(U)`: line 1732 reads "where `𝒞_0(U)` denotes the set of
+functions `w : 𝒞_*(U) → ℝ` equal to `0` on `𝒞_*(U) ∩ ∂cl_𝒫(U)`", with the lattice boundary `∂` of AD18.tex:273. These
+are the test functions of the equation of line 1723, which is required off `∂cl_𝒫(U)`, and this is the space that
+Lemma 4.3 uses (AD18.tex:1853–1859): the maximizer of `ν(U, p)` is affine on `𝒞_*(U) ∩ ∂cl_𝒫(U)`, and `ν(U, p)` is
+the infimum over `w ∈ 𝒞_0(cl_𝒫(U))` of `(2|cl_𝒫(U)|)⁻¹ ⟨p + ∇w, a(p + ∇w)⟩_{𝒞_*(U)}`.
+
+**In the library.** `Rigidity.Conductance.sourceHarmonic` follows the operator definition of line 1723: the functions
+on `sourceClusterVertices` at which the weighted operator `envOperatorAt` vanishes at every point outside
+`latticeBoundary (sourcePartitionClosure (openEdges a) U)` (`Proofs/Conductance/SourcePartitionNu.lean:27–31`), with
+`latticeBoundary` the boundary `∂` of AD18.tex:273. The test space of line 1732 does not enter its definition.
