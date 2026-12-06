@@ -1,4 +1,5 @@
 import PercolationClusterHomogenization.Proofs.Conductance.OmegaSupRateEnv
+import PercolationClusterHomogenization.Proofs.Conductance.AhomInvUnifEnv
 
 /-!
 # Lemma 5.10 of Armstrong and Dario, display (5.42), with conductances, given the bound of
@@ -26,39 +27,35 @@ variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1} {P₀ : ProbabilityMeasure ℝ}
 /-- The environment law of a source assumption. -/
 local notation "envP " h:max => environmentLaw _ _ _ (SourceAssumptions.carried h)
 
-/-- **Lemma 5.10 of Armstrong and Dario** (display (5.42), every dimension `d ≥ 2`, given the bound
-of Lemma 5.9): there are `C` and `r < 1` such that for every `n`, `ρ(□_n)` is almost surely below
-an integrable `Φ` with `E[Φ] ≤ C rⁿ`. -/
-theorem exists_envCubeRho_majorant_of_decay [NeZero d] (h : SourceAssumptions d lam P₀)
-    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
-    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
-    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
-      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
-    ∃ C r : ℝ, 0 ≤ C ∧ 0 < r ∧ r < 1 ∧ ∀ n : ℕ, ∃ Φ : Environment d lam → ℝ,
+/-- **Lemma 5.10 of Armstrong and Dario, uniformly in the law** (display (5.42), every dimension
+`d ≥ 2`, given the bound of Lemma 5.9): `C` and `r < 1` are chosen before the law. -/
+theorem exists_envCubeRho_majorant_of_decay_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ))
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
+    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 < r ∧ r < 1 ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → (∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+        C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) →
+      ∀ n : ℕ, ∃ Φ : Environment d lam → ℝ,
       Integrable Φ (envP h) ∧ (∀ᵐ a ∂(envP h), envCubeRho h a ⟨n, 0⟩ ≤ Φ a) ∧
       ∫ a, Φ a ∂(envP h) ≤ C * r ^ n := by
   have hd0 : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
   have hlam : 0 < (lam : ℝ) := lam.2.1
   have hli : 0 ≤ (lam : ℝ)⁻¹ := inv_nonneg.2 hlam.le
   obtain ⟨K₁, l₁, hK₁, hl₁0, hl₁1, hω⟩ :=
-    exists_sum_integral_envCubeOmega_single_le_of_decay h hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
-  obtain ⟨C₁, hC₁, hFS⟩ := exists_integral_faceSizeSqSum_le h.two_le h.supercritical
-  obtain ⟨C₂, hC₂, hmar⟩ := exists_integral_sum_margin_le h.two_le h.supercritical
-  obtain ⟨θ, hθ, hmom⟩ := exists_integral_sum_stoppingSize_pow_le h.two_le h.supercritical
+    exists_sum_integral_envCubeOmega_single_le_of_decay_unif hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1
+      (N₉ := N₉)
+  obtain ⟨C₁, hC₁, hFS⟩ := exists_integral_faceSizeSqSum_le hd hpc
+  obtain ⟨C₂, hC₂, hmar⟩ := exists_integral_sum_margin_le hd hpc
+  obtain ⟨θ, hθ, hmom⟩ := exists_integral_sum_stoppingSize_pow_le hd hpc
+  obtain ⟨s₀, hs₀, hinvs⟩ := exists_envCubeAhom_inv_scalar_unif (lam := lam) hd hpc
   obtain ⟨C₃, hC₃⟩ : ∃ C₃ : ℝ, C₃ = 2 * ((d + 1).factorial : ℝ) * θ ^ (d + 1) := ⟨_, rfl⟩
   have hC₃0 : 0 ≤ C₃ := by rw [hC₃]; positivity
-  obtain ⟨S, hSdef⟩ : ∃ S : ℝ, S = ∑ i, ∑ j, |((envCubeAhom h)⁻¹) i j| := ⟨_, rfl⟩
+  obtain ⟨S, hSdef⟩ : ∃ S : ℝ, S = d * s₀ := ⟨_, rfl⟩
   have hS0 : 0 ≤ S := by rw [hSdef]; positivity
-  have hS : ∀ v : Fin d → ℝ, ∑ i, |((envCubeAhom h)⁻¹ *ᵥ v) i| ≤ S * ∑ i, |v i| :=
-    fun v => by rw [hSdef]; exact sum_abs_mulVec_le _ v
-  obtain ⟨c, hc⟩ : ∃ c : ℝ, c = ∑ j : Fin d,
-      -(-∑ i, (Pi.single j 1 : Fin d → ℝ) i * ((envCubeAhom h)⁻¹ *ᵥ Pi.single j 1) i) :=
-    ⟨_, rfl⟩
-  have hc0 : 0 ≤ c := by
-    rw [hc]
-    exact Finset.sum_nonneg fun j _ => by
-      rw [neg_neg]
-      exact sum_mul_inv_envCubeAhom_mulVec_nonneg h _
+  obtain ⟨c, hc⟩ : ∃ c : ℝ, c = d * s₀ := ⟨_, rfl⟩
+  have hc0 : 0 ≤ c := by rw [hc]; positivity
   have hs3 : 1 < √(3 : ℝ) := by
     rw [Real.lt_sqrt (by norm_num)]
     norm_num
@@ -66,8 +63,28 @@ theorem exists_envCubeRho_majorant_of_decay [NeZero d] (h : SourceAssumptions d 
   have hr0 : 0 < r := by rw [hr]; exact lt_max_of_lt_left hl₁0
   have hr1 : r < 1 := by rw [hr]; exact max_lt hl₁1 (inv_lt_one_of_one_lt₀ hs3)
   refine ⟨d * K₁ + d ^ 3 * S * (1 + d + C₁ / 2 + 2 * d * (1 + 3 ^ d * (lam : ℝ)⁻¹ * C₂)) +
-    d * c * C₃, r, by positivity, hr0, hr1, fun n => ?_⟩
+    d * c * C₃, r, by positivity, hr0, hr1, fun P₀ h hp h59 n => ?_⟩
   haveI := isProbabilityMeasure_environmentLaw (d := d) h.carried
+  obtain ⟨t, ht0, hts, htA⟩ := hinvs P₀ h hp
+  have hω' := hω P₀ h hp h59
+  subst hp
+  have hSS : ∑ i : Fin d, ∑ j : Fin d, |((envCubeAhom h)⁻¹) i j| ≤ S := by
+    rw [htA, sum_sum_abs_smul_one ht0.le, hSdef]
+    exact mul_le_mul_of_nonneg_left hts (Nat.cast_nonneg d)
+  have hS : ∀ v : Fin d → ℝ, ∑ i, |((envCubeAhom h)⁻¹ *ᵥ v) i| ≤ S * ∑ i, |v i| := fun v =>
+    (sum_abs_mulVec_le _ v).trans
+      (mul_le_mul_of_nonneg_right hSS (Finset.sum_nonneg fun i _ => abs_nonneg _))
+  obtain ⟨ch, hch⟩ : ∃ ch : ℝ, ch = ∑ j : Fin d,
+      -(-∑ i, (Pi.single j 1 : Fin d → ℝ) i * ((envCubeAhom h)⁻¹ *ᵥ Pi.single j 1) i) :=
+    ⟨_, rfl⟩
+  have hchc : ch ≤ c := by
+    have hX : ∀ j : Fin d, -(-∑ i, (Pi.single j 1 : Fin d → ℝ) i *
+        ((envCubeAhom h)⁻¹ *ᵥ Pi.single j 1) i) = t := fun j => by
+      rw [neg_neg, htA, Matrix.smul_mulVec, Matrix.one_mulVec]
+      simp [Pi.single_apply]
+    rw [hch, Finset.sum_congr rfl fun j _ => hX j, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, nsmul_eq_mul, hc]
+    exact mul_le_mul_of_nonneg_left hts (Nat.cast_nonneg d)
   set μ := envP h with hμ
   set U : TriadicCube d := ⟨n, 0⟩ with hU
   set L : ℝ := (3 : ℝ) ^ n with hL
@@ -176,8 +193,8 @@ theorem exists_envCubeRho_majorant_of_decay [NeZero d] (h : SourceAssumptions d 
         rw [Finset.sum_div]
         simp only [div_pow]
         rfl
-      have hfo : (d : ℝ) * ∑ j, envCubeOmega h a U (Pi.single j 1) = -(d * c) := by
-        rw [Finset.sum_congr rfl fun j _ => envCubeOmega_eq_of_not h hnot (Pi.single j 1), hc]
+      have hfo : (d : ℝ) * ∑ j, envCubeOmega h a U (Pi.single j 1) = -(d * ch) := by
+        rw [Finset.sum_congr rfl fun j _ => envCubeOmega_eq_of_not h hnot (Pi.single j 1), hch]
         simp only [neg_neg, Finset.sum_neg_distrib]
         ring
       have hY0 : 0 ≤ a₁ + a₂ * faceSizeSqSum (openEdges a) U +
@@ -196,12 +213,13 @@ theorem exists_envCubeRho_majorant_of_decay [NeZero d] (h : SourceAssumptions d 
         refine le_mul_of_one_le_right (by positivity) ?_
         rw [← hZe]
         exact hZ1
+      have hdch : (d : ℝ) * ch ≤ d * c := mul_le_mul_of_nonneg_left hchc (Nat.cast_nonneg d)
       linarith
   · rw [integral_add hI3 (hZi.const_mul _), integral_add hI2 (hMi.const_mul _),
       integral_add hI1 (hFSi.const_mul _), integral_add hfs (integrable_const _), integral_const,
       probReal_univ, one_smul, integral_const_mul, integral_const_mul, integral_const_mul,
       integral_const_mul, integral_finsetSum _ fun j _ => hf j]
-    have h1 := hω n
+    have h1 := hω' n
     have h2 : a₂ * ∫ a, faceSizeSqSum (openEdges a) U ∂μ ≤ a₂ * (C₁ * L ^ (d - 1)) := by
       rw [← hsize]
       exact mul_le_mul_of_nonneg_left hFSb ha₂0
@@ -254,5 +272,22 @@ theorem exists_envCubeRho_majorant_of_decay [NeZero d] (h : SourceAssumptions d 
           (1 + 3 ^ d * (lam : ℝ)⁻¹ * C₂)) + d * c * C₃) * r ^ n :=
       mul_le_mul_of_nonneg_left hur (by positivity)
     linarith [hfinal, hK, hT1, h2, hT2, h3, hT3, h4, hT4, hur']
+
+
+/-- **Lemma 5.10 of Armstrong and Dario** (display (5.42), every dimension `d ≥ 2`, given the bound
+of Lemma 5.9): there are `C` and `r < 1` such that for every `n`, `ρ(□_n)` is almost surely below
+an integrable `Φ` with `E[Φ] ≤ C rⁿ`. -/
+theorem exists_envCubeRho_majorant_of_decay [NeZero d] (h : SourceAssumptions d lam P₀)
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
+    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
+    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 0 < r ∧ r < 1 ∧ ∀ n : ℕ, ∃ Φ : Environment d lam → ℝ,
+      Integrable Φ (envP h) ∧ (∀ᵐ a ∂(envP h), envCubeRho h a ⟨n, 0⟩ ≤ Φ a) ∧
+      ∫ a, Φ a ∂(envP h) ≤ C * r ^ n := by
+  obtain ⟨C, r, hC, hr0, hr1, hN⟩ :=
+    exists_envCubeRho_majorant_of_decay_unif (lam := lam) h.two_le h.supercritical
+      hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  exact ⟨C, r, hC, hr0, hr1, fun n => hN P₀ h rfl h59 n⟩
 
 end Rigidity.Conductance
