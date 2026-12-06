@@ -1,6 +1,7 @@
 import PercolationClusterHomogenization.Proofs.Conductance.OmegaSupRateTailEnv
 import PercolationClusterHomogenization.Proofs.Conductance.RhoLocalEnv
 import PercolationClusterHomogenization.Proofs.Conductance.CubeMuLocalization
+import PercolationClusterHomogenization.Proofs.Conductance.UniformMomentsEnv
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralSIStepTwo
 
 /-!
@@ -52,26 +53,46 @@ theorem envCubeRhoStat_atOrigin [NeZero d] (h : SourceAssumptions d lam P₀) (V
   rw [hc, neg_zero, envTranslation_zero]
   rfl
 
+/-- The localization failure, uniformly in the law: the constants are chosen before `P₀`. -/
+theorem exists_measure_not_envCubeLocalGood_le_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∃ c : ℝ, 0 < c ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ V : TriadicCube d,
+      environmentLaw d lam P₀ h.carried {a | ¬ CubeLocalGood (openEdges a) V} ≤
+        C * ENNReal.ofReal (Real.exp (-c * (3 : ℝ) ^ V.scale)) := by
+  obtain ⟨C, hC, c, hc, hbad⟩ := exists_measure_not_cubeLocalGood_le hd hpc
+  refine ⟨C, hC, c, hc, fun P₀ h hp V => ?_⟩
+  subst hp
+  refine le_trans ?_ (hbad V)
+  calc environmentLaw d lam P₀ h.carried {a | ¬ CubeLocalGood (openEdges a) V}
+      ≤ (environmentLaw d lam P₀ h.carried).map openEdges {ω | ¬ CubeLocalGood ω V} :=
+        Measure.le_map_apply measurable_openEdges.aemeasurable _
+    _ = _ := by rw [environmentLaw_map_openEdges h.carried]
+
 /-- The mean of the truncated stationary energy defect is bounded by the geometric mean error
-in (5.42) plus the truncation level times the localization failure probability. -/
-theorem exists_integral_min_envCubeRhoStat_le_mean_add_localization [NeZero d]
-    (h : SourceAssumptions d lam P₀) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
-    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
-    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
-      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
+in (5.42) plus the truncation level times the localization failure probability, uniformly in the
+law. -/
+theorem exists_integral_min_envCubeRhoStat_le_mean_add_localization_unif [NeZero d]
+    (hd : 2 ≤ d) {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ))
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
+    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1) :
     ∃ C r A a : ℝ, 0 ≤ C ∧ 1 / 3 ≤ r ∧ r < 1 ∧ 0 ≤ A ∧ 0 < a ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → (∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+        C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) →
       ∀ (V : TriadicCube d) {C₁ : ℝ}, 0 ≤ C₁ →
         ∫ w, min (envCubeRhoStat h V w) C₁ ∂(envP h) ≤
           C * r ^ V.scale + A * Real.exp (-a * (3 : ℝ) ^ V.scale) * C₁ := by
-  have hd0 : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
+  have hd0 : 0 < d := by omega
   obtain ⟨C, r₀, hC, hr₀0, hr₀1, hM⟩ :=
-    exists_envCubeRho_majorant_of_decay h hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
-  obtain ⟨Cg, hCg, c, hc, hloc⟩ := exists_measure_not_envCubeLocalGood_le h
+    exists_envCubeRho_majorant_of_decay_unif hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  obtain ⟨Cg, hCg, c, hc, hloc⟩ := exists_measure_not_envCubeLocalGood_le_unif (lam := lam) hd hpc
   obtain ⟨r, hr⟩ : ∃ r : ℝ, r = max r₀ (1 / 3) := ⟨_, rfl⟩
   have hr0 : 0 < r := by rw [hr]; exact lt_max_of_lt_left hr₀0
   have hr13 : 1 / 3 ≤ r := by rw [hr]; exact le_max_right _ _
   have hr1 : r < 1 := by rw [hr]; exact max_lt hr₀1 (by norm_num)
-  refine ⟨C, r, Cg.toReal, c, hC, hr13, hr1, ENNReal.toReal_nonneg, hc, fun V C₁ hC₁ => ?_⟩
+  refine ⟨C, r, Cg.toReal, c, hC, hr13, hr1, ENNReal.toReal_nonneg, hc, fun P₀ h hp h59 V C₁ hC₁ => ?_⟩
   set μ := envP h with hμ
   set n := V.scale with hn
   have hg : Continuous fun y : ℝ => min y C₁ := continuous_id.min continuous_const
@@ -87,7 +108,7 @@ theorem exists_integral_min_envCubeRhoStat_le_mean_add_localization [NeZero d]
   rw [e1, hmap, ← e2]
   simp only [envCubeRhoStat_atOrigin]
   set W : TriadicCube d := V.atOrigin with hW
-  obtain ⟨Φ, hΦi, hΦle, hΦint⟩ := hM n
+  obtain ⟨Φ, hΦi, hΦle, hΦint⟩ := hM P₀ h hp h59 n
   set Bad : Set (Environment d lam) := {w | ¬ CubeLocalGood (openEdges w) W} with hBad
   have hpt : ∀ᵐ w ∂μ, min (envCubeRhoLoc h W w) C₁ ≤
       Φ w + Bad.indicator (fun _ => C₁) w := by
@@ -118,7 +139,7 @@ theorem exists_integral_min_envCubeRhoStat_le_mean_add_localization [NeZero d]
   rw [integral_add hΦi hind, integral_indicator_const _ hS,
     smul_eq_mul] at h1
   have hP : μ.real Bad ≤ Cg.toReal * Real.exp (-c * (3 : ℝ) ^ n) := by
-    have h := hloc W
+    have h := hloc P₀ h hp W
     have hfin : Cg * ENNReal.ofReal (Real.exp (-c * (3 : ℝ) ^ W.scale)) ≠ ∞ := by finiteness
     calc μ.real Bad = (μ Bad).toReal := rfl
       _ ≤ (Cg * ENNReal.ofReal (Real.exp (-c * (3 : ℝ) ^ W.scale))).toReal :=
@@ -130,6 +151,46 @@ theorem exists_integral_min_envCubeRhoStat_le_mean_add_localization [NeZero d]
   have hmean : ∫ w, Φ w ∂μ ≤ C * r ^ n := hΦint.trans (mul_le_mul_of_nonneg_left hrr hC)
   exact h1.trans (add_le_add hmean (mul_le_mul_of_nonneg_right hP hC₁))
 
+/-- The mean of the truncated stationary energy defect is bounded by the geometric mean error
+in (5.42) plus the truncation level times the localization failure probability. -/
+theorem exists_integral_min_envCubeRhoStat_le_mean_add_localization [NeZero d]
+    (h : SourceAssumptions d lam P₀) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
+    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
+    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
+    ∃ C r A a : ℝ, 0 ≤ C ∧ 1 / 3 ≤ r ∧ r < 1 ∧ 0 ≤ A ∧ 0 < a ∧
+      ∀ (V : TriadicCube d) {C₁ : ℝ}, 0 ≤ C₁ →
+        ∫ w, min (envCubeRhoStat h V w) C₁ ∂(envP h) ≤
+          C * r ^ V.scale + A * Real.exp (-a * (3 : ℝ) ^ V.scale) * C₁ := by
+  obtain ⟨C, r, A, a, hC, hr13, hr1, hA, ha, hN⟩ :=
+    exists_integral_min_envCubeRhoStat_le_mean_add_localization_unif (lam := lam) h.two_le
+      h.supercritical hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  exact ⟨C, r, A, a, hC, hr13, hr1, hA, ha, fun V C₁ hC₁ => hN P₀ h rfl h59 V hC₁⟩
+
+
+/-- A geometric bound for the mean of the truncated stationary local energy defect, uniformly in
+the law. -/
+theorem exists_integral_min_envCubeRhoStat_le_of_decay_unif [NeZero d] (hd : 2 ≤ d)
+    {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ))
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
+    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 1 / 3 ≤ r ∧ r < 1 ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → (∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+        C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) →
+      ∀ (V : TriadicCube d) {C₁ : ℝ}, 0 ≤ C₁ →
+      ∫ w, min (envCubeRhoStat h V w) C₁ ∂(envP h) ≤ C * (1 + C₁) * r ^ V.scale := by
+  obtain ⟨C, r, A, a, hC, hr13, hr1, hA, ha, hmean⟩ :=
+    exists_integral_min_envCubeRhoStat_le_mean_add_localization_unif hd hpc hC₉ hσ₉ hσ₉1 hρ₉
+      hρ₉1 (N₉ := N₉)
+  refine ⟨C + A * a⁻¹, r, by positivity, hr13, hr1, fun P₀ h hp h59 V C₁ hC₁ =>
+    (hmean P₀ h hp h59 V hC₁).trans ?_⟩
+  have he := exp_neg_mul_three_pow_le_inv_mul_pow (r := r) ha hr13 V.scale
+  have hA₁ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left he hA) hC₁
+  have hrn : 0 ≤ r ^ V.scale := pow_nonneg (by linarith) _
+  have hainv : 0 ≤ a⁻¹ := inv_nonneg.2 ha.le
+  nlinarith [mul_nonneg (mul_nonneg hC hC₁) hrn, mul_nonneg (mul_nonneg hA hainv) hrn]
+
 /-- A geometric bound for the mean of the truncated stationary local energy defect. -/
 theorem exists_integral_min_envCubeRhoStat_le_of_decay [NeZero d]
     (h : SourceAssumptions d lam P₀) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
@@ -138,26 +199,23 @@ theorem exists_integral_min_envCubeRhoStat_le_of_decay [NeZero d]
       C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
     ∃ C r : ℝ, 0 ≤ C ∧ 1 / 3 ≤ r ∧ r < 1 ∧ ∀ (V : TriadicCube d) {C₁ : ℝ}, 0 ≤ C₁ →
       ∫ w, min (envCubeRhoStat h V w) C₁ ∂(envP h) ≤ C * (1 + C₁) * r ^ V.scale := by
-  obtain ⟨C, r, A, a, hC, hr13, hr1, hA, ha, hmean⟩ :=
-    exists_integral_min_envCubeRhoStat_le_mean_add_localization h hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
-  refine ⟨C + A * a⁻¹, r, by positivity, hr13, hr1, fun V C₁ hC₁ => (hmean V hC₁).trans ?_⟩
-  have he := exp_neg_mul_three_pow_le_inv_mul_pow (r := r) ha hr13 V.scale
-  have hA₁ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left he hA) hC₁
-  have hrn : 0 ≤ r ^ V.scale := pow_nonneg (by linarith) _
-  have hainv : 0 ≤ a⁻¹ := inv_nonneg.2 ha.le
-  nlinarith [mul_nonneg (mul_nonneg hC hC₁) hrn, mul_nonneg (mul_nonneg hA hainv) hrn]
+  obtain ⟨C, r, hC, hr13, hr1, hN⟩ :=
+    exists_integral_min_envCubeRhoStat_le_of_decay_unif (lam := lam) h.two_le
+      h.supercritical hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  exact ⟨C, r, hC, hr13, hr1, fun V C₁ hC₁ => hN P₀ h rfl h59 V hC₁⟩
 
-/-- **Step 2 of the proof of Lemma 5.11 of Armstrong and Dario** (every dimension `d ≥ 2`, given
-the bound of Lemma 5.9): with `A` the indices of the cube of scale `3` and `B` those of the cube
-of scale `j` at the origin,
-`P[∑_{a ∈ A} ∑_{b ∈ B} ρ_stat(⟨n, a + 27 b⟩) ∧ C₁ > |A| |B| t]
-  ≤ |A| exp(-|B| (t - (e - 1) C (1 + C₁) rⁿ) / C₁)`. -/
-theorem measureReal_sum_min_envCubeRhoStat_gt_le_of_decay [NeZero d]
-    (h : SourceAssumptions d lam P₀) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
-    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
-    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
-      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
-    ∃ C r : ℝ, 0 ≤ C ∧ 1 / 3 ≤ r ∧ r < 1 ∧ ∀ (n j : ℕ) {C₁ : ℝ}, 0 < C₁ → ∀ t : ℝ,
+
+/-- **Step 2 of the proof of Lemma 5.11 of Armstrong and Dario, uniformly in the law** (every
+dimension `d ≥ 2`, given the bound of Lemma 5.9): `C`, `r` are chosen before the law. -/
+theorem measureReal_sum_min_envCubeRhoStat_gt_le_of_decay_unif [NeZero d] (hd : 2 ≤ d)
+    {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ))
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
+    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 1 / 3 ≤ r ∧ r < 1 ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → (∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+        C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) →
+      ∀ (n j : ℕ) {C₁ : ℝ}, 0 < C₁ → ∀ t : ℝ,
       (envP h).real {w |
         ((⟨3, 0⟩ : TriadicCube d).toIntegerCube.vertices.card : ℝ) *
           ((⟨j, 0⟩ : TriadicCube d).toIntegerCube.vertices.card * t) <
@@ -167,10 +225,11 @@ theorem measureReal_sum_min_envCubeRhoStat_gt_le_of_decay [NeZero d]
         ((⟨3, 0⟩ : TriadicCube d).toIntegerCube.vertices.card : ℝ) *
           Real.exp (-(((⟨j, 0⟩ : TriadicCube d).toIntegerCube.vertices.card : ℝ) *
             (t - (Real.exp 1 - 1) * (C * (1 + C₁) * r ^ n))) / C₁) := by
-  have hd0 : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
+  have hd0 : 0 < d := by omega
   obtain ⟨C, r, hC, hr13, hr1, hE⟩ :=
-    exists_integral_min_envCubeRhoStat_le_of_decay h hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
-  refine ⟨C, r, hC, hr13, hr1, fun n j C₁ hC₁ t => ?_⟩
+    exists_integral_min_envCubeRhoStat_le_of_decay_unif hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1
+      (N₉ := N₉)
+  refine ⟨C, r, hC, hr13, hr1, fun P₀ h hp h59 n j C₁ hC₁ t => ?_⟩
   set A := (⟨3, 0⟩ : TriadicCube d).toIntegerCube.vertices with hA
   set B := (⟨j, 0⟩ : TriadicCube d).toIntegerCube.vertices with hB
   set X : Vertex d → Vertex d → Environment d lam → ℝ := fun a b w =>
@@ -182,7 +241,7 @@ theorem measureReal_sum_min_envCubeRhoStat_gt_le_of_decay [NeZero d]
     refine Rigidity.Proofs.Cluster.measureReal_sum_ge_le_of_bounded B (X a)
       (fun b => (measurable_envCubeRhoStat h _).min measurable_const) hC₁
       (fun b w => le_min (envCubeRhoStat_nonneg h _ w) hC₁.le) (fun b w => min_le_right _ _)
-      (fun b _ => hE ⟨n, a + (27 : ℤ) • b⟩ hC₁.le) (fun b hb T hT hbT => ?_) t
+      (fun b _ => hE P₀ h hp h59 ⟨n, a + (27 : ℤ) • b⟩ hC₁.le) (fun b hb T hT hbT => ?_) t
     exact indepFun_comp_envCubeRhoStat_sum h (fun b => (⟨n, a + (27 : ℤ) • b⟩ : TriadicCube d)) hg
       (fun b _ b' _ hbb => disjoint_localRegion_add_smul n a hbb) hb hT hbT
   have hsub : {w | (A.card : ℝ) * ((B.card : ℝ) * t) < ∑ a ∈ A, ∑ b ∈ B, X a b w} ⊆
@@ -204,5 +263,31 @@ theorem measureReal_sum_min_envCubeRhoStat_gt_le_of_decay [NeZero d]
           (t - (Real.exp 1 - 1) * (C * (1 + C₁) * r ^ n))) / C₁) :=
         Finset.sum_le_sum hgroup
     _ = _ := by rw [Finset.sum_const, nsmul_eq_mul]
+
+
+/-- **Step 2 of the proof of Lemma 5.11 of Armstrong and Dario** (every dimension `d ≥ 2`, given
+the bound of Lemma 5.9): with `A` the indices of the cube of scale `3` and `B` those of the cube
+of scale `j` at the origin,
+`P[∑_{a ∈ A} ∑_{b ∈ B} ρ_stat(⟨n, a + 27 b⟩) ∧ C₁ > |A| |B| t]
+  ≤ |A| exp(-|B| (t - (e - 1) C (1 + C₁) rⁿ) / C₁)`. -/
+theorem measureReal_sum_min_envCubeRhoStat_gt_le_of_decay [NeZero d]
+    (h : SourceAssumptions d lam P₀) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
+    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
+    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
+    ∃ C r : ℝ, 0 ≤ C ∧ 1 / 3 ≤ r ∧ r < 1 ∧ ∀ (n j : ℕ) {C₁ : ℝ}, 0 < C₁ → ∀ t : ℝ,
+      (envP h).real {w |
+        ((⟨3, 0⟩ : TriadicCube d).toIntegerCube.vertices.card : ℝ) *
+          ((⟨j, 0⟩ : TriadicCube d).toIntegerCube.vertices.card * t) <
+        ∑ a ∈ (⟨3, 0⟩ : TriadicCube d).toIntegerCube.vertices,
+          ∑ b ∈ (⟨j, 0⟩ : TriadicCube d).toIntegerCube.vertices,
+            min (envCubeRhoStat h ⟨n, a + (27 : ℤ) • b⟩ w) C₁} ≤
+        ((⟨3, 0⟩ : TriadicCube d).toIntegerCube.vertices.card : ℝ) *
+          Real.exp (-(((⟨j, 0⟩ : TriadicCube d).toIntegerCube.vertices.card : ℝ) *
+            (t - (Real.exp 1 - 1) * (C * (1 + C₁) * r ^ n))) / C₁) := by
+  obtain ⟨C, r, hC, hr13, hr1, hN⟩ :=
+    measureReal_sum_min_envCubeRhoStat_gt_le_of_decay_unif (lam := lam) h.two_le
+      h.supercritical hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  exact ⟨C, r, hC, hr13, hr1, fun n j C₁ hC₁ t => hN P₀ h rfl h59 n j hC₁ t⟩
 
 end Rigidity.Conductance
