@@ -189,8 +189,9 @@ the printed text cannot be formalized as printed and the corrected reading that 
 bound (1.14) of Theorem 1, whose right side is `C M²`; the inner product of vector fields, which
 carries the factor `1/2`; the crossing cluster of a good cube, which need not be unique for the
 smallest cubes; and the rounding of the three-quarter cube. The paper's partition, with good cubes
-from side 3, is defined as printed, and the library proves that above a random scale it gives the
-same clusters, `ν`, limits and homogenized matrix as the partition used in the proofs.
+from side 3, is defined as printed with these two readings; the library proves that above a random
+scale it gives the same clusters and `ν` as the partition used in the proofs, and that it gives the
+same limits and the same homogenized matrix.
 [`CORRESPONDENCE.md`](CORRESPONDENCE.md) records every place where the Lean
 proofs depart from the paper. Among these are a few misprints whose meaning is clear, and one
 inequality in Step 3 of the proof of Lemma 5.5 that is false as written; the Lean proof repairs that
