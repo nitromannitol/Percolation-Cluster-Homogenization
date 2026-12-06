@@ -1,5 +1,7 @@
 import PercolationClusterHomogenization.Proofs.Conductance.SubaddGoodEnv
 import PercolationClusterHomogenization.Proofs.Conductance.OmegaRateLemmasEnv
+import PercolationClusterHomogenization.Proofs.Conductance.SIUpgradeEnv
+import PercolationClusterHomogenization.Proofs.Conductance.AhomInvUnifEnv
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralSubaddTailMain
 
 /-!
@@ -103,28 +105,27 @@ theorem envComparisonCap_mul_le (hd : 0 < d) (lam : Set.Ioc (0 : ℝ) 1) {ρ : �
         mul_le_mul h1 h2 (by positivity) (by positivity)
     _ = _ := by ring
 
-/-- **Proposition 5.2 of Armstrong and Dario with conductances** (every dimension, given the decay
-`h59` of Lemma 5.9, stretched-exponential tails on the cubes at the origin): there are `K`,
-`κ < 1`, `s`, `c > 0` and `K'` with
-`P[¬ envCubeSubaddGood h · □_m K κ] ≤ K' exp(-c (3^m)^s)` for every `m`. -/
-theorem exists_envCubeSubaddGood_tail_of_decay [NeZero d] (h : SourceAssumptions d lam P₀)
-    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
-    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
-    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
-      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
+/-- **Proposition 5.2 of Armstrong and Dario with conductances, uniformly in the law** (every
+dimension, given the decay `h59` of Lemma 5.9): the constants `K`, `κ`, `s`, `c`, `K'` are chosen
+before the law. -/
+theorem exists_envCubeSubaddGood_tail_of_decay_unif [NeZero d] (hd : 2 ≤ d)
+    {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ))
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
+    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1) :
     ∃ K κ s c K' : ℝ, 0 ≤ K ∧ 0 < κ ∧ κ < 1 ∧ 0 < s ∧ s ≤ 1 ∧ 0 < c ∧ 0 ≤ K' ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → (∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+        C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) →
       ∀ m : ℕ, (envP h) {a | ¬ envCubeSubaddGood h a ⟨m, 0⟩ K κ} ≤
         ENNReal.ofReal (K' * Real.exp (-c * ((3 : ℝ) ^ m) ^ s)) := by
-  have hd := h.two_le
   have hd0 : 0 < d := by omega
   have hlam : 0 < (lam : ℝ) := lam.2.1
   have hli : 0 ≤ (lam : ℝ)⁻¹ := inv_nonneg.2 hlam.le
   obtain ⟨C, r, hC, hr13, hr1, a, ha, C₂, hC₂, c, hc, htail⟩ :=
-    exists_envCubeRho_tail_of_decay h hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
-  obtain ⟨S, hSdef⟩ : ∃ S : ℝ, S = ∑ i, ∑ j, |((envCubeAhom h)⁻¹) i j| := ⟨_, rfl⟩
+    exists_envCubeRho_tail_of_decay_unif hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  obtain ⟨s₀, hs₀, hinvs⟩ := exists_envCubeAhom_inv_scalar_unif (lam := lam) hd hpc
+  obtain ⟨S, hSdef⟩ : ∃ S : ℝ, S = d * s₀ := ⟨_, rfl⟩
   have hS0 : 0 ≤ S := by rw [hSdef]; positivity
-  have hSb : ∀ v : Fin d → ℝ, ∑ i, |((envCubeAhom h)⁻¹ *ᵥ v) i| ≤ S * ∑ i, |v i| :=
-    fun v => by rw [hSdef]; exact sum_abs_mulVec_le _ v
   have hs3 : 1 < √(3 : ℝ) := by
     rw [Real.lt_sqrt (by norm_num)]
     norm_num
@@ -192,7 +193,14 @@ theorem exists_envCubeSubaddGood_tail_of_decay [NeZero d] (h : SourceAssumptions
     have : (2 : ℝ) ≤ D := by exact_mod_cast hD2
     linarith
   refine ⟨A₃ / κ, κ, 1 / (2 * (D : ℝ)), c', K₀ + Real.exp (c' * 3 ^ 6), by positivity,
-    hκ0, hκ1, by positivity, hs1, hc'0, by positivity, fun m => ?_⟩
+    hκ0, hκ1, by positivity, hs1, hc'0, by positivity, fun P₀ h hp h59 m => ?_⟩
+  obtain ⟨t, ht0, hts, htA⟩ := hinvs P₀ h hp
+  have hSS : ∑ i : Fin d, ∑ j : Fin d, |((envCubeAhom h)⁻¹) i j| ≤ S := by
+    rw [htA, sum_sum_abs_smul_one ht0.le, hSdef]
+    exact mul_le_mul_of_nonneg_left hts (Nat.cast_nonneg d)
+  have hSb : ∀ v : Fin d → ℝ, ∑ i, |((envCubeAhom h)⁻¹ *ᵥ v) i| ≤ S * ∑ i, |v i| := fun v =>
+    (sum_abs_mulVec_le _ v).trans
+      (mul_le_mul_of_nonneg_right hSS (Finset.sum_nonneg fun i _ => abs_nonneg _))
   by_cases hm : m < 6
   · exact measure_le_of_lt_six _ hc'0 hK₀0 hDpos hm
   have hm6 : 6 ≤ m := not_lt.1 hm
@@ -239,7 +247,7 @@ theorem exists_envCubeSubaddGood_tail_of_decay [NeZero d] (h : SourceAssumptions
       (by change m / 2 ≤ m / 2 + 3 + (m - m / 2 - 3); omega)) hS0 hSb hgood.2 ?_
     rw [show (⟨m / 2 + 3 + (m - m / 2 - 3), 0⟩ : TriadicCube d).scale = m from hm']
     exact hneed.trans hB
-  refine (measure_mono hsub).trans ((htail hSb (m / 2) (m - m / 2 - 3) (m / 2 / D)
+  refine (measure_mono hsub).trans ((htail P₀ h hp h59 hSb (m / 2) (m - m / 2 - 3) (m / 2 / D)
     (Nat.div_le_self _ _)).trans ?_)
   have hC₂' : (2 : ℝ≥0∞) * C₂ = ENNReal.ofReal (2 * C₂.toReal) := by
     rw [ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_toReal hC₂]
@@ -258,5 +266,23 @@ theorem exists_envCubeSubaddGood_tail_of_decay [NeZero d] (h : SourceAssumptions
     _ ≤ (K₀ + Real.exp (c' * 3 ^ 6)) * Real.exp (-c' * ((3 : ℝ) ^ m) ^ (1 / (2 * (D : ℝ)))) := by
         rw [add_mul]
         linarith
+
+
+/-- **Proposition 5.2 of Armstrong and Dario with conductances** (every dimension, given the decay
+`h59` of Lemma 5.9, stretched-exponential tails on the cubes at the origin): there are `K`,
+`κ < 1`, `s`, `c > 0` and `K'` with
+`P[¬ envCubeSubaddGood h · □_m K κ] ≤ K' exp(-c (3^m)^s)` for every `m`. -/
+theorem exists_envCubeSubaddGood_tail_of_decay [NeZero d] (h : SourceAssumptions d lam P₀)
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ} (hC₉ : 0 ≤ C₉)
+    (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
+    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
+    ∃ K κ s c K' : ℝ, 0 ≤ K ∧ 0 < κ ∧ κ < 1 ∧ 0 < s ∧ s ≤ 1 ∧ 0 < c ∧ 0 ≤ K' ∧
+      ∀ m : ℕ, (envP h) {a | ¬ envCubeSubaddGood h a ⟨m, 0⟩ K κ} ≤
+        ENNReal.ofReal (K' * Real.exp (-c * ((3 : ℝ) ^ m) ^ s)) := by
+  obtain ⟨K, κ, s, c, K', hK, hκ0, hκ1, hs0, hs1, hc, hK', hN⟩ :=
+    exists_envCubeSubaddGood_tail_of_decay_unif (lam := lam) h.two_le h.supercritical
+      hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  exact ⟨K, κ, s, c, K', hK, hκ0, hκ1, hs0, hs1, hc, hK', fun m => hN P₀ h rfl h59 m⟩
 
 end Rigidity.Conductance
