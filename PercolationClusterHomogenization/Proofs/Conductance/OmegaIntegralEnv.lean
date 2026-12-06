@@ -36,6 +36,7 @@ noncomputable def envCubeOmegaX (a : Environment d lam) (n : ℕ) (p' q : Fin d 
     (if PartitionEvent (openEdges a) ∧ PartitionResolved (openEdges a) (⟨n, 0⟩ : TriadicCube d)
       then -envCubeMu a ⟨n, 0⟩ q else 0) - ∑ i, q i * p' i
 
+/-- The variable `X` of the bound on `ω` is integrable. -/
 theorem integrable_envCubeOmegaX [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (n : ℕ) (p' q : Fin d → ℝ) :
     Integrable (fun a => envCubeOmegaX a n p' q) (environmentLaw d lam P₀ h.carried) :=
@@ -66,6 +67,7 @@ theorem integrable_card_filter_exceptionalMajorant_env [NeZero d] {P₀ : Probab
   exact integrable_finsetSum _ fun x _ => (integrable_const (1 : ℝ)).indicator
     ((measurableSet_exceptionalMajorant n x).preimage measurable_openEdges)
 
+/-- The majorant of the defects of `ν` is integrable. -/
 theorem integrable_envNuDefectMajorant [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (n : ℕ) (p' : Fin d → ℝ) :
     Integrable (fun a => envNuDefectMajorant a n p') (environmentLaw d lam P₀ h.carried) := by
@@ -75,6 +77,7 @@ theorem integrable_envNuDefectMajorant [NeZero d] {P₀ : ProbabilityMeasure ℝ
   exact (((integrable_card_filter_exceptionalMajorant_env h _ n).const_mul _).add
     (integrable_const _)).const_mul _
 
+/-- A nonnegative measurable function with finite lower integral is integrable. -/
 theorem integrable_of_lintegral_le_env {μ : Measure (Environment d lam)}
     {f : Environment d lam → ℝ} (hm : Measurable f) (h0 : ∀ a, 0 ≤ f a) {b : ℝ}
     (hb : ∫⁻ a, ENNReal.ofReal (f a) ∂μ ≤ ENNReal.ofReal b) : Integrable f μ := by

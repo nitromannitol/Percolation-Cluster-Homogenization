@@ -97,6 +97,7 @@ theorem caccioppoli_term_le_of_coeffs {K Uv w L P Q2 M cc A B : ℝ} {d : ℕ}
 noncomputable def envCapConst (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) : ℝ :=
   1 + 2 * d + 4 * d * √(3 ^ d * (lam : ℝ)⁻¹ * (4 * d * Real.exp 1))
 
+/-- The cap constant is nonnegative. -/
 theorem envCapConst_nonneg (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) : 0 ≤ envCapConst d lam := by
   unfold envCapConst
   have : (0 : ℝ) < lam := lam.2.1
@@ -149,6 +150,7 @@ noncomputable def envOmegaRateConst (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) : ℝ 
   1 + envCapConst d lam + 2 * coarseningConst d ^ 2 * (48 * d * 3 ^ d * (lam : ℝ)⁻¹) *
     (4 * d * (lam : ℝ)⁻¹ + 4 * (d * d * coarseGradConstant d ^ 2) * ((lam : ℝ)⁻¹) ^ 2)
 
+/-- The constant of the rate of `ω` is nonnegative. -/
 theorem envOmegaRateConst_nonneg (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) :
     0 ≤ envOmegaRateConst d lam := by
   unfold envOmegaRateConst

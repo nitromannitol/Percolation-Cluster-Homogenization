@@ -85,6 +85,7 @@ theorem measurable_envCubeNuSolution_edge (hd : 0 < d) (V : TriadicCube d) (ξ :
 
 variable {μ : Measure (Environment d lam)}
 
+/-- The coarse energy of the solution of `ν` is almost everywhere measurable. -/
 theorem aemeasurable_cubeCoarseEnergy_envCubeNuSolution (hd : 0 < d) (V : TriadicCube d)
     (ξ : Fin d → ℝ) :
     AEMeasurable (fun a => cubeCoarseEnergy (openEdges a) V (envCubeNuSolution a V ξ)) μ := by
@@ -94,6 +95,7 @@ theorem aemeasurable_cubeCoarseEnergy_envCubeNuSolution (hd : 0 < d) (V : Triadi
       (partitionAnchor (openEdges a) x)) _
     fun x hx i hxi => (measurable_envCubeNuSolution_edge hd V ξ hx hxi).aemeasurable).const_mul _
 
+/-- The coarse pairing of the solution of `ν` is almost everywhere measurable. -/
 theorem aemeasurable_cubeCoarsePairing_envCubeNuSolution (hd : 0 < d) (V : TriadicCube d)
     (ξ q : Fin d → ℝ) :
     AEMeasurable (fun a => cubeCoarsePairing (openEdges a) V q (envCubeNuSolution a V ξ)) μ := by
@@ -103,11 +105,13 @@ theorem aemeasurable_cubeCoarsePairing_envCubeNuSolution (hd : 0 < d) (V : Triad
       (partitionAnchor (openEdges a) x)) _ _
     fun x hx i hxi => (measurable_envCubeNuSolution_edge hd V ξ hx hxi).aemeasurable
 
+/-- The gradient average of the solution of `ν` is almost everywhere measurable. -/
 theorem aemeasurable_envCubeNuGradAvg (hd : 0 < d) (V : TriadicCube d) (ξ : Fin d → ℝ)
     (j : Fin d) : AEMeasurable (fun a => envCubeNuGradAvg a V ξ j) μ := by
   unfold envCubeNuGradAvg
   exact (aemeasurable_cubeCoarsePairing_envCubeNuSolution hd V ξ (Pi.single j 1)).div_const _
 
+/-- The restriction error of the solution of `ν` is almost everywhere measurable. -/
 theorem aemeasurable_envCubeNuRestrictError (hd : 0 < d) {U : TriadicCube d} {k : ℕ}
     (hk : k ≤ U.scale) (ξ : Fin d → ℝ) :
     AEMeasurable (fun a => envCubeNuRestrictError a U k ξ) μ := by

@@ -170,6 +170,7 @@ def envOmegaBad (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) {P₀ : ProbabilityMeasure
   toMeasurable (environmentLaw d lam P₀ hP₀)
     {a : Environment d lam | ¬ PartitionSizeLe (openEdges a) ⟨n + 1, 0⟩ (omegaCap d n)}
 
+/-- The bad event of `ω` is measurable. -/
 theorem measurableSet_envOmegaBad (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) {P₀ : ProbabilityMeasure ℝ}
     (hP₀ : (P₀ : Measure ℝ) (conductanceValues lam)ᶜ = 0) (n : ℕ) :
     MeasurableSet (envOmegaBad d lam hP₀ n) :=

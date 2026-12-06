@@ -90,14 +90,17 @@ noncomputable def envCubeTau [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (k : ℕ) : ℝ :=
   envCubeMuTau h k + envCubeNuTau h k
 
+/-- The increment `τ` of `μ` is nonnegative. -/
 theorem envCubeMuTau_nonneg [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (k : ℕ) : 0 ≤ envCubeMuTau h k :=
   Finset.sum_nonneg fun _ _ => le_max_right _ _
 
+/-- The increment `τ` of `ν` is nonnegative. -/
 theorem envCubeNuTau_nonneg [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (k : ℕ) : 0 ≤ envCubeNuTau h k :=
   Finset.sum_nonneg fun _ _ => le_max_right _ _
 
+/-- The increment `τ` is nonnegative. -/
 theorem envCubeTau_nonneg [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (h : SourceAssumptions d lam P₀) (k : ℕ) : 0 ≤ envCubeTau h k :=
   add_nonneg (envCubeMuTau_nonneg h k) (envCubeNuTau_nonneg h k)

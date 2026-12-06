@@ -62,6 +62,7 @@ noncomputable def envNuDefectMajorant (a : Environment d lam) (n : ℕ) (p : Fin
           (ExceptionalMajorant (openEdges a) n)).card : ℝ) +
         (⟨n + 1, 0⟩ : TriadicCube d).latticeVolume / √3 ^ n)
 
+/-- The Caccioppoli factor is nonnegative. -/
 theorem envCaccioppoliFactor_nonneg (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) (n : ℕ) :
     0 ≤ envCaccioppoliFactor d lam n := by
   unfold envCaccioppoliFactor
@@ -69,6 +70,7 @@ theorem envCaccioppoliFactor_nonneg (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) (n : �
   have : (0 : ℝ) < lam := lam.2.1
   positivity
 
+/-- The constant of the bound on `ω` is nonnegative. -/
 theorem envOmegaConst_nonneg (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) (n ℓ : ℕ) (p q : Fin d → ℝ) :
     0 ≤ envOmegaConst d lam n ℓ p q := by
   unfold envOmegaConst

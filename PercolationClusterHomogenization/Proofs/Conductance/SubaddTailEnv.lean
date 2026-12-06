@@ -33,6 +33,7 @@ noncomputable def envComparisonCap (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) (ℓ : 
   1 + 2 * d * (3 : ℝ) ^ ℓ + 4 * d * √(3 ^ d * (lam : ℝ)⁻¹ * (((3 : ℝ) ^ ℓ) ^ (2 * (d - 1)) *
     (d * (Real.exp 1 * (2 * ((3 : ℝ) ^ ℓ + 1))))))
 
+/-- The comparison cap is nonnegative. -/
 theorem envComparisonCap_nonneg (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) (ℓ : ℕ) :
     0 ≤ envComparisonCap d lam ℓ := by
   unfold envComparisonCap
