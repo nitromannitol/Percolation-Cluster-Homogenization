@@ -1,4 +1,5 @@
 import PercolationClusterHomogenization.Proofs.Conductance.OmegaStepOne
+import PercolationClusterHomogenization.Proofs.Conductance.UniformMatrixEnv
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralOmegaDecayIteration
 
 /-!
@@ -29,15 +30,16 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
-/-- **The lower bound of display (5.43)** (Armstrong and Dario, proof of Lemma 5.10, with
-conductances): from some scale on, `D_n ≥ -C 3^{-n/2}`. -/
-theorem exists_neg_le_envCubeOmegaD [NeZero d] {P₀ : ProbabilityMeasure ℝ}
-    (h : SourceAssumptions d lam P₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∃ N : ℕ, ∀ n, N ≤ n →
+/-- **The lower bound of display (5.43), uniformly**: `C` and `N` are chosen before `P₀`. -/
+theorem exists_neg_le_envCubeOmegaD_unif [NeZero d] (hd : 2 ≤ d) {prob : unitInterval}
+    (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ N : ℕ,
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ n, N ≤ n →
       -(C * (1 / √((3 : ℝ) ^ n))) ≤ envCubeOmegaD h n := by
-  obtain ⟨c₀, C₀, hc₀, -, N₁, hN₁⟩ := exists_envCubeAhomInvFinite_bounds h
-  obtain ⟨N₂, hN₂⟩ := exists_envCubeAhomInvFinite_mul_envCubeAhomFinite h
-  obtain ⟨C, c, hC, hc, hdual⟩ := exists_sum_mul_le_envCubeMuMean_add_envCubeNuMean h
+  obtain ⟨c₀, C₀, hc₀, -, N₁, hN₁⟩ := exists_envCubeAhomInvFinite_bounds_unif hd hpc
+  obtain ⟨N₂, hN₂⟩ := exists_envCubeAhomInvFinite_mul_envCubeAhomFinite_unif hd hpc
+  obtain ⟨C, c, hC, hc, hdual⟩ := exists_sum_mul_le_envCubeMuMean_add_envCubeNuMean_unif hd hpc
   have hlam : 0 < (lam : ℝ) := lam.2.1
   set R := √(d * (1 / (4 * c₀ ^ 2))) with hR
   have hR0 : 0 ≤ R := Real.sqrt_nonneg _
@@ -45,7 +47,11 @@ theorem exists_neg_le_envCubeOmegaD [NeZero d] {P₀ : ProbabilityMeasure ℝ}
   set K := K₀ + R * C * (1 / c) with hK
   have hK₀0 : 0 ≤ K₀ := by positivity
   have hK0 : 0 ≤ K := by positivity
-  refine ⟨d * K, by positivity, max N₁ N₂, fun n hn => ?_⟩
+  refine ⟨d * K, by positivity, max N₁ N₂, fun P₀ h hp n hn => ?_⟩
+  subst hp
+  have hN₁ := hN₁ P₀ h rfl
+  have hN₂ := hN₂ P₀ h rfl
+  have hdual := hdual P₀ h rfl
   obtain ⟨hinv, -⟩ := hN₂ n (le_of_max_le_right hn)
   have hb := hN₁ n (le_of_max_le_left hn)
   set s := 1 / √((3 : ℝ) ^ n) with hs
@@ -95,6 +101,17 @@ theorem exists_neg_le_envCubeOmegaD [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     ring
   rw [hsumK]
   exact Finset.sum_le_sum fun i _ => hterm i
+
+/-- **The lower bound of display (5.43)** (Armstrong and Dario, proof of Lemma 5.10, with
+conductances): from some scale on, `D_n ≥ -C 3^{-n/2}`. -/
+theorem exists_neg_le_envCubeOmegaD [NeZero d] {P₀ : ProbabilityMeasure ℝ}
+    (h : SourceAssumptions d lam P₀) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ N : ℕ, ∀ n, N ≤ n →
+      -(C * (1 / √((3 : ℝ) ^ n))) ≤ envCubeOmegaD h n := by
+  obtain ⟨C, hC, N, H⟩ :=
+    exists_neg_le_envCubeOmegaD_unif (lam := lam) h.two_le h.supercritical
+  exact ⟨C, hC, N, H P₀ h rfl⟩
+
 
 /-- **Geometric decay of `D_n` from the bound of Lemma 5.9** (Armstrong and Dario, Steps 2 and 3
 of the proof of Lemma 5.10). -/
