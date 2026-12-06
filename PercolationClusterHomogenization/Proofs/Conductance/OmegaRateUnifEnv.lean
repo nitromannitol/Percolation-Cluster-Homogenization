@@ -10,9 +10,8 @@ import PercolationClusterHomogenization.Proofs.Conductance.AhomIsotropic
 /-!
 # The term `i` of `D_n` in the proof of Lemma 5.9, with conductances
 
-The bound of the term `i` of `D_n` by `K₁ 3^{-n/4} + K₂ ∑_{l ≤ n} 3^{l-n} τ_l` in the proof of
-Lemma 5.9 of Armstrong and Dario (AD18.tex, Section 5), uniformly in the law
-(`exists_envCubeOmegaD_term_le_unif`) and for a given law; split off from `OmegaRateEnv` for length.
+Bound of the term `i` of `D_n` in the proof of Lemma 5.9 of Armstrong and Dario (AD18.tex, §5),
+uniformly in the law and for a given law; split off from `OmegaRateEnv`.
 -/
 
 open MeasureTheory Filter Topology LatticeProb LatticeProb.Percolation Rigidity.Percolation
