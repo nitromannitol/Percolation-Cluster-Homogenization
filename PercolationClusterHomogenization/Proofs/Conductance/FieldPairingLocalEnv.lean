@@ -175,6 +175,7 @@ noncomputable def fieldPairingOfAnchors (V : TriadicCube d) (S : Finset (Vertex 
         finiteClusterEval S (anc x))
     else 0
 
+/-- The pairing through the partition anchors is the cube field pairing. -/
 theorem fieldPairingOfAnchors_eq (a : Environment d lam) (V : TriadicCube d)
     (g : Vertex d → Fin d → ℝ) :
     fieldPairingOfAnchors V (crossingClusterVertices (openEdges a) V)

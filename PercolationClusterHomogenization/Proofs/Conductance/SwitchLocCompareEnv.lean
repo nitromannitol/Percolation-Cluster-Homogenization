@@ -59,6 +59,8 @@ theorem envFieldPairing_sq_le_of_scale_le (hd : 0 < d) {a : Environment d lam}
         (2 * ((lam : ℝ)⁻¹ * 𝓑[a, V] w w)) := mul_le_mul_of_nonneg_left (by linarith) hc
     _ = _ := by ring
 
+/-- The squared difference of the field pairings of two solutions of the weighted equation is
+bounded in terms of the differences of the fields and of the slopes. -/
 theorem sq_envFieldPairing_sub_le {a : Environment d lam} {U : TriadicCube d}
     {g g' q q' : Vertex d → Fin d → ℝ} {u u' : CubeFun (openEdges a) U}
     (hu : u ∈ envCubeHarmonic a U) (hu' : u' ∈ envCubeHarmonic a U)
@@ -170,7 +172,6 @@ theorem abs_envSubcubePairing_le (hd : 0 < d) (V : TriadicCube d) (q : Fin d →
     rw [hz, zero_div, abs_zero]
     positivity
 
-
 /-- **The pointwise comparison of display (5.31).** On the event that the partition agrees on `V`
 with the partition capped at `k`, the subcube pairing and the localized pairing differ by at most
 `(576 d³ λ⁻² K⁴ G² Q² 3^{(4d-1)k} / 3ⁿ)^{1/2}`. -/
@@ -281,6 +282,5 @@ theorem sq_sub_envSwitchLocValue_le (hd : 0 < d) {k : ℕ} {V : TriadicCube d}
   rw [e, hpow]
   field_simp
   ring
-
 
 end Rigidity.Conductance

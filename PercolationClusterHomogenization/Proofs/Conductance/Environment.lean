@@ -9,8 +9,8 @@ Armstrong and Dario fix `λ ∈ (0, 1]` and take the coefficient fields `Ω = ({
 `{0} ∪ [λ, 1]` (AD18.tex:259); an edge `e` is occupied when `a(e) > 0` (AD18.tex:267). Here
 `Environment d lam` is `Ω`, with `λ ∈ (0, 1]` in the type of `lam`; `conductanceLaw` is `P₀` as a
 law on its values and `environmentLaw` is the product law on `Ω`. Its image in `ℝ^{𝔹_d}` is the
-product of copies of `P₀` (`environmentLaw_map_toReal`), and the occupied edges `openEdges a` have the
-Bernoulli bond law of parameter `𝔭 = P₀[a(e) ≠ 0]` (`environmentLaw_map_openEdges`), so bounds
+product of copies of `P₀` (`environmentLaw_map_toReal`), and the occupied edges `openEdges a` have
+the Bernoulli bond law of parameter `𝔭 = P₀[a(e) ≠ 0]` (`environmentLaw_map_openEdges`), so bounds
 `O_s` and almost sure statements about the occupied edges transfer to `P`. `SourceAssumptions`
 collects the standing assumptions besides `λ ∈ (0, 1]` (AD18.tex:254–262).
 -/

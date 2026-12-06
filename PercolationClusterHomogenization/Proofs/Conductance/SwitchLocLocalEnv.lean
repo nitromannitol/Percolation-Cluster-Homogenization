@@ -169,6 +169,7 @@ noncomputable def envCapExtend (k : ℕ) (V : TriadicCube d) (t : Finset (Vertex
     (a : Environment d lam) : Environment d lam :=
   fun e => if ∀ z ∈ e.val, z ∈ V.vertices then a e else envCapWitness lam k V t e
 
+/-- The witness of a realised cap datum is cap-good and has that datum. -/
 theorem envCapWitness_spec (h : EnvCapRealised lam k V t) :
     CubeCapGood k V (openEdges (envCapWitness lam k V t)) ∧
       cubeAdjData V (openEdges (envCapWitness lam k V t)) = t := by
@@ -176,11 +177,13 @@ theorem envCapWitness_spec (h : EnvCapRealised lam k V t) :
   rw [dif_pos h]
   exact h.choose_spec
 
+/-- The extension of a cap datum agrees with the environment on the bonds inside the cube. -/
 theorem envCapExtend_of_inside (a : Environment d lam) {e : Bond d}
     (he : ∀ z ∈ e.val, z ∈ V.vertices) : envCapExtend k V t a e = a e := by
   unfold envCapExtend
   rw [if_pos he]
 
+/-- The open edges of the extension of a realised cap datum are those of the witness. -/
 theorem openEdges_envCapExtend (h : EnvCapRealised lam k V t) {a : Environment d lam}
     (ha : cubeAdjData V (openEdges a) = t) :
     openEdges (envCapExtend k V t a) = openEdges (envCapWitness lam k V t) := by
@@ -194,6 +197,7 @@ theorem openEdges_envCapExtend (h : EnvCapRealised lam k V t) {a : Environment d
   · unfold openEdges envCapExtend
     rw [if_neg he]
 
+/-- The extension of a cap datum is measurable in the environment. -/
 theorem measurable_envCapExtend (k : ℕ) (V : TriadicCube d) (t : Finset (Vertex d × Vertex d)) :
     Measurable (envCapExtend (lam := lam) k V t) :=
   measurable_pi_lambda _ fun e => by
@@ -219,6 +223,7 @@ noncomputable def envSwitchLoc (k : ℕ) (V : TriadicCube d) (g : Vertex d → F
     (q : Fin d → ℝ) (M : ℝ) (a : Environment d lam) : ℝ :=
   max (-M) (min M (envSwitchLocOf k V g q (cubeAdjData V (openEdges a)) a))
 
+/-- The localized switch is bounded by its cap `M`. -/
 theorem abs_envSwitchLoc_le {k : ℕ} {V : TriadicCube d} (g : Vertex d → Fin d → ℝ)
     (q : Fin d → ℝ) {M : ℝ} (hM : 0 ≤ M) (a : Environment d lam) :
     |envSwitchLoc k V g q M a| ≤ M := by
@@ -228,6 +233,7 @@ theorem abs_envSwitchLoc_le {k : ℕ} {V : TriadicCube d} (g : Vertex d → Fin 
   · exact le_max_left _ _
   · exact max_le (by linarith) (min_le_left _ _)
 
+/-- On a cap-good environment the localized switch is the truncation of its value. -/
 theorem envSwitchLoc_eq_of_cubeCapGood {k : ℕ} {V : TriadicCube d} {a : Environment d lam}
     (hω : CubeCapGood k V (openEdges a)) (hk : k + 2 < V.scale) (g : Vertex d → Fin d → ℝ)
     (q : Fin d → ℝ) (M : ℝ) :
@@ -240,6 +246,7 @@ theorem envSwitchLoc_eq_of_cubeCapGood {k : ℕ} {V : TriadicCube d} {a : Enviro
   rw [if_pos hr, envSwitchLocValue_eq_of_cubeCapGood hω hb hk
     (fun e he => (envCapExtend_of_inside a he).symm)]
 
+/-- The localized switch is measurable in the environment. -/
 theorem measurable_envSwitchLoc (k : ℕ) (V : TriadicCube d) (g : Vertex d → Fin d → ℝ)
     (q : Fin d → ℝ) (M : ℝ) : Measurable (envSwitchLoc (lam := lam) k V g q M) := by
   have hin : Measurable fun a : Environment d lam =>

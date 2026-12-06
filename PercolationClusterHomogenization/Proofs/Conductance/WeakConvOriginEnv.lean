@@ -57,6 +57,7 @@ theorem measurable_latticeEdgePairing_envCubeMuMinimizer (hd : 0 < d) {U : Triad
   · simp only [hxi, if_false]
     exact measurable_const
 
+/-- The gradient average of the minimizer of `μ` is measurable in the environment. -/
 theorem measurable_envCubeMuGradAvg (hd : 0 < d) (V : TriadicCube d) (q : Fin d → ℝ)
     (j : Fin d) : Measurable fun a : Environment d lam => envCubeMuGradAvg a V q j := by
   simp only [envCubeMuGradAvg_eq_latticeEdgePairing]

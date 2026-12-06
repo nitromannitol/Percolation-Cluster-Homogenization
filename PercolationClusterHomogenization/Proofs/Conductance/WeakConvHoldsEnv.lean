@@ -91,6 +91,7 @@ noncomputable def envCubeWeakConvError [NeZero d] {P₀ : ProbabilityMeasure ℝ
     (q : Fin d → ℝ) : ℝ :=
   ∑ j : Fin d, (envCubeMuGradAvg a V q j - (envCubeAhomInvFinite h V.scale *ᵥ q) j) ^ 2
 
+/-- The weak convergence error is measurable in the environment. -/
 theorem measurable_envCubeWeakConvError [NeZero d] {P₀ : ProbabilityMeasure ℝ}
     (hd : 0 < d) (h : SourceAssumptions d lam P₀) (V : TriadicCube d) (q : Fin d → ℝ) :
     Measurable fun a : Environment d lam => envCubeWeakConvError h a V q :=

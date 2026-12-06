@@ -85,7 +85,7 @@ theorem cubeForm_envCubeMuMinimizer_le (hd : 0 < d) {a : Environment d lam}
     _ = _ := by ring
 
 /-- **The energy of the coarsened minimizer of `μ` with conductances, pointwise**:
-`∑_U |∇[u]_𝒫|² ≤ 2 λ⁻² d² C₃⁴ |q|² |U| X^{1/a}`, `X = ∑_U size^{(2d-1) 2a}`. -/
+`∑_U |∇[u]_𝒫|² ≤ 2 λ⁻² d² C₃⁴ |q|² |U| X^{1/n}`, `X = ∑_U size^{(2d-1) 2n}`. -/
 theorem sum_gradNormIn_coarse_envCubeMuMinimizer_le_rpow (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) (U : TriadicCube d) (q : Fin d → ℝ) {n : ℕ}
     (hn : 1 ≤ n) :
