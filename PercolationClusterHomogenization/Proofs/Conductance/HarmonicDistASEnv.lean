@@ -5,6 +5,7 @@ import PercolationClusterHomogenization.Proofs.Conductance.DiscreteTheoremOneEnv
 import PercolationClusterHomogenization.Proofs.Conductance.GradNormBoundEnv
 import PercolationClusterHomogenization.Proofs.Conductance.TheoremOneInputsEnv
 import PercolationClusterHomogenization.Proofs.Regularity.GeneralHarmonicDistAS
+import PercolationClusterHomogenization.Proofs.Conductance.DensityUniquenessLeOne
 
 /-!
 # The harmonic approximation (7.7) of the coarsened function on triadic cubes, almost surely, with
@@ -26,7 +27,7 @@ its constant `c`), the cells of the reverse Hölder partition with `rhGoodLam la
 (`cubeRegularityScalesLam_fixed_holds`), the Meyers estimate with a fixed cell moment for the
 weighted Laplacian (`exists_fixed_meyers_cube_scale_env` of `FixedMeyersOnCubesEnv.lean`, with
 `ε` and `K` chosen before `P₀`) and the conductance-free
-inputs (minimal scales of Proposition 2.4, density of the infinite cluster for `𝔭 < 1`). The
+inputs (minimal scales of Proposition 2.4, density of the infinite cluster for `𝔭 ≤ 1`). The
 comparison of `[u]_𝒫` with the homogenized solution on one cube is the unit
 `cubeHarmonicDist_le_of_theoremOne_cube`, used as it is at `ω = openEdges a`. The minimal scale is
 the maximum of the minimal scale of Theorem 1 and of a function of the open edges
@@ -64,12 +65,12 @@ def EnvCubeHarmonicDistAS (d : ℕ) [NeZero d] (lam : Set.Ioc (0 : ℝ) 1)
 
 /-- **The harmonic approximation (7.7) on triadic cubes almost surely, with conductances**, from
 Theorem 1 with conductances and the discrete homogenized solution and the minimal scales of
-Proposition 2.4, for `𝔭_c(d) < 𝔭 < 1`, `d ≥ 2`. The constant is the unit one with `c` of
+Proposition 2.4, for `𝔭_c(d) < 𝔭 ≤ 1`, `d ≥ 2`. The constant is the unit one with `c` of
 `cubeGradNorm_le_env` (`λ⁻¹` under the square root) and the constant `Ch` of Theorem 1 with
 conductances. -/
 theorem envCubeHarmonicDistAS_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 : ℝ) 1)
     {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ))
-    (hp1 : (prob : ℝ) < 1) : EnvCubeHarmonicDistAS d lam prob := by
+    (hp1 : (prob : ℝ) ≤ 1) : EnvCubeHarmonicDistAS d lam prob := by
   have hd0 : 0 < d := by omega
   have hdr : (0 : ℝ) < d := by exact_mod_cast hd0
   have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast hd0
@@ -100,7 +101,7 @@ theorem envCubeHarmonicDistAS_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 
     Rigidity.Dirichlet.cubeMinimalScales_holds hd hpc _ ht₆
   have hθp : 0 < theta d prob := Rigidity.Percolation.theta_pos_of_criticalProbability_lt d prob hpc
   obtain ⟨s₄, θ₄, hs₄, hθ₄, hcube⟩ := exists_clusterCubeDensity_of_concentration hd prob
-    (cluster_density_concentration d hd prob hpc hp1) (Real.sqrt d)
+    (cluster_density_concentration_le_one d hd prob hpc hp1) (Real.sqrt d)
   obtain ⟨M₄, hM₄m, hM₄0, hM₄os, hM₄ae⟩ := hcube 0
   -- the minimal scale of the open edges
   obtain ⟨θb, hθb, hb⟩ := Rigidity.Dirichlet.IsOsBond.exists_max hs₃ hs₄ hθ₃ hθ₄ hM₃m hM₄m

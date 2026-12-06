@@ -1,5 +1,6 @@
 import PercolationClusterHomogenization.Proofs.Conductance.MesoscopicDegreeZeroEnv
 import PercolationClusterHomogenization.Proofs.Regularity.GeneralMesoscopicInputs
+import PercolationClusterHomogenization.Proofs.Conductance.DensityUniquenessLeOne
 
 /-!
 # Common scale for mesoscopic regularity inputs, with conductances
@@ -42,7 +43,7 @@ theorem EnvCubeHarmonicApproximationAt.mono_exponent [NeZero d] {ea : Environmen
 /-- **Common stochastic inputs for mesoscopic regularity, with conductances**, with one scale for
 every degree. -/
 theorem exists_envGeneralMesoscopicInputs [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 : ℝ) 1)
-    {p : unitInterval} (hpc : criticalProbability d < (p : ℝ)) (hp1 : (p : ℝ) < 1) :
+    {p : unitInterval} (hpc : criticalProbability d < (p : ℝ)) (hp1 : (p : ℝ) ≤ 1) :
     ∃ s θ A α K K₀ K₁ K₂ κ : ℝ,
       0 < s ∧ 0 < θ ∧ 2 ≤ A ∧ 0 < α ∧ α ≤ 1 ∧
       0 ≤ K ∧ 0 ≤ K₀ ∧ 0 ≤ K₁ ∧ 0 ≤ K₂ ∧ 0 < κ ∧ κ = theta d p / 2 ∧
@@ -85,7 +86,7 @@ theorem exists_envGeneralMesoscopicInputs [NeZero d] (hd : 2 ≤ d) (lam : Set.I
     Rigidity.Dirichlet.cubeMinimalScales_holds hd hpc (d : ℝ) hd1
   have hθp : 0 < theta d p := theta_pos_of_criticalProbability_lt d p hpc
   obtain ⟨s₄, θ₄, hs₄, hθ₄, hden⟩ := exists_infiniteClusterCount_lower_bound hd p hθp
-    (cluster_density_concentration d hd p hpc hp1)
+    (cluster_density_concentration_le_one d hd p hpc hp1)
   obtain ⟨M₃, hM₃m, hM₃0, hM₃os, hae₄⟩ := hden 0
   -- the scale of the open edges
   obtain ⟨θa, hθa, ha⟩ := Rigidity.Dirichlet.IsOsBond.exists_max hs₂ hs₃ hK₁ hK₂ hM₁m hM₂m

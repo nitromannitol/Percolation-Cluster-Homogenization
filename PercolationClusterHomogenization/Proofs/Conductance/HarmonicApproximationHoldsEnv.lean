@@ -5,7 +5,7 @@ import PercolationClusterHomogenization.Proofs.Conductance.CoarseBoundASEnv
 /-!
 # Lemma 7.1 of Armstrong and Dario in every dimension, with conductances
 
-For `d ≥ 2`, `𝔭_c(d) < 𝔭 < 1` and conductances in `{0} ∪ [λ, 1]`, with no further hypothesis: the
+For `d ≥ 2`, `𝔭_c(d) < 𝔭 ≤ 1` and conductances in `{0} ∪ [λ, 1]`, with no further hypothesis: the
 estimates on triadic cubes of the proof of Lemma 7.1 (`envCubeEstimatesAS_holds`: (7.7) from
 Theorem 1 with conductances, the comparison (7.8) and the bound of Step 2) and Lemma 7.1 in the form
 of the proof of Lemma 7.3 (`envCubeHarmonicApproximation_holds`).
@@ -27,10 +27,10 @@ open Rigidity.Proofs.S2 Rigidity.Proofs.Regularity
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
 /-- **The estimates on cubes of the proof of Lemma 7.1** with conductances, in dimension `d ≥ 2`,
-for `𝔭_c(d) < 𝔭 < 1`, with `L = 3 √d`. -/
+for `𝔭_c(d) < 𝔭 ≤ 1`, with `L = 3 √d`. -/
 theorem envCubeEstimatesAS_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 : ℝ) 1)
     {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ))
-    (hp1 : (prob : ℝ) < 1) : EnvCubeEstimatesAS d lam prob := by
+    (hp1 : (prob : ℝ) ≤ 1) : EnvCubeEstimatesAS d lam prob := by
   have hd0 : 0 < d := by omega
   obtain ⟨s₁, θ₁, C₁, α, hs₁, hθ₁, hC₁, hα, hae₁⟩ := envCubeHarmonicDistAS_holds hd lam hpc hp1
   obtain ⟨s₂, θ₂, K₂, hs₂, hθ₂, hK₂, X₂, hX₂m, hX₂0, hX₂os, hae₂⟩ :=
@@ -63,7 +63,7 @@ theorem envCubeEstimatesAS_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 : �
   exact ⟨hω₁ hU R u hu j hj1 hjR4, hω₂ hU R u hu j hj2 hjR1, hω₃ hU R u hu j hj3 hjR1⟩
 
 /-- **Armstrong–Dario, Lemma 7.1, in dimension `d ≥ 2`, with conductances in `{0} ∪ [λ, 1]`**, with
-no hypothesis other than `𝔭_c(d) < 𝔭 < 1`. -/
+no hypothesis other than `𝔭_c(d) < 𝔭 ≤ 1`. -/
 theorem envCubeHarmonicApproximation_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 : ℝ) 1) :
     EnvCubeHarmonicApproximation d lam :=
   envCubeHarmonicApproximation_of_cubeEstimates hd

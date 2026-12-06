@@ -62,7 +62,7 @@ form used in the proof of Lemma 7.3, almost surely on the infinite cluster above
 `𝒳 ≤ O_s(θ)`. The constants `s, θ, A, α, K` are chosen before the law `P₀` of occupation
 probability `𝔭`; `𝒳` is for the law of the environment. -/
 def EnvCubeHarmonicApproximation (d : ℕ) [NeZero d] (lam : Set.Ioc (0 : ℝ) 1) : Prop :=
-  ∀ p : unitInterval, criticalProbability d < (p : ℝ) → (p : ℝ) < 1 →
+  ∀ p : unitInterval, criticalProbability d < (p : ℝ) → (p : ℝ) ≤ 1 →
     ∃ (s θ A α K : ℝ), 0 < s ∧ 0 < θ ∧ 2 ≤ A ∧ 0 < α ∧ 0 ≤ K ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀), openProbability P₀ = p →
       ∃ X : Environment d lam → ℝ, Measurable X ∧ (∀ a, 1 ≤ X a) ∧

@@ -1,6 +1,7 @@
 import PercolationClusterHomogenization.Proofs.Conductance.OrderZeroEnv
 import PercolationClusterHomogenization.Proofs.Conductance.HarmonicApproximationASEnv
 import PercolationClusterHomogenization.Proofs.Regularity.GeneralOrderZeroInput
+import PercolationClusterHomogenization.Proofs.Conductance.DensityUniquenessLeOne
 
 /-!
 # The order-zero decay in every dimension from Lemma 7.1, with conductances
@@ -30,7 +31,7 @@ variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 dimension `d` (the weighted version of `orderZeroDecay_of_cubeHarmonicApproximation`). -/
 theorem envOrderZeroDecay_of_cubeHarmonicApproximation [NeZero d] (hd : 2 ≤ d)
     (hHA : EnvCubeHarmonicApproximation d lam) (p : unitInterval)
-    (hpc : criticalProbability d < (p : ℝ)) (hp1 : (p : ℝ) < 1) :
+    (hpc : criticalProbability d < (p : ℝ)) (hp1 : (p : ℝ) ≤ 1) :
     ∃ (s θ C : ℝ), 0 < s ∧ 0 < θ ∧ 0 < C ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀), openProbability P₀ = p →
       ∃ X : Environment d lam → ℝ, Measurable X ∧ (∀ a, 0 ≤ X a) ∧
@@ -46,7 +47,7 @@ theorem envOrderZeroDecay_of_cubeHarmonicApproximation [NeZero d] (hd : 2 ≤ d)
   obtain ⟨s₁, θ₁, A, α, K, hs₁, hθ₁, hA, hα, hK, hHAP⟩ := hHA p hpc hp1
   have hθp : 0 < theta d p := Rigidity.Percolation.theta_pos_of_criticalProbability_lt d p hpc
   obtain ⟨s₂, C₂, hs₂, hC₂, hcube⟩ := exists_clusterCubeDensity_of_concentration hd p
-    (cluster_density_concentration d hd p hpc hp1) (3 * Real.sqrt d + 3)
+    (cluster_density_concentration_le_one d hd p hpc hp1) (3 * Real.sqrt d + 3)
   obtain ⟨M, hMm, hM0, hMos, hMae⟩ := hcube 0
   set a₀ := 6 * Real.sqrt d + 6 with hadef
   have ha0 : 0 < a₀ := by rw [hadef]; positivity
@@ -85,7 +86,7 @@ theorem envOrderZeroDecay_of_cubeHarmonicApproximation [NeZero d] (hd : 2 ≤ d)
   have hUae : ∀ᵐ ω ∂latticeBondLaw d (openProbability P₀), ω ∈ uniqueInfiniteComponentEvent d :=
     (ae_iff_measure_eq (measurableSet_uniqueInfiniteComponentEvent d).nullMeasurableSet).2
       (by rw [measure_univ]
-          exact Rigidity.Percolation.supercritical_bond_uniqueness.2 d hd _ hpc hp1)
+          exact supercritical_bond_uniqueness_le_one d hd _ hpc hp1)
   filter_upwards [ae_openEdges h.carried hUae, hXae, ae_openEdges h.carried hMae] with
     a hU hω₁ hω₂
   refine ⟨hU, fun h' => ?_⟩

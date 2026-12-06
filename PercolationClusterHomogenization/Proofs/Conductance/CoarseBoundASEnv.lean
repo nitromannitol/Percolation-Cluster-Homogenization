@@ -1,6 +1,7 @@
 import PercolationClusterHomogenization.Proofs.Conductance.CoarseBoundEnv
 import PercolationClusterHomogenization.Proofs.Conductance.CoarseComparisonASEnv
 import PercolationClusterHomogenization.Proofs.Regularity.GeneralCoarseBoundAS
+import PercolationClusterHomogenization.Proofs.Conductance.DensityUniquenessLeOne
 
 /-!
 # Step 2 of the proof of Lemma 7.1 on triadic cubes, almost surely above a minimal scale, with
@@ -19,7 +20,7 @@ The proof is that of the unit file with the weighted inputs: the comparison (7.8
 (`sum_sq_coarse_sub_mean_le_cube_env`, with the factor `λ⁻¹` of `caccioppoli_env`), the Meyers
 estimate for the weighted Laplacian (`meyers_on_cube_env`, from `meyers_rh_uniform_env`, with the
 cells of `rhGoodLam lam A₀`) and the conductance-free minimal scales (moments of the sizes of the
-partition cubes, density of the infinite cluster for `𝔭 < 1`), transported to the environment law
+partition cubes, density of the infinite cluster for `𝔭 ≤ 1`), transported to the environment law
 with `ae_openEdges`. The constant `K₃` is the unit one with `K₁'` divided by `λ` and the weighted
 `K₂`; `s, θ, K₃` do not depend on `P₀`.
 -/
@@ -106,12 +107,12 @@ def EnvCubeCoarseBoundAS (d : ℕ) [NeZero d] (lam : Set.Ioc (0 : ℝ) 1)
               K₃ * clusterCubeL2 (openEdges a) (j + 3)
                 (fun x => Rigidity.Section3.extend (uniqueInfiniteComponent hU) u x - c)
 
-/-- **Step 2 on triadic cubes almost surely, with conductances**, for `𝔭_c(d) < 𝔭 < 1`, `d ≥ 2`.
+/-- **Step 2 on triadic cubes almost surely, with conductances**, for `𝔭_c(d) < 𝔭 ≤ 1`, `d ≥ 2`.
 The constant is the unit one with `λ⁻¹` in `K₁'` (the bound of `[u]_𝒫` minus its mean, from
 `sum_sq_coarse_sub_mean_le_cube_env`) and the weighted constant `K₂` of the comparison (7.8). -/
 theorem envCubeCoarseBoundAS_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 : ℝ) 1)
     {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ))
-    (hp1 : (prob : ℝ) < 1) : EnvCubeCoarseBoundAS d lam prob := by
+    (hp1 : (prob : ℝ) ≤ 1) : EnvCubeCoarseBoundAS d lam prob := by
   have hd0 : 0 < d := by omega
   have hdr : (0 : ℝ) < d := by exact_mod_cast hd0
   obtain ⟨s₀, θ₀, K₂, hs₀, hθ₀, hK₂, X₀, hX₀m, hX₀0, hX₀os, hX₀ae⟩ :=
@@ -133,7 +134,7 @@ theorem envCubeCoarseBoundAS_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 :
     Rigidity.Dirichlet.cubeMinimalScales_holds hd hpc _ hτ1
   have hθp : 0 < theta d prob := Rigidity.Percolation.theta_pos_of_criticalProbability_lt d prob hpc
   obtain ⟨s₄, θ₄, hs₄, hθ₄, hcube⟩ := exists_clusterCubeDensity_of_concentration hd prob
-    (cluster_density_concentration d hd prob hpc hp1) (Real.sqrt d)
+    (cluster_density_concentration_le_one d hd prob hpc hp1) (Real.sqrt d)
   obtain ⟨M₄, hM₄m, hM₄0, hM₄os, hM₄ae⟩ := hcube 0
   -- the minimal scale
   obtain ⟨θ₁₂, hθ₁₂, h12⟩ := Rigidity.Dirichlet.IsOsBond.exists_max hr₁ hr₂ hθ₁ hCs hM₁m hM₂m hM₁os

@@ -3,6 +3,7 @@ import PercolationClusterHomogenization.Proofs.Conductance.RegularityScalesLamEn
 import PercolationClusterHomogenization.Proofs.Conductance.RHMeyersEnv
 import PercolationClusterHomogenization.Proofs.Conductance.RegularityStatementEnv
 import PercolationClusterHomogenization.Proofs.Regularity.GeneralCoarseComparisonAS
+import PercolationClusterHomogenization.Proofs.Conductance.DensityUniquenessLeOne
 
 /-!
 # The comparison (7.8) on triadic cubes, almost surely above a minimal scale, with conductances
@@ -21,7 +22,7 @@ weighted Laplacian (`meyers_rh_uniform_env`) and the comparison on one cube with
 inequality of `caccioppoli_env` (`coarseComparison_on_cube_env`); its constant is
 `K₂ = C₃ (8 d 9^d / λ)^{1/2} (C_M^{1/q} K_ρ^{1/q'})^{1/2}`, the unit one with `λ⁻¹` under the first
 square root. The minimal scales, the partition and the density of the infinite cluster
-(`cluster_density_concentration`, for `𝔭 < 1`) are statements about the law of the open edges, a
+(`cluster_density_concentration`, for `𝔭 ≤ 1`) are statements about the law of the open edges, a
 Bernoulli bond law of parameter `𝔭`: they are transported with `ae_openEdges` and
 `IsOsBond.comp_openEdges`, and their constants depend on `d, λ, 𝔭` only, so that `s, θ, K₂` are
 chosen before `P₀`.
@@ -92,9 +93,9 @@ def EnvCubeCoarseComparisonAS (d : ℕ) [NeZero d] (lam : Set.Ioc (0 : ℝ) 1)
               K₂ / 3 ^ j * clusterCubeOsc (uniqueInfiniteComponent hU) u (j + 3)
 
 /-- **The comparison (7.8) on triadic cubes almost surely, with conductances**, for
-`𝔭_c(d) < 𝔭 < 1`, `d ≥ 2`. -/
+`𝔭_c(d) < 𝔭 ≤ 1`, `d ≥ 2`. -/
 theorem envCubeCoarseComparisonAS_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 : ℝ) 1)
-    {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ)) (hp1 : (prob : ℝ) < 1) :
+    {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ)) (hp1 : (prob : ℝ) ≤ 1) :
     EnvCubeCoarseComparisonAS d lam prob := by
   have hd0 : 0 < d := by omega
   obtain ⟨s₃, θ₃, hs₃, hθ₃, M₃, hM₃m, hM₃0, hM₃os, hM₃ae⟩ := cubePartitionSizeScale_holds hd hpc
@@ -113,7 +114,7 @@ theorem envCubeCoarseComparisonAS_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc
     hmoms ((2 : ℝ) * d * Real.conjExponent (1 + ε / 2)) hτ (1 / 2) (by norm_num)
   have hθp : 0 < theta d prob := Rigidity.Percolation.theta_pos_of_criticalProbability_lt d prob hpc
   obtain ⟨s₄, θ₄, hs₄, hθ₄, hcube⟩ := exists_clusterCubeDensity_of_concentration hd prob
-    (cluster_density_concentration d hd prob hpc hp1) (Real.sqrt d)
+    (cluster_density_concentration_le_one d hd prob hpc hp1) (Real.sqrt d)
   obtain ⟨M₄, hM₄m, hM₄0, hM₄os, hM₄ae⟩ := hcube 0
   -- the minimal scale
   set r := min (min r₁ r₂) (min s₃ s₄) with hrdef

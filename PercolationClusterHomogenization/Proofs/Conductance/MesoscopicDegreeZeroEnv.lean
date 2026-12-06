@@ -2,6 +2,7 @@ import PercolationClusterHomogenization.Proofs.Conductance.OrderZeroInputEnv
 import PercolationClusterHomogenization.Proofs.Conductance.HarmonicApproximationHoldsEnv
 import PercolationClusterHomogenization.Proofs.Conductance.RegularityHarmonicEnv
 import PercolationClusterHomogenization.Proofs.Regularity.GeneralMesoscopicDegreeZero
+import PercolationClusterHomogenization.Proofs.Conductance.DensityUniquenessLeOne
 
 /-!
 # The order-zero mesoscopic excess on cluster balls, with conductances
@@ -70,7 +71,7 @@ theorem envClusterBallVolumeL2_iInf_le_of_orderZeroDecay {ea : Environment d lam
 /-- The density of the balls of the infinite cluster above a scale `L ≤ O_s(θ)`, a function of the
 open edges (the unit statement, which is private in `GeneralMesoscopicDegreeZero.lean`). -/
 theorem exists_clusterBallDensityAS [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
-    (hpc : criticalProbability d < (p : ℝ)) (hp1 : (p : ℝ) < 1) :
+    (hpc : criticalProbability d < (p : ℝ)) (hp1 : (p : ℝ) ≤ 1) :
     ∃ κ s θ : ℝ, 0 < κ ∧ 0 < s ∧ 0 < θ ∧
       ∃ X : Configuration d → ℝ, Measurable X ∧ (∀ ω, 1 ≤ X ω) ∧ IsOsBond d p X s θ ∧
         ∀ᵐ ω ∂latticeBondLaw d p, ∀ h : HasUniqueInfiniteOpenComponent ω,
@@ -78,7 +79,7 @@ theorem exists_clusterBallDensityAS [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
             κ * R ^ d ≤ (componentEuclideanBall (uniqueInfiniteComponent h) 0 R).card := by
   have hθp : 0 < theta d p := Rigidity.Percolation.theta_pos_of_criticalProbability_lt d p hpc
   obtain ⟨s, θ, hs, hθ, hdensity⟩ := exists_clusterCubeDensity_of_concentration hd p
-    (cluster_density_concentration d hd p hpc hp1) (3 * Real.sqrt d + 3)
+    (cluster_density_concentration_le_one d hd p hpc hp1) (3 * Real.sqrt d + 3)
   obtain ⟨M, hMm, -, hMos, hMae⟩ := hdensity 0
   set a : ℝ := 6 * Real.sqrt d + 6 with hadef
   have ha : 1 ≤ a := by rw [hadef]; linarith [Real.sqrt_nonneg (d : ℝ)]
@@ -108,7 +109,7 @@ theorem exists_clusterBallDensityAS [NeZero d] (hd : 2 ≤ d) {p : unitInterval}
 conductances.** The constants `s, θ, K` are chosen before the law `P₀` of occupation probability
 `𝔭`; the scale `𝒳 ≤ O_s(θ)` is for the law of the environment. -/
 theorem envMesoscopicDegreeZeroAt_holds [NeZero d] (hd : 2 ≤ d) (lam : Set.Ioc (0 : ℝ) 1)
-    {p : unitInterval} (hpc : criticalProbability d < (p : ℝ)) (hp1 : (p : ℝ) < 1) :
+    {p : unitInterval} (hpc : criticalProbability d < (p : ℝ)) (hp1 : (p : ℝ) ≤ 1) :
     ∃ s θ K : ℝ, 0 < s ∧ 0 < θ ∧ 0 < K ∧
       ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀), openProbability P₀ = p →
       ∃ X : Environment d lam → ℝ, Measurable X ∧ (∀ a, 1 ≤ X a) ∧

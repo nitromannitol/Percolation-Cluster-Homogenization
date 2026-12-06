@@ -2,6 +2,7 @@ import PercolationClusterHomogenization.Proofs.Conductance.HarmonicApproximation
 import PercolationClusterHomogenization.Proofs.Conductance.TheoremOneInputsEnv
 import PercolationClusterHomogenization.Proofs.Conductance.Environment
 import PercolationClusterHomogenization.Proofs.Regularity.GeneralHarmonicApproximationAS
+import PercolationClusterHomogenization.Proofs.Conductance.DensityUniquenessLeOne
 
 /-!
 # Armstrong–Dario, Lemma 7.1, from the estimates on cubes, almost surely, with conductances
@@ -53,9 +54,9 @@ def EnvCubeEstimatesAS (d : ℕ) [NeZero d] (lam : Set.Ioc (0 : ℝ) 1) (prob : 
 (`EnvCubeHarmonicApproximation`), from the estimates on cubes and the bound on the scales of the
 partition cubes. -/
 theorem envCubeHarmonicApproximation_of_cubeEstimates [NeZero d] (hd : 2 ≤ d)
-    (hS : ∀ p : unitInterval, criticalProbability d < (p : ℝ) → (p : ℝ) < 1 →
+    (hS : ∀ p : unitInterval, criticalProbability d < (p : ℝ) → (p : ℝ) ≤ 1 →
       EnvCubeEstimatesAS d lam p)
-    (hM : ∀ p : unitInterval, criticalProbability d < (p : ℝ) → (p : ℝ) < 1 →
+    (hM : ∀ p : unitInterval, criticalProbability d < (p : ℝ) → (p : ℝ) ≤ 1 →
       CubePartitionSizeScale d p) :
     EnvCubeHarmonicApproximation d lam := by
   have hd0 : 0 < d := by omega
@@ -65,7 +66,7 @@ theorem envCubeHarmonicApproximation_of_cubeEstimates [NeZero d] (hd : 2 ≤ d)
   obtain ⟨s₂, θ₂, hs₂, hθ₂, M, hMm, hM0, hMos, hMae⟩ := hM p hpc hp1
   have hθp : 0 < theta d p := Rigidity.Percolation.theta_pos_of_criticalProbability_lt d p hpc
   obtain ⟨s₃, θ₃, hs₃, hθ₃, hcube⟩ := exists_clusterCubeDensity_of_concentration hd p
-    (cluster_density_concentration d hd p hpc hp1) (Real.sqrt d)
+    (cluster_density_concentration_le_one d hd p hpc hp1) (Real.sqrt d)
   obtain ⟨Md, hMdm, hMd0, hMdos, hMdae⟩ := hcube 0
   set A := 4374 * L with hAdef
   set K := cubeApproxConst d L K₂ K₃ with hKdef
