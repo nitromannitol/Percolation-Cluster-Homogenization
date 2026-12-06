@@ -2792,3 +2792,169 @@ determinism.
 
 The reports for the declarations of this section are in the group "Conductances in {0} ∪ [λ, 1]: Lemma 7.3 and Theorem
 2" of [`Audit/Axioms.lean`](Audit/Axioms.lean).
+
+## Use of the numbered results of AD18 in the proofs of Theorems 1 and 2
+
+One line for each numbered lemma, proposition, theorem, corollary, definition and claim of the paper, and for each
+numbered equation cited outside the statement or proof where it is written (an equation inside a statement is covered by
+the line of that statement; an equation used only inside its own proof is covered by the line of the result). Each line
+names the Lean declarations that supply the result in the proofs of Theorems 1 and 2, first for unit conductances
+(`cubeContinuumHomogenizationError_holds`, `cubeHomogenizationError_holds`, `higherOrderRegularity_unitBond_holds`) and
+then for conductances in `{0} ∪ [λ, 1]` (`envCubeContinuumHomogenizationError_holds`,
+`envCubeHomogenizationError_holds`, `envHigherOrderRegularity_holds`), or says why the chains do not need it. "Both
+settings" means that the proof with conductances uses the unit declaration at the open edges `openEdges a`; a `_unif`
+suffix marks the form with the constants chosen before the law. Numbers are those of arXiv v2, line numbers those of the
+LaTeX source.
+
+### Section 1
+
+- Theorem 1 (AD18.tex:428-455): `cubeContinuumHomogenizationError_holds`, `cubeHomogenizationError_holds` (unit); `envCubeContinuumHomogenizationError_holds` (conductances).
+- Theorem 2 (AD18.tex:469-500): `higherOrderRegularity_unitBond_holds` (unit); `envHigherOrderRegularity_holds` (conductances).
+- Remark 1.1 (AD18.tex:529-562): not needed in the chains: its only formalised statement, (1.22), is `GeneralDim.correctorOscSublinear_holds` (unit), which no declaration of the Theorem 2 chains uses (the remark is a complement to Theorem 2 (ii), CORRESPONDENCE row Remark 1.1, (1.22)); (1.20), (1.21) are not formalised; conductances: not needed, not part of `envHigherOrderRegularity_holds`.
+- (1.1) (AD18.tex:197): `IsHarmonicInBall` (unit); `IsEnvHarmonicInBall`, `envOperatorAt` (conductances).
+- (1.3) (AD18.tex:218): not needed: qualitative homogenization limit stated for motivation; it is a consequence of Theorem 1 and no proof step uses it.
+- (1.4) (AD18.tex:305): `gradNormIn`, `cubeGradNorm` (unit); `cubeGradNorm (openEdges a)` (conductances; the norm of the gradient on open edges is conductance-free).
+- (1.5) (AD18.tex:328): `cubeHarmonic` (unit); `envCubeHarmonic`, `envHarmonic` (conductances).
+- (1.6) (AD18.tex:333): `exists_cubeMu_minimizer`, `cubeMu_mul_latticeVolume_add_cubeForm_sub` (unit); `exists_envCubeMu_minimizer`, `envCubeMu_mul_latticeVolume_eq` (conductances); used for the first variation, Lemma 4.2.
+- (1.8) (AD18.tex:362): `osBound_of_triadic_tail` and `OsBound.add` (unit); `isOs_of_integral_le`, `IsOs.max_explicit` (conductances). Note: the averaging form over a measure space is used inline in the `Λ_t` and coarse-energy bounds, not as a named lemma.
+- (1.9) (AD18.tex:367): `OsBound.mul` (unit); conductances: `IsOs.pow` and `IsOs.max_explicit` (there is no `IsOs.mul`; products of scales are handled by `IsOs.max_explicit` with `isOsMaxScale`).
+- (1.10) (AD18.tex:372): `OsBound.const_mul` and the exponent comparison inside `osBound_of_triadic_tail` (unit; `OsBound.mono_ae` is not consumed); `IsOs.mono_exponent`, `IsOs.exists_max` (conductances).
+- (1.7) (AD18.tex:357) is cited nowhere outside its own text, and (1.2), (1.11) likewise; not listed.
+- (1.12) (AD18.tex:414): `TriadicCube.parent` (predecessor of a triadic cube), both settings (conductance-free).
+- (1.13) (AD18.tex:443), (1.14) (AD18.tex:446), (1.15) (AD18.tex:450): inside Theorem 1; supplied by the conclusion of `cubeContinuumHomogenizationError_holds` (unit) and `envCubeContinuumHomogenizationError_holds` (conductances), with the forms recorded in CORRESPONDENCE (the (1.14) misprint, normalisation by `3^{dm}`).
+- (1.16) (AD18.tex:473): `higherOrderRegularity_unitBond_holds` (`X` is `O_s(C)`); `envHigherOrderRegularity_holds` (constants `s, δ, θ` chosen before the law).
+- (1.18) (AD18.tex:512): `higherOrderRegularity_unitBond_holds` (conclusion (ii) of Theorem 2, the corrected planes); the standalone forms `correctorSublinearL2At_holds`, `GeneralDim.correctorSublinearL2Ae_holds` are not consumed by the chain (not needed); conductances: `envHigherOrderRegularity_holds` (ii).
+- (1.19) (AD18.tex:522): `higherOrderRegularity_unitBond_holds` conclusion (iii), cited at AD18.tex:5655 only inside Appendix A; conductances: `envHigherOrderRegularity_holds`.
+
+### Section 2
+
+- Proposition 2.1 (AD18.tex:591-630): `partition_estimates`, `partition_estimates_general` (unit); `partition_estimates_general` at `openEdges a` (conductances; consumed in `rhPartitionLam_holds`, `RegularityScalesLamEnv`).
+- (2.1) (AD18.tex:595): both settings, as the hypothesis `hGm` of `partition_estimates_general`; for the reverse Hölder family `measurableSet_not_mem_rhGood_local` (unit, every d), `measurableSet_not_mem_rhGoodLam_local` (conductances).
+- Lemma 2.2 (AD18.tex:773-781): `partition_estimates_general` (both settings).
+- (2.7) (AD18.tex:762): not needed: prose remark that `Λ_t = O_{s/t}(C)`; every use goes through the minimal scale of Proposition 2.4, (2.12)-(2.13).
+- Lemma 2.3 (AD18.tex:813-829): `exceptionalScale_exp_moment` (both settings).
+- Proposition 2.4 (AD18.tex:856-869): `exists_minimalScale_with_exponent`, `exists_minimalScale_general_with_exponent`, `cubeMinimalScales_holds`, `cubeMinimalScales_with_exponent` (unit; the variants `exists_minimalScale`, `exists_minimalScale_general` without exponent are not consumed: not needed); `envMinimalScalesUnif_holds`, `EnvMinimalScalesUnif` (conductances, from the unit scales at `openEdges a`); `envCubeMinimalScales_holds`, `envCubeMinimalScales_with_exponent` are not consumed (superseded by the uniform form): not needed.
+- (2.12) (AD18.tex:860): `exists_minimalScale_with_exponent`, `exists_minimalScale_general_with_exponent` (unit); `envMinimalScalesUnif_holds` (conductances); cited in Definition 3.7 for `M_t(R)`.
+- Definition 2.5 (AD18.tex:1024-1026): `CrossableRegion`, `HasCrossingComponent`, `TriadicCube.crossingCluster` (both settings).
+- Definition 2.6 (AD18.tex:1028-1038): `TriadicCube.wellConnectedCubes`, `TriadicCube.goodCubes` (both settings).
+- Lemma 2.7 (AD18.tex:1042-1048): `exists_measure_not_mem_goodCubes_le` (both settings; consumed through `partition_estimates`).
+- Lemma 2.8 (AD18.tex:1052-1062): `TriadicCube.reachable_of_mem_goodCubes` (both settings).
+- Definition 2.9 (AD18.tex:1075-1082): `PartitionEvent`, `partitionCube` (unit); `PartitionEvent (openEdges a)` (conductances).
+- (2.17) (AD18.tex:1091): `partition_estimates`, `partition_estimates_general` (the tail of the partition size, unit); `neg_envCubeMu_le`, `exists_lintegral_neg_envCubeMu_le` (conductances, through the partition size moments). Note: (2.17) as a single `O_1` statement is not a named declaration; it is the size tail inside `partition_estimates`.
+- Corollary 2.10 (AD18.tex:1115-1121): `reachable_partitionAnchor_of_walk` (both settings; reached from the roots of both chains).
+- Not cited outside their own statement or proof, hence not listed: (2.2)-(2.6), (2.8)-(2.11), (2.13)-(2.16), (2.18).
+
+### Section 3
+
+- Definition 3.1 (AD18.tex:1142-1148): `CoarseData.coarsen`, `partitionAnchor` (both settings).
+- Lemma 3.2 (AD18.tex:1157-1180): `partition_sum_abs_sub_coarseAnchor_rpow_le` (both settings).
+- (3.1) (AD18.tex:1161), (3.2) (AD18.tex:1183): `partition_sum_abs_sub_coarseAnchor_rpow_le` (both settings; cited in Sections 5 and 6).
+- Lemma 3.3 (AD18.tex:1214-1222): `partition_sum_gradNormIn_coarseAnchor_rpow_le` (both settings).
+- (3.3) (AD18.tex:1218): `partition_sum_gradNormIn_coarseAnchor_rpow_le` (both settings).
+- Proposition 3.4 (AD18.tex:1272-1295): `exists_partition_sum_rpow_le_of_sum_eq_zero` (both settings, the mean-zero case) and the coarsening variants; the zero open-boundary case `exists_partition_sum_rpow_le_of_eq_zero_on_open_boundary_cell_size` is not consumed by either chain: not needed (the Dirichlet-type Poincaré inequality is obtained from the mean-zero case).
+- (3.4), (3.5) (AD18.tex:1276, 1290): hypothesis and conclusion of the declarations of Proposition 3.4 (both settings); (3.5) is cited in the proof of Lemma 3.6 (AD18.tex:1486). (3.6), (3.7) are used only inside the proof of Proposition 3.4, covered by its line.
+- Lemma 3.5 (AD18.tex:1383-1390): `caccioppoli_cluster` (unit); `caccioppoli_env`, `caccioppoli_harm_env` (conductances, constant `8d/(λ r²)`).
+- (3.8) (AD18.tex:1387): `caccioppoli_cluster` (unit); `caccioppoli_env` (conductances); cited in the proof of Lemma 3.6.
+- (3.10) (AD18.tex:1450): the reverse Hölder inequality defining `RH_s`: `reverse_holder_triadic`, `reverse_holder_of_sobolev`, `rhGood`, `rhCube_of_scales` (unit); `RHCubeLam`, `rhGoodLam`, `reverse_holder_env`, `reverse_holder_env_triadic`, `rhCubeLam_of_scales` (conductances).
+- Lemma 3.6 (AD18.tex:1456-1468): `reverse_holder_triadic`, `reverse_holder_of_sobolev`, `rhCube_of_scales`, `rhFailureBound_holds`, `rhFailureBound_holds_with_exponent` (unit); `reverse_holder_env`, `reverse_holder_env_triadic`, `rhCubeLam_of_scales`, `rhFailureBoundEnv_holds`, `rhFailureBoundEnv_holds_with_exponent` (conductances). `reverse_holder_partition_cube`, `reverse_holder_partition`, `reverse_holder_env_partition`, `rhFailureBoundEnv_environmentLaw` exist but are not consumed (superseded by the triadic and moment forms): the deterministic statement of Lemma 3.6 on a partition cube is not needed in this form.
+- Definition 3.7 (AD18.tex:1518-1524): `rhPartition_holds` (unit, every `d ≥ 2`); `RHPartitionLam`, `rhPartitionLam_holds` (conductances).
+- (3.15) (AD18.tex:1521): `rhPartition_holds` (unit); `rhPartitionLam_holds` (conductances); cited in the proof of Proposition 3.8.
+- Proposition 3.8 (AD18.tex:1581-1593): `meyers_rh_uniform`, `meyers_triadic_uniform`, `meyers_triadic_fixed_cell_moment`, `meyers_on_cube` (unit); `meyers_rh_uniform_env`, `meyers_on_cube_env`, `meyers_rh_fixed_cell_moment_env` (conductances). `meyers_cluster`, `meyers_cluster_env`, `partition_meyers_env`, `meyers_cluster_env_uniform`, `partition_meyers_env_uniform` and the planar `planar_meyers_rh_uniform` are not consumed (the chains apply the triadic forms above): not needed in those forms.
+- (3.16) (AD18.tex:1585): `meyers_rh_uniform`, `meyers_triadic_uniform` (unit); `meyers_rh_uniform_env` (conductances); cited in Section 7 (AD18.tex:5151).
+- Definition 3.9 (AD18.tex:1672-1681): `GeneralDim.meyersGood`, `GeneralDim.meyersPartition_holds` (unit; the family `meyersGood` is consumed by `GeneralMeyersRefinement`, `CenteredMeyersBridge`, `DirichletMeyersBoxes`, the theorem `meyersPartition_holds` itself by no other declaration); conductances: not needed: no `meyersGood` in `Proofs/Conductance`, the Meyers estimate is applied above the partition `R` of Definition 3.7 (`meyers_rh_uniform_env`, `partition_meyers_env_uniform`, CORRESPONDENCE section on Definition 3.9).
+- (3.21) (AD18.tex:1677): `meyersPartition_holds` (unit, stretched exponential bound on `M_t(Q)`; cited at AD18.tex:2981 in Lemma 5.5); conductances: not needed, as Definition 3.9 (Lemma 5.5 is proved with `R`, `rhPartitionLam_holds`).
+- Not cited outside their own statement or proof, hence not listed: (3.9), (3.11)-(3.14), (3.17)-(3.20).
+
+### Section 4
+
+Reachability flags below come from a name-level dependency graph of the library (`theorem`/`def` bodies, from the six roots above); a "not consumed" statement means no declaration reached from the roots mentions the name.
+
+- (4.1) (AD18.tex:1727): `cubeHarmonic`, `exists_cubeMu_minimizer` (unit); `envCubeHarmonic`, `envHarmonic`, `exists_envCubeMu_minimizer` (conductances).
+- Definition 4.1 (AD18.tex:1733-1752): `cubeMu`, `cubeNu` (unit); `envMu`, `envNu`, `envCubeMu`, `envCubeNu` (conductances).
+- (4.2) (AD18.tex:1762): not needed as a statement: `μ` and `ν` are defined through energies and are insensitive to the additive constant; the mean-zero normalisation is imposed on the test function where Proposition 3.4 is applied (`exists_partition_sum_rpow_le_of_sum_eq_zero`). UNSURE for the conductance side (no declaration stating the normalisation).
+- Lemma 4.2 (AD18.tex:1786-1807): `exists_cubeMu_minimizer`, `exists_cubeNu_maximizer`, `cubeMu_mul_latticeVolume_add_cubeForm_sub`, `cubeFluxPairing_sub_add_cubeForm_sub` (unit); `exists_envCubeMu_minimizer`, `exists_envCubeNu_maximizer`, `envCubeMu_mul_latticeVolume_add_envForm_sub`, `envFlux_sub_add_envForm_sub` (conductances).
+- (4.3), (4.4), (4.5), (4.6) (AD18.tex:1790, 1794, 1798, 1803): first and second variations, as Lemma 4.2: `cubeMu_mul_latticeVolume_eq` / `cubeMu_mul_latticeVolume_add_cubeForm_sub` / `cubeNu_mul_latticeVolume_eq` / `cubeFluxPairing_sub_add_cubeForm_sub` (unit); `envCubeMu_mul_latticeVolume_eq` / `envCubeMu_mul_latticeVolume_add_envForm_sub` / `envCubeNu_mul_latticeVolume_eq` / `envFlux_sub_add_envForm_sub` (conductances).
+- (4.7), (4.8) (AD18.tex:1836, 1841): `cubeNu_mul_latticeVolume_eq`, `cubeNu_sub_cubeMu_eq` (unit); `envCubeNu_mul_latticeVolume_eq`, `envCubeNu_sub_envCubeMu_eq` (conductances).
+- Lemma 4.3 (AD18.tex:1851-1861): `exists_cubeNu_maximizer_affine`, `cubeNu_le_of_affine_boundary` (unit); `exists_envCubeNu_maximizer_affine`, `envCubeNu_le_of_affine_boundary` (conductances). The attainment `exists_cubeNu_eq_of_affine_boundary` / `exists_envCubeNu_eq_of_affine_boundary` (second half, the cell-problem formula with `inf`) is not consumed by either chain: not needed, only the upper bound `ν ≤ affine energy` and the affine boundary of the maximizer are used.
+- Lemma 4.4 (AD18.tex:1900-1912): `neg_cubeMu_le`, `cubeNu_le` (unit); `neg_envCubeMu_le`, `envCubeNu_le` (conductances).
+- (4.12), (4.13) (AD18.tex:1904, 1909): the same declarations (`neg_cubeMu_le`, `cubeNu_le`; `neg_envCubeMu_le`, `envCubeNu_le`); (4.13) is cited 9 times in Sections 4 to 6.
+- (4.14), (4.15) (AD18.tex:1926, 1945): used only to derive (4.20)-(4.23) in the next lines; the library bounds the coarse energies of the minimizers directly: `cubeCoarseEnergy`, `aemeasurable_cubeCoarseEnergy_cubeMuMinimizer` (unit), `aemeasurable_cubeCoarseEnergy_envCubeMuMinimizer` (conductances).
+- (4.16) (AD18.tex:1953): `neg_cubeMu_le`, `exists_lintegral_neg_cubeMu_le` (unit); `neg_envCubeMu_le`, `exists_lintegral_neg_envCubeMu_le`, `exists_lintegral_neg_envCubeMu_le_unif` (conductances).
+- (4.17) (AD18.tex:1958): `neg_cubeMu_le` with the minimal scale of Proposition 2.4 (unit); `neg_envCubeMu_le`, `envCubeMuBound_le_of_sizeLe` (conductances; the bound on the event of small partition cubes).
+- (4.18) (AD18.tex:1963): the `O` reformulation of the average of the partition size above the minimal scale: `exists_minimalScale_with_exponent` (unit); `envMinimalScalesUnif_holds` (conductances).
+- (4.20), (4.21) (AD18.tex:1984, 1993): bounds for the gradient energy of `u`, `v`: `neg_cubeMu_le` and `cubeNu_le` through `cubeMu_mul_latticeVolume_eq` (unit); `neg_envCubeMu_le`, `envCubeNu_le` through `envCubeMu_mul_latticeVolume_eq` (conductances).
+- (4.22) (AD18.tex:1999): `cubeCoarseEnergy`, `exists_lintegral_neg_cubeMu_le` (unit); `exists_lintegral_neg_envCubeMu_le` (conductances) (the `L^1` coarse gradient).
+- (4.24) (AD18.tex:2019): `cubeCoarseEnergy`, `aemeasurable_cubeCoarseEnergy_cubeMuMinimizer`, `aemeasurable_cubeCoarseEnergy_cubeNuSolution` (unit); the same with `env` (conductances), cited 8 times in Sections 4 to 6.
+- Lemma 4.5 (AD18.tex:2066-2073): `abs_cubeCoarsePairing_sub_le`, `cubeBoundaryError_le` (both settings, conductance-free).
+- (4.26) (AD18.tex:2070): `abs_cubeCoarsePairing_sub_le` (both settings); cited at AD18.tex:3514.
+- (4.28) (AD18.tex:2143): `cubeBoundaryError_le` (both settings); cited at AD18.tex:2291.
+- Corollary 4.6 (AD18.tex:2152-2163): `exists_abs_cubeNu_sub_cubeMu_sub_le`, `exists_cubeMu_le_cubeNu_sub`, `sum_mul_le_neg_cubeMu_add_cubeNu` (unit); `exists_abs_envCubeNu_sub_envCubeMu_sub_le`, `exists_envCubeMu_le_envCubeNu_sub` (conductances).
+- (4.29) (AD18.tex:2156): the same declarations (both lines of the corollary); cited 8 times in Sections 4 to 6.
+- Lemma 4.7 (AD18.tex:2172-2184): (4.31) `le_cubeNu_add_of_resolved`, `exists_le_integral_cubeNu` (unit); `le_envCubeNu_add_of_resolved`, `exists_le_integral_envCubeNu` (conductances). (4.30), the bound `μ ≤ -|q|^2/(3^d d) + errors`: `exists_cubeMu_le_neg_sum_sq` (unit) and `exists_envCubeMu_le_neg_sum_sq` (conductances) are not consumed by either chain; not needed: the lower bound of `-μ` that Section 5 uses comes from the duality inequality `sum_mul_le_neg_cubeMu_add_cubeNu_add_mul` (unit), `exists_sum_mul_le_envCubeMuMean_add_envCubeNuMean` (conductances), i.e. from Corollary 4.6 and (4.31).
+- (4.30) (AD18.tex:2176): not needed, as above (cited at AD18.tex:3183, where the duality form is used instead).
+- (4.31) (AD18.tex:2181): `le_cubeNu_add_of_resolved`, `exists_le_integral_cubeNu` (unit); `le_envCubeNu_add_of_resolved`, `exists_le_integral_envCubeNu`, `exists_le_integral_envCubeNu_unif` (conductances).
+- Lemma 4.8 (AD18.tex:2227-2239): `sum_cubeMu_subcubes_le`, `cubeNu_le_sum_subcubes`, `cubeNu_mul_latticeVolume_le_sum_add`, `sum_cubeMu_subcubes_sub_le`, `exists_lintegral_sum_cubeMu_subcubes_sub_le` (unit); `sum_envCubeMu_subcubes_le`, `envCubeNu_le_sum_subcubes`, `envCubeNu_mul_latticeVolume_le_sum_add`, `sum_envCubeMu_subcubes_sub_le`, `exists_lintegral_sum_envCubeMu_subcubes_sub_le_unif` (conductances).
+- (4.32) (AD18.tex:2231): `sum_cubeMu_subcubes_sub_le`, `exists_lintegral_sum_cubeMu_subcubes_sub_le` (unit); `sum_envCubeMu_subcubes_sub_le`, `exists_lintegral_sum_envCubeMu_subcubes_sub_le_unif` (conductances).
+- (4.33) (AD18.tex:2236): `cubeNu_le_sum_subcubes`, `cubeNu_mul_latticeVolume_le_sum_add` (unit); `envCubeNu_le_sum_subcubes`, `envCubeNu_mul_latticeVolume_le_sum_add` (conductances).
+- (4.35), (4.38) (AD18.tex:2249, 2311): the testing errors, inside `sum_cubeMu_subcubes_sub_le` and `cubeNu_mul_latticeVolume_le_sum_add` (unit) and their `env` versions (conductances).
+- Proposition 4.9 (AD18.tex:2338-2343): `exists_measure_cubeCappedDiscrepancy_le`, `exists_measure_ne_cappedCube_goodCubes_le` (unit; reached, used with `cubeMuStat`); the same unit declarations at `openEdges a` (conductances: the capped-partition comparison is conductance-free); `exists_measure_planarCappedDiscrepancy_le`: not needed: planar `d = 2` case, no consumer in either chain (recorded in CORRESPONDENCE as the planar variant).
+- Proposition 4.10 (AD18.tex:2453-2475): `cubeMuStat`, `exists_cubeMuStat_localization`, `lintegral_cubeMuStat_eq` (unit); `envCubeMuStat`, `exists_envCubeMuStat_localization`, `exists_envCubeMuStat_localization_unif`, `lintegral_envCubeMuStat_eq` (conductances). Not consumed by either chain, so not needed: `exists_cubeMuLoc_localization`, `exists_envCubeMuLoc_localization`, `exists_planarNuLoc_localization`, `exists_planarMuLoc_localization` (the library localizes through the stationary versions), and `exists_osBound_translatedCubeMuEnergyDiscrepancy` (the stochastic (4.44) on all translates, no consumer; no conductance version).
+- (4.39), (4.40) (AD18.tex:2405, 2414): `measurable_cubeMuLoc`, `lintegral_cubeMuStat_eq`, `indepFun_cubeSwitchLoc`, `indepFun_comp_cubeRhoStat_sum` (unit); `measurable_envCubeMu_indicator`, `lintegral_envCubeMuStat_eq`, `envCubeMu_envTranslation_of_partition`, `indepFun_envSwitchLoc`, `indepFun_comp_envCubeRhoStat_sum` (conductances). The independence statements `indepFun_cubeMuLoc`, `indepFun_envCubeMuLoc`, `indepFun_envCubeNu`, `indepFun_envCubeRhoLoc` are not consumed by name: not needed as stated.
+- (4.41), (4.42) (AD18.tex:2427, 2437): `cubeMuLoc_le` (unit); not needed for conductances: `envCubeMuLoc_le` is not consumed; the bounds on the local quantities are not used since `μ_loc` enters only through `envCubeMuStat_eq_of_good`.
+- (4.43) (AD18.tex:2459): `exists_cubeMuStat_localization` (unit); `exists_envCubeMuStat_localization_unif` (conductances).
+- (4.44) (AD18.tex:2469): not needed: the stochastic bound on translated cubes (`exists_osBound_translatedCubeMuEnergyDiscrepancy`) has no consumer; Lemma 4.11 and Lemma 5.7 are proved in expectation (CORRESPONDENCE, section on Lemmas 5.5 and 5.7, and "(5.33) in every dimension is proved here in expectation only").
+- (4.48) (AD18.tex:2597): `exists_lintegral_neg_cubeMu_le_of_scale_le` (unit); `exists_lintegral_neg_envCubeMu_le_of_scale_le`, `exists_lintegral_neg_envCubeMu_le_of_scale_le_unif` (conductances).
+- (4.49) (AD18.tex:2602): `exists_integral_cubeNu_le_of_scale_le` (unit); `exists_integral_envCubeNu_le_of_scale_le`, `exists_integral_envCubeNu_le_of_scale_le_unif` (conductances); rate `3^{-n/2}`.
+- Lemma 4.11 (AD18.tex:2606-2616) with (4.50) (AD18.tex:2611): not needed: `exists_osBound_translatedCubeMuGradientDiscrepancy` (unit) has no consumer in the chains and there is no conductance version; Lemma 5.7 is proved in expectation, with `exists_lintegral_cubeMuGradAvg_sub_le` (unit) and `exists_lintegral_envCubeMuGradAvg_sub_le_unif` (conductances).
+- Not cited outside their own statement or proof, hence not listed: (4.9)-(4.11), (4.19), (4.23), (4.25), (4.27), (4.34), (4.36), (4.37), (4.45)-(4.47), (4.51).
+
+### Section 5
+
+- Definition 5.1 (AD18.tex:2684-2689): `cubeAhom` (CubeNuLimit; the identification `cubeNuLimit_eq_cubeAhom`) (unit); `existsUnique_envAhom`, `envAhom`, `eq_envAhom_iff`, `tendsto_envNuMean` (conductances).
+- (5.1) (AD18.tex:2693, cited 564 and in the proof of Lemma 5.3): `exists_cubeAhom_lower_bound`, `cubeAhom_bounds` (unit); `exists_envCubeAhom_lower_bound`, `envCubeAhom_bounds`, `exists_envAhom_unif_bounds` (conductances).
+- Proposition 5.2 (AD18.tex:2702-2716), with (5.2), (5.3): `cubeMuLimit_eq`, `exists_cubeSubaddErr_isOsBond` (and `_of_decay`) (unit); `tendsto_envNegMuMean`, `envCubeMuLimit_eq_envAhom_of_decay`, `exists_envCubeSubaddGood_tail_of_decay_unif`, `exists_abs_envCubeMuMean_sub_le_of_decay_unif` (conductances; (5.2)-(5.3) enter as the event `envCubeSubaddGood` and the tail form, as in CORRESPONDENCE "Lemma 5.7 ... Proposition 5.2").
+- Lemma 5.3 (AD18.tex:2740-2748), with (5.6): `cube_minimalset` (unit); `env_cube_minimalset` (conductances).
+- Lemma 5.4 (AD18.tex:2879-2888), with (5.10): `exists_lintegral_cubeMuDefect_le_tau`, `exists_lintegral_cubeNuDefect_le_tau` (unit); `exists_lintegral_envCubeMuDefect_le_tau(_unif)`, `exists_lintegral_envCubeNuDefect_le_tau(_unif)` (conductances).
+- (5.10) (AD18.tex:2883, cited in the proofs of Lemmas 5.5 and 5.9): the same declarations as Lemma 5.4, both settings (`exists_lintegral_cubeMuDefect_le`, `exists_lintegral_envCubeMuDefect_le`).
+- Lemma 5.5 (AD18.tex:2936-2964), with (5.12): `exists_lintegral_cubeMuRestrictError_le`, `exists_lintegral_cubeNuRestrictError_le` (unit); `exists_lintegral_envCubeMuRestrictError_le(_unif)`, `exists_lintegral_envCubeNuRestrictError_le(_unif)`, `exists_lintegral_envCubeMuRestrictFieldError_le` (conductances).
+- (5.12) (AD18.tex:2940, cited in the proofs of Lemmas 5.7 and 5.8): the same declarations as Lemma 5.5, both settings.
+- Definition 5.6 (AD18.tex:3174-3181), with (5.21): `cubeAhomInvFinite`, `half_sum_mul_cubeAhomInvFinite_eq` (unit); `envCubeAhomInvFinite`, `half_sum_mul_envCubeAhomInvFinite_eq` (conductances).
+- (5.22) (AD18.tex:3185, cited in the proofs of Lemmas 5.7, 5.8, 5.10): `exists_cubeAhomInvFinite_bounds` (unit); `exists_envCubeAhomInvFinite_bounds`, `exists_envCubeAhomInvFinite_bounds_unif` (conductances).
+- (5.23) (AD18.tex:3194, cited in the proof of Lemma 5.7): `cubeCoarsePairing_cubeMuMinimizer_div` (unit); `integral_cubeCoarsePairing_envCubeMuMinimizer`, `integral_envCubeMuGradAvg_origin` (conductances).
+- (5.24) (AD18.tex:3203, cited in the proofs of Lemmas 5.8, 5.10): `exists_abs_cubeAhomInvFinite_sub_le` (unit); `exists_abs_envCubeAhomInvFinite_sub_le(_unif)` (conductances).
+- Lemma 5.7 (AD18.tex:3221-3229), with (5.25): `exists_lintegral_cubeMuGradAvg_sub_le` (unit); `exists_lintegral_envCubeMuGradAvg_sub_le(_unif)` (conductances).
+- (5.25) (AD18.tex:3225, cited in the proof of Lemma 5.8): the same declarations as Lemma 5.7, both settings.
+- Lemma 5.8 (AD18.tex:3402-3418), with (5.32), (5.33): `exists_lintegral_cubeMuFlatness_le`, `exists_lintegral_cubeNuFlatness_le` (unit); `exists_lintegral_envCubeMuFlatness_le(_unif)`, `exists_lintegral_envCubeNuFlatness_le(_unif)` (conductances).
+- Lemma 5.9 (AD18.tex:3523-3531), with (5.37): `exists_cubeOmegaD_le_decay` (unit); `exists_envCubeOmegaD_le_decay(_unif)`, `exists_envH59(_unif)` (conductances).
+- (5.37) (AD18.tex:3527, cited in the proof of Lemma 5.10): the same declarations as Lemma 5.9, both settings.
+- Lemma 5.10 (AD18.tex:3649-3656), with (5.42): `exists_le_mul_pow_of_omega_iteration`, `exists_cubeOmegaD_le_pow`, `exists_abs_cubeAhomInvLimit_sub_le_pow`, `cubeAhomInvLimit_eq` (unit); `exists_le_mul_pow_of_omega_iteration_unif`, `exists_envCubeOmegaD_le_pow_unif`, `exists_abs_envCubeAhomInvLimit_sub_le_of_decay_unif`, `envCubeAhomInvLimit_eq_of_decay` (conductances).
+- (5.42) (AD18.tex:3653, cited in the proof of Lemma 5.11): `exists_cubeRho_majorant_of_decay` (unit); `exists_envCubeRho_majorant_of_decay(_unif)` (conductances).
+- Lemma 5.11 (AD18.tex:3819-3825): `exists_cubeOmega_isOsBond`, `exists_cubeRho_tail` (unit); `exists_envCubeRho_tail_of_decay(_unif)`, `exists_sum_integral_envCubeOmega_single_le_of_decay_unif` (conductances).
+- Definition 5.12 (AD18.tex:3983-3990) and Proposition 5.13 (AD18.tex:3992-3999): `exists_cubeBoundN` (unit; the scale is constructed, not identified with the displayed supremum); `exists_envCubeBoundN_general_of_decay_unif`, `EnvBoundNUnif`, `envBoundNUnif_of_h59` (conductances).
+
+### Section 6
+
+- Proposition 6.1 (AD18.tex:4096-4101): `cube_sum_sq_sub_uhom_le`, `sum_sq_sub_le_of_inner_energy_chain`, assembled in `cubeHomogenizationError_holds`, `cubeContinuumHomogenizationError_holds` (unit; the discrete homogenized solution replaces the continuum one in the proof, the continuum comparison is `exists_sum_sq_discrete_sub_continuum_rate_le`); `envCube_sum_sq_sub_uhom_le_of_poincare`, `envCube_error_chain`, `envCubeHomogenizationError_holds`, `envCubeContinuumHomogenizationError_holds` (conductances).
+- Lemma 6.2 (AD18.tex:4111-4116), with (6.1): `cube_lemmaSixTwo`, `innerEdgeEnergy_dirichletSolution_div_le_of_coarse` (unit; energy of the lattice Dirichlet solution for `ā`, not the continuum energy); `envCube_lemmaSixTwo`, `exists_envCube_mu_test` (conductances).
+- Lemma 6.3 (AD18.tex:4118-4134): `cube_lemmaSixThree`, `innerEdgeEnergy_patch_div_le_of_coarse`, `exists_sum_sq_patch_sub_div_le_of_coarse` (unit); `envCube_lemmaSixThree`, `envCube_sum_tileError_le` (conductances).
+- (6.4) (AD18.tex:4190, cited in the proofs of Lemmas 6.2 and 6.3), and (6.5) (AD18.tex:4194, uncited outside the same text, covered by this line): `cubeMesoscopicConvergence_holds` (unit); `EnvMesoscopicConvergence`, `envMesoscopicConvergence_of_unif` (conductances).
+- (6.6) (AD18.tex:4221, the cutoff η, cited in the proof of Lemma 6.3): `cubeCutoff` (Dirichlet/CubeCutoff, the discrete cutoff; its docstring cites it as "(6.12)", a numbering slip in the library) (unit); the same `cubeCutoff`, used in `ErrorChainEnv`, `TileSumsEnv` (conductances, both settings).
+- Lemma 6.4 (AD18.tex:4226-4254): (iii) lattice form `cube_sum_abs_grad_boundaryInterpolation_rpow_div_le`, `sum_abs_grad_boundaryInterpolation_rpow_div_le` (unit); the same declarations at `openEdges a` (conductances, both settings). (i), (ii), (iv) for the continuum chain: `mollifiedCubeDatum_pointwise_le`, `exists_normalized_gradient_mollifiedCubeDatum_le_of_partitionMoment`, `exists_mollifiedBoundaryGradient_scale`, `exists_normalized_mollifiedBoundaryDatum_le_of_partitionMoment`, `exists_mollifiedBoundaryDatum_scale` (unit and conductances, both settings, conductance-free; consumed by `ContinuumTheoremOneEnv`). In the discrete chain (i), (ii), (iv) are not needed: the homogenized solution is the lattice Dirichlet solution, recorded in CORRESPONDENCE "The Dirichlet problem and the excess-decay iteration", Departures.
+- (6.14) (AD18.tex:4436, cited only in the proof of Proposition A.2 at 5722): not needed in this form: the boundary-sum comparison of Step 2 of Lemma 6.2 is the lattice Stokes form `sq_avg_grad_sub_avg_inner_le` (Dirichlet/CubeStokes, used in `Dirichlet/MuTest` and `CoarseGradientDefect`, which the conductance `MuTestEnv` reuses), and Proposition A.2 is proved by a different route (below). [unsure: the unit/conductance identification of (6.14) itself]
+- Proposition 6.5 (AD18.tex:4639-4658; Meyers and H² estimates): `cubeAhom_dirichlet_regularity_of_two_le` (unit, with the corrected strength recorded in CORRESPONDENCE "Proposition 6.5, corrected strength"); the same declaration for conductances through the bridge `isEnvHomogenizedHarmonic_iff` (`ā = σ I`; `ContinuumTheoremOneEnv`), both settings. Not needed in the discrete chain (replaced by interior second differences and the Hardy-weighted layer estimate).
+- (6.21), (6.22) (AD18.tex:4661, 4665; cited in the proof of Lemma 6.3): `exists_mollifiedHomogenized_averages_geometricMeyers_scale` (and the boundary-scale form), unit and conductances (both settings).
+
+### Section 7
+
+- Lemma 7.1 (AD18.tex:5131-5149), with (7.1), (7.2): `cubeHarmonicApproximation_holds`, `cubeHarmonicApproximation_of_cubeEstimates` (unit, lattice-ball form); `envCubeHarmonicApproximation_holds`, `envCubeHarmonicApproximation_of_cubeEstimates` (conductances).
+- (7.2) (AD18.tex:5140, cited in the text at 5129 and in the proofs of Lemmas 7.2 and 7.3): the predicate `CubeHarmonicApproximationAt` and `CubeHarmonicApproximationAtPower` (unit), `EnvCubeHarmonicApproximationAt`, `EnvCubeHarmonicApproximationAtPower` (conductances), supplied by Lemma 7.1.
+- (7.8) (AD18.tex:5250, cited in the proof of Lemma 7.3): `coarseComparison_on_cube`, `cubeCoarseComparisonAS_holds` (unit, in the L² form); `coarseComparison_on_cube_env`, `envCubeCoarseComparisonAS_holds` (conductances).
+- Lemma 7.2 (AD18.tex:5322-5340), with (7.9), (7.10): `armstrongDario_lemma_7_2`, `armstrongDario_lemma_7_2_latticeNewtonHarmonic` (unit); the same declarations (conductance-free, used at `openEdges a`; both settings).
+- (7.11) (AD18.tex:5348, in the proof of Lemma 7.2, cited in the proof of Lemma 7.3): `excessDecay_of_enlarged_scale`, `exists_clusterNewtonPolynomialComparison`, inside `exists_mesoscopicContinuumPolynomialDecay_of_power` (unit); `exists_envMesoscopicContinuumPolynomialDecay_of_power` (conductances; same comparison). [unsure: the L¹/L² triangle transfer is split between these two lemmas]
+- Lemma 7.3 (AD18.tex:5489-5504), with (7.18): `mesoscopicContinuumPolynomialDecay_holds`, `mesoscopicContinuumPolynomialDecay_unitBond_with_dimension_exponent` (unit); `envMesoscopicContinuumPolynomialDecay_holds`, `exists_envMesoscopicContinuumPolynomialDecay_of_power_inputs` (conductances).
+- (7.18) (AD18.tex:5497, cited at 5651 in its own proof only): covered by Lemma 7.3.
+
+### Appendix A
+
+- Proposition A.1 (AD18.tex:5694-5703, AKM1 Proposition 6.1): not needed by the three chains: Proposition A.2 is proved directly from the lattice inequality `LatticeHC.exists_sum_sq_sub_vertexMean_le_multiscale` (CORRESPONDENCE "Multiscale Poincaré inequality", Route); the continuum statement is supplied separately as `exists_appendixA_weak_multiscalePoincare` (unit, no conductances), not consumed by the chains.
+- Proposition A.2 (AD18.tex:5707-5716), with (A.4): `multiscalePoincare_holds`, `exists_multiscalePoincare_affine` (unit; consumed in `GeneralFlatnessBound` for Lemma 5.8); the same declarations for conductances (conductance-free lattice inequality, reached in the conductance chain through `exists_cubeFlatness_le_multiscale` in `FlatnessNuEnv`, both settings).
