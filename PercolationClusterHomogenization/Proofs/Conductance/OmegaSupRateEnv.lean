@@ -1,5 +1,7 @@
 import PercolationClusterHomogenization.Proofs.Conductance.RhoSubadditiveEnv
 import PercolationClusterHomogenization.Proofs.Conductance.ConvergenceRateEnv
+import PercolationClusterHomogenization.Proofs.Conductance.UniformBoundsEnv
+import PercolationClusterHomogenization.Proofs.Conductance.AhomInvUnifEnv
 import PercolationClusterHomogenization.Proofs.Conductance.OmegaRateLemmasEnv
 import PercolationClusterHomogenization.Proofs.Conductance.Integrability
 import PercolationClusterHomogenization.Proofs.Cluster.GeneralOmegaSupRate
@@ -193,29 +195,71 @@ theorem integral_envCubeOmega_le [NeZero d] (h : SourceAssumptions d lam P₀) (
       · exact envCubeNu_nonneg _ _ _
   linarith
 
-/-- **Display (5.4) for `ω`**: from the bound of Lemma 5.9,
-`∑ⱼ E[ω(□_n, eⱼ)] ≤ K lⁿ` for every `n`. -/
-theorem exists_sum_integral_envCubeOmega_single_le_of_decay [NeZero d]
-    (h : SourceAssumptions d lam P₀) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
-    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
-    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
-      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
-    ∃ K l : ℝ, 0 ≤ K ∧ 0 < l ∧ l < 1 ∧ ∀ n : ℕ,
-      ∑ j, ∫ a, envCubeOmega h a ⟨n, 0⟩ (Pi.single j 1) ∂(envP h) ≤ K * l ^ n := by
+/-- **A uniform bound on `∑ⱼ E[ω(□_m, eⱼ)]`**: by `integral_envCubeOmega_le`, `E[ν] ≤ d |ξ|₁²`,
+`E[-μ] ≤ C |q|₁²` (`exists_envCubeMuMean_le_unif`), `ā⁻¹ = t I` with `t ≤ s₀` and `q · ā⁻¹ q ≥ 0`. -/
+theorem exists_sum_integral_envCubeOmega_single_le_unif [NeZero d] (hd : 2 ≤ d)
+    {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ)) :
+    ∃ U : ℝ, ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → ∀ m : ℕ,
+      ∑ j, ∫ a, envCubeOmega h a ⟨m, 0⟩ (Pi.single j 1) ∂(envP h) ≤ U := by
+  obtain ⟨s₀, hs₀, hinvs⟩ := exists_envCubeAhom_inv_scalar_unif (lam := lam) hd hpc
+  obtain ⟨Cm, hCm, hmean⟩ := exists_envCubeMuMean_le_unif (lam := lam) hd hpc
+  refine ⟨d * (d * s₀ ^ 2 + Cm), fun P₀ h hp m => ?_⟩
+  obtain ⟨t, ht0, hts, htA⟩ := hinvs P₀ h hp
+  have hj : ∀ j : Fin d, ∫ a, envCubeOmega h a ⟨m, 0⟩ (Pi.single j 1) ∂(envP h) ≤
+      d * s₀ ^ 2 + Cm := fun j => by
+    have h1 := integral_envCubeOmega_le h m (Pi.single j 1)
+    have h2 := envCubeNuMean_le h m ((envCubeAhom h)⁻¹ *ᵥ Pi.single j 1)
+    have hsa : ∑ i, |((envCubeAhom h)⁻¹ *ᵥ (Pi.single j 1 : Fin d → ℝ)) i| = t := by
+      rw [htA, Matrix.smul_mulVec, Matrix.one_mulVec]
+      simp only [Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_pos ht0]
+      rw [← Finset.mul_sum, sum_abs_single_eq, mul_one]
+    rw [hsa] at h2
+    have h3 := (hmean P₀ h hp m (Pi.single j 1)).2
+    rw [sum_abs_single_eq, one_pow, mul_one] at h3
+    have h4 := sum_mul_inv_envCubeAhom_mulVec_nonneg h (Pi.single j 1)
+    have h5 : (d : ℝ) * t ^ 2 ≤ d * s₀ ^ 2 :=
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ht0.le hts 2) (Nat.cast_nonneg d)
+    linarith
+  calc ∑ j, ∫ a, envCubeOmega h a ⟨m, 0⟩ (Pi.single j 1) ∂(envP h)
+      ≤ ∑ _j : Fin d, (d * s₀ ^ 2 + Cm) := Finset.sum_le_sum fun j _ => hj j
+    _ = d * (d * s₀ ^ 2 + Cm) := by
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+
+/-- **Display (5.4) for `ω`, uniformly in the law**: from the bound of Lemma 5.9,
+`∑ⱼ E[ω(□_n, eⱼ)] ≤ K lⁿ` for every `n`, with `K`, `l` chosen before the law. -/
+theorem exists_sum_integral_envCubeOmega_single_le_of_decay_unif [NeZero d] (hd : 2 ≤ d)
+    {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ))
+    {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
+    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1) :
+    ∃ K l : ℝ, 0 ≤ K ∧ 0 < l ∧ l < 1 ∧
+      ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
+      openProbability P₀ = prob → (∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+        C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) →
+      ∀ n : ℕ, ∑ j, ∫ a, envCubeOmega h a ⟨n, 0⟩ (Pi.single j 1) ∂(envP h) ≤ K * l ^ n := by
   obtain ⟨Kμ, lμ, hKμ, hlμ0, hlμ1, Nμ, hμ⟩ :=
-    exists_abs_envCubeMuMean_sub_le_of_decay h hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
+    exists_abs_envCubeMuMean_sub_le_of_decay_unif hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
   obtain ⟨Kν, lν, hKν, hlν0, hlν1, Nν, hν⟩ :=
-    exists_abs_envCubeNuMean_sub_le_of_decay h hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 h59
+    exists_abs_envCubeNuMean_sub_le_of_decay_unif hd hpc hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  obtain ⟨s₀, hs₀, hinvs⟩ := exists_envCubeAhom_inv_scalar_unif (lam := lam) hd hpc
+  obtain ⟨U, hU⟩ := exists_sum_integral_envCubeOmega_single_le_unif (lam := lam) hd hpc
   set l := max lμ lν with hl
   have hl0 : 0 < l := lt_max_of_lt_left hlμ0
   have hl1 : l < 1 := max_lt hlμ1 hlν1
   set N := max Nμ Nν with hN
-  set W := ∑ j : Fin d, ∑ i, ((envCubeAhom h)⁻¹ *ᵥ Pi.single j 1) i ^ 2 with hW
-  have hW0 : 0 ≤ W := by positivity
-  set B₀ := ∑ m ∈ Finset.range N,
-    |∑ j, ∫ a, envCubeOmega h a ⟨m, 0⟩ (Pi.single j 1) ∂(envP h)| with hB₀
-  have hB₀0 : 0 ≤ B₀ := Finset.sum_nonneg fun _ _ => abs_nonneg _
-  refine ⟨d * Kμ + Kν * W + B₀ / l ^ N, l, by positivity, hl0, hl1, fun n => ?_⟩
+  obtain ⟨W, hW⟩ : ∃ W : ℝ, W = (d : ℝ) * s₀ ^ 2 := ⟨_, rfl⟩
+  have hW0 : 0 ≤ W := by rw [hW]; positivity
+  obtain ⟨B₀, hB₀⟩ : ∃ B₀ : ℝ, B₀ = ∑ m ∈ Finset.range N, max U 0 := ⟨_, rfl⟩
+  have hB₀0 : 0 ≤ B₀ := by
+    rw [hB₀]
+    exact Finset.sum_nonneg fun _ _ => le_max_right _ _
+  refine ⟨d * Kμ + Kν * W + B₀ / l ^ N, l, by positivity, hl0, hl1,
+    fun P₀ h hp h59 n => ?_⟩
+  obtain ⟨t, ht0, hts, htA⟩ := hinvs P₀ h hp
+  set Wh := ∑ j : Fin d, ∑ i, ((envCubeAhom h)⁻¹ *ᵥ Pi.single j 1) i ^ 2 with hWh
+  have hWhW : Wh ≤ W := by
+    rw [hWh, htA, sum_sum_sq_mulVec_single_smul_one, hW]
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ ht0.le hts 2) (Nat.cast_nonneg d)
   have hlN : 0 < l ^ N := pow_pos hl0 N
   have hA0 : 0 ≤ (d * Kμ + Kν * W) * l ^ n := by positivity
   have hB1 : 0 ≤ B₀ / l ^ N * l ^ n := by positivity
@@ -225,8 +269,8 @@ theorem exists_sum_integral_envCubeOmega_single_le_of_decay [NeZero d]
           Kν * (∑ i, ((envCubeAhom h)⁻¹ *ᵥ Pi.single j 1) i ^ 2) * l ^ n := by
       intro j
       have h1 := integral_envCubeOmega_le h n (Pi.single j 1)
-      have h2 := hμ n (le_of_max_le_left hn) (Pi.single j 1)
-      have h3 := hν n (le_of_max_le_right hn) ((envCubeAhom h)⁻¹ *ᵥ Pi.single j 1)
+      have h2 := hμ P₀ h hp h59 n (le_of_max_le_left hn) (Pi.single j 1)
+      have h3 := hν P₀ h hp h59 n (le_of_max_le_right hn) ((envCubeAhom h)⁻¹ *ᵥ Pi.single j 1)
       rw [envCubeAhom_mulVec_inv_mulVec h] at h3
       rw [sum_sq_single_one, mul_one] at h2
       have hcomm : ∑ i, ((envCubeAhom h)⁻¹ *ᵥ Pi.single j 1) i *
@@ -248,20 +292,36 @@ theorem exists_sum_integral_envCubeOmega_single_le_of_decay [NeZero d]
     have hsum := Finset.sum_le_sum fun j (_ : j ∈ Finset.univ) => hj j
     have e : ∑ j : Fin d, (Kμ * l ^ n +
         Kν * (∑ i, ((envCubeAhom h)⁻¹ *ᵥ Pi.single j 1) i ^ 2) * l ^ n) =
-        (d * Kμ + Kν * W) * l ^ n := by
+        (d * Kμ + Kν * Wh) * l ^ n := by
       rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-        nsmul_eq_mul, ← Finset.sum_mul, ← Finset.mul_sum, hW]
+        nsmul_eq_mul, ← Finset.sum_mul, ← Finset.mul_sum, hWh]
       ring
     rw [e] at hsum
+    have hW1 : (d * Kμ + Kν * Wh) * l ^ n ≤ (d * Kμ + Kν * W) * l ^ n :=
+      mul_le_mul_of_nonneg_right (by gcongr) (pow_nonneg hl0.le n)
     nlinarith
   · have hn' : n < N := not_le.1 hn
     have h1 : ∑ j, ∫ a, envCubeOmega h a ⟨n, 0⟩ (Pi.single j 1) ∂(envP h) ≤ B₀ :=
-      (le_abs_self _).trans (Finset.single_le_sum (f := fun m =>
-        |∑ j, ∫ a, envCubeOmega h a ⟨m, 0⟩ (Pi.single j 1) ∂(envP h)|)
-        (fun _ _ => abs_nonneg _) (Finset.mem_range.2 hn'))
+      (hU P₀ h hp n).trans ((le_max_left U 0).trans (hB₀ ▸ Finset.single_le_sum
+        (f := fun _ : ℕ => max U 0) (fun _ _ => le_max_right _ _) (Finset.mem_range.2 hn')))
     have h2 : B₀ ≤ B₀ / l ^ N * l ^ n := by
       rw [div_mul_eq_mul_div, le_div_iff₀ hlN]
       exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hl0.le hl1.le hn'.le) hB₀0
     nlinarith
+
+
+/-- **Display (5.4) for `ω`**: from the bound of Lemma 5.9,
+`∑ⱼ E[ω(□_n, eⱼ)] ≤ K lⁿ` for every `n`. -/
+theorem exists_sum_integral_envCubeOmega_single_le_of_decay [NeZero d]
+    (h : SourceAssumptions d lam P₀) {C₉ σ₉ ρ₉ : ℝ} {N₉ : ℕ}
+    (hC₉ : 0 ≤ C₉) (hσ₉ : 0 ≤ σ₉) (hσ₉1 : σ₉ < 1) (hρ₉ : 0 ≤ ρ₉) (hρ₉1 : ρ₉ < 1)
+    (h59 : ∀ n, N₉ ≤ n → envCubeOmegaD h n ≤
+      C₉ * σ₉ ^ n + C₉ * ∑ l ∈ Finset.range (n + 1), ρ₉ ^ (n - l) * envCubeTau h l) :
+    ∃ K l : ℝ, 0 ≤ K ∧ 0 < l ∧ l < 1 ∧ ∀ n : ℕ,
+      ∑ j, ∫ a, envCubeOmega h a ⟨n, 0⟩ (Pi.single j 1) ∂(envP h) ≤ K * l ^ n := by
+  obtain ⟨K, l, hK, hl0, hl1, hN⟩ :=
+    exists_sum_integral_envCubeOmega_single_le_of_decay_unif (lam := lam) h.two_le
+      h.supercritical hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
+  exact ⟨K, l, hK, hl0, hl1, fun n => hN P₀ h rfl h59 n⟩
 
 end Rigidity.Conductance
