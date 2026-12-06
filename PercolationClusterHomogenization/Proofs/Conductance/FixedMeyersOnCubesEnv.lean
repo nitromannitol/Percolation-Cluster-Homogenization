@@ -1,5 +1,6 @@
 import PercolationClusterHomogenization.Proofs.Conductance.CoarseComparisonASEnv
 import PercolationClusterHomogenization.Proofs.Conductance.RHMeyersEnv
+import PercolationClusterHomogenization.Proofs.Conductance.MeyersFixedCellMomentEnv
 import PercolationClusterHomogenization.Proofs.Conductance.RegularityScalesLamEnv
 import PercolationClusterHomogenization.Proofs.Cluster.MeyersFixedCellMoment
 import PercolationClusterHomogenization.Proofs.Regularity.FixedMeyersOnCubes
@@ -25,35 +26,6 @@ open Rigidity.Proofs.Cluster.GeneralDim Rigidity.Proofs.Regularity
 open scoped Classical ENNReal
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
-
-/-- The Meyers estimate with a cell moment of order `2d`, with conductances (the weighted version
-of `meyers_rh_fixed_cell_moment`): the reverse Hölder partition into cells with predecessors in
-`rhGoodLam lam A₀` gives the cluster Meyers estimate for `envLaplacian a`. -/
-theorem meyers_rh_fixed_cell_moment_env (hd : 1 ≤ d) (lam : Set.Ioc (0 : ℝ) 1) (A₀ : ℝ) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ K : ℝ, 0 ≤ K → ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (a : Environment d lam) (U₀ : Finset (Vertex d)) (u : Vertex d → ℝ) (n : ℕ)
-        (x₀ : Vertex d) (s : Vertex d → ℕ),
-        (∀ p ∈ U₀, ∀ b, (openGraph (openEdges a)).Adj p b → b ∈ enl 1 n x₀ → b ∈ U₀) →
-        (∀ p ∈ U₀, p ∈ enl 1 n x₀ → (∀ b, (openGraph (openEdges a)).Adj p b → b ∈ U₀) →
-          envLaplacian a u p = 0) →
-        (∀ x, ∀ z ∈ cube (s x) x, s z = s x) →
-        (∀ x y, Rigidity.Proofs.Cluster.supDist x y ≤ 1 → s y ≤ s x + 1) →
-        (∀ z ∈ enl 1 n x₀, cube (s z) z ⊆ enl 1 n x₀) →
-        (∀ z ∈ cube n x₀, cube (s z) z ⊆ cube n x₀) →
-        (∀ k y, s y ≤ k → enl 1 k y ⊆ enl 1 n x₀ →
-          (⟨k, idx k y⟩ : TriadicCube d) ∈ rhGoodLam lam A₀ (openEdges a)) →
-        ∑ x ∈ cube n x₀, ((3 : ℝ) ^ s x) ^ (2 * d : ℕ) ≤ K * (cube n x₀).card →
-        avg (cube n x₀) (fun x => clusterEnergy (openEdges a) U₀ u x ^ (1 + ε / 2)) ≤
-          C * avg (enl 1 n x₀) (clusterEnergy (openEdges a) U₀ u) ^ (1 + ε / 2) := by
-  have hA : (1 : ℝ) ≤ 3 ^ (d + 1) * max 1 A₀ :=
-    one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by norm_num)) (le_max_left _ _)
-  obtain ⟨ε, hε, η, _, C, hC, hM⟩ := meyers_triadic_fixed_cell_moment hd hA
-  refine ⟨ε, hε, fun K hK => ⟨C * K ^ η, mul_nonneg hC (Real.rpow_nonneg hK _), ?_⟩⟩
-  intro a U₀ u n x₀ s hcl hu hcell hnb hΩ hinner hcubes hmom
-  refine hM K hK n x₀ _ s (fun x => clusterEnergy_nonneg _ _ _ x) hcell hnb hΩ hinner ?_ hmom
-  intro k y hk hsub
-  exact avg_clusterEnergy_le_of_rhGoodLam hd (fun p ha b hadj hb => hcl p ha b hadj (hsub hb))
-    (fun p ha haE hall => hu p ha (hsub haE) hall) (hcubes k y hk hsub)
 
 /-- The fixed-moment Meyers estimate on a cube for a function `a`-harmonic on an open component
 (the weighted version of `meyers_on_cube_fixed_cell_moment`, with the harmonicity in the form
