@@ -98,12 +98,12 @@ cluster for every well-connected cube of size at least `9`, with the three-quart
 component, it is the paper's cluster of AD18.tex:1140.
 
 (c) Every statement of the paper that uses `𝒞_*(□)` or `𝒞_*(U)` as one cluster is claimed only where that set is one
-component: Lemma 2.8 (AD18.tex:1058–1060), where `𝒞_*(□)` and `𝒞_*(□')` lie in one component of `□ ∪ □'`; the
-inclusion (2.18) (AD18.tex:1094–1100), for `n ≥ 1`, and the central-child anchor (AD18.tex:1101), which for a cell of
-size `3` is replaced by the anchor of AD18.tex:1147; the uniqueness of the optimizers up to an additive constant
-(AD18.tex:1753–1765); and the affine boundary values of the maximizer in Lemma 4.3 (AD18.tex:1853–1856). This holds on
-every cube at which the library's exports are compared with the paper, the cubes `□_m` above the random scale of
-`exists_sourcePartition_bridge`: there `𝒞_*(□_m)` is one component (see below). Two examples:
+component: Lemma 2.8 (AD18.tex:1058–1060), where `𝒞_*(□)` and `𝒞_*(□')` lie in one component of `□ ∪ □'`; the inclusion
+(2.18) (AD18.tex:1094–1100), for `n ≥ 1`, and the central-child anchor (AD18.tex:1101), which for a cell of size `3` is
+replaced by the anchor of AD18.tex:1147; the uniqueness of the optimizers up to an additive constant
+(AD18.tex:1753–1765); and the affine boundary values of the maximizer in Lemma 4.3 (AD18.tex:1853–1856). This holds,
+almost surely, on every cube at which the library's exports are compared with the paper, the cubes `□_m` above the
+random scale of `exists_sourcePartition_bridge`: there `𝒞_*(□_m)` is one component (see below). Two examples:
 - On `U = C ∪ C'` of the example above, `𝒞_*(U) = C ∪ C'` by (b). At `p = 0`, both `0` and the indicator `1_A` are in
   `A_*(U)` with energy zero, since every edge between `A` and the rest of `C ∪ C'` is closed, so both are maximizers
   for `ν(U, 0) = 0`. Both satisfy the normalization (AD18.tex:1761–1765), since the anchors of `C` and `C'`, their
@@ -161,11 +161,11 @@ the paper's `TriadicCube.sourceGoodCubes` use it.
 `𝒞_0(U)` denotes the set of functions `w : 𝒞_*(U) → ℝ` equal to `0` on `𝒞_*(U) ∩ cl_𝒫(U)`" (line 1732).
 
 **Problem.** Since `𝒞_*(U) ⊆ cl_𝒫(U)`, a function of `𝒞_0(U)` vanishes on all of `𝒞_*(U)`, so `𝒞_0(U) = {0}` and the
-displayed characterization holds for every function `u : 𝒞_*(U) → ℝ`. Moreover, the pairing `⟨·, ·⟩_U` at line 1730
-sums over the edges with both endpoints in `U` (AD18.tex:287–320), while `w` and `u` are functions on `𝒞_*(U)`. For the
-fully open lattice and `U = {0}`, the cell of `0` has size `3`, so `cl_𝒫(U) = 𝒞_*(U) = [−1, 1]ᵈ ∩ ℤᵈ`, whose only
-vertex off `∂cl_𝒫(U)` is `0`. Since `U` has no edge, the pairing is `0` for every `w`, while the indicator `u` of `{0}`
-has `−∇·a∇u(0) = 2d`, so `u ∉ A_*(U)`.
+displayed characterization holds for every function `u : 𝒞_*(U) → ℝ`. Moreover, the pairing `⟨·, ·⟩_U` at line 1730 sums
+over the edges with both endpoints in `U` (AD18.tex:287–320), while `w` and `u` are functions on `𝒞_*(U)`. For the fully
+open unit-conductance lattice and `U = {0}`, the cell of `0` has size `3`, so `cl_𝒫(U) = 𝒞_*(U) = [−1, 1]ᵈ ∩ ℤᵈ`, whose
+only vertex off `∂cl_𝒫(U)` is `0`. Since `U` has no edge, the pairing is `0` for every `w`, while the indicator `u` of
+`{0}` has `−∇·a∇u(0) = 2d`, so `u ∉ A_*(U)`.
 
 **Correction.** The boundary symbol is missing before `cl_𝒫(U)`: line 1732 reads "where `𝒞_0(U)` denotes the set of
 functions `w : 𝒞_*(U) → ℝ` equal to `0` on `𝒞_*(U) ∩ ∂cl_𝒫(U)`", with the lattice boundary `∂` of AD18.tex:273. These
