@@ -188,13 +188,15 @@ The Lean statements follow arXiv v2 of the paper. [`ERRATA.md`](ERRATA.md) recor
 the printed text cannot be formalized as printed and the corrected reading that is proved: the energy
 bound (1.14) of Theorem 1, whose right side is `C M²`; the inner product of vector fields, which
 carries the factor `1/2`; the crossing cluster of a good cube, which need not be unique for the
-smallest cubes, and the cluster `C_*(U)` of a closure, which need not be one cluster; the rounding of
-the three-quarter cube; and a missing boundary symbol in the test functions of `A_*(U)`. The paper's
-partition, with good cubes from side 3, is defined as printed with the readings of the crossing
-cluster and the three-quarter cube. Its cells refine those of the partition used in the proofs; the
-library proves that on the cubes `□_m` above a random scale the two partitions give the same
-closure, crossing cluster and `ν`, and that they give the same limits of the means of `ν` and the
-same homogenized matrix.
+smallest cubes, and the cluster `C_*(U)` of a closure, which need not be one cluster, so that the
+statements using them as one cluster are claimed only where they are one component; the rounding of
+the three-quarter cube; and, in the characterization of `A_*(U)`, a missing boundary symbol in the
+test functions and the index of the pairing, which is `C_*(U)` and not `U`. The paper's partition,
+with good cubes from side 3, is defined as printed with the readings of the crossing cluster and the
+three-quarter cube. On the partition event of the partition used in the proofs, the paper's cells
+refine its cells; the library proves that almost surely, on every cube `□_m` above a random scale,
+the two partitions give the same closure, crossing cluster and `ν`, and that they give the same
+limits of the means of `ν` and the same homogenized matrix.
 [`CORRESPONDENCE.md`](CORRESPONDENCE.md) records every place where the Lean
 proofs depart from the paper. Among these are a few misprints whose meaning is clear, and one
 inequality in Step 3 of the proof of Lemma 5.5 that is false as written; the Lean proof repairs that

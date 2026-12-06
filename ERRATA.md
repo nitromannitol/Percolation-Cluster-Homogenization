@@ -95,14 +95,36 @@ cluster for every well-connected cube of size at least `9`, with the three-quart
 
 (b) At AD18.tex:1140, `𝒞_*(U)` is the union of the components of `cl_𝒫(U)` (the maximal clusters contained in
 `cl_𝒫(U)`) that meet the crossing clusters `𝒞_*(□_𝒫(z))`, `z ∈ U`, of the cells of `U`. Where this union is one
-component, it is the paper's cluster, and the single-cluster and uniqueness statements of AD18.tex:1058–1060 and 1140
-are claimed only there.
+component, it is the paper's cluster of AD18.tex:1140.
+
+(c) Every statement of the paper that uses `𝒞_*(□)` or `𝒞_*(U)` as one cluster is claimed only where that set is one
+component: Lemma 2.8 (AD18.tex:1058–1060), where `𝒞_*(□)` and `𝒞_*(□')` lie in one component of `□ ∪ □'`; the
+inclusion (2.18) (AD18.tex:1094–1100), for `n ≥ 1`, and the central-child anchor (AD18.tex:1101), which for a cell of
+size `3` is replaced by the anchor of AD18.tex:1147; the uniqueness of the optimizers up to an additive constant
+(AD18.tex:1753–1765); and the affine boundary values of the maximizer in Lemma 4.3 (AD18.tex:1853–1856). This holds on
+every cube at which the library's exports are compared with the paper, the cubes `□_m` above the random scale of
+`exists_sourcePartition_bridge`: there `𝒞_*(□_m)` is one component (see below). Two examples:
+- On `U = C ∪ C'` of the example above, `𝒞_*(U) = C ∪ C'` by (b). At `p = 0`, both `0` and the indicator `1_A` are in
+  `A_*(U)` with energy zero, since every edge between `A` and the rest of `C ∪ C'` is closed, so both are maximizers
+  for `ν(U, 0) = 0`. Both satisfy the normalization (AD18.tex:1761–1765), since the anchors of `C` and `C'`, their
+  centres `0` and `(3, 0, 0)`, are not in `A`. They do not differ by a constant, and `1_A` is not constant on
+  `𝒞_*(U) ∩ ∂cl_𝒫(U)`, which meets both `A` and its complement.
+- In `d = 3`, close only the six edges at the origin. Every triadic cube of size at least `3` is good: a cube of
+  size `3` has a crossing cluster, and a test cube of size at least `2` is crossed along the coordinate lines that
+  avoid the origin; without the origin it is connected by open edges and meets the crossing cluster `□ ∖ {0}` of the
+  tested cube `□`, so every open path in it, which avoids the origin, is joined inside it to that cluster.
+  Hence the cells of the paper's partition are the cubes of size `3`. For the cell `□_1 = [−1, 1]³ ∩ ℤ³`,
+  `𝒞_*(□_1) = □_1 ∖ {0}` and `𝒞_*(□_0) = {0}`, so (2.18) fails at `n = 0`, and `𝒞_*(□_1) ∩ □_0` is empty, so
+  AD18.tex:1101 gives no anchor for `□_1`.
 
 **In the library.** `TriadicCube.crossingCluster` is (a): the union of the open components in `□` that meet every face.
 On a well-connected cube of scale at least `2` (size at least `9`) it is the open component of the root
-(`TriadicCube.IsWellConnectedRoot.crossingCluster_eq`). `Rigidity.Percolation.sourceClusterVertices` is (b) for the
-paper's partition and a finite `U`: the points of `cl_𝒫(U)` joined inside `cl_𝒫(U)` by open edges to a point of the
-crossing cluster of `□_𝒫(z)` for some `z ∈ U` (`Proofs/Partition/SourcePartition.lean:72–82`).
+(`TriadicCube.IsWellConnectedRoot.crossingCluster_eq`). The inclusion `𝒞_*(□_n(z)) ⊆ 𝒞_*(□_{n+1}(z))` of (2.18) is
+`TriadicCube.IsWellConnectedRoot.crossingCluster_child_subset_crossingCluster`
+(`Proofs/Partition/CrossingCluster.lean:296–324`), with the hypothesis `(hs : 2 ≤ Q.scale)` on the parent `Q`, that is,
+for `n ≥ 1`. `Rigidity.Percolation.sourceClusterVertices` is (b) for the paper's partition and a finite `U`: the
+points of `cl_𝒫(U)` joined inside `cl_𝒫(U)` by open edges to a point of the crossing cluster of `□_𝒫(z)` for some
+`z ∈ U` (`Proofs/Partition/SourcePartition.lean:72–82`).
 `Rigidity.Percolation.sourcePartition_resolved` has the hypotheses `(hU : 2 ≤ U.scale)`,
 `(hcell : ∀ z ∈ U.vertices, IsSourceCellAt ω z (sourcePartitionCube ω z))` and
 `(hres : ∀ z ∈ U.vertices, (sourcePartitionCube ω z).scale ≤ U.scale)`: `U` is a triadic cube of size at least `9`
@@ -139,15 +161,23 @@ the paper's `TriadicCube.sourceGoodCubes` use it.
 `𝒞_0(U)` denotes the set of functions `w : 𝒞_*(U) → ℝ` equal to `0` on `𝒞_*(U) ∩ cl_𝒫(U)`" (line 1732).
 
 **Problem.** Since `𝒞_*(U) ⊆ cl_𝒫(U)`, a function of `𝒞_0(U)` vanishes on all of `𝒞_*(U)`, so `𝒞_0(U) = {0}` and the
-displayed characterization holds for every function `u : 𝒞_*(U) → ℝ`.
+displayed characterization holds for every function `u : 𝒞_*(U) → ℝ`. Moreover, the pairing `⟨·, ·⟩_U` at line 1730
+sums over the edges with both endpoints in `U` (AD18.tex:287–320), while `w` and `u` are functions on `𝒞_*(U)`. For the
+fully open lattice and `U = {0}`, the cell of `0` has size `3`, so `cl_𝒫(U) = 𝒞_*(U) = [−1, 1]ᵈ ∩ ℤᵈ`, whose only
+vertex off `∂cl_𝒫(U)` is `0`. Since `U` has no edge, the pairing is `0` for every `w`, while the indicator `u` of `{0}`
+has `−∇·a∇u(0) = 2d`, so `u ∉ A_*(U)`.
 
 **Correction.** The boundary symbol is missing before `cl_𝒫(U)`: line 1732 reads "where `𝒞_0(U)` denotes the set of
 functions `w : 𝒞_*(U) → ℝ` equal to `0` on `𝒞_*(U) ∩ ∂cl_𝒫(U)`", with the lattice boundary `∂` of AD18.tex:273. These
 are the test functions of the equation of line 1723, which is required off `∂cl_𝒫(U)`, and this is the space that
-Lemma 4.3 uses (AD18.tex:1853–1859): the maximizer of `ν(U, p)` is affine on `𝒞_*(U) ∩ ∂cl_𝒫(U)`, and `ν(U, p)` is
-the infimum over `w ∈ 𝒞_0(cl_𝒫(U))` of `(2|cl_𝒫(U)|)⁻¹ ⟨p + ∇w, a(p + ∇w)⟩_{𝒞_*(U)}`.
+Lemma 4.3 uses (AD18.tex:1853–1859): the maximizer of `ν(U, p)` is affine on `𝒞_*(U) ∩ ∂cl_𝒫(U)` (where `𝒞_*(U)` is
+one component, erratum E3 (c)), and `ν(U, p)` is the infimum over `w ∈ 𝒞_0(cl_𝒫(U))` of
+`(2|cl_𝒫(U)|)⁻¹ ⟨p + ∇w, a(p + ∇w)⟩_{𝒞_*(U)}`. The pairing at line 1730 is `⟨∇w, a∇u⟩_{𝒞_*(U)}`. With the factor `1/2`
+of erratum E2, summation by parts gives `⟨∇w, a∇u⟩_{𝒞_*(U)} = Σ_{x ∈ 𝒞_*(U)} w(x) (−∇·a∇u)(x)`, and the indicators of
+the points of `𝒞_*(U) ∖ ∂cl_𝒫(U)` as test functions give the equivalence (`e.Avarchar`).
 
 **In the library.** `Rigidity.Conductance.sourceHarmonic` follows the operator definition of line 1723: the functions
 on `sourceClusterVertices` at which the weighted operator `envOperatorAt` vanishes at every point outside
 `latticeBoundary (sourcePartitionClosure (openEdges a) U)` (`Proofs/Conductance/SourcePartitionNu.lean:27–31`), with
-`latticeBoundary` the boundary `∂` of AD18.tex:273. The test space of line 1732 does not enter its definition.
+`latticeBoundary` the boundary `∂` of AD18.tex:273. The test space of line 1732 and the pairing of line 1730 do not
+enter its definition.
