@@ -133,7 +133,7 @@ noncomputable def envCubeMuStat (V : TriadicCube d) (q : Fin d → ℝ) (a : Env
       PartitionResolved (openEdges (envTranslation (-V.center) a)) V.atOrigin then
     ENNReal.ofReal (-envCubeMu (envTranslation (-V.center) a) V.atOrigin q) else 0
 
-/-- The stationary version of `μ` is measurable. -/
+/-- The stationary version of `-μ` is measurable. -/
 theorem measurable_envCubeMuStat [NeZero d] (V : TriadicCube d) (q : Fin d → ℝ) :
     Measurable (envCubeMuStat (lam := lam) V q) :=
   (measurable_envCubeMu_indicator (lam := lam) V.atOrigin q).comp
