@@ -11,7 +11,8 @@ iteration, with the constants chosen from `d`, `λ`, a fixed `prob : unitInterva
 
 * `abs_envCubeOmegaD_le_unif`: `|D_n| ≤ M₀` for `n ≥ N`. If `y = ā_{□_n} eᵢ` then
   `ā_{□_n}⁻¹ y = eᵢ`, so the lower bound of (5.22) gives `c |y|² ≤ yᵢ / 2`, hence
-  `0 ≤ yᵢ ≤ 1 / (2 c)` and `|y|² ≤ 1 / (4 c²)`; with `0 ≤ E[ν(□_n, eᵢ)] ≤ d` and `0 ≤ E[-μ(□_n, y)] ≤ C |y|₁²` this bounds
+  `0 ≤ yᵢ ≤ 1 / (2 c)` and `|y|² ≤ 1 / (4 c²)`; with `0 ≤ E[ν(□_n, eᵢ)] ≤ d` and
+  `0 ≤ E[-μ(□_n, y)] ≤ C |y|₁²` this bounds
   every summand of `D_n`.
 * `sum_geom_envCubeTau_le_unif`: `∑_{l<N} ρ^{N-l} τ_l ≤ T₀` for `0 ≤ ρ ≤ 1`.
 -/

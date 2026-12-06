@@ -197,7 +197,8 @@ theorem integral_envCubeOmega_le [NeZero d] (h : SourceAssumptions d lam P₀) (
   linarith
 
 /-- **A uniform bound on `∑ⱼ E[ω(□_m, eⱼ)]`**: by `integral_envCubeOmega_le`, `E[ν] ≤ d |ξ|₁²`,
-`E[-μ] ≤ C |q|₁²` (`exists_envCubeMuMean_le_unif`), `ā⁻¹ = t I` with `t ≤ s₀` and `q · ā⁻¹ q ≥ 0`. -/
+`E[-μ] ≤ C |q|₁²` (`exists_envCubeMuMean_le_unif`), `ā⁻¹ = t I` with `t ≤ s₀` and
+`q · ā⁻¹ q ≥ 0`. -/
 theorem exists_sum_integral_envCubeOmega_single_le_unif [NeZero d] (hd : 2 ≤ d)
     {prob : unitInterval} (hpc : criticalProbability d < (prob : ℝ)) :
     ∃ U : ℝ, ∀ (P₀ : ProbabilityMeasure ℝ) (h : SourceAssumptions d lam P₀),
