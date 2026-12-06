@@ -143,7 +143,6 @@ theorem exists_envCubeSubaddGood_tail_cube_of_origin_tail_unif [NeZero d] (hd : 
     refine ENNReal.ofReal_le_ofReal ?_
     linarith
 
-
 /-- A prescribed origin-cube tail transfers to translated environments and all cubes, with the
 same exponent and the same subadditivity parameters, with conductances. -/
 theorem exists_envCubeSubaddGood_tail_cube_of_origin_tail [NeZero d]
@@ -184,7 +183,6 @@ theorem exists_envCubeSubaddGood_tail_cube_of_decay_unif [NeZero d] (hd : 2 ≤ 
       (κ := κ) hs0 hs1 hc hK'
   exact ⟨K, κ, s, c', K'', hK, hκ0, hκ1, hs0, hs1, hc', hK'', fun P₀ h hp h59 =>
     hcube P₀ h hp (htail P₀ h hp h59)⟩
-
 
 /-- **Proposition 5.2 with conductances and stretched-exponential tails on every triadic cube**
 (given the decay of Lemma 5.9). -/

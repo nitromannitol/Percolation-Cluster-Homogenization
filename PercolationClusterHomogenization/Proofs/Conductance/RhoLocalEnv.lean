@@ -66,6 +66,7 @@ theorem envCubeRhoLoc_eq_of_good [NeZero d] (h : SourceAssumptions d lam P₀) {
         envCubeMu_eq_of_bond_eq_of_anchor_eq (a := a) (a' := b) hin hanc q]
     · rw [if_neg fun h' => hrs (hres.2 h'.2), if_neg fun h' => hrs h'.2]
 
+/-- The local quantity `ρ` is nonnegative. -/
 theorem envCubeRhoLoc_nonneg [NeZero d] (h : SourceAssumptions d lam P₀) (V : TriadicCube d)
     (a : Environment d lam) : 0 ≤ envCubeRhoLoc h V a := by
   unfold envCubeRhoLoc envCubeRhoLocOf
@@ -73,6 +74,7 @@ theorem envCubeRhoLoc_nonneg [NeZero d] (h : SourceAssumptions d lam P₀) (V : 
   · exact envCubeRho_nonneg h _ _
   · exact le_rfl
 
+/-- The local quantity `ρ` is measurable. -/
 theorem measurable_envCubeRhoLoc [NeZero d] (h : SourceAssumptions d lam P₀) (V : TriadicCube d) :
     Measurable (envCubeRhoLoc h V) := by
   refine measurable_of_measurable_on_countable_fibres
@@ -209,10 +211,12 @@ theorem envCubeRhoStat_shift [NeZero d] (h : SourceAssumptions d lam P₀) {V : 
   rw [TriadicCube.atOrigin_shift, envTranslation_envTranslation,
     TriadicCube.center_shift_eq_add hz, show -(V.center + z) + z = -V.center by abel]
 
+/-- The stationary version of `ρ` is measurable. -/
 theorem measurable_envCubeRhoStat [NeZero d] (h : SourceAssumptions d lam P₀) (V : TriadicCube d) :
     Measurable (envCubeRhoStat h V) :=
   (measurable_envCubeRhoLoc h _).comp (envTranslationMeasurableEquiv (lam := lam) _).measurable
 
+/-- The stationary version of `ρ` is nonnegative. -/
 theorem envCubeRhoStat_nonneg [NeZero d] (h : SourceAssumptions d lam P₀) (V : TriadicCube d)
     (a : Environment d lam) : 0 ≤ envCubeRhoStat h V a :=
   envCubeRhoLoc_nonneg h _ _

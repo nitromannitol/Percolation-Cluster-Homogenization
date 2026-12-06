@@ -130,6 +130,7 @@ noncomputable def envRhoSubaddConst (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) (S : �
       (2 * d * Real.exp 1 * ((3 : ℝ) ^ (ℓ + 1) + 1))) / 2 +
     3 ^ d / 2 * S ^ 2 * (2 * d * Real.exp 1 * ((3 : ℝ) ^ (ℓ + 1) + 1) + 1))
 
+/-- The subadditivity constant for `ρ` is nonnegative. -/
 theorem envRhoSubaddConst_nonneg (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) {S : ℝ} (ℓ : ℕ) :
     0 ≤ envRhoSubaddConst d lam S ℓ := by
   have := envMuSubaddConst_nonneg d lam
@@ -137,8 +138,8 @@ theorem envRhoSubaddConst_nonneg (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) {S : ℝ}
   positivity
 
 /-- The sum of `ρ` over the vertices of `U`, each counted in its subcube of scale `n`. -/
-theorem sum_envCubeRho_triadicCubeAt_eq [NeZero d] (h : SourceAssumptions d lam P₀) {U : TriadicCube d}
-    {n : ℕ} (hn : n ≤ U.scale) :
+theorem sum_envCubeRho_triadicCubeAt_eq [NeZero d] (h : SourceAssumptions d lam P₀)
+    {U : TriadicCube d} {n : ℕ} (hn : n ≤ U.scale) :
     ∑ x ∈ U.toIntegerCube.vertices, envCubeRho h a (triadicCubeAt n x) =
       ((3 : ℝ) ^ n) ^ d * ∑ V ∈ U.subcubesAt n, envCubeRho h a V := by
   rw [sum_triadicCubeAt_eq hn (fun V _ => envCubeRho h a V), Finset.mul_sum]

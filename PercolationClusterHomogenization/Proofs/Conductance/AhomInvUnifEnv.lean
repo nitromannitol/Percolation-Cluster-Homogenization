@@ -6,10 +6,10 @@ import PercolationClusterHomogenization.Proofs.Cluster.GeneralConvergenceRate
 # The inverse of `ā` is a bounded multiple of the identity, uniformly in the law
 
 By `exists_envCubeAhom_eq_smul_one` and `envCubeAhom_bounds_unif`, for every law with occupation
-probability `prob` the matrix `ā` is `σ I` with `σ ≥ σ_lo`, so `ā⁻¹ = t I` with `0 < t ≤ s₀ = σ_lo⁻¹`
-(`exists_envCubeAhom_inv_scalar_unif`). The three sums of the entries of `t I` used by the tail
-files of Section 5 (`S = ∑ |ā⁻¹ ij|`, the sum of the squared columns and the trace) are `d t`,
-`d t²`, `d t`; they are bounded by `d s₀`, `d s₀²`, `d s₀` for all laws at once.
+probability `prob` the matrix `ā` is `σ I` with `σ ≥ σ_lo`, so `ā⁻¹ = t I` with
+`0 < t ≤ s₀ = σ_lo⁻¹` (`exists_envCubeAhom_inv_scalar_unif`). The three sums of the entries of
+`t I` used by the tail files of Section 5 (`S = ∑ |ā⁻¹ ij|`, the sum of the squared columns and the
+trace) are `d t`, `d t²`, `d t`; they are bounded by `d s₀`, `d s₀²`, `d s₀` for all laws at once.
 -/
 
 open MeasureTheory LatticeProb LatticeProb.Percolation Rigidity.Percolation Rigidity.External

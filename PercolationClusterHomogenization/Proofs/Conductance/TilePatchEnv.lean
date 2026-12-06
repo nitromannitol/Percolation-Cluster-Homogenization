@@ -31,6 +31,7 @@ namespace Rigidity.Conductance
 
 variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
+/-- The cube conductance is at most the edge conductance. -/
 theorem envCubeCond_le_edgeConductance (a : Environment d lam) (U : TriadicCube d) (x : Vertex d)
     (k : Fin d) : envCubeCond a U (x, k) ≤ edgeConductance a x (x + unit k) := by
   unfold envCubeCond
@@ -38,6 +39,7 @@ theorem envCubeCond_le_edgeConductance (a : Environment d lam) (U : TriadicCube 
   · exact le_rfl
   · exact (edgeConductance_mem_Icc a _ _).1
 
+/-- The cube conductance vanishes on an edge that is not open. -/
 theorem envCubeCond_eq_zero_of_not_openAdj (a : Environment d lam) (U : TriadicCube d)
     {x : Vertex d} {k : Fin d} (h : ¬ (openGraph (openEdges a)).Adj x (x + unit k)) :
     envCubeCond a U (x, k) = 0 :=
@@ -54,6 +56,7 @@ noncomputable def envCubeNuMax (a : Environment d lam) (T : TriadicCube d) (p : 
         (Classical.choose_spec (exists_envCubeNu_maximizer_affine h.1 h.2.1 h.2.2 p)).2.2.2)
   else (0, 0)
 
+/-- Specification of the maximiser `envCubeNuMax` of the energy functional. -/
 theorem envCubeNuMax_spec (hd : 0 < d) {a : Environment d lam}
     (hP : PartitionEvent (openEdges a)) {T : TriadicCube d}
     (hT : PartitionResolved (openEdges a) T) (p : Fin d → ℝ) :

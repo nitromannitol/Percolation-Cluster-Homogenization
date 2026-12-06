@@ -20,6 +20,7 @@ namespace Rigidity.Conductance
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
+/-- Measurability of the integrand `exp ((X/θ)₊ ^ s)`. -/
 theorem measurable_exp_rpow_max_div_gen {X : Ω → ℝ} {θ : ℝ} (s : ℝ) (hX : Measurable X) :
     Measurable (fun ω => Real.exp (Real.rpow (max (X ω / θ) 0) s)) := by
   have h : Measurable (fun ω => max (X ω / θ) 0) := (hX.div_const θ).max measurable_const
@@ -93,6 +94,7 @@ theorem isOs_of_integral_le {X : Ω → ℝ} {s θ A : ℝ} (hs : 0 < s) (hA : 1
         rw [this]; linarith
 
 omit [IsProbabilityMeasure μ] in
+/-- The bound `O_s(θ)` is stable under multiplication by a positive constant. -/
 theorem IsOs.const_mul {X : Ω → ℝ} {s θ c : ℝ} (hc : 0 < c)
     (h : IsOs μ X s θ) : IsOs μ (fun ω => c * X ω) s (c * θ) := by
   have e : ∀ ω, (c * X ω) / (c * θ) = X ω / θ := fun ω => mul_div_mul_left _ _ hc.ne'
@@ -100,6 +102,7 @@ theorem IsOs.const_mul {X : Ω → ℝ} {s θ c : ℝ} (hc : 0 < c)
   simp only [e]
   exact h
 
+/-- The maximum of two `O_s` variables is `O_s`. -/
 theorem IsOs.max {X Y : Ω → ℝ} {s θ θ' : ℝ} (hs : 0 < s) (hθ : 0 < θ)
     (hθ' : 0 < θ') (hX : Measurable X) (hY : Measurable Y) (h : IsOs μ X s θ)
     (h' : IsOs μ Y s θ') :
@@ -139,6 +142,7 @@ theorem IsOs.max {X Y : Ω → ℝ} {s θ θ' : ℝ} (hs : 0 < s) (hθ : 0 < θ)
         integral_add hi hi'
     _ ≤ 4 := by linarith
 
+/-- An `O_s` bound implies an `O_{s'}` bound for a smaller exponent `s' ≤ s`. -/
 theorem IsOs.mono_exponent {X : Ω → ℝ} {s s' θ : ℝ} (hs' : 0 < s')
     (hss' : s' ≤ s) (hX : Measurable X) (h : IsOs μ X s θ) :
     IsOs μ X s' (θ * 6 ^ (1 / s')) := by

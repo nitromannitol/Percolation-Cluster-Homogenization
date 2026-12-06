@@ -78,6 +78,7 @@ noncomputable def envCubeRhoCap (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) (S : ℝ) 
   d * S ^ 2 * d +
     (lam : ℝ)⁻¹ * (d * d * coarseGradConstant d ^ 2 * ((3 : ℝ) ^ ℓ) ^ (2 * (d - 1))) + 1
 
+/-- The cap for `ρ` is positive. -/
 theorem envCubeRhoCap_pos (d : ℕ) (lam : Set.Ioc (0 : ℝ) 1) (S : ℝ) (ℓ : ℕ) :
     0 < envCubeRhoCap d lam S ℓ := by
   have hli : 0 ≤ (lam : ℝ)⁻¹ := inv_nonneg.2 lam.2.1.le
@@ -252,7 +253,6 @@ theorem exists_envCubeRho_tail_of_decay_unif [NeZero d] (hd : 2 ≤ d) {prob : u
     _ ≤ μ E₁ + μ E₂ + μ E₃ := (measure_union_le _ _).trans
         (add_le_add (measure_union_le _ _) le_rfl)
     _ ≤ _ := add_le_add (add_le_add hP₁ hP₂) hP₃
-
 
 /-- **Lemma 5.11 of Armstrong and Dario** (every dimension `d ≥ 2`, given the bound of Lemma 5.9,
 in the form of a tail bound): for `ℓ ≤ n`, off an event of probability at most

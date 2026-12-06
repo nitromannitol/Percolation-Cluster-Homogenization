@@ -92,7 +92,8 @@ theorem exists_integral_min_envCubeRhoStat_le_mean_add_localization_unif [NeZero
   have hr0 : 0 < r := by rw [hr]; exact lt_max_of_lt_left hr₀0
   have hr13 : 1 / 3 ≤ r := by rw [hr]; exact le_max_right _ _
   have hr1 : r < 1 := by rw [hr]; exact max_lt hr₀1 (by norm_num)
-  refine ⟨C, r, Cg.toReal, c, hC, hr13, hr1, ENNReal.toReal_nonneg, hc, fun P₀ h hp h59 V C₁ hC₁ => ?_⟩
+  refine ⟨C, r, Cg.toReal, c, hC, hr13, hr1, ENNReal.toReal_nonneg, hc,
+    fun P₀ h hp h59 V C₁ hC₁ => ?_⟩
   set μ := envP h with hμ
   set n := V.scale with hn
   have hg : Continuous fun y : ℝ => min y C₁ := continuous_id.min continuous_const
@@ -167,7 +168,6 @@ theorem exists_integral_min_envCubeRhoStat_le_mean_add_localization [NeZero d]
       h.supercritical hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
   exact ⟨C, r, A, a, hC, hr13, hr1, hA, ha, fun V C₁ hC₁ => hN P₀ h rfl h59 V hC₁⟩
 
-
 /-- A geometric bound for the mean of the truncated stationary local energy defect, uniformly in
 the law. -/
 theorem exists_integral_min_envCubeRhoStat_le_of_decay_unif [NeZero d] (hd : 2 ≤ d)
@@ -203,7 +203,6 @@ theorem exists_integral_min_envCubeRhoStat_le_of_decay [NeZero d]
     exists_integral_min_envCubeRhoStat_le_of_decay_unif (lam := lam) h.two_le
       h.supercritical hC₉ hσ₉ hσ₉1 hρ₉ hρ₉1 (N₉ := N₉)
   exact ⟨C, r, hC, hr13, hr1, fun V C₁ hC₁ => hN P₀ h rfl h59 V hC₁⟩
-
 
 /-- **Step 2 of the proof of Lemma 5.11 of Armstrong and Dario, uniformly in the law** (every
 dimension `d ≥ 2`, given the bound of Lemma 5.9): `C`, `r` are chosen before the law. -/
@@ -263,7 +262,6 @@ theorem measureReal_sum_min_envCubeRhoStat_gt_le_of_decay_unif [NeZero d] (hd : 
           (t - (Real.exp 1 - 1) * (C * (1 + C₁) * r ^ n))) / C₁) :=
         Finset.sum_le_sum hgroup
     _ = _ := by rw [Finset.sum_const, nsmul_eq_mul]
-
 
 /-- **Step 2 of the proof of Lemma 5.11 of Armstrong and Dario** (every dimension `d ≥ 2`, given
 the bound of Lemma 5.9): with `A` the indices of the cube of scale `3` and `B` those of the cube

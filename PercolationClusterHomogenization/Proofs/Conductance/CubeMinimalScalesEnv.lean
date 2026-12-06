@@ -9,8 +9,8 @@ The partition into good cubes of `ℤᵈ` and its scales depend on an environmen
 set of open edges `openEdges a` (the edges with `a(e) ≠ 0`), whose law is the Bernoulli bond law of
 parameter `𝔭 = P₀[a(e) ≠ 0]` (`environmentLaw_map_openEdges`). The minimal scales of
 `cubeMinimalScales_with_exponent` (Armstrong and Dario, Proposition 2.4, both bounds of (2.13)) are
-therefore minimal scales for the environment: `M a := M (openEdges a)`, with `M ≤ O_s(C)` for the law
-of the environment (`IsOsBond.comp_openEdges`) and the two bounds almost surely
+therefore minimal scales for the environment: `M a := M (openEdges a)`, with `M ≤ O_s(C)` for the
+law of the environment (`IsOsBond.comp_openEdges`) and the two bounds almost surely
 (`ae_openEdges`). The exponent `s = min (1/(2(2d + ⌈t⌉ + 1))) (d/(d + ⌈t⌉))` is the explicit one of
 the unit statement and does not involve `λ`, `P₀` or `𝔭`; only the constant `C` depends on `𝔭`
 (and `t`, `d`), through the unit statement. No conductance enters and no constant changes:
@@ -50,7 +50,8 @@ theorem envCubeMinimalScales_with_exponent [NeZero d] {P₀ : ProbabilityMeasure
         (∑ x ∈ (⟨m, 0⟩ : TriadicCube d).toIntegerCube.vertices,
             ((3 : ℝ) ^ (partitionCube (openEdges a) x).scale) ^ t) / ((3 : ℝ) ^ m) ^ d ≤ C ∧
           ∀ x ∈ (⟨m, 0⟩ : TriadicCube d).vertices,
-            (3 : ℝ) ^ (partitionCube (openEdges a) x).scale ≤ (3 : ℝ) ^ ((d : ℝ) * m / (d + t)) := by
+            (3 : ℝ) ^ (partitionCube (openEdges a) x).scale ≤
+              (3 : ℝ) ^ ((d : ℝ) * m / (d + t)) := by
   obtain ⟨s, C, hs, hC, hsE, M, hMm, hM0, hMos, hM⟩ :=
     cubeMinimalScales_with_exponent h.two_le h.supercritical t ht
   exact ⟨s, C, hs, hC, hsE, fun a => M (openEdges a), hMm.comp measurable_openEdges,

@@ -273,7 +273,6 @@ theorem exists_envCubeRho_majorant_of_decay_unif [NeZero d] (hd : 2 ≤ d) {prob
       mul_le_mul_of_nonneg_left hur (by positivity)
     linarith [hfinal, hK, hT1, h2, hT2, h3, hT3, h4, hT4, hur']
 
-
 /-- **Lemma 5.10 of Armstrong and Dario** (display (5.42), every dimension `d ≥ 2`, given the bound
 of Lemma 5.9): there are `C` and `r < 1` such that for every `n`, `ρ(□_n)` is almost surely below
 an integrable `Φ` with `E[Φ] ≤ C rⁿ`. -/

@@ -32,6 +32,7 @@ theorem edgeConductance_eq_zero_or (a : Environment d lam) (x y : Vertex d) :
   · exact Or.inr (lam_le_edgeConductance a ho)
   · exact Or.inl ((edgeConductance_eq_ite_openGraph a x y).trans (if_neg ho))
 
+/-- The conductance of a pair that is not open-adjacent is zero. -/
 theorem edgeConductance_eq_zero_of_not_openAdj (a : Environment d lam) {x y : Vertex d}
     (ho : ¬ (openGraph (openEdges a)).Adj x y) : edgeConductance a x y = 0 :=
   (edgeConductance_eq_ite_openGraph a x y).trans (if_neg ho)
@@ -81,6 +82,7 @@ noncomputable def envCubeCond (a : Environment d lam) (U : TriadicCube d) (e : E
       e.1 + unit e.2 ∈ crossingClusterVertices (openEdges a) U then
     edgeConductance a e.1 (e.1 + unit e.2) else 0
 
+/-- The cube conductance is nonnegative. -/
 theorem envCubeCond_nonneg (a : Environment d lam) (U : TriadicCube d) (e : Edge d) :
     0 ≤ envCubeCond a U e := by
   unfold envCubeCond
@@ -88,6 +90,7 @@ theorem envCubeCond_nonneg (a : Environment d lam) (U : TriadicCube d) (e : Edge
   · exact (edgeConductance_mem_Icc a _ _).1
   · exact le_rfl
 
+/-- The cube conductance is at most `1`. -/
 theorem envCubeCond_le_one (a : Environment d lam) (U : TriadicCube d) (e : Edge d) :
     envCubeCond a U e ≤ 1 := by
   unfold envCubeCond
@@ -95,6 +98,7 @@ theorem envCubeCond_le_one (a : Environment d lam) (U : TriadicCube d) (e : Edge
   · exact (edgeConductance_mem_Icc a _ _).2
   · exact zero_le_one
 
+/-- The cube conductance is `0` or at least `λ`. -/
 theorem envCubeCond_eq_zero_or (a : Environment d lam) (U : TriadicCube d) (e : Edge d) :
     envCubeCond a U e = 0 ∨ (lam : ℝ) ≤ envCubeCond a U e := by
   unfold envCubeCond
@@ -110,12 +114,14 @@ theorem envCubeCond_of_mem (a : Environment d lam) {U : TriadicCube d} {x : Vert
   unfold envCubeCond
   rw [if_pos ⟨h1, h2⟩]
 
+/-- The cube conductance vanishes if the left endpoint is not in the crossing cluster. -/
 theorem envCubeCond_eq_zero_of_not_mem_left (a : Environment d lam) {U : TriadicCube d}
     {x : Vertex d} {k : Fin d} (h : x ∉ crossingClusterVertices (openEdges a) U) :
     envCubeCond a U (x, k) = 0 := by
   unfold envCubeCond
   rw [if_neg (fun h' => h h'.1)]
 
+/-- The cube conductance vanishes if the right endpoint is not in the crossing cluster. -/
 theorem envCubeCond_eq_zero_of_not_mem_right (a : Environment d lam) {U : TriadicCube d}
     {x : Vertex d} {k : Fin d} (h : x + unit k ∉ crossingClusterVertices (openEdges a) U) :
     envCubeCond a U (x, k) = 0 := by
@@ -190,6 +196,7 @@ noncomputable def envCubeEnergy (a : Environment d lam) (U : TriadicCube d) (u :
     (y : Vertex d) : ℝ :=
   ∑ k : Fin d, envCubeCond a U (y, k) * (u (y + unit k) - u y) ^ 2
 
+/-- The local cube energy is nonnegative. -/
 theorem envCubeEnergy_nonneg (a : Environment d lam) (U : TriadicCube d) (u : Vertex d → ℝ)
     (y : Vertex d) : 0 ≤ envCubeEnergy a U u y :=
   Finset.sum_nonneg fun _ _ => mul_nonneg (envCubeCond_nonneg a U _) (sq_nonneg _)

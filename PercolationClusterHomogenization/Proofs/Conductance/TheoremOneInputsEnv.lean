@@ -35,6 +35,7 @@ variable {d : ℕ} {lam : Set.Ioc (0 : ℝ) 1}
 
 /-! ### The calculus of `IsOs` with explicit scales -/
 
+/-- An `O_s(θ)` bound implies an `O_s(θ')` bound for `θ ≤ θ'`. -/
 theorem IsOs.mono_scale {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Ω → ℝ}
     {s θ θ' : ℝ} (hs : 0 < s) (hθ : 0 < θ) (hθθ' : θ ≤ θ') (hX : Measurable X)
     (h : IsOs μ X s θ) : IsOs μ X s θ' := by
@@ -49,6 +50,7 @@ theorem IsOs.mono_scale {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X :
     exact hmono ω
   exact ⟨hi', (integral_mono hi' hi hmono).trans hb⟩
 
+/-- A positive constant is `O_s` with an explicit scale. -/
 theorem isOs_const {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {κ s : ℝ} (hκ : 0 < κ) (hs : 0 < s) : IsOs μ (fun _ => κ) s (κ * 3 ^ (1 / s)) := by
   have h1 : κ / κ = 1 := div_self hκ.ne'
@@ -63,6 +65,7 @@ theorem isOs_const {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbab
 noncomputable def isOsMaxScale (s s' θ θ' : ℝ) : ℝ :=
   Max.max (θ * 6 ^ (1 / min s s')) (θ' * 6 ^ (1 / min s s')) * 4 ^ (1 / min s s')
 
+/-- The scale `isOsMaxScale` is positive. -/
 theorem isOsMaxScale_pos {s s' θ θ' : ℝ} (hθ : 0 < θ) :
     0 < isOsMaxScale s s' θ θ' := by
   unfold isOsMaxScale
@@ -133,6 +136,7 @@ noncomputable def cubeChainBoundBar (d : ℕ) (S E γ t K₀ CA A2 At C₃ : ℝ
           (10 * 3 ^ 7) ^ γ * ((d : ℝ) ^ (t / 2 - 1) * At) ^ (2 / t)))) +
     2 * 3 ^ 14 * (180 * K₀ + 2 * C₃) * A2
 
+/-- The chain bound `cubeChainBound` is at most the simplified `cubeChainBoundBar`. -/
 theorem cubeChainBound_le_bar {d : ℕ} {σ S E γ t A2 At K₀ C₃ CA : ℝ} (hσ : 0 < σ) (hσS : σ ≤ S)
     (h1S : 1 ≤ S) (hSσ : 1 / σ ≤ S) (hγt : γ * (t / (t - 2)) < 1) (hE : 0 ≤ E) (hA2 : 0 ≤ A2)
     (hAt : 0 ≤ At) (hK₀ : 0 ≤ K₀) (hCA : 0 ≤ CA) :
@@ -170,8 +174,6 @@ theorem cubeChainBound_le_bar {d : ℕ} {σ S E γ t A2 At K₀ C₃ CA : ℝ} (
   have hmx0 : 0 ≤ max σ 1 := by linarith
   have hex : 0 ≤ Real.exp (γ + 4 * γ ^ 2) := (Real.exp_pos _).le
   gcongr
-
-
 
 /-! ### The hypothesis forms -/
 

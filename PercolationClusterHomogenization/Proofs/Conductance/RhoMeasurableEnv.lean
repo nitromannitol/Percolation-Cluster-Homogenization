@@ -46,6 +46,7 @@ matrix. -/
 noncomputable def quadSup (P : Fin d → Fin d → ℝ) : ℝ :=
   ⨆ q : Fin d → ℝ, max (1 / 2 * ∑ i, ∑ j, q i * q j * P i j) 0 / ∑ i, q i ^ 2
 
+/-- The family defining `quadSup` is bounded above. -/
 theorem bddAbove_quadSup (P : Fin d → Fin d → ℝ) :
     BddAbove (Set.range fun q : Fin d → ℝ =>
       max (1 / 2 * ∑ i, ∑ j, q i * q j * P i j) 0 / ∑ i, q i ^ 2) := by
@@ -77,6 +78,7 @@ theorem bddAbove_quadSup (P : Fin d → Fin d → ℝ) :
     rw [hK]
     nlinarith
 
+/-- `quadSup` is measurable. -/
 theorem measurable_quadSup : Measurable (quadSup (d := d)) := by
   refine LowerSemicontinuous.measurable ?_
   unfold quadSup
@@ -92,6 +94,7 @@ theorem envCubeRho_eq_quadSup [NeZero d] (h : SourceAssumptions d lam P₀)
   refine iSup_congr fun q => ?_
   rw [← isSlopeQuadratic_envCubeOmega h a U q]
 
+/-- The quantity `Ω` is measurable in the environment. -/
 theorem measurable_envCubeOmega [NeZero d] (h : SourceAssumptions d lam P₀) (U : TriadicCube d)
     (q : Fin d → ℝ) : Measurable fun a : Environment d lam => envCubeOmega h a U q := by
   have e : (fun a : Environment d lam => envCubeOmega h a U q) = fun a =>

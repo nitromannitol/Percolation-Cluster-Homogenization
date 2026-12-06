@@ -198,7 +198,6 @@ theorem exists_envCubeBoundN_general_of_tail_unif [NeZero d] (hd : 2 ≤ d) {pro
   by_contra h
   exact hnot (by rw [hbad]; exact h)
 
-
 /-- A prescribed origin-cube tail yields a common mesoscopic scale with exponent `s / L`, for the
 law of the environment. -/
 theorem exists_envCubeBoundN_general_of_tail [NeZero d] (h : SourceAssumptions d lam P₀)
@@ -246,7 +245,6 @@ theorem exists_envCubeBoundN_general_of_decay_unif [NeZero d] (hd : 2 ≤ d)
     hN P₀ h hp (htail P₀ h hp h59)⟩
   have hL0 : (0 : ℝ) < L := by exact_mod_cast hL
   positivity
-
 
 /-- **Definition 5.12 and Proposition 5.13 of Armstrong and Dario for a general mesoscopic scale,
 with conductances** (given the decay `h59` of Lemma 5.9): a random scale `𝒩 ≤ O_r(θ)` for the law

@@ -267,7 +267,6 @@ theorem exists_envCubeSubaddGood_tail_of_decay_unif [NeZero d] (hd : 2 ≤ d)
         rw [add_mul]
         linarith
 
-
 /-- **Proposition 5.2 of Armstrong and Dario with conductances** (every dimension, given the decay
 `h59` of Lemma 5.9, stretched-exponential tails on the cubes at the origin): there are `K`,
 `κ < 1`, `s`, `c > 0` and `K'` with

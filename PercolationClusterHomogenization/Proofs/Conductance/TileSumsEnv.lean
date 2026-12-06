@@ -44,13 +44,13 @@ noncomputable def envCubeTileError (a : Environment d lam) (m k : ℕ) (z₀ : V
         crossingClusterVertices (openEdges a) (gridTile k z₀ i)).card : ℝ) /
         (2 * ((3 ^ k : ℕ) : ℝ) ^ d)
 
+/-- The tile error is nonnegative. -/
 theorem envCubeTileError_nonneg (a : Environment d lam) (m k : ℕ) (z₀ : Vertex d) (σ : ℝ)
     (uh : Vertex d → ℝ) (i : Vertex d) : 0 ≤ envCubeTileError a m k z₀ σ uh i := by
   unfold envCubeTileError
   have : 0 ≤ ∑ j, cubeSlope (3 ^ k) uh (z₀ + ((3 ^ k : ℕ) : ℤ) • i) j ^ 2 :=
     Finset.sum_nonneg fun _ _ => sq_nonneg _
   positivity
-
 
 /-- **The energy of the patch on a tile in the form of the lattice Lemma 6.3.** -/
 theorem innerEdgeEnergy_envCubeTilePatch_div_le (hd : 0 < d) {a : Environment d lam}
@@ -176,7 +176,6 @@ theorem envCube_lemmaSixThree (hd : 0 < d) {a : Environment d lam}
     have h2 := envCubeTilePatch_eq_of_not_isLatticeInterior hd hP uh (add_unit_mem_next_tile hx)
       (hres _ hnext) (not_isLatticeInterior_next_tile hz₀ hx)
     rw [h2, smul_add, add_assoc]
-
 
 /-- **The errors of the tiles.** -/
 theorem envCube_sum_tileError_le (hd : 0 < d) {a : Environment d lam}

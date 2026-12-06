@@ -284,7 +284,6 @@ theorem envCubeContinuumHomogenizationError_of_mesoscopic [NeZero d] (hd : 2 ≤
     rw [← hCe]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCfe (by positivity)) hM0
 
-
 /-- **Theorem 1 with conductances, with the continuum homogenized solution**, from the mesoscopic
 convergence of `μ` and `ν` (Proposition 5.13) for every `c ∈ (0, 1]`: the uniform bounds on `σ`
 are proved (`exists_envAhom_unif_bounds`). -/

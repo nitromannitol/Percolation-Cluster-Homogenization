@@ -311,7 +311,6 @@ theorem exists_sum_integral_envCubeOmega_single_le_of_decay_unif [NeZero d] (hd 
       exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hl0.le hl1.le hn'.le) hB₀0
     nlinarith
 
-
 /-- **Display (5.4) for `ω`**: from the bound of Lemma 5.9,
 `∑ⱼ E[ω(□_n, eⱼ)] ≤ K lⁿ` for every `n`. -/
 theorem exists_sum_integral_envCubeOmega_single_le_of_decay [NeZero d]
