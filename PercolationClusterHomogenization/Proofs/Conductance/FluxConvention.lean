@@ -193,4 +193,266 @@ theorem envFlux_eq_sum_edges (a : Environment d lam) (S : Finset (Vertex d)) (p 
       (w (x + LatticeProb.unit i) - w x) else 0)]
   ring
 
+/-- At the fully open configuration the crossing cluster of a triadic cube is the whole cube. -/
+theorem crossingClusterVertices_allOpen (U : TriadicCube d) :
+    crossingClusterVertices (allOpen d) U = U.toIntegerCube.vertices := by
+  ext x
+  rw [mem_crossingClusterVertices]
+  constructor
+  · intro hx
+    exact (U.mem_toIntegerCube_vertices x).2 (U.crossingCluster_subset _ hx)
+  · intro hx
+    have hxB : x ∈ U.vertices := (U.mem_toIntegerCube_vertices x).1 hx
+    have hsize : (0 : ℤ) < (U.toIntegerCube.size : ℤ) := by
+      change (0 : ℤ) < ((3 ^ U.scale : ℕ) : ℤ)
+      positivity
+    have hset : ∀ z, z ∈ U.vertices ↔ z ∈ latticeRectangle U.toIntegerCube.corner
+        (fun i => U.toIntegerCube.corner i + (U.toIntegerCube.size : ℤ)) := fun z => by
+      rw [← U.mem_toIntegerCube_vertices z, IntegerCube.mem_vertices]
+      rfl
+    have hreach : ∀ y ∈ U.vertices, (openIn (allOpen d) U.vertices).Reachable x y := by
+      intro y hy
+      have h := reachable_allOpen_latticeRectangle U.toIntegerCube.corner
+        (fun i => U.toIntegerCube.corner i + (U.toIntegerCube.size : ℤ))
+        ((hset x).1 hxB) ((hset y).1 hy)
+      have hU : U.vertices = latticeRectangle U.toIntegerCube.corner
+          (fun i => U.toIntegerCube.corner i + (U.toIntegerCube.size : ℤ)) :=
+        Set.ext hset
+      rwa [hU]
+    have hc : U.toIntegerCube.corner ∈ U.toIntegerCube.vertices :=
+      (IntegerCube.mem_vertices _ _).2 fun i => ⟨le_rfl, by omega⟩
+    have ht : (fun i => U.toIntegerCube.corner i + (U.toIntegerCube.size : ℤ) - 1) ∈
+        U.toIntegerCube.vertices :=
+      (IntegerCube.mem_vertices _ _).2 fun i => ⟨by omega, by omega⟩
+    refine ⟨x, ⟨hxB, fun i => ⟨⟨U.toIntegerCube.corner, (U.mem_toIntegerCube_vertices _).1 hc,
+      Finset.mem_coe.2 ((IntegerCube.mem_lowerFace _ _ _).2 ⟨hc, rfl⟩),
+      hreach _ ((U.mem_toIntegerCube_vertices _).1 hc)⟩,
+      ⟨_, (U.mem_toIntegerCube_vertices _).1 ht,
+      Finset.mem_coe.2 ((IntegerCube.mem_upperFace _ _ _).2 ⟨ht, by omega⟩),
+      hreach _ ((U.mem_toIntegerCube_vertices _).1 ht)⟩⟩⟩, SimpleGraph.Reachable.refl _⟩
+
+/-- A unit step in direction `i` changes the affine function `x ↦ ξ · x` by `ξ_i`. -/
+theorem sum_mul_add_unit (ξ : Fin d → ℝ) (z : Vertex d) (i : Fin d) :
+    ∑ j, ξ j * (((z + LatticeProb.unit i) j : ℤ) : ℝ) = ∑ j, ξ j * ((z j : ℤ) : ℝ) + ξ i := by
+  have h := sum_mul_unit_step ξ z i
+  simp only [mul_sub, Finset.sum_sub_distrib] at h
+  linarith
+
+/-- At the fully open configuration the affine function `x ↦ ξ · x` is harmonic at every vertex
+of the lattice interior of the cube. -/
+theorem cubeClusterAffine_mem_cubeHarmonic_allOpen (U : TriadicCube d) (ξ : Fin d → ℝ) :
+    cubeClusterAffine (allOpen d) U ξ ∈ cubeHarmonic (allOpen d) U := by
+  rw [mem_cubeHarmonic]
+  intro x hx
+  have hC : ∀ y, y ∈ crossingClusterVertices (allOpen d) U ↔ y ∈ U.vertices := fun y => by
+    rw [crossingClusterVertices_allOpen, U.mem_toIntegerCube_vertices]
+  rw [cubeLaplacianAt_apply, openGraph_allOpen]
+  have h1 : ∑ y : ↥(crossingClusterVertices (allOpen d) U),
+      (if (nearestNeighborGraph d).Adj x.1 y.1 then
+        cubeClusterAffine (allOpen d) U ξ y - cubeClusterAffine (allOpen d) U ξ x else 0) =
+      ∑ y ∈ crossingClusterVertices (allOpen d) U,
+      (if (nearestNeighborGraph d).Adj x.1 y then
+        (∑ j, ξ j * ((y j : ℤ) : ℝ)) - ∑ j, ξ j * ((x.1 j : ℤ) : ℝ) else 0) :=
+    Finset.sum_coe_sort (crossingClusterVertices (allOpen d) U) (fun y =>
+      if (nearestNeighborGraph d).Adj x.1 y then
+        (∑ j, ξ j * ((y j : ℤ) : ℝ)) - ∑ j, ξ j * ((x.1 j : ℤ) : ℝ) else 0)
+  rw [h1, sum_adj_eq_sum_unit]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  have hp : x.1 + LatticeProb.unit i ∈ crossingClusterVertices (allOpen d) U :=
+    (hC _).2 (hx _ ⟨i, Or.inl rfl⟩)
+  have hm : x.1 - LatticeProb.unit i ∈ crossingClusterVertices (allOpen d) U :=
+    (hC _).2 (hx _ ⟨i, Or.inr (sub_add_cancel _ _).symm⟩)
+  rw [if_pos hp, if_pos hm, sum_mul_add_unit]
+  have h2 := sum_mul_add_unit ξ (x.1 - LatticeProb.unit i) i
+  rw [sub_add_cancel] at h2
+  linarith
+
+/-- The number of vertices `x` of an integer cube such that `x + e_i` also lies in it. -/
+theorem card_filter_add_unit_mem (Q : IntegerCube d) (i : Fin d) :
+    (Q.vertices.filter fun x => x + LatticeProb.unit i ∈ Q.vertices).card =
+      (Q.size - 1) * Q.size ^ (d - 1) := by
+  have hset : Q.vertices.filter (fun x => x + LatticeProb.unit i ∈ Q.vertices) =
+      Fintype.piFinset fun j => Finset.Ico (Q.corner j)
+        (Q.corner j + (Q.size : ℤ) - if j = i then 1 else 0) := by
+    ext x
+    simp only [Finset.mem_filter, IntegerCube.mem_vertices, Fintype.mem_piFinset, Finset.mem_Ico,
+      Pi.add_apply, unit_apply_eq_ite]
+    constructor
+    · rintro ⟨h1, h2⟩ j
+      have a := h1 j
+      have b := h2 j
+      split_ifs at b ⊢ <;> omega
+    · intro h
+      refine ⟨fun j => ?_, fun j => ?_⟩ <;> have a := h j <;> split_ifs at a ⊢ <;> omega
+  rw [hset, Fintype.card_piFinset]
+  have hprod : ∀ j : Fin d, (Finset.Ico (Q.corner j)
+      (Q.corner j + (Q.size : ℤ) - if j = i then 1 else 0)).card =
+      if j = i then Q.size - 1 else Q.size := by
+    intro j
+    rw [Int.card_Ico]
+    split_ifs <;> omega
+  rw [Finset.prod_congr rfl fun j _ => hprod j,
+    ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i), if_pos rfl,
+    Finset.prod_congr rfl (fun j hj => if_neg (Finset.ne_of_mem_erase hj)), Finset.prod_const,
+    Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ, Fintype.card_fin]
+
+/-- The energy of the affine function `x ↦ ξ · x` on the cube at the fully open configuration:
+`Σ_i ξ_i² #{x ∈ □ : x + e_i ∈ □}`, each edge of the cube counted once. -/
+theorem cubeForm_cubeClusterAffine_allOpen (U : TriadicCube d) (ξ : Fin d → ℝ) :
+    cubeForm (allOpen d) U (cubeClusterAffine (allOpen d) U ξ) (cubeClusterAffine (allOpen d) U ξ) =
+      ∑ i, ξ i ^ 2 * ((U.toIntegerCube.size - 1) * U.toIntegerCube.size ^ (d - 1) : ℕ) := by
+  obtain ⟨V, hV⟩ : ∃ V, V = U.toIntegerCube.vertices := ⟨_, rfl⟩
+  obtain ⟨ℓ, hℓ⟩ : ∃ ℓ : Vertex d → ℝ, ∀ y, ℓ y = ∑ j, ξ j * ((y j : ℤ) : ℝ) := ⟨_, fun _ => rfl⟩
+  have hstep : ∀ z i, ℓ (z + LatticeProb.unit i) = ℓ z + ξ i := fun z i => by
+    rw [hℓ, hℓ, sum_mul_add_unit]
+  have hterm : ∀ (x y : ↥(crossingClusterVertices (allOpen d) U)),
+      cubeFormTerm (allOpen d) (cubeClusterAffine (allOpen d) U ξ)
+        (cubeClusterAffine (allOpen d) U ξ) x y =
+      if (nearestNeighborGraph d).Adj x.1 y.1 then (ℓ x.1 - ℓ y.1) * (ℓ x.1 - ℓ y.1) else 0 := by
+    intro x y
+    simp only [cubeFormTerm, openGraph_allOpen, cubeClusterAffine, hℓ]
+  rw [cubeForm_apply]
+  simp only [hterm]
+  have h2 : ∑ x : ↥(crossingClusterVertices (allOpen d) U),
+      ∑ y : ↥(crossingClusterVertices (allOpen d) U),
+        (if (nearestNeighborGraph d).Adj x.1 y.1 then (ℓ x.1 - ℓ y.1) * (ℓ x.1 - ℓ y.1) else 0) =
+      ∑ x ∈ V, ∑ y ∈ V,
+        (if (nearestNeighborGraph d).Adj x y then (ℓ x - ℓ y) * (ℓ x - ℓ y) else 0) := by
+    rw [hV, ← crossingClusterVertices_allOpen U]
+    calc _ = ∑ x : ↥(crossingClusterVertices (allOpen d) U),
+          ∑ y ∈ crossingClusterVertices (allOpen d) U,
+          (if (nearestNeighborGraph d).Adj x.1 y then (ℓ x.1 - ℓ y) * (ℓ x.1 - ℓ y) else 0) :=
+          Finset.sum_congr rfl fun x _ => Finset.sum_coe_sort _
+            (fun y => if (nearestNeighborGraph d).Adj x.1 y then
+              (ℓ x.1 - ℓ y) * (ℓ x.1 - ℓ y) else 0)
+      _ = _ := Finset.sum_coe_sort _ (fun x => ∑ y ∈ crossingClusterVertices (allOpen d) U,
+          (if (nearestNeighborGraph d).Adj x y then (ℓ x - ℓ y) * (ℓ x - ℓ y) else 0))
+  rw [h2]
+  have h3 : ∀ x ∈ V, ∑ y ∈ V,
+        (if (nearestNeighborGraph d).Adj x y then (ℓ x - ℓ y) * (ℓ x - ℓ y) else 0) =
+      ∑ i : Fin d, ((if x + LatticeProb.unit i ∈ V then ξ i ^ 2 else 0) +
+        (if x - LatticeProb.unit i ∈ V then ξ i ^ 2 else 0)) := by
+    intro x _
+    rw [sum_adj_eq_sum_unit V x (fun y => (ℓ x - ℓ y) * (ℓ x - ℓ y))]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have e1 : (ℓ x - ℓ (x + LatticeProb.unit i)) * (ℓ x - ℓ (x + LatticeProb.unit i)) =
+        ξ i ^ 2 := by
+      rw [hstep]
+      ring
+    have e2 : (ℓ x - ℓ (x - LatticeProb.unit i)) * (ℓ x - ℓ (x - LatticeProb.unit i)) =
+        ξ i ^ 2 := by
+      have := hstep (x - LatticeProb.unit i) i
+      rw [sub_add_cancel] at this
+      rw [this]
+      ring
+    rw [e1, e2]
+  have h4 : ∀ i : Fin d, ∑ x ∈ V, ((if x + LatticeProb.unit i ∈ V then ξ i ^ 2 else 0) +
+      (if x - LatticeProb.unit i ∈ V then ξ i ^ 2 else 0)) =
+      2 * (ξ i ^ 2 * ((U.toIntegerCube.size - 1) * U.toIntegerCube.size ^ (d - 1) : ℕ)) := by
+    intro i
+    rw [Finset.sum_add_distrib, sum_ite_sub_mem_eq V (LatticeProb.unit i) (fun _ => ξ i ^ 2),
+      ← two_mul, ← Finset.sum_filter, Finset.sum_const, hV, card_filter_add_unit_mem,
+      nsmul_eq_mul]
+    ring
+  rw [Finset.sum_congr rfl h3, Finset.sum_comm, Finset.sum_congr rfl fun i _ => h4 i,
+    ← Finset.mul_sum]
+  ring
+
+/-- If the affine function `x ↦ ξ · x` is harmonic, it is the maximizer of `ν(U, ξ)`, and
+`ν(U, ξ) |U| = B(ℓ, ℓ) / 2` (AD18.tex:1851–1860). -/
+theorem cubeNu_eq_of_cubeClusterAffine_mem {ω : Configuration d} {U : TriadicCube d}
+    (ξ : Fin d → ℝ) (hℓ : cubeClusterAffine ω U ξ ∈ cubeHarmonic ω U) :
+    cubeNu ω U ξ = cubeForm ω U (cubeClusterAffine ω U ξ) (cubeClusterAffine ω U ξ) / 2 /
+      U.latticeVolume := by
+  obtain ⟨v, hv, hvar, hν⟩ := exists_cubeNu_maximizer (ω := ω) (U := U) ξ
+  have e1 : cubeForm ω U v v =
+      cubeForm ω U (cubeClusterAffine ω U ξ) (cubeClusterAffine ω U ξ) :=
+    calc cubeForm ω U v v = cubeFluxPairing ω U ξ v := hvar v hv
+      _ = cubeForm ω U v (cubeClusterAffine ω U ξ) := cubeFluxPairing_eq_cubeForm ξ v
+      _ = cubeForm ω U (cubeClusterAffine ω U ξ) v := cubeForm_symm _ _
+      _ = cubeFluxPairing ω U ξ (cubeClusterAffine ω U ξ) := hvar _ hℓ
+      _ = _ := cubeFluxPairing_eq_cubeForm ξ _
+  rw [hν, ← hvar v hv, e1]
+  ring
+
+/-- **The cell problem at the fully open lattice** (AD18.tex:1851–1860, with the corrected flux
+convention of AD18.tex:311–320). On the fully open configuration, `ν(□_m, ξ)` is
+`(1 - 3^{-m}) |ξ|² / 2`: the affine function `x ↦ ξ · x` solves the cell problem, and its energy
+counts each of the `3^{m(d-1)} (3^m - 1)` edges of `□_m` in each direction once. -/
+theorem cubeNu_allOpen (m : ℕ) (ξ : Fin d → ℝ) :
+    cubeNu (allOpen d) (⟨m, 0⟩ : TriadicCube d) ξ = (1 - 1 / 3 ^ m) * (∑ i, ξ i ^ 2) / 2 := by
+  have hsize : (⟨m, 0⟩ : TriadicCube d).toIntegerCube.size = 3 ^ m := rfl
+  have hvol : (⟨m, 0⟩ : TriadicCube d).latticeVolume = ((3 : ℝ) ^ m) ^ d := rfl
+  rw [cubeNu_eq_of_cubeClusterAffine_mem ξ (cubeClusterAffine_mem_cubeHarmonic_allOpen _ ξ),
+    cubeForm_cubeClusterAffine_allOpen, hsize, hvol]
+  have hN : ∀ i : Fin d, (((3 ^ m - 1) * (3 ^ m) ^ (d - 1) : ℕ) : ℝ) =
+      (1 - 1 / (3 : ℝ) ^ m) * ((3 : ℝ) ^ m) ^ d := by
+    intro i
+    have hpow : ((3 : ℝ) ^ m) ^ d = ((3 : ℝ) ^ m) ^ (d - 1) * (3 : ℝ) ^ m := by
+      rw [← pow_succ, Nat.sub_add_cancel (Fin.pos i)]
+    have h1 : 1 ≤ 3 ^ m := Nat.one_le_pow _ _ (by norm_num)
+    push_cast [Nat.cast_sub h1]
+    rw [hpow]
+    field_simp
+  rw [Finset.sum_congr rfl fun i _ => by rw [hN i], ← Finset.sum_mul]
+  have h3 : ((3 : ℝ) ^ m) ^ d ≠ 0 := by positivity
+  field_simp
+
+/-- At density one the expectation `E[ν(□_m, ξ)]` is the value at the fully open configuration. -/
+theorem cubeNuMean_one (m : ℕ) (ξ : Fin d → ℝ) :
+    cubeNuMean (d := d) 1 m ξ = cubeNu (allOpen d) (⟨m, 0⟩ : TriadicCube d) ξ := by
+  rw [cubeNuMean, latticeBondLaw_one,
+    integral_dirac' _ _ (measurable_cubeNu (d := d) ⟨m, 0⟩ ξ).stronglyMeasurable]
+
+/-- At density one the limit of `E[ν(□_m, ξ)]` is `|ξ|² / 2`. -/
+theorem cubeNuLimit_one (ξ : Fin d → ℝ) : cubeNuLimit (d := d) 1 ξ = (∑ i, ξ i ^ 2) / 2 := by
+  have h3 : Tendsto (fun m : ℕ => ((1 : ℝ) / 3) ^ m) atTop (𝓝 0) :=
+    tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+  have h : Tendsto (fun m : ℕ => cubeNuMean (d := d) 1 m ξ) atTop (𝓝 ((∑ i, ξ i ^ 2) / 2)) := by
+    have h4 : Tendsto (fun m : ℕ => (1 - ((1 : ℝ) / 3) ^ m) * (∑ i, ξ i ^ 2) / 2) atTop
+        (𝓝 ((1 - 0) * (∑ i, ξ i ^ 2) / 2)) :=
+      (((tendsto_const_nhds.sub h3).mul_const _).div_const _)
+    rw [sub_zero, one_mul] at h4
+    refine h4.congr fun m => ?_
+    rw [cubeNuMean_one, cubeNu_allOpen, one_div_pow]
+  exact h.limUnder_eq
+
+/-- **The homogenized matrix at the fully open lattice is the identity** (AD18.tex:2684–2694 and
+1851–1860, with the corrected flux convention of AD18.tex:311–320: with the literal convention,
+without the factor `1/2` in the pairing, the matrix would be `4 I`). -/
+theorem cubeAhom_one : cubeAhom (d := d) (1 : unitInterval) = 1 := by
+  ext i j
+  simp only [cubeAhom, cubeNuLimit_one]
+  have hsq : ∀ u v : Fin d → ℝ, ∑ k, (u + v) k ^ 2 =
+      ∑ k, u k ^ 2 + ∑ k, v k ^ 2 + 2 * ∑ k, u k * v k := fun u v => by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun k _ => by
+      simp only [Pi.add_apply]
+      ring
+  have h1 : ∀ i : Fin d, ∑ k, (Pi.single i (1 : ℝ) : Fin d → ℝ) k ^ 2 = 1 := fun i => by
+    simp [Pi.single_apply]
+  have h2 : ∑ k, (Pi.single i (1 : ℝ) : Fin d → ℝ) k * (Pi.single j (1 : ℝ) : Fin d → ℝ) k =
+      if i = j then 1 else 0 := by
+    by_cases h : i = j
+    · subst h
+      simp [Pi.single_apply]
+    · rw [if_neg h]
+      refine Finset.sum_eq_zero fun k _ => ?_
+      by_cases hk : k = i
+      · subst hk
+        simp [Ne.symm h]
+      · simp [Pi.single_apply, hk]
+  rw [hsq, h1, h1, h2, Matrix.one_apply]
+  split_ifs <;> ring
+
+/-- **The weighted homogenized matrix at the fully open lattice is the identity.** At `λ = 1` and
+`P₀ = unitLaw 1` (every conductance equal to one, which is supercritical in every dimension
+`d ≥ 2`), `ā = I` (AD18.tex:2684–2694, with the corrected flux convention of AD18.tex:311–320). -/
+theorem envAhom_unitLaw_one [NeZero d] (hd : 2 ≤ d) :
+    envAhom (sourceAssumptions_unitLaw hd (p := 1)
+      (by simpa using criticalProbability_lt_one d hd)) = 1 := by
+  have h1 : criticalProbability d < ((1 : unitInterval) : ℝ) := by
+    simpa using criticalProbability_lt_one d hd
+  exact (envAhom_unitLaw hd h1).trans cubeAhom_one
+
 end Rigidity.Conductance
